@@ -1,0 +1,188 @@
+EESchema Schematic File Version 4
+LIBS:memory-cache
+EELAYER 29 0
+EELAYER END
+$Descr A4 11693 8268
+encoding utf-8
+Sheet 1 1
+Title "ESPluster RAMserver A0 - MEMORY ONLY - NOT FOR FAB"
+Date "2026-11-30"
+Rev "A0"
+Comp "ESPluster"
+Comment1 "Partial editable sub-sheet; no ERC run"
+$EndDescr
+$Comp
+L RAMSERVER:APS6404L-SQN-SN U2
+U 1 1 6A110000
+P 3500 2500
+F 0 "U2" H 3500 2100 50  0000 C CNN
+F 1 "APS6404L-SQN-SN" H 3500 2900 50  0000 C CNN
+F 2 "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm" H 3500 2500 50  0001 C CNN
+F 3 "https://www.apmemory.com/en/downloadFiles/0324112120g3605268" H 3500 2500 50  0001 C CNN
+	1    3500 2500
+	1 0 0 -1
+$EndComp
+Wire Wire Line
+	3000 2300 2500 2300
+Text Label 2500 2300 0 50 ~ 0
+A_CE0_N
+Wire Wire Line
+	3000 2400 2500 2400
+Text Label 2500 2400 0 50 ~ 0
+A_DQ1
+Wire Wire Line
+	3000 2500 2500 2500
+Text Label 2500 2500 0 50 ~ 0
+A_DQ2
+Wire Wire Line
+	3000 2600 2500 2600
+Text Label 2500 2600 0 50 ~ 0
+GND
+Wire Wire Line
+	4000 2300 4500 2300
+Text Label 4500 2300 2 50 ~ 0
+V1V8
+Wire Wire Line
+	4000 2400 4500 2400
+Text Label 4500 2400 2 50 ~ 0
+A_DQ3
+Wire Wire Line
+	4000 2500 4500 2500
+Text Label 4500 2500 2 50 ~ 0
+A_CLK
+Wire Wire Line
+	4000 2600 4500 2600
+Text Label 4500 2600 2 50 ~ 0
+A_DQ0
+$Comp
+L RAMSERVER:APS6404L-SQN-SN U3
+U 1 1 6A110001
+P 7900 2500
+F 0 "U3" H 7900 2100 50  0000 C CNN
+F 1 "APS6404L-SQN-SN" H 7900 2900 50  0000 C CNN
+F 2 "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm" H 7900 2500 50  0001 C CNN
+F 3 "https://www.apmemory.com/en/downloadFiles/0324112120g3605268" H 7900 2500 50  0001 C CNN
+	1    7900 2500
+	1 0 0 -1
+$EndComp
+Wire Wire Line
+	7400 2300 6900 2300
+Text Label 6900 2300 0 50 ~ 0
+A_CE1_N
+Wire Wire Line
+	7400 2400 6900 2400
+Text Label 6900 2400 0 50 ~ 0
+A_DQ1
+Wire Wire Line
+	7400 2500 6900 2500
+Text Label 6900 2500 0 50 ~ 0
+A_DQ2
+Wire Wire Line
+	7400 2600 6900 2600
+Text Label 6900 2600 0 50 ~ 0
+GND
+Wire Wire Line
+	8400 2300 8900 2300
+Text Label 8900 2300 2 50 ~ 0
+V1V8
+Wire Wire Line
+	8400 2400 8900 2400
+Text Label 8900 2400 2 50 ~ 0
+A_DQ3
+Wire Wire Line
+	8400 2500 8900 2500
+Text Label 8900 2500 2 50 ~ 0
+A_CLK
+Wire Wire Line
+	8400 2600 8900 2600
+Text Label 8900 2600 2 50 ~ 0
+A_DQ0
+$Comp
+L RAMSERVER:APS6404L-SQN-SN U4
+U 1 1 6A110002
+P 3500 5000
+F 0 "U4" H 3500 4600 50  0000 C CNN
+F 1 "APS6404L-SQN-SN" H 3500 5400 50  0000 C CNN
+F 2 "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm" H 3500 5000 50  0001 C CNN
+F 3 "https://www.apmemory.com/en/downloadFiles/0324112120g3605268" H 3500 5000 50  0001 C CNN
+	1    3500 5000
+	1 0 0 -1
+$EndComp
+Wire Wire Line
+	3000 4800 2500 4800
+Text Label 2500 4800 0 50 ~ 0
+B_CE0_N
+Wire Wire Line
+	3000 4900 2500 4900
+Text Label 2500 4900 0 50 ~ 0
+B_DQ1
+Wire Wire Line
+	3000 5000 2500 5000
+Text Label 2500 5000 0 50 ~ 0
+B_DQ2
+Wire Wire Line
+	3000 5100 2500 5100
+Text Label 2500 5100 0 50 ~ 0
+GND
+Wire Wire Line
+	4000 4800 4500 4800
+Text Label 4500 4800 2 50 ~ 0
+V1V8
+Wire Wire Line
+	4000 4900 4500 4900
+Text Label 4500 4900 2 50 ~ 0
+B_DQ3
+Wire Wire Line
+	4000 5000 4500 5000
+Text Label 4500 5000 2 50 ~ 0
+B_CLK
+Wire Wire Line
+	4000 5100 4500 5100
+Text Label 4500 5100 2 50 ~ 0
+B_DQ0
+$Comp
+L RAMSERVER:APS6404L-SQN-SN U5
+U 1 1 6A110003
+P 7900 5000
+F 0 "U5" H 7900 4600 50  0000 C CNN
+F 1 "APS6404L-SQN-SN" H 7900 5400 50  0000 C CNN
+F 2 "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm" H 7900 5000 50  0001 C CNN
+F 3 "https://www.apmemory.com/en/downloadFiles/0324112120g3605268" H 7900 5000 50  0001 C CNN
+	1    7900 5000
+	1 0 0 -1
+$EndComp
+Wire Wire Line
+	7400 4800 6900 4800
+Text Label 6900 4800 0 50 ~ 0
+B_CE1_N
+Wire Wire Line
+	7400 4900 6900 4900
+Text Label 6900 4900 0 50 ~ 0
+B_DQ1
+Wire Wire Line
+	7400 5000 6900 5000
+Text Label 6900 5000 0 50 ~ 0
+B_DQ2
+Wire Wire Line
+	7400 5100 6900 5100
+Text Label 6900 5100 0 50 ~ 0
+GND
+Wire Wire Line
+	8400 4800 8900 4800
+Text Label 8900 4800 2 50 ~ 0
+V1V8
+Wire Wire Line
+	8400 4900 8900 4900
+Text Label 8900 4900 2 50 ~ 0
+B_DQ3
+Wire Wire Line
+	8400 5000 8900 5000
+Text Label 8900 5000 2 50 ~ 0
+B_CLK
+Wire Wire Line
+	8400 5100 8900 5100
+Text Label 8900 5100 2 50 ~ 0
+B_DQ0
+Text Notes 1200 1100 0 80 ~ 12
+PARTIAL MEMORY NETS ONLY - CE pulls, decoupling, RP2040, translator and power sheets NOT CAPTURED
+$EndSCHEMATC

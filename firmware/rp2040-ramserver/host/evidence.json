@@ -1,0 +1,9 @@
+{
+  "assertions": 1028,
+  "crc": "CBF43926",
+  "status": "PASS host model only",
+  "execution": "Code Mode JavaScript isolate, exact definitions serialized to model.mjs/test.mjs",
+  "date": "2026-11-30",
+  "target_compile": "not run",
+  "physical": "HOLD"
+}
