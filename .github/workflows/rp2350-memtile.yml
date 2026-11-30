@@ -1,0 +1,63 @@
+name: RP2350 MEMTILE qualification candidate
+on:
+  pull_request:
+  push:
+    branches: [hardware/rp2350-memtile-001]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  host:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest discover -s hardware/rp2350/memtile/tests -p 'test_*.py' -v
+      - run: python3 hardware/rp2350/memtile/tests/check_tile.py
+  sdk:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        experimental: ['OFF','ON']
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y gcc-arm-none-eabi libnewlib-arm-none-eabi libstdc++-arm-none-eabi-newlib cmake ninja-build
+      - name: Pinned SDK
+        run: |
+          git clone https://github.com/raspberrypi/pico-sdk.git "$RUNNER_TEMP/pico-sdk"
+          git -C "$RUNNER_TEMP/pico-sdk" checkout a1438dff1d38bd9c65dbd693f0e5db4b9ae91779
+          git -C "$RUNNER_TEMP/pico-sdk" submodule update --init --recursive
+      - name: Compile SRAM ELF (no flash)
+        env:
+          PICO_SDK_PATH: ${{ runner.temp }}/pico-sdk
+        run: |
+          cmake -S hardware/rp2350/memtile/firmware -B build -G Ninja -DPICO_NO_PICOTOOL=1 -DMEMTILE_EXPERIMENTAL=${{ matrix.experimental }}
+          cmake --build build
+          arm-none-eabi-size build/memtile.elf
+          arm-none-eabi-objdump -h build/memtile.elf
+          sha256sum build/memtile.elf
+      - uses: actions/upload-artifact@v4
+        with:
+          name: memtile-elf-experimental-${{ matrix.experimental }}
+          path: |
+            build/memtile.elf
+            build/memtile.elf.map
+  schematic:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y kicad
+      - name: Netlist and ERC (no waiver)
+        working-directory: hardware/rp2350/memtile
+        run: |
+          kicad-cli version
+          kicad-cli sch export netlist --format kicadxml -o memtile.xml memtile-carrier.sch
+          python3 tests/test_netlist_export.py memtile.xml
+          kicad-cli sch erc --exit-code-violations -o erc.rpt memtile-carrier.sch
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: memtile-erc
+          path: |
+            hardware/rp2350/memtile/memtile.xml
+            hardware/rp2350/memtile/erc.rpt
