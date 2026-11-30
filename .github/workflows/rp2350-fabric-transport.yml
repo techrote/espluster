@@ -1,0 +1,106 @@
+name: RP2350 fabric transport 002
+on:
+  pull_request:
+    paths: ['runtime/fabric/transport/**','.github/workflows/rp2350-fabric-transport.yml']
+  push:
+    branches: [development/rp2350-fabric-transport-002]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: transport-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  host:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: ubuntu-24.04, compiler: gcc, sanitize: 'OFF'}
+          - {os: ubuntu-24.04, compiler: clang, sanitize: 'ON'}
+          - {os: windows-2025, compiler: msvc, sanitize: 'OFF'}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Linux configure
+        if: runner.os == 'Linux'
+        env:
+          CC: ${{ matrix.compiler }}
+        run: cmake -S runtime/fabric/transport -B build-transport -DCMAKE_BUILD_TYPE=Debug -DBT_SANITIZE=${{ matrix.sanitize }}
+      - name: Windows configure
+        if: runner.os == 'Windows'
+        run: cmake -S runtime/fabric/transport -B build-transport -DBT_SANITIZE=OFF
+      - run: cmake --build build-transport --config Debug
+      - run: ctest --test-dir build-transport -C Debug --output-on-failure -V
+      - run: python runtime/fabric/transport/tests/test_logs.py -v
+      - name: Regression predecessor
+        run: |
+          cmake -S runtime/fabric -B build-core -DFR_SANITIZE=OFF
+          cmake --build build-core --config Debug
+          ctest --test-dir build-core -C Debug --output-on-failure
+  pico:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {board: pico2, platform: rp2350-arm-s}
+          - {board: pico, platform: rp2040}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - run: sudo apt-get update && sudo apt-get install -y gcc-arm-none-eabi libnewlib-arm-none-eabi libstdc++-arm-none-eabi-newlib cmake ninja-build
+      - name: Pinned SDK
+        run: |
+          git clone https://github.com/raspberrypi/pico-sdk.git "$RUNNER_TEMP/pico-sdk"
+          git -C "$RUNNER_TEMP/pico-sdk" checkout a1438dff1d38bd9c65dbd693f0e5db4b9ae91779
+          git -C "$RUNNER_TEMP/pico-sdk" submodule update --init --recursive
+      - name: Build conventional devboard transport firmware only
+        env:
+          PICO_SDK_PATH: ${{ runner.temp }}/pico-sdk
+        run: |
+          cmake -S runtime/fabric/transport/pico -B build -G Ninja -DPICO_BOARD=${{ matrix.board }} -DPICO_PLATFORM=${{ matrix.platform }} -DBT_SOURCE_SHA="$(git rev-parse HEAD)" -DPICO_NO_PICOTOOL=1
+          cmake --build build
+          mkdir -p package
+          cp build/fabric_transport_rp.{elf,bin} package/
+          if test -f build/fabric_transport_rp.uf2; then cp build/fabric_transport_rp.uf2 package/; fi
+          cp runtime/fabric/transport/{BENCH.md,fixture.json} package/
+          git rev-parse HEAD > package/source.txt
+          git rev-parse 'HEAD^{tree}' >> package/source.txt
+          arm-none-eabi-size build/fabric_transport_rp.elf | tee package/size.txt
+          (cd package && sha256sum fabric_transport_rp.* > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: transport-${{ matrix.board }}-build-only
+          path: package/
+  esp32s3:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Pinned IDF v5.4.2 S3 build only
+        run: |
+          docker run --rm -v "$PWD:/work" -w /work/runtime/fabric/transport/esp32s3 -e BT_SOURCE_SHA="$(git rev-parse HEAD)" espressif/idf:v5.4.2 bash -c '
+            test "$(git -C "$IDF_PATH" rev-parse HEAD)" = f5c3654a1c2d2a01f7f67def7a0dc48e691f63c0
+            idf.py --version
+            idf.py -DBT_SOURCE_SHA="$BT_SOURCE_SHA" set-target esp32s3
+            idf.py -DBT_SOURCE_SHA="$BT_SOURCE_SHA" build
+          '
+          sudo chown -R "$USER:$(id -gn)" runtime/fabric/transport/esp32s3/build
+          B=runtime/fabric/transport/esp32s3/build
+          mkdir -p package/bootloader package/partition_table
+          cp "$B"/espl_transport_s3.{elf,bin,map} "$B"/flash_args "$B"/flasher_args.json package/
+          cp "$B"/bootloader/bootloader.bin package/bootloader/
+          cp "$B"/partition_table/partition-table.bin package/partition_table/
+          cp runtime/fabric/transport/{BENCH.md,fixture.json} package/
+          git rev-parse HEAD > package/source.txt
+          git rev-parse 'HEAD^{tree}' >> package/source.txt
+          (cd package && sha256sum espl_transport_s3.* bootloader/bootloader.bin partition_table/partition-table.bin > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: transport-esp32s3-build-only
+          path: package/

@@ -123,7 +123,7 @@ void app_main(void){
     allow_ready=false;
     if(initialized||ok){gpio_set_level(PIN_DONE,1);gpio_set_level(PIN_READY,0);}
     if(ok&&!bt_success(&actor)){ok=false;reason="workload_incomplete";}
-    bt_report(&actor,"esp32s3",BT_SOURCE_SHA,0,now()-run_start,ok,reason);
+    bt_report(&actor,"esp32s3",BT_SOURCE_SHA,0,actor.slots?actor.last-actor.start:now()-run_start,ok,reason);
     /* On timeout, driver may still own descriptor. No automatic rearm.
      * Joint power/reset and fresh session required; do not hot-unplug. */
     for(;;)vTaskDelay(pdMS_TO_TICKS(1000));

@@ -59,7 +59,7 @@ static bool transfer(void){
     channel_config_set_write_increment(&tx,false);channel_config_set_dreq(&tx,spi_get_dreq(spi0,true));
     channel_config_set_transfer_data_size(&rx,DMA_SIZE_8);channel_config_set_read_increment(&rx,false);
     channel_config_set_write_increment(&rx,true);channel_config_set_dreq(&rx,spi_get_dreq(spi0,false));
-    dma_channel_configure((uint)rx_ch,&rx,wire_rx,&spi_get_hw(spi0)->dr,FR_SLOT,false);
+    dma_channel_configure((uint)rx_ch,&rx,wire_rx,&spi_get_hw(spi0)->dr,dma_encode_transfer_count(FR_SLOT),false);
     dma_channel_configure((uint)tx_ch,&tx,&spi_get_hw(spi0)->dr,wire_tx,FR_SLOT,false);
     __dmb();
     uint64_t start=now(),deadline=start+100000u;
@@ -72,6 +72,9 @@ static bool transfer(void){
         tight_loop_contents();
     }
     __dmb();busy_wait_us_32(2);gpio_put(PIN_CS,1);
+    if(dma_channel_hw_addr((uint)tx_ch)->transfer_count||dma_channel_hw_addr((uint)rx_ch)->transfer_count||
+       (dma_channel_hw_addr((uint)tx_ch)->ctrl_trig&DMA_CH0_CTRL_TRIG_AHB_ERROR_BITS)||
+       (dma_channel_hw_addr((uint)rx_ch)->ctrl_trig&DMA_CH0_CTRL_TRIG_AHB_ERROR_BITS))return false;
     actor.wire_us+=now()-start;
     /* A completed descriptor does not establish valid wire framing;
      * CRC and independent S3 trans_len witness provide that check. */
@@ -123,7 +126,7 @@ int main(void){
     terminal();
     if(ok&&!wait_pin(PIN_DONE,true,now()+1000000u,false)){ok=false;reason="done_timeout";}
     if(ok&&!bt_success(&actor)){ok=false;reason="workload_incomplete";}
-    bt_report(&actor,BT_BOARD,BT_SOURCE_SHA,actual_hz,now()-run_start,ok,reason);
+    bt_report(&actor,BT_BOARD,BT_SOURCE_SHA,actual_hz,actor.slots?actor.last-actor.start:now()-run_start,ok,reason);
     /* Terminal state requires both devices safely reset and fresh epochs.
      * No automatic rearm, no DMA buffers returned after unresolved timeout. */
     for(;;)sleep_ms(1000);
