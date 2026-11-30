@@ -1,0 +1,60 @@
+name: RAMserver A0 software verification
+on:
+  push:
+    branches: [hardware/rp2040-ramserver-pcb-001]
+  pull_request:
+    paths:
+      - 'firmware/rp2040-ramserver/**'
+      - '.github/workflows/ramserver-a0.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  host:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Reference semantics and diagnostic arithmetic
+        working-directory: firmware/rp2040-ramserver
+        run: |
+          node --version
+          node host/test.mjs
+          node host/diagnostic-test.mjs
+          node host/model-perf.mjs
+  target:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install pinned ARM GNU 13.3.Rel1
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          f=arm-gnu-toolchain-13.3.rel1-x86_64-arm-none-eabi.tar.xz
+          url="https://developer.arm.com/-/media/Files/downloads/gnu/13.3.rel1/binrel/$f"
+          curl --fail --location --retry 3 "$url" -o "$f"
+          curl --fail --location --retry 3 "$url.sha256asc" -o "$f.sha256asc"
+          sha256sum --check "$f.sha256asc"
+          tar xf "$f"
+          echo "$RUNNER_TEMP/${f%.tar.xz}/bin" >> "$GITHUB_PATH"
+      - name: Obtain Pico SDK
+        run: |
+          git clone --depth 1 --branch 2.1.1 --recurse-submodules --shallow-submodules https://github.com/raspberrypi/pico-sdk.git "$RUNNER_TEMP/pico-sdk"
+          git -C "$RUNNER_TEMP/pico-sdk" rev-parse HEAD
+          git -C "$RUNNER_TEMP/pico-sdk" submodule status --recursive
+          echo "PICO_SDK_PATH=$RUNNER_TEMP/pico-sdk" >> "$GITHUB_ENV"
+      - name: Compile safe and destructive profiles (no flashing)
+        working-directory: firmware/rp2040-ramserver
+        run: |
+          arm-none-eabi-gcc --version
+          cmake -S . -B build-idle -G Ninja -DCMAKE_BUILD_TYPE=Release
+          cmake --build build-idle
+          cmake -S . -B build-diagnostic -G Ninja -DCMAKE_BUILD_TYPE=Release -DRAMSERVER_ENABLE_DESTRUCTIVE_DIAG=ON
+          cmake --build build-diagnostic
+          arm-none-eabi-size build-idle/ramserver_a0.elf build-diagnostic/ramserver_a0.elf
