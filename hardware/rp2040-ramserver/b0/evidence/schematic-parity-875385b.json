@@ -1,0 +1,17 @@
+{
+  "revision": "B0",
+  "commit": "875385b4236d1e60bbccfbf65c427dba4125043e",
+  "run_id": 46383407699,
+  "kiCad": "7.0.11",
+  "result": "PASS_SCHEMATIC_CONNECTIVITY_ONLY",
+  "physical_components": 169,
+  "expected_nets": 84,
+  "actual_nets": 84,
+  "missing_components": [],
+  "differences": [],
+  "erc": "UNAVAILABLE: KiCad 7 CLI has no sch erc",
+  "layout": "BLOCKED: generator syntax error, not DRC",
+  "firmware_predecessor_commit": "8bf1eb5725903c4eb20041483766efe8c7648c9b",
+  "firmware_run_id": 46382625966,
+  "firmware_result": "PASS host and all four A0/B0 safe/destructive compile profiles; no flash or physical evidence"
+}

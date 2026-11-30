@@ -15,14 +15,19 @@ jobs:
           persist-credentials: false
       - name: Install actual KiCad and footprint libraries
         run: |
+          sudo add-apt-repository --yes ppa:kicad/kicad-8.0-releases
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends kicad kicad-footprints kicad-symbols xvfb xauth
-          kicad-cli version
+          kicad-cli version | tee /tmp/kicad-version
+          grep -E '^8\.' /tmp/kicad-version
+          kicad-cli sch erc --help
+          kicad-cli pcb drc --help
           /usr/bin/python3 -c 'import pcbnew; print(pcbnew.GetBuildVersion())'
       - name: Schematic netlist and ERC (no suppression)
         working-directory: hardware/rp2040-ramserver/b0
         run: |
           mkdir -p out
+          set -o pipefail
           kicad-cli sch export netlist --format kicadxml --output out/schematic.xml b0.kicad_sch
           /usr/bin/python3 verify_schematic.py design.json out/schematic.xml | tee out/schematic-parity.json
           kicad-cli sch erc --exit-code-violations --output out/erc.txt b0.kicad_sch
@@ -30,6 +35,7 @@ jobs:
       - name: Build real KiCad four-layer placed PCB
         working-directory: hardware/rp2040-ramserver/b0
         run: |
+          /usr/bin/python3 -m py_compile build_board.py verify_schematic.py
           /usr/bin/python3 build_board.py --out out
           cat out/placement-parity.json
       - name: Route with versioned Freerouting, reserve In1 for ground

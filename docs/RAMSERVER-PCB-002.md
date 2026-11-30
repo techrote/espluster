@@ -28,3 +28,7 @@ The cost model replaces four A0 client translator components and 1.8 V boot flas
 
 ### CAD compatibility correction
 The initial actual KiCad 7 runner rejected legacy schematic loading and the SWIG library nickname setter. A modern KiCad 7 schematic with embedded symbols and a local symbol library replaces the legacy entry point. Exact official footprints are loaded, library IDs restored after serialization, and pad/net parity is checked again after reload. Neither failed invocation is an ERC or DRC result.
+
+
+### Verified CAD and firmware milestone
+KiCad 7.0.11 native schematic export at 875385b4236d1e60bbccfbf65c427dba4125043e (run 46383407699) matched 169 physical components and 84 nets exactly with no missing components or differences. KiCad 7 does not expose CLI ERC/DRC, and a Python source serialization error prevented board generation. The subsequent workflow selects the official KiCad 8 PPA and fixes the Python source. This is schematic connectivity evidence, not an electrical freeze. Firmware run 46382625966 passed host and all four A0/B0 target builds at 8bf1eb5725903c4eb20041483766efe8c7648c9b. No hardware was flashed.
