@@ -1,0 +1,27 @@
+tile,signal,purpose,domain
+0,3V3,input rail,3V3
+0,GND,probe return,GND
+0,1V1,core rail,1V1
+0,1V8_QSPI,QSPI/PSRAM rail,1V8
+0,RUN,reset,3V3
+0,SWCLK,debug,3V3
+0,SWD,debug,3V3
+0,QMI_CS,memory measurement,1V8
+0,QMI_CLK,memory measurement,1V8
+0,QMI_DQ0,memory measurement,1V8
+0,QMI_DQ1,memory measurement,1V8
+0,QMI_DQ2,memory measurement,1V8
+0,QMI_DQ3,memory measurement,1V8
+1,3V3,input rail,3V3
+1,GND,probe return,GND
+1,1V1,core rail,1V1
+1,1V8_QSPI,QSPI/PSRAM rail,1V8
+1,RUN,reset,3V3
+1,SWCLK,debug,3V3
+1,SWD,debug,3V3
+1,QMI_CS,memory measurement,1V8
+1,QMI_CLK,memory measurement,1V8
+1,QMI_DQ0,memory measurement,1V8
+1,QMI_DQ1,memory measurement,1V8
+1,QMI_DQ2,memory measurement,1V8
+1,QMI_DQ3,memory measurement,1V8
