@@ -51,10 +51,10 @@ bool bt_init(bt_actor *a,const bt_config *cfg,bool rp,uint8_t *arena,uint64_t no
 }
 bool bt_finished(const bt_actor *a){return a&&(a->failed||(a->client_role&&a->phase==BT_DONE));}
 bool bt_success(const bt_actor *a){
-    if(!a||a->failed||a->prepared||a->queued)return false;
+    if(!a||a->failed||a->prepared||a->queued||a->bad_slots)return false;
     uint32_t bytes=a->cfg.blocks*FR_BLOCK;
     if(a->client_role)return a->phase==BT_DONE&&a->operations==bt_expected_ops(&a->cfg)&&
-        a->unique_write==bytes&&a->unique_read==bytes&&a->dropped==(a->cfg.fault!=0);
+        a->unique_write==bytes&&a->unique_read==bytes&&a->dropped==(a->cfg.fault!=0)&&a->retry_sends==a->cfg.fault;
     return a->bank.stats.accepted==bt_expected_ops(&a->cfg)&&a->bank.stats.live_objects==0&&
         a->bank.stats.used_pages==0&&a->bank.stats.write_bytes==bytes&&
         a->bank.stats.read_bytes==(uint64_t)bytes+FR_BLOCK&&
@@ -79,6 +79,7 @@ static bool begin_op(bt_actor *a,uint64_t now){
 bool bt_prepare(bt_actor *a,uint64_t now,const uint8_t **tx,uint8_t **rx){
     if(!a||!tx||!rx||a->prepared||a->queued||bt_finished(a)||now<a->last||a->slots>=BT_MAX_SLOTS)return false;
     a->last=now;
+    if(!a->slots){a->start=now;if(now>UINT64_MAX-3000000u){fail(a);return false;}a->hello_deadline=now+3000000u;}
     if(!a->client_role){
         if(!fr_fd_prepare(&a->slave,&a->ticket,&a->tx,&a->rx)){fail(a);return false;}
     }else if(a->phase==BT_HELLO){
