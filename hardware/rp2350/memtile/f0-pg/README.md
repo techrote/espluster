@@ -33,3 +33,7 @@ A spontaneous watchdog/debug/system reset can return QSPI pads to ROM configurat
 7. R7+: DevBase simultaneous two-tile tests, then compact variants. F0-PG not default BOM until admitted. F1 self-boot/F2 alternate and MT-A0 remain alternatives; not interchangeable population options.
 
 F0-PG reduces BOM and removes a signal integrity bottleneck if proven. Retain the previous candidate as fallback. This checkpoint is not electrical freeze, PCB layout or physical qualification.
+
+## Implemented stage-one software
+
+See [scope-only evaluator](firmware/README.md). Source and host C state machine are implemented, with two compile targets, explicit one-shot rail command, ADC diagnostics and locked shutdown. Actual SDK/CI results pending exact-head verification. No PSRAM QMI access or physical result. Earlier MT-A0 memory code remains unchanged and must not be used on this board. Workflow splits native netlist from genuine ERC and installs the official KiCad 9 major PPA for ERC; exact tool versions recorded in logs, no waiver.
