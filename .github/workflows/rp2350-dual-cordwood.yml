@@ -4,6 +4,9 @@ on:
     paths: ['hardware/rp2350/dual-cordwood/**','docs/FABRICATION-READINESS.md','.github/workflows/rp2350-dual-cordwood.yml']
   push:
     branches: [hardware/rp2350-dual-cordwood-001]
+concurrency:
+  group: rp2350-dual-cordwood-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
