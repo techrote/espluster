@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "status": "BLOCKING_RELEASE",
+  "board_revision": "Rev-A",
+  "s3_supermini": {
+    "measured": false,
+    "width_mm": null,
+    "length_mm": null,
+    "thickness_mm": null,
+    "pin_pitch_mm": null,
+    "row_spacing_mm": null,
+    "usb_overhang_mm": null,
+    "antenna_keepout_mm": null,
+    "cordwood_stack_pitch_mm": null
+  },
+  "policy": "Do not generate final Edge.Cuts/mating connector coordinates until measured owner hardware dimensions are committed. Electrical layout uses local tile coordinates only."
+}

@@ -1,0 +1,4 @@
+variant,RP0,PSRAM0,STATIC18_0,SWITCH18_0,RP1,PSRAM1,STATIC18_1,SWITCH18_1,purpose,release
+A-SAFE,POP,DNP,POP,DNP,POP,DNP,POP,DNP,RP/debug/fabric bring-up,first-article candidate
+A-MEM,POP,POP,POP,DNP,POP,POP,POP,DNP,native PSRAM bring-up,preferred first memory article
+A-PG,POP,POP,DNP,POP,POP,POP,DNP,POP,switched-domain experiment,HOLD until A-MEM qualification
