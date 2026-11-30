@@ -58,4 +58,3 @@
 (wire (pts (xy 147.32 71.12) (xy 139.70000000000002 71.12)) (stroke (width 0) (type default)) (uuid 7f000000-0000-4000-8000-000000000130))
 (global_label "GND" (shape bidirectional) (at 139.70000000000002 71.12 180) (effects (font (size 1.016 1.016)) (justify right bottom)) (uuid 7f000000-0000-4000-8000-000000000131))
 (sheet_instances (path "/" (page "5")))
-)
