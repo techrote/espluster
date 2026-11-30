@@ -14,6 +14,7 @@ jobs:
       - run: python3 hardware/rp2350/dual-cordwood/tools/preflight.py
       - run: python3 hardware/rp2350/dual-cordwood/tools/check_design.py
       - run: python3 hardware/rp2350/dual-cordwood/tools/check_floorplan.py
+      - run: python3 hardware/rp2350/dual-cordwood/tools/check_schematic.py
       - name: Assert no premature release
         run: |
           test ! -d release/jlcpcb/Rev-A || { echo "Release directory exists before F2-F7 closure"; exit 1; }
