@@ -21,3 +21,7 @@ enable_testing()
 add_executable(transport_tests tests/test_bench.c)
 target_link_libraries(transport_tests PRIVATE transport)
 add_test(NAME transport_slot_model COMMAND transport_tests)
+
+find_package(Python3 REQUIRED COMPONENTS Interpreter)
+add_test(NAME transport_report_serializer COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/test_report_output.py $<TARGET_FILE:transport_tests>)
+add_test(NAME transport_fixture_manifest COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/test_fixture.py)

@@ -51,7 +51,7 @@ static bool init_link(const bt_config *cfg){
     return true;
 }
 static bool transfer(void){
-    if(quarantined||dma_channel_is_busy((uint)tx_ch)||dma_channel_is_busy((uint)rx_ch)||
+    if(quarantined||!gpio_get(PIN_READY)||gpio_get(PIN_DONE)||dma_channel_is_busy((uint)tx_ch)||dma_channel_is_busy((uint)rx_ch)||
        spi_is_busy(spi0)||spi_is_readable(spi0))return false;
     dma_channel_config tx=dma_channel_get_default_config((uint)tx_ch);
     dma_channel_config rx=dma_channel_get_default_config((uint)rx_ch);

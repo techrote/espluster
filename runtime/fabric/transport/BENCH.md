@@ -46,3 +46,5 @@ Replace placeholders with actual values. Run `python3 runtime/fabric/transport/t
 ## 5. Open physical risks
 
 S3 DMA slave transaction may require chip-specific setup/hold/CS handling at the guard length; exact 1024-byte witness necessary. Post_setup ISR GPIO function and USB console configuration depend on pinned IDF and board revision. RP SPI actual clock and DMA transfer completion must be checked by scope. 1ms RTOS scheduling and polling are conservative and may dominate goodput. No hard-real-time guarantee. No long soak, simultaneous multiple links, independent management/physical reset supervisor, QMI adapter, flashless boot or custom PCB authority. If physical board cannot satisfy exact pin map, revise profile rather than assume. Keep #4/#10, #5 HOLD.
+
+The final RP build package must contain a nonempty UF2 with ELF/BIN and SHA256SUMS; this is a conventional development-board image, not evidence of compatibility with a custom tile. The native test emits real report-format JSON into the independent checker, but uses synthetic timestamps and no hardware. Never use its output as physical evidence.

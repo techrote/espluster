@@ -62,11 +62,11 @@ jobs:
         env:
           PICO_SDK_PATH: ${{ runner.temp }}/pico-sdk
         run: |
-          cmake -S runtime/fabric/transport/pico -B build -G Ninja -DPICO_BOARD=${{ matrix.board }} -DPICO_PLATFORM=${{ matrix.platform }} -DBT_SOURCE_SHA="$(git rev-parse HEAD)" -DPICO_NO_PICOTOOL=1
+          cmake -S runtime/fabric/transport/pico -B build -G Ninja -DPICO_BOARD=${{ matrix.board }} -DPICO_PLATFORM=${{ matrix.platform }} -DBT_SOURCE_SHA="$(git rev-parse HEAD)" -DPICO_NO_PICOTOOL=0 -DPICOTOOL_GIT_BRANCH=a7eb3988f0645239185fadb4e25d8279478c2dbb
           cmake --build build
           mkdir -p package
-          cp build/fabric_transport_rp.{elf,bin} package/
-          if test -f build/fabric_transport_rp.uf2; then cp build/fabric_transport_rp.uf2 package/; fi
+          test -s build/fabric_transport_rp.uf2
+          cp build/fabric_transport_rp.{elf,bin,uf2} package/
           cp runtime/fabric/transport/{BENCH.md,fixture.json} package/
           git rev-parse HEAD > package/source.txt
           git rev-parse 'HEAD^{tree}' >> package/source.txt
