@@ -1,7 +1,7 @@
 name: RAMserver A0 software verification
 on:
   push:
-    branches: [hardware/rp2040-ramserver-pcb-001]
+    branches: [hardware/rp2040-ramserver-pcb-001, hardware/rp2040-ramserver-pcb-002]
   pull_request:
     paths:
       - 'firmware/rp2040-ramserver/**'
@@ -49,7 +49,7 @@ jobs:
           git -C "$RUNNER_TEMP/pico-sdk" rev-parse HEAD
           git -C "$RUNNER_TEMP/pico-sdk" submodule status --recursive
           echo "PICO_SDK_PATH=$RUNNER_TEMP/pico-sdk" >> "$GITHUB_ENV"
-      - name: Compile safe and destructive profiles (no flashing)
+      - name: Compile A0 and B0 safe/destructive profiles (no flashing)
         working-directory: firmware/rp2040-ramserver
         run: |
           arm-none-eabi-gcc --version
@@ -57,4 +57,9 @@ jobs:
           cmake --build build-idle
           cmake -S . -B build-diagnostic -G Ninja -DCMAKE_BUILD_TYPE=Release -DRAMSERVER_ENABLE_DESTRUCTIVE_DIAG=ON
           cmake --build build-diagnostic
-          arm-none-eabi-size build-idle/ramserver_a0.elf build-diagnostic/ramserver_a0.elf
+          cmake -S . -B build-b0-idle -G Ninja -DCMAKE_BUILD_TYPE=Release -DPICO_BOARD=ramserver_b0
+          cmake --build build-b0-idle
+          cmake -S . -B build-b0-diag -G Ninja -DCMAKE_BUILD_TYPE=Release -DPICO_BOARD=ramserver_b0 -DRAMSERVER_ENABLE_DESTRUCTIVE_DIAG=ON
+          cmake --build build-b0-diag
+          arm-none-eabi-size build-idle/ramserver_a0.elf build-diagnostic/ramserver_a0.elf build-b0-idle/ramserver_a0.elf build-b0-diag/ramserver_a0.elf
+          arm-none-eabi-nm build-b0-diag/ramserver_a0.elf | grep ramserver_swd_state

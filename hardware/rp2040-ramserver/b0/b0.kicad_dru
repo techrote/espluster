@@ -1,0 +1,5 @@
+(version 1)
+(rule "candidate trace width" (constraint track_width (min 0.15mm)))
+(rule "candidate copper clearance" (constraint clearance (min 0.15mm)))
+(rule "candidate edge margin" (constraint edge_clearance (min 0.30mm)))
+(rule "candidate via drill" (constraint hole_size (min 0.25mm)))

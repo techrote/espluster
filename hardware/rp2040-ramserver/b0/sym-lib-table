@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "RAMB0")(type "KiCad")(uri "${KIPRJMOD}/b0.kicad_sym")(options "")(descr "RAMserver B0 local symbols"))
+)

@@ -1,0 +1,9 @@
+#ifndef _BOARDS_RAMSERVER_B0_H
+#define _BOARDS_RAMSERVER_B0_H
+// pico_board_cmake_set(PICO_PLATFORM, rp2040)
+// 3.3 V IOVDD and Winbond W25Q32JVSSIQ. Generic slow boot is intentional.
+#define PICO_BOOT_STAGE2_CHOOSE_GENERIC_03H 1
+#define PICO_FLASH_SPI_CLKDIV 8
+#define PICO_FLASH_SIZE_BYTES (4 * 1024 * 1024)
+#define PICO_XOSC_STARTUP_DELAY_MULTIPLIER 6
+#endif

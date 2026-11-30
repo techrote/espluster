@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "RAMB0")(type "KiCad")(uri "${KIPRJMOD}/RAMB0.pretty")(options "")(descr "B0 project-specific footprints"))
+)
