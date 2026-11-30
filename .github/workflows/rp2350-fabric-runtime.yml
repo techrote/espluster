@@ -1,0 +1,103 @@
+name: RP2350 fabric runtime
+on:
+  pull_request:
+    paths:
+      - 'runtime/fabric/**'
+      - '.github/workflows/rp2350-fabric-runtime.yml'
+  push:
+    branches: [development/rp2350-fabric-runtime-001]
+    paths:
+      - 'runtime/fabric/**'
+      - '.github/workflows/rp2350-fabric-runtime.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: fabric-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  host:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: ubuntu-24.04, compiler: gcc, sanitize: 'OFF'}
+          - {os: ubuntu-24.04, compiler: clang, sanitize: 'ON'}
+          - {os: windows-2025, compiler: msvc, sanitize: 'OFF'}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure Linux
+        if: runner.os == 'Linux'
+        env:
+          CC: ${{ matrix.compiler }}
+        run: cmake -S runtime/fabric -B build -DCMAKE_BUILD_TYPE=Debug -DFR_SANITIZE=${{ matrix.sanitize }}
+      - name: Configure Windows
+        if: runner.os == 'Windows'
+        run: cmake -S runtime/fabric -B build -DFR_SANITIZE=OFF
+      - run: cmake --build build --config Debug
+      - run: ctest --test-dir build -C Debug --output-on-failure -V
+      - name: Host evaluator and provenance Linux
+        if: runner.os == 'Linux'
+        run: python3 runtime/fabric/tools/evaluate.py build/fabric_eval --out evidence
+      - name: Host evaluator and provenance Windows
+        if: runner.os == 'Windows'
+        run: python runtime/fabric/tools/evaluate.py build/Debug/fabric_eval.exe --out evidence
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fabric-host-${{ matrix.compiler }}
+          path: evidence/
+  pico:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {board: pico2, platform: rp2350-arm-s}
+          - {board: pico, platform: rp2040}
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y gcc-arm-none-eabi libnewlib-arm-none-eabi libstdc++-arm-none-eabi-newlib cmake ninja-build
+      - name: Pinned Pico SDK
+        run: |
+          git clone https://github.com/raspberrypi/pico-sdk.git "$RUNNER_TEMP/pico-sdk"
+          git -C "$RUNNER_TEMP/pico-sdk" checkout a1438dff1d38bd9c65dbd693f0e5db4b9ae91779
+          git -C "$RUNNER_TEMP/pico-sdk" submodule update --init --recursive
+      - name: Compile SRAM-only target (no flash)
+        env:
+          PICO_SDK_PATH: ${{ runner.temp }}/pico-sdk
+        run: |
+          cmake -S runtime/fabric/targets/pico -B build -G Ninja -DPICO_BOARD=${{ matrix.board }} -DPICO_PLATFORM=${{ matrix.platform }} -DPICO_NO_PICOTOOL=1
+          cmake --build build
+          arm-none-eabi-size build/fabric_smoke.elf
+          arm-none-eabi-objdump -h build/fabric_smoke.elf | tee sections.txt
+          arm-none-eabi-nm build/fabric_smoke.elf | grep fr_smoke_result
+          sha256sum build/fabric_smoke.elf
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fabric-${{ matrix.platform }}-sram-elf
+          path: |
+            build/fabric_smoke.elf
+            build/fabric_smoke.elf.map
+            sections.txt
+  esp32s3:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build only — pinned IDF v5.4.2
+        run: |
+          docker run --rm -v "$PWD:/work" -w /work/runtime/fabric/targets/esp32s3 espressif/idf:v5.4.2 bash -c '
+            test "$(git -C "$IDF_PATH" rev-parse HEAD)" = f5c3654a1c2d2a01f7f67def7a0dc48e691f63c0
+            idf.py --version
+            idf.py set-target esp32s3
+            idf.py build
+          '
+          sudo chown -R "$USER:$(id -gn)" runtime/fabric/targets/esp32s3/build
+          sha256sum runtime/fabric/targets/esp32s3/build/espl_fabric_smoke.elf
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fabric-esp32s3-build-only
+          path: |
+            runtime/fabric/targets/esp32s3/build/espl_fabric_smoke.elf
+            runtime/fabric/targets/esp32s3/build/espl_fabric_smoke.map
+            runtime/fabric/targets/esp32s3/build/espl_fabric_smoke.bin
