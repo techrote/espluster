@@ -23,3 +23,21 @@ for net in cross_sheet:
         raise SystemExit("cross-sheet net is not global: "+net)
     if f'(label "{net}"' in alltext:
         raise SystemExit("cross-sheet net still has local-label instance: "+net)
+
+# Basic KiCad S-expression structural sanity for hand-authored sheets.
+def sexpr_balance(text):
+    bal=0; quoted=False; esc=False
+    for ch in text:
+        if quoted:
+            if esc: esc=False
+            elif ch=="\\": esc=True
+            elif ch=='"': quoted=False
+            continue
+        if ch=='"': quoted=True
+        elif ch=="(": bal+=1
+        elif ch==")": bal-=1
+        if bal < 0: return bal
+    return bal
+for name in required:
+    b=sexpr_balance((root/name).read_text())
+    if b != 0: raise SystemExit(f"unbalanced KiCad S-expression {name}: {b}")
