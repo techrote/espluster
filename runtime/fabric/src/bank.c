@@ -146,7 +146,11 @@ static enum fr_status execute(fr_bank *b,const fr_frame *f,uint8_t *out,uint16_t
 bool fr_bank_exchange(fr_bank *b,uint16_t ingress,const uint8_t *req,size_t n,uint8_t reply[FR_SLOT]){
     fr_frame f;fr_peer *p;
     /* ingress comes from provisioned physical/link identity, not wire src. */
-    if(!b||!reply)return false;
+    if(!b||!reply||!req)return false;
+    /* Response encoding must not overwrite any part of the request before
+     * it is cached for exact replay. Reject overlapping slot buffers. */
+    uintptr_t rp=(uintptr_t)req, wp=(uintptr_t)reply;
+    if((rp>wp?rp-wp:wp-rp)<FR_SLOT){b->stats.rejected++;return false;}
     if(!fr_decode(req,n,&f)||f.src!=ingress||f.dst!=b->id||
        !(p=peer(b,ingress))||f.epoch!=p->epoch||f.type==FR_REPLY){
         b->stats.rejected++;return false;

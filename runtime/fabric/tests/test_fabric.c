@@ -1,4 +1,5 @@
 #include "fabric.h"
+#include "smoke.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -136,6 +137,82 @@ static void router(void){
     T(fr_bank_exchange(&bank,1,a.request,FR_SLOT,rx));T(fr_client_accept(&a,rx,FR_SLOT,&result));
     fr_stats s;fr_bank_health(&bank,&s);T(s.accepted==2);
 }
+static void adversarial_model(void){
+    start();
+    /* Reference bytes independent of allocator internals. Two owners, object
+     * churn, cross-page transfers and overlap copy; no stale-data exposure. */
+    enum { SLOTS=8,SIZE=1537 };
+    uint8_t reference[2][SLOTS][SIZE]={0};
+    fr_handle hs[2][SLOTS]={{0}};
+    bool live[2][SLOTS]={{false}};
+    for(unsigned trial=0;trial<3000;trial++){
+        unsigned owner=(rnd()>>24)%2,slot=(rnd()>>24)%SLOTS;
+        fr_client *c=owner?&b:&a;
+        if(!live[owner][slot]){
+            hs[owner][slot]=alloc(c,SIZE,1);live[owner][slot]=true;
+            memset(reference[owner][slot],0,SIZE);
+            continue;
+        }
+        fr_handle h=hs[owner][slot];unsigned action=(rnd()>>24)%6;
+        uint32_t off=(rnd()>>12)%SIZE,n=1+(rnd()>>12)%FR_BLOCK;if(n>SIZE-off)n=SIZE-off;
+        span(h,off,n);
+        if(action==0){
+            for(unsigned j=0;j<n;j++)body[16+j]=(uint8_t)(rnd()>>24);
+            T(call(c,FR_WRITE,body,16+n)==FR_OK);
+            memcpy(reference[owner][slot]+off,body+16,n);
+        }else if(action==1){
+            body[16]=(uint8_t)(rnd()>>24);T(call(c,FR_FILL,body,17)==FR_OK);
+            memset(reference[owner][slot]+off,body[16],n);
+        }else if(action==2){
+            uint32_t to=(rnd()>>12)%SIZE;if(n>SIZE-to)n=SIZE-to;
+            handle(body,h);fr_put32(body+8,off);handle(body+12,h);fr_put32(body+20,to);fr_put32(body+24,n);
+            T(call(c,FR_COPY,body,28)==FR_OK);
+            memmove(reference[owner][slot]+to,reference[owner][slot]+off,n);
+        }else if(action==3){
+            handle(body,h);T(call(c,FR_FREE,body,8)==FR_OK);live[owner][slot]=false;
+            span(h,0,1);T(call(c,FR_READ,body,16)==FR_BAD_HANDLE);
+        }else{
+            T(call(c,FR_READ,body,16)==FR_OK);
+            T(!memcmp(result.payload+4,reference[owner][slot]+off,n));
+        }
+    }
+    for(unsigned o=0;o<2;o++)for(unsigned s=0;s<SLOTS;s++)if(live[o][s]){
+        fr_client *c=o?&b:&a;
+        for(unsigned off=0;off<SIZE;off+=FR_BLOCK){
+            unsigned n=SIZE-off;if(n>FR_BLOCK)n=FR_BLOCK;
+            span(hs[o][s],off,n);T(call(c,FR_READ,body,16)==FR_OK);
+            T(!memcmp(result.payload+4,reference[o][s]+off,n));
+        }
+    }
+    T(fr_client_begin(&a,FR_STATUS,NULL,0,99));
+    memcpy(tmp,a.request,FR_SLOT);T(!fr_bank_exchange(&bank,1,tmp,FR_SLOT,tmp));
+    T(!memcmp(tmp,a.request,FR_SLOT));T(fr_bank_exchange(&bank,1,tmp,FR_SLOT,rx));
+    T(fr_client_accept(&a,rx,FR_SLOT,&result));
+}
+static void cross_bank_stream(void){
+    start();T(fr_bank_init(&b2,101,11,mem2,sizeof mem2));T(fr_bank_bind(&b2,1,20));
+    fr_client dest;T(fr_client_init(&dest,1,101,20,11));
+    fr_handle h=alloc(&a,1537,1);
+    fr_put32(body,1537);fr_put32(body+4,1);
+    T(fr_client_begin(&dest,FR_ALLOC,body,8,1));
+    T(fr_bank_exchange(&b2,1,dest.request,FR_SLOT,rx));T(fr_client_accept(&dest,rx,FR_SLOT,&result));
+    fr_handle dh={fr_get32(result.payload+4),fr_get32(result.payload+8)};
+    for(uint32_t off=0;off<1537;off+=960){
+        uint32_t n=1537-off;if(n>960)n=960;
+        span(h,off,n);for(unsigned j=0;j<n;j++)body[16+j]=(uint8_t)((off+j)*17u);
+        T(call(&a,FR_WRITE,body,16+n)==FR_OK);span(h,off,n);T(call(&a,FR_READ,body,16)==FR_OK);
+        span(dh,off,n);memcpy(body+16,result.payload+4,n);
+        T(fr_client_begin(&dest,FR_WRITE,body,16+n,dest.next));
+        T(fr_bank_exchange(&b2,1,dest.request,FR_SLOT,rx)); /* lose reply */
+        T(fr_bank_exchange(&b2,1,dest.request,FR_SLOT,rx));T(fr_client_accept(&dest,rx,FR_SLOT,&result));
+        T(fr_get16(result.payload)==FR_OK);span(dh,off,n);
+        T(fr_client_begin(&dest,FR_READ,body,16,dest.next));
+        T(fr_bank_exchange(&b2,1,dest.request,FR_SLOT,rx));T(fr_client_accept(&dest,rx,FR_SLOT,&result));
+        for(unsigned j=0;j<n;j++)T(result.payload[4+j]==(uint8_t)((off+j)*17u));
+    }
+    T(b2.stats.write_bytes==1537&&b2.stats.replayed==2);
+    /* Explicit read/write streaming only; no cross-bank atomic migration. */
+}
 static void fd(void){
     start();fr_fd d;uint32_t ticket;const uint8_t *tx;uint8_t *in;
     T(fr_fd_init(&d,&bank,1));T(fr_fd_prepare(&d,&ticket,&tx,&in));T(!fr_fd_ready(&d));
@@ -150,6 +227,46 @@ static void fd(void){
     T(fr_fd_complete(&d,ticket,FR_SLOT));T(bank.stats.accepted==1);
     T(fr_fd_prepare(&d,&ticket,&tx,&in));T(fr_fd_queued(&d,ticket));T(!fr_fd_complete(&d,ticket,FR_SLOT-4));
     T(d.bad_slots==1);T(fr_fd_prepare(&d,&ticket,&tx,&in));T(fr_fd_drain(&d,ticket,true));T(!fr_fd_ready(&d));
+    T(fr_bank_reset(&bank,11));T(!fr_fd_prepare(&d,&ticket,&tx,&in));
+}
+static void master(void){
+    start();fr_fd slave;fr_master m;
+    T(fr_fd_init(&slave,&bank,1));T(fr_master_init(&m,&a));
+    fr_put32(body,1024);fr_put32(body+4,1);
+    T(fr_client_begin(&a,FR_ALLOC,body,8,123));T(fr_master_start(&m,0,100));
+    unsigned slots=0;
+    while(m.result==FR_MASTER_RUNNING){
+        uint32_t mt,st;const uint8_t *mtx,*stx;uint8_t *mrx,*srx;
+        T(fr_master_prepare(&m,slots,&mt,&mtx,&mrx));T(fr_fd_prepare(&slave,&st,&stx,&srx));
+        T(fr_fd_queued(&slave,st));T(fr_master_queued(&m,mt));
+        T(!fr_master_complete(&m,mt+1,FR_SLOT,slots));T(!fr_master_abort(&m,mt,false));
+        memcpy(srx,mtx,FR_SLOT);memcpy(mrx,stx,FR_SLOT);
+        /* Drop both first poll replies, forcing exact resend of ALLOC. */
+        if(slots==1||slots==2)memset(mrx,0,FR_SLOT);
+        T(fr_fd_complete(&slave,st,FR_SLOT));slots++;
+        T(fr_master_complete(&m,mt,FR_SLOT,slots));
+        T(slots<10);
+    }
+    T(m.result==FR_MASTER_DONE&&fr_master_reply(&m,&result));
+    T(fr_get16(result.payload)==FR_OK&&bank.stats.live_objects==1&&bank.stats.replayed==1);
+    T(!a.pending);T(m.sends==2);
+    T(fr_client_begin(&a,FR_STATUS,NULL,0,124));T(fr_master_start(&m,slots,slots+100));
+    unsigned tries=0;
+    while(m.result==FR_MASTER_RUNNING){
+        uint32_t ticket;const uint8_t *tx;uint8_t *in;
+        T(fr_master_prepare(&m,slots,&ticket,&tx,&in));T(fr_master_queued(&m,ticket));
+        memset(in,0,FR_SLOT);slots++;tries++;
+        T(fr_master_complete(&m,ticket,FR_SLOT-4,slots));
+        T(tries<=9);
+    }
+    T(m.result==FR_MASTER_UNKNOWN&&a.pending&&tries==9&&m.sends==3);
+    T(!fr_client_begin(&a,FR_FREE,NULL,0,125));T(fr_master_start(&m,slots,slots+1));
+    uint32_t ticket;const uint8_t *tx;uint8_t *in;
+    T(!fr_master_prepare(&m,slots+1,&ticket,&tx,&in));T(m.result==FR_MASTER_UNKNOWN&&a.pending);
+    T(fr_master_start(&m,slots+1,slots+10));T(fr_master_prepare(&m,slots+1,&ticket,&tx,&in));
+    T(fr_master_abort(&m,ticket,true)&&a.pending);
+    T(fr_bank_reset(&bank,11));T(fr_client_init(&a,1,100,20,11));
+    T(fr_client_begin(&a,FR_STATUS,NULL,0,1));T(!fr_master_start(&m,slots+2,slots+20));
 }
 int main(int argc,char **argv){
     if(argc==2&&!strcmp(argv[1],"--vector")){
@@ -158,6 +275,6 @@ int main(int argc,char **argv){
         if(!fr_encode(tmp,&v))return 1;
         for(unsigned i=0;i<FR_SLOT;i++)printf("%02x",tmp[i]);puts("");return 0;
     }
-    codec();service();replay();capacity();router();fd();
+    codec();service();replay();capacity();router();adversarial_model();cross_bank_stream();fd();master();T(fr_target_smoke()==0);
     printf("PASS fabric core: %u assertions; bank metadata=%zu B, router=%zu B, FD=%zu B\n",checks,sizeof(fr_bank),sizeof(fr_router),sizeof(fr_fd));return 0;
 }

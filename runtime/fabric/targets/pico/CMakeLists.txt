@@ -11,7 +11,7 @@ pico_sdk_init()
 set(FR_ROOT "${CMAKE_CURRENT_LIST_DIR}/../..")
 add_executable(fabric_smoke main.c ../smoke.c
   ${FR_ROOT}/src/codec.c ${FR_ROOT}/src/bank.c ${FR_ROOT}/src/client.c
-  ${FR_ROOT}/src/router.c ${FR_ROOT}/src/fd.c)
+  ${FR_ROOT}/src/router.c ${FR_ROOT}/src/fd.c ${FR_ROOT}/src/master.c)
 target_include_directories(fabric_smoke PRIVATE ${FR_ROOT}/include ..)
 target_link_libraries(fabric_smoke pico_stdlib)
 target_compile_definitions(fabric_smoke PRIVATE PICO_RUNTIME_NO_INIT_PSRAM=1 PICO_AUTO_DETECT_PSRAM=0 PICO_AUTO_DETECT_PSRAM_CS=0)

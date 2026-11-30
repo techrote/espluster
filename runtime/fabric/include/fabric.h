@@ -131,6 +131,30 @@ bool fr_fd_queued(fr_fd *d,uint32_t ticket);
 bool fr_fd_ready(const fr_fd *d);
 bool fr_fd_complete(fr_fd *d,uint32_t ticket,size_t bytes);
 bool fr_fd_drain(fr_fd *d,uint32_t ticket,bool driver_confirmed);
+/* Master-side ownership and retry pump for the same FD slot protocol.
+ * The external driver alone owns actual CS, READY, DMA, and deadlines.
+ * An unresolved terminal result leaves the original client request pending. */
+enum fr_master_result { FR_MASTER_IDLE,FR_MASTER_RUNNING,FR_MASTER_DONE,FR_MASTER_UNKNOWN };
+enum { FR_MASTER_SEND_LIMIT=3, FR_MASTER_POLL_LIMIT=2 };
+typedef struct {
+    fr_client *client;
+    uint16_t local,remote;
+    uint32_t client_epoch,bank_epoch,seq,ticket;
+    uint64_t deadline,last_now;
+    enum fr_fd_state state;
+    enum fr_master_result result;
+    uint8_t sends,polls;
+    bool send_next,prepared_send;
+    uint32_t tx[FR_SLOT/4],rx[FR_SLOT/4];
+} fr_master;
+bool fr_master_init(fr_master *m,fr_client *c);
+bool fr_master_start(fr_master *m,uint64_t now,uint64_t deadline);
+bool fr_master_prepare(fr_master *m,uint64_t now,uint32_t *ticket,const uint8_t **tx,uint8_t **rx);
+bool fr_master_queued(fr_master *m,uint32_t ticket);
+bool fr_master_complete(fr_master *m,uint32_t ticket,size_t bytes,uint64_t now);
+/* Only call after a confirmed driver drain/no DMA ownership. */
+bool fr_master_abort(fr_master *m,uint32_t ticket,bool driver_confirmed);
+bool fr_master_reply(const fr_master *m,fr_frame *f);
 #ifdef __cplusplus
 }
 #endif

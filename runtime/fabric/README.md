@@ -11,3 +11,5 @@ ctest --test-dir build -C Debug --output-on-failure -V
 python3 runtime/fabric/tools/evaluate.py build/fabric_eval --out evidence
 ~~~
 Windows multi-config binary build/Debug/fabric_eval.exe. Linux sanitizer build -DFR_SANITIZE=ON. Evaluator runs twice and records raw deterministic results, independent digest, host process timing (not device throughput), source/tree, hashes and explicit null physical metrics. No tests are claimed until actual CI evidence. No hardware access permitted.
+
+Second pass: complementary FD master-side ownership/retry pump, nine-slot bounded attempt and UNKNOWN with pending request preserved, real two-sided in-memory FD exchange test, 3000-step randomized independent byte-array oracle, explicit cross-bank streaming/replay regression and host execution of the same target smoke code. Cross-bank migration remains non-atomic and application-managed; actual DMA drivers not enabled.
