@@ -5,7 +5,7 @@ on:
   push:
     branches: [hardware/rp2350-dual-cordwood-001]
 concurrency:
-  group: rp2350-dual-cordwood-${{ github.ref }}
+  group: rp2350-dual-cordwood-${{ github.head_ref || github.ref_name }}
   cancel-in-progress: true
 permissions:
   contents: read
@@ -23,6 +23,7 @@ jobs:
           test ! -d release/jlcpcb/Rev-A || { echo "Release directory exists before F2-F7 closure"; exit 1; }
 
   kicad-schematic:
+    if: github.event_name == 'push'
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
