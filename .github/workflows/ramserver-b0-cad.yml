@@ -17,11 +17,9 @@ jobs:
         run: |
           sudo add-apt-repository --yes ppa:kicad/kicad-8.0-releases
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends kicad kicad-footprints kicad-symbols xvfb xauth
+          sudo apt-get install -y --no-install-recommends kicad=8.0.9-0~ubuntu24.04.1 kicad-footprints=8.0.9~ubuntu24.04.1 kicad-symbols=8.0.9~ubuntu24.04.1 xvfb xauth
           kicad-cli version | tee /tmp/kicad-version
           grep -E '^8\.' /tmp/kicad-version
-          kicad-cli sch erc --help
-          kicad-cli pcb drc --help
           /usr/bin/python3 -c 'import pcbnew; print(pcbnew.GetBuildVersion())'
       - name: Schematic netlist and ERC (no suppression)
         working-directory: hardware/rp2040-ramserver/b0
