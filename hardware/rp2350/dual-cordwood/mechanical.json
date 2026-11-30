@@ -1,17 +1,29 @@
 {
   "schema": 1,
-  "status": "BLOCKING_RELEASE",
+  "status": "PARTIAL_DATUM_ACCEPTED__FINAL_Z_CLEARANCE_HOLD",
   "board_revision": "Rev-A",
+  "source": {
+    "kind": "owner_supplied_dimensioned_render",
+    "date": "2026-11-30",
+    "file": "image(20261130-214619).png",
+    "interpretation": "plan-view dimensions are explicit annotations; no scale-derived dimensions used"
+  },
   "s3_supermini": {
-    "measured": false,
-    "width_mm": null,
-    "length_mm": null,
+    "plan_view_accepted": true,
+    "width_mm": 23.5,
+    "length_mm": 18,
+    "pin_row_outer_datum_spacing_mm": 20.32,
+    "pin_pitch_mm": 2.54,
+    "pin_count_per_row": 9,
     "thickness_mm": null,
-    "pin_pitch_mm": null,
-    "row_spacing_mm": null,
     "usb_overhang_mm": null,
+    "max_component_height_mm": null,
     "antenna_keepout_mm": null,
     "cordwood_stack_pitch_mm": null
   },
-  "policy": "Do not generate final Edge.Cuts/mating connector coordinates until measured owner hardware dimensions are committed. Electrical layout uses local tile coordinates only."
+  "derived": {
+    "pin_pitch_basis": "inferred from 20.32 mm across 8 intervals = 2.54 mm; verify against actual board before order",
+    "pin_row_note": "20.32 mm is treated exactly as the dimensioned outer pin-position/datum span shown, not as row-to-row spacing"
+  },
+  "release_policy": "Plan-view Edge.Cuts and connector pitch may use 23.50 x 18.00 mm and the annotated 20.32 mm pin datum span. Do not freeze Z stacking, USB clearance, antenna clearance, inter-board pitch or enclosure until measured actual hardware values are supplied."
 }
