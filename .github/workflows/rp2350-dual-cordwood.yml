@@ -3,7 +3,7 @@ on:
   push:
     branches: [hardware/rp2350-dual-cordwood-001]
 concurrency:
-  group: rp2350-dual-cordwood-${{ github.head_ref || github.ref_name }}
+  group: rp2350-dual-cordwood-${{ github.ref_name }}-${{ github.sha }}
   cancel-in-progress: true
 permissions:
   contents: read
