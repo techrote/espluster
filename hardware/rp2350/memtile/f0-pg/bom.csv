@@ -1,0 +1,46 @@
+Reference,MPN_or_value,Footprint,LCSC,JLC,Notes
+U1,RP2350A A4 candidate,Package_DFN_QFN:QFN-60-1EP_7x7mm_P0.4mm_EP3.4x3.4mm,C42411118,UNVERIFIED,A4 stepping and land pattern HOLD
+U2,APS6404L-SQN-SN,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,C5360304,UNVERIFIED,
+U5,AP2112K-1.8TRG1,Package_TO_SOT_SMD:SOT-23-5,C176944,UNVERIFIED,Manufacturer DS39724 Rev2-2 SOT25 pinout checked; 1.8V enable and discharge; actual rail tolerance and thermal HOLD
+L1,3.3uH,Inductor_SMD:L_2.0x1.6mm,TBD,UNVERIFIED,AOTA-B201610S3R3-101-T reference; verify footprint/current
+R1,33R,Resistor_SMD:R_0603_1608Metric,TBD,UNVERIFIED,
+R2,1k,Resistor_SMD:R_0603_1608Metric,TBD,UNVERIFIED,
+Y1,ABM8-272-T3 12MHz,Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm,TBD,UNVERIFIED,Verify manufacturer CL and land pattern
+C1,15pF,Capacitor_SMD:C_0603_1608Metric,TBD,UNVERIFIED,
+C2,15pF,Capacitor_SMD:C_0603_1608Metric,TBD,UNVERIFIED,
+R3,1k,Resistor_SMD:R_0603_1608Metric,TBD,UNVERIFIED,Direct QMI boot bias; verify tracking/leakage/IO drive and SI
+R4,2.2k,Resistor_SMD:R_0603_1608Metric,TBD,UNVERIFIED,Direct QMI boot bias; verify tracking/leakage/IO drive and SI
+R5,2.2k,Resistor_SMD:R_0603_1608Metric,TBD,UNVERIFIED,Direct QMI boot bias; verify tracking/leakage/IO drive and SI
+R6,2.2k,Resistor_SMD:R_0603_1608Metric,TBD,UNVERIFIED,Direct QMI boot bias; verify tracking/leakage/IO drive and SI
+R7,2.2k,Resistor_SMD:R_0603_1608Metric,TBD,UNVERIFIED,Direct QMI boot bias; verify tracking/leakage/IO drive and SI
+R8,2.2k,Resistor_SMD:R_0603_1608Metric,TBD,UNVERIFIED,Direct QMI boot bias; verify tracking/leakage/IO drive and SI
+R9,4.7k,Resistor_SMD:R_0603_1608Metric,TBD,UNVERIFIED,External default-low EN; fixture may pull EN low
+R10,1k,Resistor_SMD:R_0603_1608Metric,TBD,UNVERIFIED,Limits current if qualified open-drain fixture clamps EN
+R12,10k,Resistor_SMD:R_0603_1608Metric,TBD,UNVERIFIED,
+C3,4.7uF,Capacitor_SMD:C_0603_1608Metric,TBD,UNVERIFIED,VREG input
+C4,4.7uF,Capacitor_SMD:C_0603_1608Metric,TBD,UNVERIFIED,core buck output
+C5,4.7uF,Capacitor_SMD:C_0603_1608Metric,TBD,UNVERIFIED,analog filter
+C6,4.7uF,Capacitor_SMD:C_0603_1608Metric,TBD,UNVERIFIED,LDO output
+C7,4.7uF,Capacitor_SMD:C_0603_1608Metric,TBD,UNVERIFIED,LDO input
+C8,100nF,Capacitor_SMD:C_0603_1608Metric,TBD,UNVERIFIED,DVDD pad 6
+C9,100nF,Capacitor_SMD:C_0603_1608Metric,TBD,UNVERIFIED,DVDD pad 23
+C10,100nF,Capacitor_SMD:C_0603_1608Metric,TBD,UNVERIFIED,DVDD pad 39
+C11,100nF,Capacitor_SMD:C_0603_1608Metric,TBD,UNVERIFIED,U1 pad 1
+C12,100nF,Capacitor_SMD:C_0603_1608Metric,TBD,UNVERIFIED,U1 pad 11
+C13,100nF,Capacitor_SMD:C_0603_1608Metric,TBD,UNVERIFIED,U1 pad 20
+C14,100nF,Capacitor_SMD:C_0603_1608Metric,TBD,UNVERIFIED,U1 pad 30
+C15,100nF,Capacitor_SMD:C_0603_1608Metric,TBD,UNVERIFIED,U1 pad 38
+C16,100nF,Capacitor_SMD:C_0603_1608Metric,TBD,UNVERIFIED,U1 pad 45
+C17,100nF,Capacitor_SMD:C_0603_1608Metric,TBD,UNVERIFIED,U1 pad 44
+C18,100nF,Capacitor_SMD:C_0603_1608Metric,TBD,UNVERIFIED,U1 pad 53
+C19,100nF,Capacitor_SMD:C_0603_1608Metric,TBD,UNVERIFIED,QSPI_IOVDD pad54
+C20,100nF,Capacitor_SMD:C_0603_1608Metric,TBD,UNVERIFIED,U2 local
+J1,J1 7 pin,Connector_PinHeader_2.54mm:PinHeader_1x07_P2.54mm_Vertical,TBD,UNVERIFIED,Bench only; no direct S3 attachment without parent protection
+J2,ENABLE LINK normally OPEN,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,TBD,UNVERIFIED,Fit only with all power removed after R1 approval; not a shunt to 3V3
+J3,J3 14 pin,Connector_PinHeader_2.54mm:PinHeader_1x14_P2.54mm_Vertical,TBD,UNVERIFIED,Bench only; no direct S3 attachment without parent protection
+J4,J4 12 pin,Connector_PinHeader_2.54mm:PinHeader_1x12_P2.54mm_Vertical,TBD,UNVERIFIED,Bench only; no direct S3 attachment without parent protection
+R14,4.7k,Resistor_SMD:R_0603_1608Metric,TBD,UNVERIFIED,ADC isolation/current limit; GP26 input only
+C23,1nF,Capacitor_SMD:C_0603_1608Metric,TBD,UNVERIFIED,ADC acquisition filter; verify settling
+R15,1.5k 1%,Resistor_SMD:R_0603_1608Metric,TBD,UNVERIFIED,Bleed/minimum load; ~1.2mA nominal
+C24,1uF X7R,Capacitor_SMD:C_0603_1608Metric,TBD,UNVERIFIED,PSRAM local per AP Memory section 16.4
+J5,J5 kill and rail sense,Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical,TBD,UNVERIFIED,1 GND; 2 open-drain kill only; 3 passive scope sense only; no driven voltage or jumper

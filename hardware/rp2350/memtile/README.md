@@ -28,3 +28,7 @@ python3 tests/test_netlist_export.py memtile.xml
 kicad-cli sch erc --exit-code-violations -o erc.rpt memtile-carrier.kicad_sch
 ~~~
 No waived error or unverified footprint becomes PASS. F1/F2 are alternatives, not DNP variants in this schematic. #9 owns production memory protocol, not the UART diagnostic parser.
+
+## Owner-proposed simpler variant
+
+See [F0-PG / MT-B0](f0-pg/README.md), the separate direct-QMI, common switched-rail candidate. Preserve MT-A0 isolated F0 for comparison. F0-PG has priority for electrical investigation but neither candidate is approved for manufacture. Do not run MT-A0 firmware on MT-B0; enable semantics differ.

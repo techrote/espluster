@@ -9,3 +9,6 @@
 ## CI evidence at c1674f9
 - PR run https://github.com/techrote/espluster/actions/runs/46393610148: host PASS, SDK experimental OFF PASS, SDK experimental ON PASS. Legacy KiCad load FAILED at CLI 7.0.11; no netlist or ERC pass.
 - Native KiCad hierarchy generated from the unchanged pin graph as a corrective candidate. New netlist/ERC remains HOLD until successor run establishes results. Physical gates unchanged.
+
+## Corrected native schematic checkpoint at dc4fdcd
+- [PR run 46394140417](https://github.com/techrote/espluster/actions/runs/46394140417): host, SDK OFF and SDK ON PASS. Native KiCad XML export and exact pin-group comparison PASS (55 groups); `sch erc` not implemented in KiCad 7.0.11 CLI (exit 1, not electrical-rule result). [Netlist artifact](https://github.com/techrote/espluster/actions/runs/46394140417/artifacts/15364648843). ERC remains HOLD, not waived. F0-PG developed separately.
