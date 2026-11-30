@@ -47,22 +47,17 @@ jobs:
         with:
           name: transport003-synthetic-sustained
           path: sustained-synthetic.txt
-      - name: Controller bundle
+      - name: Controller bundle and serial API test
         if: matrix.compiler == 'msvc'
-        shell: pwsh
         run: |
-          New-Item -ItemType Directory -Path controller
-          Copy-Item runtime/fabric/transport003/tools/* controller -Recurse
-          Copy-Item runtime/fabric/transport003/README.md,runtime/fabric/transport003/BENCH.md,runtime/fabric/transport003/fixture.json,runtime/fabric/transport003/fixture-review.example.json controller
-          Copy-Item runtime/fabric/transport/BENCH.md controller/BENCH-002.md
-          git rev-parse HEAD | Out-File -Encoding ascii controller/source.txt
-          Get-ChildItem controller -File | Get-FileHash -Algorithm SHA256 | Format-Table -AutoSize | Out-File -Encoding utf8 controller/file-hashes.txt
+          python -m pip install -r runtime/fabric/transport003/tools/requirements.txt
+          python runtime/fabric/transport003/tests/test_serial_loop.py
+          python runtime/fabric/transport003/tools/package_controller.py controller
       - uses: actions/upload-artifact@v4
         if: matrix.compiler == 'msvc'
         with:
           name: transport003-windows-controller
           path: controller/
-
       - name: Regression predecessor
         run: |
           cmake -S runtime/fabric -B build-core -DFR_SANITIZE=OFF
@@ -96,11 +91,13 @@ jobs:
           test -s build/fabric_transport003_rp.uf2
           cp build/fabric_transport003_rp.{elf,bin,uf2} package/
           cp runtime/fabric/transport003/{BENCH.md,fixture.json} package/
+          cp runtime/fabric/transport/BENCH.md package/BENCH-002.md
+          sed -i 's|../transport/BENCH.md|BENCH-002.md|g' package/BENCH.md
           git rev-parse HEAD > package/source.txt
           git rev-parse 'HEAD^{tree}' >> package/source.txt
           arm-none-eabi-size build/fabric_transport003_rp.elf | tee package/size.txt
           python3 -c 'import json, pathlib; p=pathlib.Path("package"); s=(p/"source.txt").read_text().splitlines(); (p/"package.json").write_text(json.dumps({"schema":3,"board":"${{ matrix.board }}","source":s[0],"tree":s[1]})+"\n")'
-          (cd package && sha256sum fabric_transport003_rp.* BENCH.md fixture.json source.txt package.json size.txt > SHA256SUMS)
+          (cd package && sha256sum fabric_transport003_rp.* BENCH.md BENCH-002.md fixture.json source.txt package.json size.txt > SHA256SUMS)
       - uses: actions/upload-artifact@v4
         with:
           name: transport003-${{ matrix.board }}-build-only
@@ -126,10 +123,12 @@ jobs:
           cp "$B"/bootloader/bootloader.bin package/bootloader/
           cp "$B"/partition_table/partition-table.bin package/partition_table/
           cp runtime/fabric/transport003/{BENCH.md,fixture.json} package/
+          cp runtime/fabric/transport/BENCH.md package/BENCH-002.md
+          sed -i 's|../transport/BENCH.md|BENCH-002.md|g' package/BENCH.md
           git rev-parse HEAD > package/source.txt
           git rev-parse 'HEAD^{tree}' >> package/source.txt
           python3 -c 'import json,pathlib; p=pathlib.Path("package"); s=(p/"source.txt").read_text().splitlines(); (p/"package.json").write_text(json.dumps({"schema":3,"board":"esp32s3","source":s[0],"tree":s[1]})+"\n")'
-          (cd package && sha256sum espl_transport003_s3.* bootloader/bootloader.bin partition_table/partition-table.bin flash_args flasher_args.json BENCH.md fixture.json source.txt package.json > SHA256SUMS)
+          (cd package && sha256sum espl_transport003_s3.* bootloader/bootloader.bin partition_table/partition-table.bin flash_args flasher_args.json BENCH.md BENCH-002.md fixture.json source.txt package.json > SHA256SUMS)
       - uses: actions/upload-artifact@v4
         with:
           name: transport003-esp32s3-build-only

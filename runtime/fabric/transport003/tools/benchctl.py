@@ -253,6 +253,12 @@ def summarize(dirs):
             r.get("raw_sha256")==m.get("raw_sha256") and all(sha(d/k)==m["raw_sha256"][k] for k in ("rp.log","s3.log","events.jsonl")) and
             r.get("bytes_each")==expected(m["case"])[0])
         if verified:
+            for role in ("rp","s3"):
+                pkg=m["packages"][role]
+                try:
+                    if package(pkg["directory"],pkg["board"])["fingerprint"]!=pkg["fingerprint"]:verified=False
+                except (ValueError,OSError,KeyError):verified=False
+        if verified:
             # Do not trust a hand-edited comparison file; re-evaluate raw reports.
             mm={**m,"scope_trace_sha256":r.get("scope_trace_sha256")}
             original=pathlib.Path(r.get("scope_trace_path",""))
