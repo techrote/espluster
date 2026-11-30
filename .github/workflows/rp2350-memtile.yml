@@ -14,6 +14,7 @@ jobs:
       - run: python3 -m unittest discover -s hardware/rp2350/memtile/tests -p 'test_*.py' -v
       - run: python3 hardware/rp2350/memtile/tests/check_tile.py
       - run: python3 hardware/rp2350/memtile/f0-pg/tests/test_pg.py -v
+      - run: python3 hardware/rp2350/memtile/f0-pg/qualification/test_capture.py -v
   sdk:
     runs-on: ubuntu-24.04
     strategy:
