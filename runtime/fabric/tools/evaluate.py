@@ -18,6 +18,14 @@ for x in r["profiles"]:
     assert x["unique_write_bytes"]==x["unique_read_bytes"]==65536*x["clients"]
     assert x["per_client_min_ops"]==x["per_client_max_ops"] and x["replayed_ops"]>0
     assert x["completion_ticks_p50"]<=x["completion_ticks_p95"]<=x["completion_ticks_p99"]
+    # Independent Python reconstruction of deterministic workload digest.
+    digest=2166136261
+    for off in range(0,65536,960):
+        for client in range(x["clients"]):
+            for i in range(off,min(off+960,65536)):
+                v=((i*37+(i>>8)*13+client*71)^((i>>5)+client))&255
+                digest=((digest^v)*16777619)&0xffffffff
+    assert x["digest"]==f"{digest:08x}",x
 def git(*args):return subprocess.check_output(["git",*args],text=True).strip()
 manifest={"evidence_kind":"host_model","physical_admission":False,"source_commit":git("rev-parse","HEAD"),
           "source_tree":git("rev-parse","HEAD^{tree}"),"dirty_worktree":bool(git("status","--porcelain","--untracked-files=no")),

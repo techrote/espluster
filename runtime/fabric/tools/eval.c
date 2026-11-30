@@ -18,13 +18,12 @@ static void fields(fr_handle h,uint32_t off,uint32_t n){
 }
 static void dispatch(unsigned idx,bool routed,bool lose){
     fr_client *c=&clients[idx];fr_bank *b=&banks[c->bank-100];
+    uint64_t start=ticks;
     if(routed){
         MUST(fr_router_submit(&router,c->id,c->request,FR_SLOT,ticks+FR_PEERS+2));
-        uint64_t start=ticks;
         MUST(fr_router_step(&router,++ticks));
         MUST(fr_router_take(&router,c->id,reply)==FR_ROUTE_REPLY);
-        unsigned dt=(unsigned)(ticks-start);MUST(dt<=FR_PEERS);hist[dt]++;
-    }else {ticks++;MUST(fr_bank_exchange(b,c->id,c->request,FR_SLOT,reply));hist[1]++;}
+    }else {ticks++;MUST(fr_bank_exchange(b,c->id,c->request,FR_SLOT,reply));}
     wire_slots+=2; /* request and later reply model slots, no wire time claim */
     if(lose){ /* execute once, discard reply, exact duplicate replay */
         retries++;
@@ -36,6 +35,7 @@ static void dispatch(unsigned idx,bool routed,bool lose){
         wire_slots+=2;
     }
     MUST(fr_client_accept(c,reply,FR_SLOT,&response));MUST(fr_get16(response.payload)==FR_OK);counts[idx]++;
+    unsigned dt=(unsigned)(ticks-start);MUST(dt>0&&dt<=FR_PEERS);hist[dt]++;
 }
 static void op(unsigned i,uint8_t kind,size_t len,bool routed,bool lose){
     fr_client *c=&clients[i];MUST(fr_client_begin(c,kind,body,len,c->next));dispatch(i,routed,lose);
@@ -67,11 +67,17 @@ static void profile(const char *name,unsigned nb,bool routed,bool comma){
             if(routed)MUST(fr_router_submit(&router,c->id,c->request,FR_SLOT,ticks+FR_PEERS+2));
         }
         if(routed){
-            for(unsigned j=0;j<nc;j++)MUST(fr_router_step(&router,++ticks));
-            for(unsigned i=0;i<nc;i++){
-                MUST(fr_router_take(&router,clients[i].id,reply)==FR_ROUTE_REPLY);
-                MUST(fr_client_accept(&clients[i],reply,FR_SLOT,&response)&&fr_get16(response.payload)==FR_OK);
-                counts[i]++;wire_slots+=2;hist[(unsigned)(ticks-enqueue)]++;
+            for(unsigned j=0;j<nc;j++){
+                MUST(fr_router_step(&router,++ticks));
+                unsigned completed=0;
+                for(unsigned i=0;i<nc;i++)if(clients[i].pending){
+                    enum fr_route_state s=fr_router_take(&router,clients[i].id,reply);
+                    if(s==FR_ROUTE_QUEUED)continue;
+                    MUST(s==FR_ROUTE_REPLY);
+                    MUST(fr_client_accept(&clients[i],reply,FR_SLOT,&response)&&fr_get16(response.payload)==FR_OK);
+                    counts[i]++;wire_slots+=2;hist[(unsigned)(ticks-enqueue)]++;completed++;
+                }
+                MUST(completed==1);
             }
         }else for(unsigned i=0;i<nc;i++)dispatch(i,false,false);
         logical_write+=(uint64_t)n*nc;

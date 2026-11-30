@@ -120,7 +120,7 @@ typedef struct {
     fr_bank *bank;
     uint16_t peer;
     enum fr_fd_state state;
-    uint32_t ticket;
+    uint32_t ticket,bank_epoch,peer_epoch;
     /* naturally aligned arrays for a later qualified DMA driver */
     uint32_t tx[FR_SLOT/4],rx[FR_SLOT/4];
     uint64_t bad_slots;
