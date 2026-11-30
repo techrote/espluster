@@ -24,3 +24,7 @@ The cost model replaces four A0 client translator components and 1.8 V boot flas
 - Review translator DC/timing, boot flash, protection, reset/arm, power and physical scope plan. Verify DQ turnaround and CE limit before fast code.
 - Owner measure S3 clone, select connector and mechanical envelope, verify complete BOM and JLC stock, review SI and fab stackup; quote >=10. No order.
 - Physical qualification strictly HOLD.
+
+
+### CAD compatibility correction
+The initial actual KiCad 7 runner rejected legacy schematic loading and the SWIG library nickname setter. A modern KiCad 7 schematic with embedded symbols and a local symbol library replaces the legacy entry point. Exact official footprints are loaded, library IDs restored after serialization, and pad/net parity is checked again after reload. Neither failed invocation is an ERC or DRC result.

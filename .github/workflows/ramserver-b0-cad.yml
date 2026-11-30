@@ -16,16 +16,16 @@ jobs:
       - name: Install actual KiCad and footprint libraries
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends kicad kicad-footprints xvfb xauth
+          sudo apt-get install -y --no-install-recommends kicad kicad-footprints kicad-symbols xvfb xauth
           kicad-cli version
           /usr/bin/python3 -c 'import pcbnew; print(pcbnew.GetBuildVersion())'
       - name: Schematic netlist and ERC (no suppression)
         working-directory: hardware/rp2040-ramserver/b0
         run: |
           mkdir -p out
-          kicad-cli sch export netlist --format kicadxml --output out/schematic.xml b0.sch
+          kicad-cli sch export netlist --format kicadxml --output out/schematic.xml b0.kicad_sch
           /usr/bin/python3 verify_schematic.py design.json out/schematic.xml | tee out/schematic-parity.json
-          kicad-cli sch erc --exit-code-violations --output out/erc.txt b0.sch
+          kicad-cli sch erc --exit-code-violations --output out/erc.txt b0.kicad_sch
         continue-on-error: true
       - name: Build real KiCad four-layer placed PCB
         working-directory: hardware/rp2040-ramserver/b0
@@ -59,7 +59,7 @@ jobs:
           test -s out/routing-parity.json || exit 5
           test "${{ steps.routing.outcome }}" = success || exit 6
           # Enforce ERC again without continue-on-error, not just file presence.
-          kicad-cli sch erc --exit-code-violations --output out/erc.txt b0.sch || exit 7
+          kicad-cli sch erc --exit-code-violations --output out/erc.txt b0.kicad_sch || exit 7
           exit "$d"
       - name: Upload editable review package, including failed DRC
         if: always()
