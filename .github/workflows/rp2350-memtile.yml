@@ -47,13 +47,18 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get update && sudo apt-get install -y kicad
+      - name: Regenerate native KiCad files
+        working-directory: hardware/rp2350/memtile
+        run: |
+          node generate_kicad.cjs
+          git diff --exit-code -- '*.kicad_sch' '*.kicad_sym'
       - name: Netlist and ERC (no waiver)
         working-directory: hardware/rp2350/memtile
         run: |
           kicad-cli version
-          kicad-cli sch export netlist --format kicadxml -o memtile.xml memtile-carrier.sch
+          kicad-cli sch export netlist --format kicadxml -o memtile.xml memtile-carrier.kicad_sch
           python3 tests/test_netlist_export.py memtile.xml
-          kicad-cli sch erc --exit-code-violations -o erc.rpt memtile-carrier.sch
+          kicad-cli sch erc --exit-code-violations -o erc.rpt memtile-carrier.kicad_sch
       - uses: actions/upload-artifact@v4
         if: always()
         with:

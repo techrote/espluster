@@ -1,3 +1,3 @@
 (sym_lib_table
-  (lib (name "MemTile")(type "Legacy")(uri "${KIPRJMOD}/MemTile.lib")(options "")(descr "MemTile review symbols"))
+  (lib (name "MemTile")(type "KiCad")(uri "${KIPRJMOD}/MemTile.kicad_sym")(options "")(descr "MemTile review symbols"))
 )

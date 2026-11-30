@@ -5,3 +5,7 @@
   - diag.c cfe929f55f4c28ae93299dccb7d21ea5625bbf3cd5055f0fc598520af684906c
   - test_protocol.py 41ae7747caecee6817f30d5ff1344cd3a1f07f09a227eded69bad978b412a9e8
 - Local container lacks KiCad, ARM compiler, SDK and DNS access. Actual target SDK compile, schematic import/netlist/ERC, footprint check, routing, DRC, full BOM and JLC source status, rail/reset/SI and memory/client physical results HOLD unless independent later CI/physical evidence establishes otherwise. No fabrication/flash/merge.
+
+## CI evidence at c1674f9
+- PR run https://github.com/techrote/espluster/actions/runs/46393610148: host PASS, SDK experimental OFF PASS, SDK experimental ON PASS. Legacy KiCad load FAILED at CLI 7.0.11; no netlist or ERC pass.
+- Native KiCad hierarchy generated from the unchanged pin graph as a corrective candidate. New netlist/ERC remains HOLD until successor run establishes results. Physical gates unchanged.

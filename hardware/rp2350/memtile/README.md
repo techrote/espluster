@@ -4,7 +4,7 @@
 
 This is one RP2350A (A4 candidate) + one APS6404L-SQN-SN (8 MiB), 3.3V bank0 and 1.8V QSPI/PSRAM. First design candidate F0 uses an octal passive bus switch for six QMI lines, three-input NAND and defined biases: only RUN high + ARM strap high + GP2 high couple the bus. ARM normally absent. External regulated 3.3V input, independent SWD, UART and 26 GPIO breakout, no USB/flash on this cell. It can be replicated as a hierarchical block on DevBase/HAT/dual/quad. S3 compute clients are not built into this cell.
 
-- **Editable review schematic:** open `memtile-carrier.sch` in KiCad; child `memtile.sch`, local `MemTile.lib`, symbol table, `tile.json`, `pins.csv`, candidate `bom.csv`. Legacy source must be imported/converted and actual ERC/netlist/footprints reviewed. No routed PCB, no claim of manufacturability.
+- **Editable review schematic:** open `memtile-carrier.kicad_sch` in KiCad; child `memtile.kicad_sch`, local `MemTile.kicad_sym`, symbol table, `tile.json`, `pins.csv`, candidate `bom.csv`. Native KiCad 7 source generated deterministically by `node generate_kicad.cjs`; legacy `.sch` files retained as historical draft only. Actual ERC/netlist/footprints must be reviewed. No routed PCB, no claim of manufacturability.
 - **Electrical contract:** [ELECTRICAL.md](ELECTRICAL.md) covers source pins, boot options, hazards, power and timing, explicit gate state.
 - **Firmware:** pinned Pico SDK 2.2.0, commit a1438dff1d38bd9c65dbd693f0e5db4b9ae91779, RAM-only ELF; safe-idle default plus separately compiled unqualified experimental QMI target. No automatic flash/OTP. `INIT` then exact `DESTROY ALL RAM` command only in experimental build and with manual hardware arm. Destructive test writes and reads full 8 MiB twice, inverted second pattern, uncached untranslated secure alias. STOP is handled only when command loop responsive; independent RUN and disconnect required. **Do not run experimental image before electrical approval and scope evidence.**
 - **Tests:** portable diagnostic parser, bounds and pattern tested using GCC and Python; independent structural and timing checks; KiCad and target SDK build require CI or owner toolchain. [EVIDENCE.md](EVIDENCE.md) records actual results.
@@ -20,11 +20,11 @@ cmake --build build-mt
 cmake -S hardware/rp2350/memtile/firmware -B build-mt-exp -DMEMTILE_EXPERIMENTAL=ON
 cmake --build build-mt-exp
 ~~~
-Open/migrate schematic in KiCad, then export XML netlist and compare:
+Open native schematic in KiCad, then export XML netlist and compare:
 ~~~sh
 cd hardware/rp2350/memtile
-kicad-cli sch export netlist --format kicadxml -o memtile.xml memtile-carrier.sch
+kicad-cli sch export netlist --format kicadxml -o memtile.xml memtile-carrier.kicad_sch
 python3 tests/test_netlist_export.py memtile.xml
-kicad-cli sch erc --exit-code-violations -o erc.rpt memtile-carrier.sch
+kicad-cli sch erc --exit-code-violations -o erc.rpt memtile-carrier.kicad_sch
 ~~~
-If legacy import is unsupported in CLI, save modern root and child in GUI, then run on modern source and commit. No waived error or unverified footprint becomes PASS. F1/F2 are alternatives, not DNP variants in this schematic. #9 owns production memory protocol, not the UART diagnostic parser.
+No waived error or unverified footprint becomes PASS. F1/F2 are alternatives, not DNP variants in this schematic. #9 owns production memory protocol, not the UART diagnostic parser.
