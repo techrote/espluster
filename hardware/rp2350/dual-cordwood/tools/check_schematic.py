@@ -41,3 +41,8 @@ def sexpr_balance(text):
 for name in required:
     b=sexpr_balance((root/name).read_text())
     if b != 0: raise SystemExit(f"unbalanced KiCad S-expression {name}: {b}")
+
+# Reserved/unimplemented GPIO must not masquerade as board-global interfaces.
+for net in ["M0_ARM","M1_ARM","M0_UART_TX","M0_UART_RX","M1_UART_TX","M1_UART_RX","M0_GP26","M0_GP27","M0_GP28","M0_GP29","M1_GP26","M1_GP27","M1_GP28","M1_GP29"]:
+    if f'(global_label "{net}"' in alltext:
+        raise SystemExit("reserved tile-local net leaked global: "+net)
