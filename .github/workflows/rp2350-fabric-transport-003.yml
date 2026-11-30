@@ -1,0 +1,136 @@
+name: RP2350 fabric transport 003
+on:
+  pull_request:
+    paths: ['runtime/fabric/transport003/**','.github/workflows/rp2350-fabric-transport-003.yml']
+  push:
+    branches: [development/rp2350-fabric-transport-003]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: transport003-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  host:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: ubuntu-24.04, compiler: gcc, sanitize: 'OFF'}
+          - {os: ubuntu-24.04, compiler: clang, sanitize: 'ON'}
+          - {os: windows-2025, compiler: msvc, sanitize: 'OFF'}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Linux configure
+        if: runner.os == 'Linux'
+        env:
+          CC: ${{ matrix.compiler }}
+        run: cmake -S runtime/fabric/transport003 -B build-003 -DCMAKE_BUILD_TYPE=Debug -DBT_SANITIZE=${{ matrix.sanitize }}
+      - name: Windows configure
+        if: runner.os == 'Windows'
+        run: cmake -S runtime/fabric/transport003 -B build-003 -DBT_SANITIZE=OFF
+      - run: cmake --build build-003 --config Debug
+      - run: ctest --test-dir build-003 -C Debug --output-on-failure -V
+      - run: python runtime/fabric/transport003/tests/test_fixture3.py
+      - name: 100 MiB each-way full synthetic witness (optimized GCC)
+        if: matrix.compiler == 'gcc'
+        run: |
+          cmake -S runtime/fabric/transport003 -B build-long -DCMAKE_BUILD_TYPE=Release
+          cmake --build build-long --config Release
+          set -o pipefail
+          python3 runtime/fabric/transport003/tests/test_report3.py build-long/transport003_tests --sustained | tee sustained-synthetic.txt
+      - uses: actions/upload-artifact@v4
+        if: matrix.compiler == 'gcc'
+        with:
+          name: transport003-synthetic-sustained
+          path: sustained-synthetic.txt
+      - name: Controller bundle
+        if: matrix.compiler == 'msvc'
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Path controller
+          Copy-Item runtime/fabric/transport003/tools/* controller -Recurse
+          Copy-Item runtime/fabric/transport003/README.md,runtime/fabric/transport003/BENCH.md,runtime/fabric/transport003/fixture.json,runtime/fabric/transport003/fixture-review.example.json controller
+          Copy-Item runtime/fabric/transport/BENCH.md controller/BENCH-002.md
+          git rev-parse HEAD | Out-File -Encoding ascii controller/source.txt
+          Get-ChildItem controller -File | Get-FileHash -Algorithm SHA256 | Format-Table -AutoSize | Out-File -Encoding utf8 controller/file-hashes.txt
+      - uses: actions/upload-artifact@v4
+        if: matrix.compiler == 'msvc'
+        with:
+          name: transport003-windows-controller
+          path: controller/
+
+      - name: Regression predecessor
+        run: |
+          cmake -S runtime/fabric -B build-core -DFR_SANITIZE=OFF
+          cmake --build build-core --config Debug
+          ctest --test-dir build-core -C Debug --output-on-failure
+  pico:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {board: pico2, platform: rp2350-arm-s}
+          - {board: pico, platform: rp2040}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - run: sudo apt-get update && sudo apt-get install -y gcc-arm-none-eabi libnewlib-arm-none-eabi libstdc++-arm-none-eabi-newlib cmake ninja-build
+      - name: Pinned SDK
+        run: |
+          git clone https://github.com/raspberrypi/pico-sdk.git "$RUNNER_TEMP/pico-sdk"
+          git -C "$RUNNER_TEMP/pico-sdk" checkout a1438dff1d38bd9c65dbd693f0e5db4b9ae91779
+          git -C "$RUNNER_TEMP/pico-sdk" submodule update --init --recursive
+      - name: Build conventional devboard transport firmware only
+        env:
+          PICO_SDK_PATH: ${{ runner.temp }}/pico-sdk
+        run: |
+          cmake -S runtime/fabric/transport003/pico -B build -G Ninja -DPICO_BOARD=${{ matrix.board }} -DPICO_PLATFORM=${{ matrix.platform }} -DBT_SOURCE_SHA="$(git rev-parse HEAD)" -DPICO_NO_PICOTOOL=0 -DPICOTOOL_GIT_BRANCH=a7eb3988f0645239185fadb4e25d8279478c2dbb
+          cmake --build build
+          mkdir -p package
+          test -s build/fabric_transport003_rp.uf2
+          cp build/fabric_transport003_rp.{elf,bin,uf2} package/
+          cp runtime/fabric/transport003/{BENCH.md,fixture.json} package/
+          git rev-parse HEAD > package/source.txt
+          git rev-parse 'HEAD^{tree}' >> package/source.txt
+          arm-none-eabi-size build/fabric_transport003_rp.elf | tee package/size.txt
+          python3 -c 'import json, pathlib; p=pathlib.Path("package"); s=(p/"source.txt").read_text().splitlines(); (p/"package.json").write_text(json.dumps({"schema":3,"board":"${{ matrix.board }}","source":s[0],"tree":s[1]})+"\n")'
+          (cd package && sha256sum fabric_transport003_rp.* BENCH.md fixture.json source.txt package.json size.txt > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: transport003-${{ matrix.board }}-build-only
+          path: package/
+  esp32s3:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Pinned IDF v5.4.2 S3 build only
+        run: |
+          docker run --rm -v "$PWD:/work" -w /work/runtime/fabric/transport003/esp32s3 -e BT_SOURCE_SHA="$(git rev-parse HEAD)" espressif/idf:v5.4.2 bash -c '
+            test "$(git -C "$IDF_PATH" rev-parse HEAD)" = f5c3654a1c2d2a01f7f67def7a0dc48e691f63c0
+            idf.py --version
+            idf.py -DBT_SOURCE_SHA="$BT_SOURCE_SHA" set-target esp32s3
+            idf.py -DBT_SOURCE_SHA="$BT_SOURCE_SHA" build
+          '
+          sudo chown -R "$USER:$(id -gn)" runtime/fabric/transport003/esp32s3/build
+          B=runtime/fabric/transport003/esp32s3/build
+          mkdir -p package/bootloader package/partition_table
+          cp "$B"/espl_transport003_s3.{elf,bin,map} "$B"/flash_args "$B"/flasher_args.json package/
+          cp "$B"/bootloader/bootloader.bin package/bootloader/
+          cp "$B"/partition_table/partition-table.bin package/partition_table/
+          cp runtime/fabric/transport003/{BENCH.md,fixture.json} package/
+          git rev-parse HEAD > package/source.txt
+          git rev-parse 'HEAD^{tree}' >> package/source.txt
+          python3 -c 'import json,pathlib; p=pathlib.Path("package"); s=(p/"source.txt").read_text().splitlines(); (p/"package.json").write_text(json.dumps({"schema":3,"board":"esp32s3","source":s[0],"tree":s[1]})+"\n")'
+          (cd package && sha256sum espl_transport003_s3.* bootloader/bootloader.bin partition_table/partition-table.bin flash_args flasher_args.json BENCH.md fixture.json source.txt package.json > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: transport003-esp32s3-build-only
+          path: package/

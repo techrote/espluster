@@ -144,10 +144,10 @@ int main(void){
         bool completed=bt_complete(&actor,FR_SLOT,now());actor.service_us+=now()-service;
         if(!completed){ok=false;reason="protocol";break;}
     }
-    uint64_t finish=now();
     terminal();
     if(ok&&!wait_pin(PIN_DONE,true,now()+1000000u,false)){ok=false;reason="done_timeout";}
     if(ok&&!bt_success(&actor)){ok=false;reason="workload_incomplete";}
+    uint64_t finish=now();
     bt_report(&actor,BT_BOARD,BT_SOURCE_SHA,token,actual_hz,finish-run_start,ok,reason);
     /* Terminal state requires both devices safely reset and fresh epochs.
      * No automatic rearm, no DMA buffers returned after unresolved timeout. */
