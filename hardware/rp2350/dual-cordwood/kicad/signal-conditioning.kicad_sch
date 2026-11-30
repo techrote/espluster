@@ -241,4 +241,3 @@
 (wire (pts (xy 50.8 181.61) (xy 50.8 186.69)) (stroke (width 0) (type default)) (uuid 71000000-0000-4000-8000-000000000231))
 (global_label "M0_PEER_CLK_PHY" (shape bidirectional) (at 50.8 186.69 90) (effects (font (size 0.9 0.9))) (uuid 71000000-0000-4000-8000-000000000232))
 (sheet_instances (path "/" (page "6")))
-)
