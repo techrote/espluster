@@ -1,0 +1,57 @@
+name: RP2350 dual cordwood preflight
+on:
+  push:
+    branches:
+      - hardware/rp2350-dual-cordwood-001
+  workflow_dispatch:
+concurrency:
+  group: rp2350-dual-cordwood-${{ github.ref_name }}-${{ github.sha }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  source-contract:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 hardware/rp2350/dual-cordwood/tools/preflight.py
+      - run: python3 hardware/rp2350/dual-cordwood/tools/check_design.py
+      - run: python3 hardware/rp2350/dual-cordwood/tools/check_floorplan.py
+      - run: python3 hardware/rp2350/dual-cordwood/tools/check_schematic.py
+      - name: Assert no premature release
+        run: |
+          test ! -d release/jlcpcb/Rev-A || { echo "Release directory exists before F2-F7 closure"; exit 1; }
+
+  kicad-schematic:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install KiCad 9
+        run: |
+          sudo add-apt-repository --yes ppa:kicad/kicad-9.0-releases
+          sudo apt-get update
+          sudo apt-get install --yes kicad
+      - name: ERC native editable schematic
+        working-directory: hardware/rp2350/dual-cordwood/kicad
+        run: |
+          kicad-cli sch erc --output dual-cordwood-erc.rpt dual-cordwood.kicad_sch || true
+      - name: Export schematic PDF
+        working-directory: hardware/rp2350/dual-cordwood/kicad
+        run: |
+          kicad-cli sch export pdf -o dual-cordwood.pdf dual-cordwood.kicad_sch
+      - name: Export netlist
+        working-directory: hardware/rp2350/dual-cordwood/kicad
+        run: |
+          kicad-cli sch export netlist -o dual-cordwood.net dual-cordwood.kicad_sch
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dual-cordwood-kicad-schematic
+          path: |
+            hardware/rp2350/dual-cordwood/kicad/dual-cordwood.pdf
+            hardware/rp2350/dual-cordwood/kicad/dual-cordwood.net
+            hardware/rp2350/dual-cordwood/kicad/dual-cordwood-erc.rpt
+      - name: Enforce ERC exit status
+        working-directory: hardware/rp2350/dual-cordwood/kicad
+        run: |
+          cat dual-cordwood-erc.rpt
+          kicad-cli sch erc --exit-code-violations --output dual-cordwood-erc-final.rpt dual-cordwood.kicad_sch

@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "checked": "2026-11-30",
+  "source": "JLCPCB official capabilities pages",
+  "rigid": {
+    "four_layer": true,
+    "outer_1oz": true,
+    "min_multilayer_track_space_mm": [
+      0.09,
+      0.09
+    ],
+    "routed_edge_copper_min_mm": 0.2,
+    "regular_routed_tolerance_mm": 0.2,
+    "finish": [
+      "ENIG"
+    ],
+    "thickness_mm": [
+      0.4,
+      0.6,
+      0.8,
+      1,
+      1.2,
+      1.6,
+      2
+    ]
+  },
+  "economic_pcba": {
+    "layers": [
+      2,
+      4,
+      6
+    ],
+    "min_ic_pin_spacing_mm": 0.4,
+    "min_package": "0402",
+    "single_board_min_mm": [
+      10,
+      10
+    ],
+    "enig_at_1p6_green": true
+  },
+  "design_targets": {
+    "track_space_mm": [
+      0.15,
+      0.15
+    ],
+    "edge_copper_mm": 0.3,
+    "via_drill_mm": 0.3,
+    "via_diameter_mm": 0.6
+  },
+  "order_time_recheck": true
+}

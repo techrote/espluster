@@ -1,0 +1,140 @@
+{
+  "schema": 1,
+  "revision": "Rev-A",
+  "default_population": "A-MEM",
+  "sources": {
+    "rp2350": "Raspberry Pi RP2350 DS-4 2026-11-20 + official Minimal KiCAD/design guide",
+    "psram": "AP Memory APS6404L-SQN Rev4 2024-01-05",
+    "manufacturing": "JLCPCB capabilities checked 2026-11-30"
+  },
+  "board": {
+    "layers": 4,
+    "finish": "ENIG",
+    "outer_copper_oz": 1,
+    "inner_copper_oz": 0.5,
+    "nominal_thickness_mm": 1.6,
+    "min_track_mm": 0.15,
+    "min_space_mm": 0.15,
+    "via_drill_mm": 0.3,
+    "via_diameter_mm": 0.6,
+    "edge_copper_mm": 0.3
+  },
+  "tiles": [
+    {
+      "id": 0,
+      "mcu": "U1",
+      "psram": "U2",
+      "ldo_static": "U3",
+      "ldo_pg": "U4",
+      "rail_select": [
+        "R101",
+        "R102"
+      ],
+      "swd": "J1",
+      "fabric": [
+        "J3",
+        "J4"
+      ],
+      "test": [
+        "TP1",
+        "TP2",
+        "TP3",
+        "TP4",
+        "TP5",
+        "TP6",
+        "TP7",
+        "TP8",
+        "TP9",
+        "TP10",
+        "TP11",
+        "TP12",
+        "TP13",
+        "TP14"
+      ]
+    },
+    {
+      "id": 1,
+      "mcu": "U11",
+      "psram": "U12",
+      "ldo_static": "U13",
+      "ldo_pg": "U14",
+      "rail_select": [
+        "R111",
+        "R112"
+      ],
+      "swd": "J11",
+      "fabric": [
+        "J13",
+        "J14"
+      ],
+      "test": [
+        "TP21",
+        "TP22",
+        "TP23",
+        "TP24",
+        "TP25",
+        "TP26",
+        "TP27",
+        "TP28",
+        "TP29",
+        "TP30",
+        "TP31",
+        "TP32",
+        "TP33",
+        "TP34"
+      ]
+    }
+  ],
+  "nets": {
+    "3V3": "external regulated input; IOVDD, USB_OTP_VDD, VREG_VIN; VREG_AVDD through 33R RC filter; ADC_AVDD through ferrite/decoupling",
+    "GND": "common reference; exposed pad",
+    "1V1_Tx": "RP core buck VREG_LX -> 3.3uH -> DVDD; 4.7uF local/remote decoupling",
+    "1V8_STATIC_Tx": "AP2112K-1.8 always-enabled source candidate for A-SAFE/A-MEM",
+    "1V8_PG_Tx": "AP2112K-1.8 GPIO-enable experimental source for A-PG only",
+    "1V8_QSPI_Tx": "selected through exactly one 0R source link to RP QSPI_IOVDD + APS6404L VDD",
+    "QMI_Tx": [
+      "RP QSPI_SS -> PSRAM CE#",
+      "RP QSPI_SCLK -> PSRAM CLK",
+      "RP QSPI_SD0 -> PSRAM SIO0",
+      "RP QSPI_SD1 -> PSRAM SIO1",
+      "RP QSPI_SD2 -> PSRAM SIO2",
+      "RP QSPI_SD3 -> PSRAM SIO3"
+    ],
+    "FABRIC_Tx": "two independent 8-signal worker ports: SCK/CS/MOSI/MISO/REQ/READY/STOP/DONE on Bank0 GPIO, 22-47R series footprint on RP-driven high-edge signals, defined receiver idle bias",
+    "SWD_Tx": "SWCLK/SWD/RUN/3V3/GND independent header"
+  },
+  "population": {
+    "A-SAFE": {
+      "PSRAM": "DNP",
+      "STATIC18": "POP",
+      "PG18": "DNP",
+      "STATIC_LINK": "POP",
+      "PG_LINK": "DNP"
+    },
+    "A-MEM": {
+      "PSRAM": "POP",
+      "STATIC18": "POP",
+      "PG18": "DNP",
+      "STATIC_LINK": "POP",
+      "PG_LINK": "DNP"
+    },
+    "A-PG": {
+      "PSRAM": "POP",
+      "STATIC18": "DNP",
+      "PG18": "POP",
+      "STATIC_LINK": "DNP",
+      "PG_LINK": "POP"
+    }
+  },
+  "constraints": [
+    "Never populate both 1V8 source links on a tile",
+    "Never populate static and PG LDO simultaneously",
+    "A-MEM is default first memory article",
+    "A-PG is experimental and not first power-on",
+    "QMI traces local, no connector exposure except high-impedance test pads",
+    "QSPI_IOVDD and PSRAM VDD are same selected rail",
+    "No external QMI pullup may exceed selected rail",
+    "No OTP",
+    "Each tile independently debuggable"
+  ]
+}

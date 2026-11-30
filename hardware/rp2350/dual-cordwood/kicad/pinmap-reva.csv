@@ -1,0 +1,27 @@
+gpio,net,direction,role,status
+GP4,W0_SCK,out,worker0 clock,assigned
+GP5,W0_CS_N,out,worker0 select,assigned
+GP6,W0_MOSI,out,worker0 host-to-worker,assigned
+GP7,W0_MISO,in,worker0 worker-to-host,assigned
+GP8,W0_REQ,in,worker0 request,assigned
+GP9,W0_READY,in,worker0 ready,assigned
+GP10,W0_STOP,out,worker0 stop/control,assigned
+GP11,W0_DONE,in,worker0 completion,assigned
+GP12,W1_SCK,out,worker1 clock,assigned
+GP13,W1_CS_N,out,worker1 select,assigned
+GP14,W1_MOSI,out,worker1 host-to-worker,assigned
+GP15,W1_MISO,in,worker1 worker-to-host,assigned
+GP16,W1_REQ,in,worker1 request,assigned
+GP17,W1_READY,in,worker1 ready,assigned
+GP18,W1_STOP,out,worker1 stop/control,assigned
+GP19,W1_DONE,in,worker1 completion,assigned
+GP20,PEER_TX,out,inter-tile data,assigned
+GP21,PEER_RX,in,inter-tile data,assigned
+GP22,PEER_CLK,conditional,inter-tile fixed-owner clock,assigned
+GP23,PEER_READY,inout-by-tile,inter-tile credit,assigned
+GP24,MGMT_TX,out,diagnostic management,assigned
+GP25,MGMT_RX,in,diagnostic management,assigned
+GP26,UNASSIGNED,,reserved/ADC-capable,hold
+GP27,UNASSIGNED,,reserved/ADC-capable,hold
+GP28,UNASSIGNED,,reserved/ADC-capable,hold
+GP29,UNASSIGNED,,reserved/ADC-capable,hold
