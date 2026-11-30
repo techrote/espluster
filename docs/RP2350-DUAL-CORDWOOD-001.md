@@ -33,3 +33,18 @@ Execute issue #7 aggressively. The goal is not another architecture essay: produ
 - Do not order/fabricate, OTP-program, claim physical PASS or merge to main without owner authorization.
 
 Record decisions and negative findings in the branch. Keep the implementation reviewable and reproducible.
+
+## Owner manufacturing direction — first article
+
+The owner intends JLCPCB manufacture before physical qualification and has no loose PSRAM devices. Therefore pre-fabrication closure is now the immediate mission. Rev-A is explicitly a **first-article experimental board**, not a production-qualified design. Physical qualification gates remain after assembly rather than being silently promoted to pre-order requirements.
+
+The first article shall be designed so unresolved memory-domain behaviour cannot destroy the usefulness of the board:
+
+- Each tile must be independently buildable and debug-accessible.
+- PSRAM and any experimental switched-domain components require explicit population variants/DNP records; no ambiguous solder-jumper state.
+- Preserve a supported/static QSPI_IOVDD configuration or isolatable diagnostic path where practical so RP2350 bring-up is possible without relying on the disputed 0-V QSPI operating condition.
+- Include measurement/test access to 3V3, core rail, QSPI rail, PSRAM VDD, RUN, SWD, QMI CS/CLK/DQ and link handshakes.
+- First articles may intentionally split population: at least one conservative bring-up population and one experimental power-gated population if the same copper can support both without dangerous simultaneous states. The BOM/CPL must identify the population unambiguously.
+- No OTP. No claim that assembled first articles are safe to power until incoming inspection and bring-up procedure are completed.
+
+JLCPCB target: ordinary rigid 4-layer FR-4, 1 oz outer copper, ENIG preferred for QFN/fine pitch, conservative >=0.15 mm signal width/spacing except unavoidable fanout, >=0.3 mm finished vias where practical, solid ground reference, short native QMI routing, and assembly-compatible fiducials/tooling/panel decision. Exact order capabilities, stock, extended-part charges and stackup must be rechecked at upload time. Do not use catalogue availability as a design-rule waiver.
