@@ -15,3 +15,11 @@ refs=re.findall(r'property "Reference" "([^"]+)"',alltext)
 for ref in ["J101","J102","J201","J202","J301","J302","J401","J501","C501","C502"]:
     if ref not in refs: raise SystemExit("missing reference "+ref)
 print("schematic contract PASS:",len(required),"sheets,",len(expect),"required nets")
+
+# Cross-sheet electrical contract: interface nets must be global labels, never merely local labels.
+cross_sheet=["M0_W0_SCK","M0_W1_SCK","M1_W0_SCK","M1_W1_SCK","M0_PEER_TX","M1_PEER_TX","M0_PEER_CLK","M0_SWCLK","M1_SWCLK","M0_RUN","M1_RUN","V3V3","GND"]
+for net in cross_sheet:
+    if f'(global_label "{net}"' not in alltext:
+        raise SystemExit("cross-sheet net is not global: "+net)
+    if f'(label "{net}"' in alltext:
+        raise SystemExit("cross-sheet net still has local-label instance: "+net)
