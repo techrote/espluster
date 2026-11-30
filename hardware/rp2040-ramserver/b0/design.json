@@ -616,7 +616,7 @@
     {
       "ref": "U6",
       "value": "W25Q32JVSSIQ",
-      "footprint": "Package_SO:SOIC-8_5.3x5.3mm_P1.27mm",
+      "footprint": "RAMB0:SOIC-8_208mil_W25Q32JVSS",
       "mpn": "W25Q32JVSSIQ",
       "lcsc": "C179173",
       "group": "CORE",

@@ -1,0 +1,12 @@
+{
+  "commit": "fba1049829b52106145e48c655557de7e6c59efb",
+  "run": 46383759198,
+  "kicad": "8.0.9",
+  "netlist_parity": "PASS 169 components, 84 nets, zero differences",
+  "erc": {
+    "violations": 10,
+    "result": "FAIL; report in artifact 15359457755, no suppression"
+  },
+  "placement": "BLOCKED: missing exact 208mil flash footprint in KiCad 8 library",
+  "artifact": 15359457755
+}

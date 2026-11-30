@@ -83,7 +83,7 @@
 (symbol "W25Q32JVSSIQ" (pin_names (offset 0.762)) (in_bom yes) (on_board yes)
 (property "Reference" "U" (at 0 8.89 0) (effects (font (size 1.27 1.27))))
 (property "Value" "W25Q32JVSSIQ" (at 0 -8.89 0) (effects (font (size 1.27 1.27))))
-(property "Footprint" "Package_SO:SOIC-8_5.3x5.3mm_P1.27mm" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+(property "Footprint" "RAMB0:SOIC-8_208mil_W25Q32JVSS" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
 (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
 (symbol "W25Q32JVSSIQ_0_1" (rectangle (start -13.97 6.35) (end 13.97 -6.35) (stroke (width 0.254) (type default)) (fill (type background))))
 (symbol "W25Q32JVSSIQ_1_1"

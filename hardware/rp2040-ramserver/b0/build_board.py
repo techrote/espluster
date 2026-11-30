@@ -12,7 +12,7 @@ def load():
     return json.loads((ROOT/"design.json").read_text())
 def library(fp):
     lib,name=fp.split(":",1)
-    d=pathlib.Path("/usr/share/kicad/footprints")/(lib+".pretty")
+    d=(ROOT if lib=="RAMB0" else pathlib.Path("/usr/share/kicad/footprints"))/(lib+".pretty")
     if not (d/(name+".kicad_mod")).exists():
         raise RuntimeError(f"Exact footprint missing: {fp}; do not silently substitute")
     obj=k.FootprintLoad(str(d),name)
@@ -148,8 +148,9 @@ def main():
     d=load()
     p=out/"b0.kicad_pcb"
     if not a.import_session:
-        for name in ("b0.kicad_pro","b0.kicad_dru","b0.kicad_sch","b0.kicad_sym","sym-lib-table"):
+        for name in ("b0.kicad_pro","b0.kicad_dru","b0.kicad_sch","b0.kicad_sym","sym-lib-table","fp-lib-table"):
             shutil.copyfile(ROOT/name,out/name)
+        shutil.copytree(ROOT/"RAMB0.pretty",out/"RAMB0.pretty",dirs_exist_ok=True)
         b=board_make(d,out)
         (out/"placement-parity.json").write_text(json.dumps(check_board(d,b),indent=2))
         # Save actual placement separately before routing.
