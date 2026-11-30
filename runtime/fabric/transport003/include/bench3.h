@@ -8,7 +8,7 @@
 enum { BT_CLIENT_ID=1, BT_BANK_ID=100, BT_ARENA=65536, BT_MAX_BLOCKS=64,
        BT_MAX_CYCLES=65536, BT_MAX_SECONDS=21600, BT_HIST=64,
        BT_GUARD=4, BT_DMA_SLOT=FR_SLOT+BT_GUARD };
-#define BT_MAX_BYTES (UINT64_C(256)*1024*1024)
+#define BT_MAX_BYTES (UINT64_C(1024)*1024*1024)
 typedef struct {
     char mode;
     uint32_t client_epoch,bank_epoch,hz,block_bytes,blocks,cycles,fault,max_seconds;
