@@ -7,10 +7,10 @@
 
 | Gate | Required evidence | Current |
 |---|---|---|
-| F1 architecture | exact board role, two autonomous banks, debug/recovery, connector ownership | ACTIVE / defined in #7 |
+| F1 architecture | exact board role, two autonomous banks, debug/recovery, connector ownership | **PASS / frozen Rev-A** |
 | F2 schematic | editable KiCad, exact pin graph, power/reset/boot variants, ERC 0 error/warning without blanket waivers | NOT YET |
-| F3 component ledger | exact MPN, footprint, LCSC/JLC availability snapshot, alternates, DNP/population variant | NOT YET |
-| F4 layout | 4-layer stack, placement, short QMI, continuous return, decoupling, thermal, test access | NOT YET |
+| F3 component ledger | exact principal MPNs, sourcing identity, DNP/population variant; final passives/order stock after schematic | **PARTIAL PASS — principals + variants frozen** |
+| F4 layout | 4-layer stack, placement, short QMI, continuous return, decoupling, thermal, test access | **ELECTRICAL FLOORPLAN PASS; routed PCB + Z mechanics HOLD** |
 | F5 DRC/manufacturing | KiCad DRC 0 unreviewed violations, JLC capability audit, board outline/fiducials, assembly clearances | NOT YET |
 | F6 outputs | Gerber/drill, BOM, CPL, schematic/PCB PDFs, fabrication notes, hashes, exact source commit | NOT YET |
 | F7 independent preflight | regenerate outputs in CI; compare source/output hashes; BOM↔CPL↔PCB reference consistency | NOT YET |
@@ -72,3 +72,9 @@ Do not release a large run. A small first-article order should deliberately crea
 ## Post-fabrication acceptance
 
 Before normal power: optical inspection, continuity/short checks, verify population variant and links, current-limited 3V3, rail sequencing and static levels, RP debug attach with PSRAM inactive/conservative state, then boot/runtime, memory-domain rail, QMI at low clock, full-range memory patterns, transport, sustained workload, thermal and fault/reset tests. Never begin with A-PG. Failed units remain evidence; no silent rework before recording as-built state.
+
+## 2026-11-30 engineering checkpoint
+
+F1 is frozen. The default first memory population is A-MEM with continuous 1.8 V QSPI/PSRAM supply. Principal components and mutually-exclusive rail variants are frozen. A four-layer electrical floorplan, compact QMI placement budget, continuous L2 ground requirement, test-point contract, conservative JLC design envelope and order-time stackup policy are machine-checked. Owner-supplied S3 plan datum 23.50 × 18.00 mm and annotated 20.32 mm outer pin-position span are accepted without pixel scaling. Final cordwood Z/USB/component clearance and stack pitch remain unmeasured and block release geometry, not electrical architecture.
+
+F2/F5/F6/F7 must not be marked PASS until actual editable KiCad source exists and KiCad 9 ERC/DRC plus regenerated fabrication outputs pass CI. The source-contract files are not a substitute for schematic/PCB. This explicit boundary prevents a documentation-only false fabrication release.
