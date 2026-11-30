@@ -170,5 +170,6 @@
 (wire (pts (xy 172.72 115.57000000000001) (xy 165.10000000000002 115.57000000000001)) (stroke (width 0) (type default)) (uuid 7e000000-0000-4000-8000-000000000222))
 (label "GND" (at 165.10000000000002 115.57000000000001 180) (effects (font (size 1.016 1.016)) (justify right bottom)) (uuid 7e000000-0000-4000-8000-000000000223))
 
+(text "PEER CONTRACT\nM0 is Rev-A fixed clock owner.\nM0_PEER_TX -> M1_PEER_RX\nM1_PEER_TX -> M0_PEER_RX\nM0_PEER_CLK -> M1 peer clock input\nREADY is directionally defined by firmware/profile.\nLocal worker service must survive peer absence." (exclude_from_sim no) (at 25.4 177.8 0) (effects (font (size 1.27 1.27)) (justify left bottom)))
 (sheet_instances (path "/" (page "4")))
 )
