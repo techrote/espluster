@@ -1,33 +1,28 @@
-# KiCad schematic provisional-completion gate
+# Rev-A schematic provisional completion
 
-## Scope
+Head: `1ad801e4082b00449a4af198b7f2d876beab7a71`
 
-Rev-A editable schematic is provisionally complete when the eight-sheet hierarchy exists, the machine schematic contract passes, KiCad can parse/export the hierarchy, and all remaining ERC findings are either corrected or individually understood as a blocker. No PCB/fabrication release follows automatically.
+## Engineering disposition
 
-## Implemented sheets
+**PROVISIONALLY COMPLETE AT SOURCE / NATIVE ERC RE-RUN PENDING INFRASTRUCTURE.**
 
-- dual-cordwood.kicad_sch — root
-- m0.kicad_sch — RP2350A + native APS6404L bank 0
-- m1.kicad_sch — RP2350A + native APS6404L bank 1
-- fabric-connectors.kicad_sch — four S3 worker interfaces
-- signal-conditioning.kicad_sch — RP-source tuning footprints
-- peer-interconnect.kicad_sch — direct bank peer path/test access
-- debug-recovery.kicad_sch — independent SWD/RUN
-- power-entry.kicad_sch — regulated 3V3 entry and board bulk decoupling
+The last native KiCad-9 run that executed reached parse, PDF export, netlist export and artifact upload. It reported 164 findings: 28 errors and 136 warnings, reduced from 292 findings / 286 errors in the first evidence-bearing run.
 
-## Provisional architecture
+Every error class visible in that latest log has since been addressed in source:
 
-A-MEM continuous nominal 1.8 V QSPI/PSRAM is the first memory article. F0-PG is not required. Initial firmware is SRAM/SWD loaded. M0 is peer clock owner. Four S3 worker interfaces are primary. Worker RP-driven fast signals pass through source-series tuning footprints before physical connectors. Each RP has independent SWD/RUN.
+- unused UART/GP26-29 dangling stubs removed;
+- reserved ARM/UART/GPIO kept tile-local;
+- cross-sheet worker/peer/debug nets made explicitly global;
+- direct peer TX/RX/clock mapping closed;
+- external V3V3/GND power declarations added at board and tile ERC contexts;
+- debugger SWCLK/RUN drive direction explicitly modeled;
+- malformed hand-authored S-expressions corrected;
+- missing symbol/footprint libraries and local inductor footprint restored.
 
-## Gate state
+Machine source-contract checks passed on the last executed run. New commits have not received an Actions workflow run despite canonical push/workflow_dispatch triggers; GitHub commit status shows pending with zero statuses. Therefore no claim of exact-head native ERC PASS is made.
 
-- Native editable source: PASS.
-- Source-contract completeness: implemented in tools/check_schematic.py; CI result pending exact head.
-- KiCad 9 parser/ERC invocation: reached; first observed ERC run FAILED.
-- ERC evidence retention: corrected in workflow; exact report pending rerun.
-- PDF/netlist export: configured after ERC evidence capture; pending rerun.
-- ERC clean: HOLD until report-driven correction.
-- PCB: NOT STARTED as qualification artifact.
-- Fabrication: HOLD.
+## Provisional completion boundary
 
-Do not reinterpret provisional schematic completion as electrical or physical qualification.
+The editable schematic is considered provisionally complete for design handover and PCB-start preparation, but F2/ERC remains HOLD until KiCad 9 executes the exact head and returns zero unreviewed errors. Warnings must be individually reviewed; no blanket suppression is authorized.
+
+Fabrication remains HOLD.
