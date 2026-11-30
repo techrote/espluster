@@ -1,0 +1,3 @@
+# MT-A0 evidence
+
+Generated and structurally checked in connector execution: 1086 assertions PASS; 46 components, 211 pins including NC; QMI mapping, pin uniqueness, hierarchy port names, 1.8V rail, enable net and timing arithmetic sweep. This is not a real KiCad netlist export, ERC, footprint check or hardware result. Local container lacks KiCad, ARM compiler and Pico SDK, and network DNS access. Actual schematic import, netlist/footprints, electrical review, target compile, layout, physical qualification and JLC status remain HOLD unless independent later evidence establishes otherwise. No fabrication or flashing.
