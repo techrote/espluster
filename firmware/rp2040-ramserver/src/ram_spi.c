@@ -21,20 +21,47 @@ static void safe_pins(ram_bus_t *b) {
     gpio_set_dir(b->dq0, GPIO_OUT);
     gpio_set_function(b->dq1, GPIO_FUNC_SIO);
     gpio_set_dir(b->dq1, GPIO_IN);
+#if RAMSERVER_TRANSLATED_B0
+    // B0 AXC group 1 = DQ0/DQ2, group 2 = DQ1/DQ3.
+    // SPI x1 has a fixed direction for each group. CE remains inactive.
+    gpio_put(b->dq0 + 2, 0);
+    gpio_set_function(b->dq0 + 2, GPIO_FUNC_SIO);
+    gpio_set_dir(b->dq0 + 2, GPIO_OUT);
+    gpio_set_function(b->dq0 + 3, GPIO_FUNC_SIO);
+    gpio_set_dir(b->dq0 + 3, GPIO_IN);
+    gpio_put(b->dq0 + 5, 1);
+    gpio_set_function(b->dq0 + 5, GPIO_FUNC_SIO);
+    gpio_set_dir(b->dq0 + 5, GPIO_OUT);
+    gpio_put(b->dq0 + 6, 0);
+    gpio_set_function(b->dq0 + 6, GPIO_FUNC_SIO);
+    gpio_set_dir(b->dq0 + 6, GPIO_OUT);
+#endif
 }
 
 bool ram_bus_init(ram_bus_t *b, unsigned channel) {
     if (!b || channel > 1 || clock_get_hz(clk_sys) != 125000000u) return false;
-    *b = (ram_bus_t){.pio = channel ? pio1 : pio0, .dq0 = channel ? 20u : 0u};
+    *b = (ram_bus_t){.pio = channel ? pio1 : pio0,
+#if RAMSERVER_TRANSLATED_B0
+        .dq0 = channel ? 21u : 0u
+#else
+        .dq0 = channel ? 20u : 0u
+#endif
+    };
     b->dq1 = b->dq0 + 1; b->clk = b->dq0 + 4;
+#if RAMSERVER_TRANSLATED_B0
+    b->ce[0] = b->dq0 + 7; b->ce[1] = b->dq0 + 8;
+#else
     b->ce[0] = b->dq0 + 5; b->ce[1] = b->dq0 + 6;
+#endif
     // Do not gpio_init CE (would briefly clear output latch); reset defaults
     // require external pullups. Set high before making output.
     safe_pins(b);
+#if !RAMSERVER_TRANSLATED_B0
     for (unsigned i = 2; i <= 3; i++) {
         gpio_init(b->dq0 + i);
         gpio_pull_down(b->dq0 + i);
     }
+#endif
     if (!pio_can_add_program(b->pio, &ram_spi_program)) return false;
     int sm = pio_claim_unused_sm(b->pio, false);
     if (sm < 0) return false;

@@ -1,0 +1,71 @@
+name: RAMserver PCB-002 CAD candidate
+on:
+  push:
+    branches: [hardware/rp2040-ramserver-pcb-002]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  cad:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install actual KiCad and footprint libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends kicad kicad-footprints xvfb xauth
+          kicad-cli version
+          /usr/bin/python3 -c 'import pcbnew; print(pcbnew.GetBuildVersion())'
+      - name: Schematic netlist and ERC (no suppression)
+        working-directory: hardware/rp2040-ramserver/b0
+        run: |
+          mkdir -p out
+          kicad-cli sch export netlist --format kicadxml --output out/schematic.xml b0.sch
+          /usr/bin/python3 verify_schematic.py design.json out/schematic.xml | tee out/schematic-parity.json
+          kicad-cli sch erc --exit-code-violations --output out/erc.txt b0.sch
+        continue-on-error: true
+      - name: Build real KiCad four-layer placed PCB
+        working-directory: hardware/rp2040-ramserver/b0
+        run: |
+          /usr/bin/python3 build_board.py --out out
+          cat out/placement-parity.json
+      - name: Route with versioned Freerouting, reserve In1 for ground
+        id: routing
+        working-directory: hardware/rp2040-ramserver/b0
+        run: |
+          set -o pipefail
+          curl --fail --location --retry 3 https://github.com/freerouting/freerouting/releases/download/v2.1.0/freerouting-2.1.0.jar -o "$RUNNER_TEMP/freerouting.jar"
+          sha256sum "$RUNNER_TEMP/freerouting.jar" | tee out/router-sha256.txt
+          "$JAVA_HOME_21_X64/bin/java" -version
+          timeout 480 xvfb-run -a "$JAVA_HOME_21_X64/bin/java" -jar "$RUNNER_TEMP/freerouting.jar" -de "$PWD/out/b0.dsn" -do "$PWD/out/b0.ses" -mp 15 -mt 0 -da --gui.enabled=false 2>&1 | tee out/router.log
+          test -s out/b0.ses
+          /usr/bin/python3 build_board.py --out out --import-session out/b0.ses
+          cat out/routing-parity.json
+        continue-on-error: true
+      - name: DRC and actual net parity evidence
+        if: always()
+        working-directory: hardware/rp2040-ramserver/b0
+        run: |
+          set +e
+          test -s out/b0.kicad_pcb || exit 2
+          kicad-cli pcb drc --exit-code-violations --output out/drc.txt out/b0.kicad_pcb
+          d=$?
+          cat out/drc.txt
+          test -s out/schematic-parity.json || exit 3
+          /usr/bin/python3 verify_schematic.py design.json out/schematic.xml || exit 4
+          test -s out/routing-parity.json || exit 5
+          test "${{ steps.routing.outcome }}" = success || exit 6
+          # Enforce ERC again without continue-on-error, not just file presence.
+          kicad-cli sch erc --exit-code-violations --output out/erc.txt b0.sch || exit 7
+          exit "$d"
+      - name: Upload editable review package, including failed DRC
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: RAMserver-B0-CAD-HOLD-${{ github.sha }}
+          path: hardware/rp2040-ramserver/b0/out/
+          if-no-files-found: error
+          retention-days: 30
