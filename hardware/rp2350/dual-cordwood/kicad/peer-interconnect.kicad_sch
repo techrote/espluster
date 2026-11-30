@@ -42,4 +42,3 @@
 (global_label "GND" (shape bidirectional) (at 86.36 82.55 180) (effects (font (size 1.016 1.016)) (justify right bottom)) (uuid 72000000-0000-4000-8000-000000000118))
 (text "Logical cross-coupling by net contract:\nM0_PEER_TX_PHY = M1 receive path\nM1_PEER_TX_PHY = M0 receive path\nM0_PEER_CLK_PHY = M1 peer clock\nPEER_READY must have one active driver per negotiated direction." (exclude_from_sim no) (at 25.4 127 0) (effects (font (size 1.016 1.016)) (justify left bottom)))
 (sheet_instances (path "/" (page "7")))
-)
