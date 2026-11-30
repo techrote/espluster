@@ -42,3 +42,18 @@ Use ESP-IDF and portable C/C++ as initial candidate (exact version pinned before
 **Immediate next action:** obtain exact board revision/pin inventory and prepare the reversible two-S3 test with current-limited supply. In parallel implement protocol codec, mock transport and deterministic host tests. Do not construct the full copper stack until the two-board and protected global tests establish the basic feasibility.
 
 See [qualification](QUALIFICATION.md), [architecture](ARCHITECTURE.md) and [hardware](HARDWARE.md).
+
+## RP2350A native-QMI infrastructure portfolio (parallel successor lane)
+
+Owner-directed programme [#3](https://github.com/techrote/espluster/issues/3), distinct from the original P0 S3-only baseline and Draft/HOLD RP2040 RAMserver PRs #1/#2. See [full family design](RP2350-BOARD-FAMILY.md) and [mission/qualification gates](RP2350-BOARD-QUALIFICATION.md).
+
+| Mission | Purpose | Dependency |
+|---|---|---|
+| [MEMTILE-001 #4](https://github.com/techrote/espluster/issues/4) | One RP2350A per APS6404L 8 MiB, native QMI, common reusable electrical tile, boot and source evidence | exact datasheets and board manifest |
+| [FABRIC-RUNTIME-001 #9](https://github.com/techrote/espluster/issues/9) | Common protocol, host reference, firmware and evaluator | baseline protocol; parallel to tile |
+| [AUX-DEVBASE-001 #5](https://github.com/techrote/espluster/issues/5) | 3x2350Aux, 2+1, open-layout breakout board, first instrumented prototype | tile candidate; owner-approved physical test |
+| [AUX-HAT-001 #6](https://github.com/techrote/espluster/issues/6) | 3x2350Aux, compact S3 cordwood HAT | shared tile and DevBase evidence; actual mechanics |
+| [DUAL-CORDWOOD-001 #7](https://github.com/techrote/espluster/issues/7) | 2x2350Aw2xPSRAM, no AUX, 16 MiB | common and dual concurrent evidence |
+| [QUAD-CORDWOOD-001 #8](https://github.com/techrote/espluster/issues/8) | 4x2350Aw4xPSRAM, no AUX, 32 MiB | dual evidence, scale power/pin/mechanical proof |
+
+All design tasks may proceed to reviewable plans in parallel; electrical/layout/fabrication/physical gates remain evidence-dependent. Each board gets a separate PR and exact profile. No manufacturing, flashing, OTP, merge of hardware candidates or physical pass implied. Use DevBase to de-risk boot, voltage, QMI and data fabric before compact designs. No claim that generic S3 pinout, theoretical bandwidth or arbitrary form-factor cabling is qualified.
