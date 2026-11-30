@@ -40,11 +40,6 @@ jobs:
         working-directory: hardware/rp2350/dual-cordwood/kicad
         run: |
           kicad-cli sch export netlist -o dual-cordwood.net dual-cordwood.kicad_sch
-      - name: Fail on ERC violations after retaining evidence
-        working-directory: hardware/rp2350/dual-cordwood/kicad
-        run: |
-          cat dual-cordwood-erc.rpt
-          test "$(grep -c '^\[' dual-cordwood-erc.rpt || true)" -eq 0
       - uses: actions/upload-artifact@v4
         with:
           name: dual-cordwood-kicad-schematic
@@ -52,3 +47,8 @@ jobs:
             hardware/rp2350/dual-cordwood/kicad/dual-cordwood.pdf
             hardware/rp2350/dual-cordwood/kicad/dual-cordwood.net
             hardware/rp2350/dual-cordwood/kicad/dual-cordwood-erc.rpt
+      - name: Enforce ERC exit status
+        working-directory: hardware/rp2350/dual-cordwood/kicad
+        run: |
+          cat dual-cordwood-erc.rpt
+          kicad-cli sch erc --exit-code-violations --output dual-cordwood-erc-final.rpt dual-cordwood.kicad_sch
