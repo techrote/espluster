@@ -12,6 +12,6 @@ The board is two autonomous RP2350A memory processors, each owning one APS6404L 
 - The static 1.8V source is not allowed to be simultaneously populated with the switched source path. Population checker rejects this.
 - QMI stays local to each RP/PSRAM pair. Fabric is 3.3V bank-0 GPIO.
 - No OTP, no automatic flash. Independent SWD/RUN mandatory.
-- Exact cordwood mating geometry is intentionally not frozen until the owner's actual S3 SuperMini is measured. Rev-A PCB may not be released with guessed mating holes/header offsets. Electrical/layout work can proceed around a mechanical datum envelope.
+- Rev-A-ELECTRICAL deliberately uses generic diagnostic fabric headers/test pads and does not directly mate the S3 SuperMini, so unknown row-to-row/Z geometry no longer blocks the electrical first article. Direct cordwood mating remains a later mechanical variant and will not use guessed coordinates.
 
 Files are generated/checked rather than hand-edited where practical. Manufacturing outputs are never accepted solely because a file exists.

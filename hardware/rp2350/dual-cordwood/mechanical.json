@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "status": "PARTIAL_DATUM_ACCEPTED__FINAL_Z_CLEARANCE_HOLD",
+  "status": "FIRST_ARTICLE_ELECTRICAL_UNBLOCKED__DIRECT_CORDWOOD_HOLD",
   "board_revision": "Rev-A",
   "source": {
     "kind": "owner_supplied_dimensioned_render",
@@ -25,5 +25,12 @@
     "pin_pitch_basis": "inferred from 20.32 mm across 8 intervals = 2.54 mm; verify against actual board before order",
     "pin_row_note": "20.32 mm is treated exactly as the dimensioned outer pin-position/datum span shown, not as row-to-row spacing"
   },
-  "release_policy": "Plan-view Edge.Cuts and connector pitch may use 23.50 x 18.00 mm and the annotated 20.32 mm pin datum span. Do not freeze Z stacking, USB clearance, antenna clearance, inter-board pitch or enclosure until measured actual hardware values are supplied."
+  "release_policy": "Plan-view Edge.Cuts and connector pitch may use 23.50 x 18.00 mm and the annotated 20.32 mm pin datum span. Do not freeze Z stacking, USB clearance, antenna clearance, inter-board pitch or enclosure until measured actual hardware values are supplied.",
+  "first_article": {
+    "variant": "Rev-A-ELECTRICAL",
+    "s3_interface": "four generic diagnostic fabric headers/test pads; no direct SuperMini mating",
+    "direct_cordwood_mating": false,
+    "mechanical_release_blocked": false,
+    "reason": "unknown S3 row-to-row and Z geometry cannot affect electrical first-article outline or connector placement"
+  }
 }
