@@ -89,9 +89,32 @@ jobs:
           kicad-cli version
           dpkg-query -W kicad kicad-symbols kicad-footprints
           kicad-cli sch erc --help
+      - name: Initialize genuine library tables for headless KiCad
+        working-directory: ${{ matrix.path }}
+        run: |
+          mkdir -p "$HOME/.config/kicad/9.0"
+          # Use installed official default libraries plus exact committed local paths.
+          python3 - <<'PY'
+          from pathlib import Path
+          from os import environ
+          cfg=Path.home()/'.config/kicad/9.0'
+          cwd=Path.cwd()
+          for name,lib,uri in [('sym-lib-table','MemTile',cwd/'MemTile.kicad_sym'),('fp-lib-table','MemTileFootprints',cwd/'MemTileFootprints.pretty')]:
+              p=Path('/usr/share/kicad/template')/name
+              assert p.is_file(),p
+              template=p.read_text().rstrip()
+              assert template.endswith(')')
+              row=f'  (lib (name "{lib}")(type "KiCad")(uri "{uri}")(options "")(descr "Committed local library"))\n'
+              (cfg/name).write_text(template[:-1]+row+')\n')
+          PY
       - name: Run ERC (no waiver)
         working-directory: ${{ matrix.path }}
-        run: kicad-cli sch erc --severity-all --exit-code-violations -o erc.rpt memtile-carrier.kicad_sch
+        run: |
+          set +e
+          kicad-cli sch erc --severity-all --exit-code-violations -o erc.rpt memtile-carrier.kicad_sch
+          result=$?
+          if test -f erc.rpt; then cat erc.rpt; fi
+          exit "$result"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

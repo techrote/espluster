@@ -2,7 +2,7 @@ Reference,MPN_or_value,Footprint,LCSC,JLC,Notes
 U1,RP2350A A4 candidate,Package_DFN_QFN:QFN-60-1EP_7x7mm_P0.4mm_EP3.4x3.4mm,C42411118,UNVERIFIED,A4 stepping and land pattern HOLD
 U2,APS6404L-SQN-SN,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,C5360304,UNVERIFIED,
 U5,AP2112K-1.8TRG1,Package_TO_SOT_SMD:SOT-23-5,C176944,UNVERIFIED,Manufacturer DS39724 Rev2-2 SOT25 pinout checked; 1.8V enable and discharge; actual rail tolerance and thermal HOLD
-L1,3.3uH,Inductor_SMD:L_2.0x1.6mm,TBD,UNVERIFIED,AOTA-B201610S3R3-101-T reference; verify footprint/current
+L1,AOTA-B201610S3R3-101-T,MemTileFootprints:L_AOTA_B201610S_2016,C42411119,UNVERIFIED,3.3uH shielded reference MPN; family land geometry from Abracon 2025-07-23 p3; exact 101-T dot/pad1 orientation and sample verification HOLD
 R1,33R,Resistor_SMD:R_0603_1608Metric,TBD,UNVERIFIED,
 R2,1k,Resistor_SMD:R_0603_1608Metric,TBD,UNVERIFIED,
 Y1,ABM8-272-T3 12MHz,Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm,TBD,UNVERIFIED,Verify manufacturer CL and land pattern
@@ -23,7 +23,7 @@ C5,4.7uF,Capacitor_SMD:C_0603_1608Metric,TBD,UNVERIFIED,analog filter
 C6,4.7uF,Capacitor_SMD:C_0603_1608Metric,TBD,UNVERIFIED,LDO output
 C7,4.7uF,Capacitor_SMD:C_0603_1608Metric,TBD,UNVERIFIED,LDO input
 C8,100nF,Capacitor_SMD:C_0603_1608Metric,TBD,UNVERIFIED,DVDD pad 6
-C9,100nF,Capacitor_SMD:C_0603_1608Metric,TBD,UNVERIFIED,DVDD pad 23
+C9,4.7uF,Capacitor_SMD:C_0603_1608Metric,TBD,UNVERIFIED,Remote core decoupling DVDD pad23 per RP2350 section 6.1.3/6.3.8; effective capacitance and exact MPN HOLD
 C10,100nF,Capacitor_SMD:C_0603_1608Metric,TBD,UNVERIFIED,DVDD pad 39
 C11,100nF,Capacitor_SMD:C_0603_1608Metric,TBD,UNVERIFIED,U1 pad 1
 C12,100nF,Capacitor_SMD:C_0603_1608Metric,TBD,UNVERIFIED,U1 pad 11

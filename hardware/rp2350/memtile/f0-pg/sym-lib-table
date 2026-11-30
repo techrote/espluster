@@ -1,3 +1,4 @@
 (sym_lib_table
-  (lib (name "MemTile")(type "KiCad")(uri "${KIPRJMOD}/MemTile.kicad_sym")(options "")(descr "F0-PG review symbols"))
+  (version 7)
+  (lib (name "MemTile")(type "KiCad")(uri "${KIPRJMOD}/MemTile.kicad_sym")(options "")(descr "MemTile local review symbols"))
 )

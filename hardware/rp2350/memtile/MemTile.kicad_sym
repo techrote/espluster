@@ -183,4 +183,8 @@
 (pin passive line (at 17.78 -1.27 180) (length 5.08) (name "P11" (effects (font (size 1.016 1.016)) )) (number "11" (effects (font (size 1.016 1.016)) )))
 (pin passive line (at 17.78 -3.81 180) (length 5.08) (name "P12" (effects (font (size 1.016 1.016)) )) (number "12" (effects (font (size 1.016 1.016)) )))
 (pin passive line (at 17.78 -6.35 180) (length 5.08) (name "P13" (effects (font (size 1.016 1.016)) )) (number "13" (effects (font (size 1.016 1.016)) )))) )
+(symbol "PWR_DECL" (pin_names (offset 0.508)) (in_bom no) (on_board no)
+ (property "Reference" "#FLG" (at 0 5.08 0) (effects (font (size 1.016 1.016)) hide)) (property "Value" "PWR_DECL" (at 0 -5.08 0) (effects (font (size 1.016 1.016)) )) (property "Footprint" "" (at 0 0 0) (effects (font (size 1.016 1.016)) hide)) (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.016 1.016)) hide))
+ (symbol "PWR_DECL_0_1" (rectangle (start -5.08 2.54) (end 5.08 -2.54) (stroke (width 0.254) (type default)) (fill (type background))))
+ (symbol "PWR_DECL_1_1" (pin power_out line (at -10.16 0 0) (length 5.08) (name "PWR" (effects (font (size 1.016 1.016)) )) (number "1" (effects (font (size 1.016 1.016)) )))) )
 )
