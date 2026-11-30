@@ -1,5 +1,6 @@
 name: RP2350 dual cordwood preflight
 on:
+  workflow_dispatch:
   push:
     branches: [hardware/rp2350-dual-cordwood-001]
 concurrency:
