@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "id": "BT-P0-S3-RP-FD",
+  "status": "HOLD",
+  "scope": "conventional development boards only",
+  "master": "Pico2/Pico",
+  "slave": "ESP32-S3 clone manifest required",
+  "voltage": "3.3 V logic only",
+  "signals": [
+    {
+      "signal": "CS_n",
+      "rp_gpio": 17,
+      "s3_gpio": 10,
+      "source": "RP",
+      "receiver_bias": "10k pullup to local 3.3V"
+    },
+    {
+      "signal": "SCK",
+      "rp_gpio": 18,
+      "s3_gpio": 12,
+      "source": "RP",
+      "receiver_bias": "10k pulldown"
+    },
+    {
+      "signal": "MOSI",
+      "rp_gpio": 19,
+      "s3_gpio": 11,
+      "source": "RP",
+      "receiver_bias": "10k pulldown"
+    },
+    {
+      "signal": "MISO",
+      "rp_gpio": 16,
+      "s3_gpio": 13,
+      "source": "S3",
+      "receiver_bias": "10k pulldown"
+    },
+    {
+      "signal": "REQ",
+      "rp_gpio": 20,
+      "s3_gpio": 4,
+      "source": "RP",
+      "receiver_bias": "10k pulldown"
+    },
+    {
+      "signal": "READY",
+      "rp_gpio": 21,
+      "s3_gpio": 5,
+      "source": "S3",
+      "receiver_bias": "10k pulldown"
+    },
+    {
+      "signal": "STOP",
+      "rp_gpio": 22,
+      "s3_gpio": 6,
+      "source": "RP",
+      "receiver_bias": "10k pulldown"
+    },
+    {
+      "signal": "DONE",
+      "rp_gpio": 26,
+      "s3_gpio": 7,
+      "source": "S3",
+      "receiver_bias": "10k pulldown"
+    }
+  ],
+  "slot_bytes": 1024,
+  "slave_guard_bytes": 4,
+  "rates_hz": [
+    1000000,
+    2000000,
+    5000000,
+    10000000
+  ],
+  "initial_rate_hz": 1000000,
+  "admitted_rates_hz": [],
+  "power": "separate verified board supplies; GND only shared; no direct rail/VBUS connection; prove power sequencing and off-state isolation before connecting",
+  "physical_admission": false
+}
