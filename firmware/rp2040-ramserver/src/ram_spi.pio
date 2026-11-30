@@ -1,0 +1,21 @@
+; Original x1 SPI diagnostic. Mode 0, MSB first; four PIO cycles per SCK.
+; TX: bit count minus 1, packed MSB-first words, optional boundary sentinel.
+; RX: autopushed full 32-bit words, then explicit push (including empty word).
+; All TX words must be preloaded before CE falls. RX fits unjoined FIFO even
+; if DMA does not service it until after CE rises. No CE-low blocking pull.
+.program ram_spi
+.side_set 1
+.wrap_target
+    pull block       side 0
+    mov x, osr       side 0
+    pull block       side 0
+    set pins, 0      side 0
+bitloop:
+    out pins, 1      side 0
+    nop              side 0
+    in pins, 1       side 1
+    jmp x-- bitloop  side 1
+    set pins, 1      side 0
+    push block       side 0
+    irq wait 0       side 0
+.wrap

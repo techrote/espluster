@@ -1,2 +1,2 @@
-# HOLD — no manufacturing package
-No verified complete in-stock BOM, assembly availability, whole schematic/ERC, routed board/DRC, mechanical freeze, or physical evidence. No Gerber, drill, CPL or order is authorized. Use qualification and hardware documents to close gates.
+# Manufacturing HOLD — A0
+No manufacturing package has been generated. The legacy memory-only KiCad sheet is unvalidated input, not a complete design. No board, Gerber, drill, CPL, rendered PCB or quote exists. Release requires closure of [adversarial review](../../../docs/RAMSERVER-REVIEW-A0.md), complete KiCad schematic and routed PCB, ERC/DRC, exact footprint and net verification, complete LCSC/JLC availability and cost verification immediately before export, and owner approval before ordering. No parts ordered.
