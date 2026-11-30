@@ -24,7 +24,6 @@
 (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.016 1.016)) hide))
 (symbol "PWR_SOURCE_0_1" (rectangle (start -5.08 2.54) (end 5.08 -2.54) (stroke (width 0.254) (type default)) (fill (type background))))
 (symbol "PWR_SOURCE_1_1" (pin power_out line (at -10.16 0 0) (length 5.08) (name "PWR" (effects (font (size 1.016 1.016)))) (number "1" (effects (font (size 1.016 1.016)))))))
-)
 (text "POWER CONTRACT\nInput is already-regulated 3V3. Do not feed 5V here.\nRev-A does not parallel S3 regulator outputs or USB VBUS.\nBulk capacitance is board-level; tile-local decoupling remains on M0/M1 sheets.\nCurrent-limited bench supply required for first power." (exclude_from_sim no) (at 25.4 25.4 0) (effects (font (size 1.27 1.27)) (justify left bottom)))
 (symbol (lib_id "Connector_Generic:Conn_01x02") (at 63.5 76.2 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid 73000000-0000-4000-8000-000000000100)
 (property "Reference" "J501" (at 63.5 71.12 0) (effects (font (size 1.27 1.27))))
@@ -80,4 +79,3 @@
 (wire (pts (xy 167.64000000000001 86.36) (xy 162.56 86.36)) (stroke (width 0) (type default)) (uuid 73000000-0000-4000-8000-000000000806))
 (global_label "GND" (shape bidirectional) (at 162.56 86.36 180) (effects (font (size 1.016 1.016)) (justify right bottom)) (uuid 73000000-0000-4000-8000-000000000807))
 (sheet_instances (path "/" (page "8")))
-)
