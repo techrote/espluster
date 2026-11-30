@@ -36,6 +36,19 @@ bool bt_parse_arm(const char *s,bt_config *out){
     if(*s||!bt_config_valid(&c))return false;
     *out=c;return true;
 }
+enum bt_console_kind bt_console(const char *line,char token[17],bt_config *out){
+    if(!line||!token||!out)return BT_CONSOLE_REFUSED;
+    if(!strncmp(line,"IDENT3 ",7)&&bt_token(line+7)){
+        memcpy(token,line+7,17);return BT_CONSOLE_IDENT;
+    }
+    if(!bt_token(token)||strncmp(line,"ARM3 ",5)||strlen(line)<23||memcmp(line+5,token,16)||line[21]!=' ')return BT_CONSOLE_REFUSED;
+    char canonical[128];int n=snprintf(canonical,sizeof canonical,"ARM3 %s",line+22);
+    if(n<0||(size_t)n>=sizeof canonical||!bt_parse_arm(canonical,out))return BT_CONSOLE_REFUSED;
+    return BT_CONSOLE_ARM;
+}
+bool bt_abort_command(const char *line,const char token[17]){
+    return line&&bt_token(token)&&strlen(line)==23&&!strncmp(line,"ABORT3 ",7)&&!memcmp(line+7,token,16);
+}
 uint8_t bt_pattern(uint32_t cycle,uint32_t block,uint32_t byte,uint32_t block_bytes){
     /* Each block has explicit cycle and block tags; remaining bytes have
      * deterministic location pattern. No modulo-256 cycle alias. */

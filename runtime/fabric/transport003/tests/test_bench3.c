@@ -46,6 +46,12 @@ int main(int argc,char **argv){
     T(bt_parse_arm("ARM3 B 1001 1002 10000000 960 64 1707 1 7200",&c));
     T(bt_expected_bytes(&c)>=UINT64_C(100)*1024*1024);
     T(bt_expected_slots(&c)==450653);T(bt_token("0123456789abcdef"));T(!bt_token("0123456789ABCDEf"));
+    char token[17]={0};
+    T(bt_console("ARM3 0123456789abcdef B 1 2 1000000 64 1 1 0 30",token,&c)==BT_CONSOLE_REFUSED);
+    T(bt_console("IDENT3 0123456789abcdef",token,&c)==BT_CONSOLE_IDENT);
+    T(bt_console("ARM3 1123456789abcdef B 1 2 1000000 64 1 1 0 30",token,&c)==BT_CONSOLE_REFUSED);
+    T(bt_console("ARM3 0123456789abcdef B 1 2 1000000 64 1 1 0 30",token,&c)==BT_CONSOLE_ARM);
+    T(bt_abort_command("ABORT3 0123456789abcdef",token));T(!bt_abort_command("ABORT3 1123456789abcdef",token));
     const char *bad[]={"","ARM3","ARM A 1 2 1000000 1 0","ARM3 C 1 2 1000000 64 1 1 0 10","ARM3 A 1 1 1000000 64 1 1 0 10","ARM3 A 1 2 1000000 65 1 1 0 10","ARM3 A 1 2 1000000 64 65 1 0 10","ARM3 A 1 2 1000000 64 1 0 0 10","ARM3 A 1 2 1000000 64 1 1 2 10","ARM3 A 4294967296 2 1000000 64 1 1 0 10","ARM3 A 1 2 1000000 960 64 1707 0 1","ARM3 A 1 2 1000000 960 64 65536 0 21600","ARM3 A 1 2 1000000 64 1 1 0 10 "};
     for(unsigned i=0;i<sizeof bad/sizeof bad[0];i++)T(!bt_parse_arm(bad[i],&c));
     T(bt_pattern(1,0,0,960)==bt_pattern(257,0,0,960));T(bt_pattern(1,0,1,960)!=bt_pattern(257,0,1,960));

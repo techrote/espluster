@@ -16,6 +16,9 @@ typedef struct {
 bool bt_parse_arm(const char *line,bt_config *out);
 bool bt_config_valid(const bt_config *c);
 bool bt_token(const char *s);
+enum bt_console_kind {BT_CONSOLE_REFUSED,BT_CONSOLE_IDENT,BT_CONSOLE_ARM};
+enum bt_console_kind bt_console(const char *line,char token[17],bt_config *out);
+bool bt_abort_command(const char *line,const char token[17]);
 uint64_t bt_expected_bytes(const bt_config *c);
 uint32_t bt_expected_ops(const bt_config *c);
 uint32_t bt_expected_slots(const bt_config *c);
