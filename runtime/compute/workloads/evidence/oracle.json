@@ -1,0 +1,12 @@
+{
+  "schema": "espl.compute.foundry.oracle.v1",
+  "passed": true,
+  "integer_output_crcs_verified": 7,
+  "float_workloads_verified": 3,
+  "workload_accounts_verified": 10,
+  "hardware_measured": false,
+  "sdr_direct_dft_peak_bin": 8,
+  "sdr_direct_dft_mean_power": 0.30001626469110276,
+  "biquad_double_energy": 1316.0063835370638,
+  "modal_double_energy": 8.90867584725893
+}

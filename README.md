@@ -2,7 +2,7 @@
 
 A research and engineering programme for inexpensive, physically compact, wired and wireless ESP32 compute clusters. The primary hardware concept is a deck-of-cards stack of ESP32-S3 SuperMini boards, linked by short rigid copper signal wires, cooled through their rear thermal-via regions by an electrically insulated copper comb/spine, and organised into independently communicating compute pairs.
 
-**Status (2026-11-30): design baseline only. No firmware, hardware build, benchmark or physical qualification is claimed.** All clock rates, throughput goals, GPIO allocations and thermal/power assumptions must be validated on the actual board revisions before permanent assembly.
+**Status (2026-12-01): Draft/HOLD. The dual-RP2350 programme includes firmware builds, deterministic host tests and native schematic checks. Physical board qualification, measured device performance and fabrication release remain outstanding.** All clock rates, throughput goals, GPIO allocations and thermal/power assumptions must be validated on the actual board revisions before permanent assembly.
 
 ## Reference architecture
 
@@ -55,4 +55,11 @@ Start with one removable two-board pair and the qualification plan. Do not perma
 
 ## RP2350A infrastructure PCB family
 
-Owner-directed four-board development programme (2026-11-30): [family architecture and hardware plan](docs/RP2350-BOARD-FAMILY.md), [implementation and qualification plan](docs/RP2350-BOARD-QUALIFICATION.md), [programme issue #3](https://github.com/techrote/espluster/issues/3). Four distinct boards: **3x2350Aux-HAT** (cordwood end cap), **3x2350Aux-DEVBASE** (arbitrary S3 layout and breakouts), **2x2350Aw2xPSRAM-CORDWOOD**, and **4x2350Aw4xPSRAM-CORDWOOD**. Triple variants are two native-QMI 8 MiB memory controllers + one AUX RP2350A; dual/quad variants omit AUX. S3 SuperMinis remain the principal compute population. DevBase is the proposed first instrumented PCB. All variants are design-only Draft/HOLD; baseline P0 and RP2040 PRs #1/#2 preserved. No manufacturing or physical qualification implied.
+Owner-directed four-board development programme (2026-11-30): [family architecture and hardware plan](docs/RP2350-BOARD-FAMILY.md), [implementation and qualification plan](docs/RP2350-BOARD-QUALIFICATION.md), [programme issue #3](https://github.com/techrote/espluster/issues/3). Four distinct boards: **3x2350Aux-HAT** (cordwood end cap), **3x2350Aux-DEVBASE** (arbitrary S3 layout and breakouts), **2x2350Aw2xPSRAM-CORDWOOD**, and **4x2350Aw4xPSRAM-CORDWOOD**. Triple variants are two native-QMI 8 MiB memory controllers + one AUX RP2350A; dual/quad variants omit AUX. S3 SuperMinis remain the principal compute population. DevBase is the proposed first instrumented PCB. All hardware variants remain Draft/HOLD; baseline P0 and RP2040 PRs #1/#2 are preserved. No manufacturing or physical qualification implied.
+
+
+## Dual-RP2350 stateful compute programme
+
+The active [RENAISSANCE-001 mission](docs/dual-rp2350-compute-renaissance-001/README.md) continues the `2x2350Aw2xPSRAM-CORDWOOD` substrate with bounded memory services, resident kernels, RP2350 and ESP32-S3 firmware, deterministic workload models, and a corrected editable KiCad schematic. Its recommended first machine is two independently owned stateful compute tiles for S3 clients. [Draft PR #17](https://github.com/techrote/espluster/pull/17) carries the implementation and exact validation checkpoints.
+
+The mission documents distinguish compiled software and source checks from physical evidence. There is no routed PCB or fabrication package, and electrical, PSRAM, transport, thermal and sustained-performance qualification remain open.

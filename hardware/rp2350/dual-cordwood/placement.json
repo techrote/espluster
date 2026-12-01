@@ -1,0 +1,107 @@
+{
+  "schema": 1,
+  "status": "ELECTRICAL_FLOORPLAN__MECHANICAL_Z_HOLD",
+  "coordinate_system": "local board engineering datum; final edge/cordwood offsets pending Z datum",
+  "board_candidate_mm": {
+    "x": 58,
+    "y": 28
+  },
+  "tiles": [
+    {
+      "tile": 0,
+      "region_mm": [
+        2,
+        2,
+        26,
+        24
+      ],
+      "RP2350A": {
+        "x": 14,
+        "y": 14,
+        "rotation": 0
+      },
+      "APS6404L": {
+        "x": 5.5,
+        "y": 14,
+        "rotation": 0
+      },
+      "core_inductor": {
+        "x": 14,
+        "y": 5.5
+      },
+      "rail_ldos": {
+        "x": 22,
+        "y": 7
+      },
+      "SWD": {
+        "x": 24,
+        "y": 20
+      },
+      "fabric_headers": [
+        {
+          "x": 4,
+          "y": 3
+        },
+        {
+          "x": 4,
+          "y": 25
+        }
+      ],
+      "rail_ldo_population": "one always-enabled AP2112K-1.8; no A-PG regulator or rail-select links"
+    },
+    {
+      "tile": 1,
+      "region_mm": [
+        30,
+        2,
+        26,
+        24
+      ],
+      "RP2350A": {
+        "x": 44,
+        "y": 14,
+        "rotation": 180
+      },
+      "APS6404L": {
+        "x": 52.5,
+        "y": 14,
+        "rotation": 180
+      },
+      "core_inductor": {
+        "x": 44,
+        "y": 22.5
+      },
+      "rail_ldos": {
+        "x": 36,
+        "y": 21
+      },
+      "SWD": {
+        "x": 34,
+        "y": 8
+      },
+      "fabric_headers": [
+        {
+          "x": 54,
+          "y": 3
+        },
+        {
+          "x": 54,
+          "y": 25
+        }
+      ],
+      "rail_ldo_population": "one always-enabled AP2112K-1.8; no A-PG regulator or rail-select links"
+    }
+  ],
+  "rules": {
+    "qmi_max_endpoint_separation_mm": 12,
+    "qmi_via_target": 0,
+    "qmi_layer": "F.Cu",
+    "ground_plane": "In1.Cu continuous",
+    "power_plane": "In2.Cu local pours",
+    "general_track_mm": 0.15,
+    "general_space_mm": 0.15,
+    "clock_source_series_resistor": "worker/peer R401..R419 populated 0R source-series candidates; DNP opens path; 22-47R tuning requires measured evidence; native QMI remains direct",
+    "edge_copper_mm": 0.3
+  },
+  "note": "Candidate floorplan sized to electrical contents, not final cordwood mechanical envelope. Final Edge.Cuts/header mating coordinates remain blocked on Z/stack measurements."
+}

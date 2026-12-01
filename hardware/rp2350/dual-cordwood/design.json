@@ -1,0 +1,143 @@
+{
+  "schema": 1,
+  "revision": "Rev-A",
+  "default_population": "A-MEM",
+  "sources": {
+    "rp2350": "Raspberry Pi RP2350 DS-4 2026-11-20 + official Minimal KiCAD/design guide",
+    "psram": "AP Memory APS6404L-SQN Rev4 2024-01-05",
+    "manufacturing": "JLCPCB capabilities checked 2026-11-30"
+  },
+  "board": {
+    "layers": 4,
+    "finish": "ENIG",
+    "outer_copper_oz": 1,
+    "inner_copper_oz": 0.5,
+    "nominal_thickness_mm": 1.6,
+    "min_track_mm": 0.15,
+    "min_space_mm": 0.15,
+    "via_drill_mm": 0.3,
+    "via_diameter_mm": 0.6,
+    "edge_copper_mm": 0.3,
+    "status": "layout requirements only; no PCB layout or fabrication release"
+  },
+  "tiles": [
+    {
+      "id": 0,
+      "mcu": "U1",
+      "psram": "U2",
+      "ldo_static": "U3",
+      "ldo_pg": null,
+      "rail_select": [],
+      "swd": "J301",
+      "fabric": [
+        "J101",
+        "J102"
+      ],
+      "test": [],
+      "test_requirements": [
+        "3V3",
+        "GND",
+        "1V1",
+        "1V8_QSPI",
+        "RUN",
+        "SWCLK",
+        "SWD",
+        "QMI_CS",
+        "QMI_CLK",
+        "QMI_DQ0",
+        "QMI_DQ1",
+        "QMI_DQ2",
+        "QMI_DQ3"
+      ],
+      "test_status": "measurement nodes defined; separate PCB test pads not implemented"
+    },
+    {
+      "id": 1,
+      "mcu": "U11",
+      "psram": "U12",
+      "ldo_static": "U13",
+      "ldo_pg": null,
+      "rail_select": [],
+      "swd": "J302",
+      "fabric": [
+        "J201",
+        "J202"
+      ],
+      "test": [],
+      "test_requirements": [
+        "3V3",
+        "GND",
+        "1V1",
+        "1V8_QSPI",
+        "RUN",
+        "SWCLK",
+        "SWD",
+        "QMI_CS",
+        "QMI_CLK",
+        "QMI_DQ0",
+        "QMI_DQ1",
+        "QMI_DQ2",
+        "QMI_DQ3"
+      ],
+      "test_status": "measurement nodes defined; separate PCB test pads not implemented"
+    }
+  ],
+  "nets": {
+    "3V3": "external regulated input; IOVDD, ADC_AVDD, USB_OTP_VDD and VREG_VIN; VREG_AVDD through 33R RC filter",
+    "GND": "common reference; exposed pad",
+    "1V1_Tx": "RP core buck VREG_LX -> 3.3uH -> DVDD; 4.7uF local/remote decoupling",
+    "1V8_QSPI_Tx": "local V1V8: always-enabled AP2112K-1.8 output directly supplies RP QSPI_IOVDD and APS6404L VDD; no source links or power-gated source",
+    "QMI_Tx": [
+      "RP QSPI_SS -> PSRAM CE#",
+      "RP QSPI_SCLK -> PSRAM CLK",
+      "RP QSPI_SD0 -> PSRAM SIO0",
+      "RP QSPI_SD1 -> PSRAM SIO1",
+      "RP QSPI_SD2 -> PSRAM SIO2",
+      "RP QSPI_SD3 -> PSRAM SIO3"
+    ],
+    "FABRIC_Tx": "Two independent 8-signal worker ports on Bank0 GPIO. R401..R419 are 0R candidate source-series footprints (22-47R tuning requires physical evidence). R601..R622 provide candidate 47k idle bias: worker CS high, REQ/READY/STOP/DONE low, peer CLK/READY low. Common admitted 3V3 I/O domain; no power-off isolation.",
+    "SWD_Tx": "independent J301/J302: 1=3V3 reference, 2=SWCLK, 3=SWDIO, 4=RUN, 5=GND"
+  },
+  "population": {
+    "A-SAFE": {
+      "implemented": true,
+      "PSRAM": "DNP",
+      "STATIC18": "POP",
+      "PG18": "ABSENT",
+      "STATIC_LINK": "ABSENT",
+      "PG_LINK": "ABSENT"
+    },
+    "A-MEM": {
+      "implemented": true,
+      "PSRAM": "POP",
+      "STATIC18": "POP",
+      "PG18": "ABSENT",
+      "STATIC_LINK": "ABSENT",
+      "PG_LINK": "ABSENT"
+    },
+    "A-PG": {
+      "implemented": false,
+      "status": "FUTURE_VARIANT_NO_SCHEMATIC_OR_BOM",
+      "PSRAM": "UNIMPLEMENTED",
+      "STATIC18": "UNIMPLEMENTED",
+      "PG18": "UNIMPLEMENTED",
+      "STATIC_LINK": "UNIMPLEMENTED",
+      "PG_LINK": "UNIMPLEMENTED"
+    }
+  },
+  "constraints": [
+    "A-MEM is the default source population; A-SAFE omits only the two PSRAM parts",
+    "A-PG is an unimplemented future variant with no switched LDO or rail-select footprints in this source",
+    "Dedicated native CS0/CLK/SD0..3 connect directly to the local PSRAM; no inherited bus switch or NAND",
+    "QSPI_IOVDD and PSRAM VDD are the same continuously powered nominal 1.8V rail",
+    "CE# pullup is local 1.8V; CLK and DQ startup pulldowns are retained pending measured qualification",
+    "GP0/1/2/3/24..29 are reserved and explicitly unconnected",
+    "No OTP, no boot flash; SRAM/SWD diagnostics remain unarmed until explicit command",
+    "Each tile has independent SWD/RUN access and memory ownership",
+    "PSRAM decoupling is 1uF plus 100nF; placement and rail behaviour require later physical verification",
+    "No PCB, routing, manufacturing or electrical qualification is implied by source/netlist checks",
+    "Four worker header pin maps, fixed peer wiring, 22 idle-bias resistors and all123 engineering BOM references are checked against native KiCad XML; connector footprints and final passive MPNs remain open"
+  ],
+  "status": "DRAFT_HOLD_SOURCE_ONLY_NO_PCB_OR_HARDWARE_QUALIFICATION",
+  "source_variant": "A-MEM direct native CS0 with static 1.8V QSPI_IOVDD/PSRAM"
+}

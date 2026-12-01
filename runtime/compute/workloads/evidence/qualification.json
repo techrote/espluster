@@ -1,0 +1,123 @@
+{
+  "schema": "espl.compute.workloads.qualification.v1",
+  "date_utc": "2026-12-01",
+  "evidence_class": "recovered_source_native_host",
+  "recovery_note": "Original cloud workspace disconnected. Sources were reconstructed from retained context, uploaded as new GitHub blobs, rehydrated into a fresh workspace, and freshly verified. Earlier results are not substituted for these recovered-source runs.",
+  "source_files": [
+    {
+      "path": "runtime/compute/kernels/audio.c",
+      "git_blob": "c9df5bf7cb508a748cdcf6a4eb4ff139c4a8b8a7",
+      "sha256": "8c3cf2757c73cf5ef9e0e900c02d03cbd667a497bba04a0a7a03b82c73adade6",
+      "bytes": 12088
+    },
+    {
+      "path": "runtime/compute/kernels/espl_kernels.h",
+      "git_blob": "5b7e27dc0ccab60bcc958626f65233a14aec1bed",
+      "sha256": "0e8b04a7443fcd0e0fd535c369f5e988608bb152273e9ff0ba5808e2de820eab",
+      "bytes": 5410
+    },
+    {
+      "path": "runtime/compute/kernels/fft.c",
+      "git_blob": "b70199517107ebf3796c8f93f1e0cc745a41f1f9",
+      "sha256": "148b05a642bdae05784d1c49dda2066894bcabc9b10ef6f0790f1e7f2a5c6adc",
+      "bytes": 3378
+    },
+    {
+      "path": "runtime/compute/kernels/fields.c",
+      "git_blob": "abf32f73031a8ba1fe34a258ebdb6529222a72f0",
+      "sha256": "db1e069168ee618b05d05e9d5890b11861bdf9ca19280ceb40c31f2e6ffc7812",
+      "bytes": 5151
+    },
+    {
+      "path": "runtime/compute/kernels/kernel_internal.h",
+      "git_blob": "d1a3ec00d8a2873a2aa5623cb59d29a6f3b647c9",
+      "sha256": "9621ff3084b6a4d0dded60281defb080a1cb01755cdeece0c41d6664c0a1e05e",
+      "bytes": 1240
+    },
+    {
+      "path": "runtime/compute/kernels/sine_table.h",
+      "git_blob": "138c036761f53d1c9c5babfff8e2fc8c70c49ace",
+      "sha256": "c52a6d873073313059b11e24a4bbc33c1cf9de9ef74ebb515aeaa6ab4aa1c950",
+      "bytes": 2071
+    },
+    {
+      "path": "runtime/compute/tests/test_kernels.c",
+      "git_blob": "efbc465bfa3201b4d56128c672b5efaf3e6cc5d5",
+      "sha256": "a388f4489e70bcf41ac1c4217395b59b65748384ad218f81b22cbc782d8d5115",
+      "bytes": 19135
+    },
+    {
+      "path": "runtime/compute/workloads/check_foundry.py",
+      "git_blob": "a95379f6e073b0793b4ffb15ec71196f9e75c654",
+      "sha256": "8aabc7610d9dea8ecd7a32ed3ef8c8a3f5bb1681a038c598c921281bba113c88",
+      "bytes": 14024
+    },
+    {
+      "path": "runtime/compute/workloads/foundry.c",
+      "git_blob": "5d6a2bb60ce44ea1722c4f12a8a648963514340b",
+      "sha256": "e335f2c39e07c92adfe3000726b9f5ab5cfa73278e46d1fa3f8f0dac7a2f7e9b",
+      "bytes": 19050
+    }
+  ],
+  "compiler": "cc (Debian 14.2.0-19) 14.2.0",
+  "language": "C11",
+  "strict_flags": [
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Wpedantic",
+    "-Werror",
+    "-Wconversion",
+    "-Wshadow"
+  ],
+  "strict_kernel_test": {
+    "passed": true,
+    "assertions": 40369
+  },
+  "strict_foundry": {
+    "passed": true,
+    "workloads": 10
+  },
+  "strict_independent_oracle": {
+    "schema": "espl.compute.foundry.oracle.v1",
+    "passed": true,
+    "integer_output_crcs_verified": 7,
+    "float_workloads_verified": 3,
+    "workload_accounts_verified": 10,
+    "hardware_measured": false,
+    "sdr_direct_dft_peak_bin": 8,
+    "sdr_direct_dft_mean_power": 0.30001626469110276,
+    "biquad_double_energy": 1316.0063835370638,
+    "modal_double_energy": 8.90867584725893
+  },
+  "sanitizer_flags": [
+    "-O1",
+    "-g",
+    "-Wall",
+    "-Wextra",
+    "-Wpedantic",
+    "-Werror",
+    "-fsanitize=address,undefined",
+    "-fno-omit-frame-pointer"
+  ],
+  "sanitizer_kernel_test": {
+    "passed": true,
+    "assertions": 40369
+  },
+  "sanitizer_foundry": {
+    "passed": true,
+    "workloads": 10,
+    "independent_oracle_passed": true
+  },
+  "leak_sanitizer": {
+    "enabled": false,
+    "reason": "Execution runtime reported ptrace incompatibility; ASAN_OPTIONS=detect_leaks=0 used. Portable kernel library performs no dynamic allocation."
+  },
+  "source_blob_equality_checked": true,
+  "target_execution": null,
+  "target_compile_evidence": "separate integration CI required",
+  "physical_performance": null,
+  "electrical_acceptance": null,
+  "hardware_measured": false,
+  "disposition": "Draft/HOLD"
+}
