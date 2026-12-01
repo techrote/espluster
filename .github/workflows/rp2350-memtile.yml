@@ -1,0 +1,123 @@
+name: RP2350 MEMTILE qualification candidate
+on:
+  pull_request:
+  push:
+    branches: [hardware/rp2350-memtile-001]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  host:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest discover -s hardware/rp2350/memtile/tests -p 'test_*.py' -v
+      - run: python3 hardware/rp2350/memtile/tests/check_tile.py
+      - run: python3 hardware/rp2350/memtile/f0-pg/tests/test_pg.py -v
+      - run: python3 hardware/rp2350/memtile/f0-pg/qualification/test_capture.py -v
+  sdk:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {variant: isolated, experimental: 'OFF', path: hardware/rp2350/memtile/firmware, flag: MEMTILE_EXPERIMENTAL, target: memtile}
+          - {variant: isolated, experimental: 'ON', path: hardware/rp2350/memtile/firmware, flag: MEMTILE_EXPERIMENTAL, target: memtile}
+          - {variant: pg, experimental: 'OFF', path: hardware/rp2350/memtile/f0-pg/firmware, flag: PG_EXPERIMENTAL, target: memtile_pg}
+          - {variant: pg, experimental: 'ON', path: hardware/rp2350/memtile/f0-pg/firmware, flag: PG_EXPERIMENTAL, target: memtile_pg}
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y gcc-arm-none-eabi libnewlib-arm-none-eabi libstdc++-arm-none-eabi-newlib cmake ninja-build
+      - name: Pinned SDK
+        run: |
+          git clone https://github.com/raspberrypi/pico-sdk.git "$RUNNER_TEMP/pico-sdk"
+          git -C "$RUNNER_TEMP/pico-sdk" checkout a1438dff1d38bd9c65dbd693f0e5db4b9ae91779
+          git -C "$RUNNER_TEMP/pico-sdk" submodule update --init --recursive
+      - name: Compile SRAM ELF (no flash)
+        env:
+          PICO_SDK_PATH: ${{ runner.temp }}/pico-sdk
+        run: |
+          cmake -S "${{ matrix.path }}" -B build -G Ninja -DPICO_NO_PICOTOOL=1 -D${{ matrix.flag }}=${{ matrix.experimental }}
+          cmake --build build
+          arm-none-eabi-size build/${{ matrix.target }}.elf
+          arm-none-eabi-objdump -h build/${{ matrix.target }}.elf
+          sha256sum build/${{ matrix.target }}.elf
+      - uses: actions/upload-artifact@v4
+        with:
+          name: memtile-${{ matrix.variant }}-elf-${{ matrix.experimental }}
+          path: |
+            build/${{ matrix.target }}.elf
+            build/${{ matrix.target }}.elf.map
+  netlist:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {variant: isolated, path: hardware/rp2350/memtile}
+          - {variant: pg, path: hardware/rp2350/memtile/f0-pg}
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y kicad
+      - name: Regenerate and compare native schematic
+        working-directory: ${{ matrix.path }}
+        run: |
+          node generate_kicad.cjs
+          git diff --exit-code -- '*.kicad_sch' '*.kicad_sym'
+          kicad-cli version
+          kicad-cli sch export netlist --format kicadxml -o memtile.xml memtile-carrier.kicad_sch
+          python3 tests/test_netlist_export.py memtile.xml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: memtile-${{ matrix.variant }}-netlist
+          path: ${{ matrix.path }}/memtile.xml
+  erc:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {variant: isolated, path: hardware/rp2350/memtile}
+          - {variant: pg, path: hardware/rp2350/memtile/f0-pg}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install KiCad 9 supported ERC CLI (official stable-major PPA)
+        run: |
+          sudo add-apt-repository --yes ppa:kicad/kicad-9.0-releases
+          sudo apt-get update
+          sudo apt-get install -y kicad
+          kicad-cli version
+          dpkg-query -W kicad kicad-symbols kicad-footprints
+          kicad-cli sch erc --help
+      - name: Initialize genuine library tables for headless KiCad
+        working-directory: ${{ matrix.path }}
+        run: |
+          mkdir -p "$HOME/.config/kicad/9.0"
+          # Use installed official default libraries plus exact committed local paths.
+          python3 - <<'PY'
+          from pathlib import Path
+          from os import environ
+          cfg=Path.home()/'.config/kicad/9.0'
+          cwd=Path.cwd()
+          for name,lib,uri in [('sym-lib-table','MemTile',cwd/'MemTile.kicad_sym'),('fp-lib-table','MemTileFootprints',cwd/'MemTileFootprints.pretty')]:
+              p=Path('/usr/share/kicad/template')/name
+              assert p.is_file(),p
+              template=p.read_text().rstrip()
+              assert template.endswith(')')
+              row=f'  (lib (name "{lib}")(type "KiCad")(uri "{uri}")(options "")(descr "Committed local library"))\n'
+              (cfg/name).write_text(template[:-1]+row+')\n')
+          PY
+      - name: Run ERC (no waiver)
+        working-directory: ${{ matrix.path }}
+        run: |
+          set +e
+          kicad-cli sch erc --severity-all --exit-code-violations -o erc.rpt memtile-carrier.kicad_sch
+          result=$?
+          if test -f erc.rpt; then cat erc.rpt; fi
+          exit "$result"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: memtile-${{ matrix.variant }}-erc
+          path: ${{ matrix.path }}/erc.rpt
