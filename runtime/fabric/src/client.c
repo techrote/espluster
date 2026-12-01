@@ -36,7 +36,7 @@ bool fr_client_accept(fr_client *c,const uint8_t *r,size_t n,fr_frame *f){
     if(!c||!c->pending||!fr_decode(c->request,FR_SLOT,&req)||!fr_decode(r,n,f)||
        f->type!=FR_REPLY||f->src!=c->bank||f->dst!=c->id||f->epoch!=c->bank_epoch||
        f->seq!=c->next||f->ack!=c->next||f->job!=req.job||f->credit!=1||
-       f->len<4||fr_get16(f->payload+2)||fr_get16(f->payload)>FR_UNSUPPORTED)return false;
+       f->len<4||fr_get16(f->payload+2)||fr_get16(f->payload)>FR_IO_ERROR)return false;
     uint16_t status=fr_get16(f->payload),expected=4;
     if(!status){
         switch(req.type){

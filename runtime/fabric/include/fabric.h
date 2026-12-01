@@ -17,7 +17,8 @@ enum fr_kind { FR_HELLO=0x80, FR_ALLOC=0x81, FR_FREE=0x82, FR_READ=0x83,
     FR_WRITE=0x84, FR_FILL=0x85, FR_COPY=0x86, FR_CRC=0x87,
     FR_STATUS=0x88, FR_IDLE=0x8e, FR_REPLY=0x8f };
 enum fr_status { FR_OK=0, FR_BAD_REQUEST=1, FR_NO_SPACE=2,
-    FR_BAD_HANDLE=3, FR_BOUNDS=4, FR_DENIED=5, FR_UNSUPPORTED=6 };
+    FR_BAD_HANDLE=3, FR_BOUNDS=4, FR_DENIED=5, FR_UNSUPPORTED=6,
+    FR_IO_ERROR=7 };
 enum { FR_FEATURE_ALLOC=1, FR_FEATURE_RW=2, FR_FEATURE_FILL=4,
        FR_FEATURE_COPY=8, FR_FEATURE_CRC=16, FR_FEATURE_STATUS=32,
        FR_FEATURE_LAZY_ZERO=64, FR_FEATURE_REPLAY=128,
@@ -52,8 +53,24 @@ typedef struct {
     uint64_t accepted,replayed,rejected,read_bytes,write_bytes;
     uint32_t live_objects,used_pages;
 } fr_stats;
+/* Bounded storage callbacks; partial failure quarantines this local bank.
+ * No PSRAM/MMIO pointer crosses into the bank or a kernel. */
+typedef struct {
+    void *ctx;
+    bool (*read)(void *ctx,uint32_t address,uint8_t *out,uint32_t count);
+    bool (*write)(void *ctx,uint32_t address,const uint8_t *in,uint32_t count);
+} fr_storage;
+typedef enum fr_status (*fr_bank_extension_fn)(void *ctx,const fr_frame *request,
+                                               uint8_t *out,uint16_t *body);
+typedef enum fr_status (*fr_bank_admission_fn)(void *ctx,const fr_frame *request);
 typedef struct {
     uint8_t *memory; /* caller-owned admitted ordinary RAM; never MMIO */
+    fr_storage storage;
+    bool io_failed;
+    uint64_t io_failures;
+    void *extension_ctx;
+    fr_bank_extension_fn extension;
+    fr_bank_admission_fn admission;
     uint32_t capacity,epoch;
     uint16_t id;
     fr_object objects[FR_OBJECTS];
@@ -66,11 +83,31 @@ typedef struct {
  * nonzero epochs across physical reboot require persistent external authority.
  * Init/reset must only be called by the owner when transport/DMA is drained. */
 bool fr_bank_init(fr_bank *b,uint16_t id,uint32_t epoch,uint8_t *mem,uint32_t cap);
+bool fr_bank_init_backend(fr_bank *b,uint16_t id,uint32_t epoch,
+                          const fr_storage *storage,uint32_t cap);
 bool fr_bank_bind(fr_bank *b,uint16_t client,uint32_t epoch);
 bool fr_bank_reset(fr_bank *b,uint32_t new_epoch);
+/* Reset preserves quarantine. Recovery requires a strictly higher bank epoch,
+ * drained DMA/transport and independent backend re-admission by the supervisor. */
+bool fr_bank_recover(fr_bank *b,uint32_t new_epoch,bool drained,bool admitted);
+void fr_bank_quarantine(fr_bank *b);
+void fr_bank_set_extension(fr_bank *b,void *ctx,fr_bank_extension_fn extension,
+                           fr_bank_admission_fn admission);
 bool fr_bank_exchange(fr_bank *b,uint16_t ingress,const uint8_t *req,size_t n,
                       uint8_t reply[FR_SLOT]);
 void fr_bank_health(const fr_bank *b,fr_stats *out);
+/* Trusted serialized local kernel bridge. Same ownership/generation/lazy-zero
+ * semantics as wire access, 1..FR_BLOCK bytes. Does not consume a wire sequence. */
+enum fr_status fr_bank_local_info(fr_bank *b,uint16_t owner,uint32_t bank_epoch,
+                                  fr_handle handle,uint32_t *size);
+enum fr_status fr_bank_local_drop(fr_bank *b,uint16_t owner,uint32_t bank_epoch,
+                                  fr_handle handle);
+enum fr_status fr_bank_local_read(fr_bank *b,uint16_t owner,uint32_t bank_epoch,
+                                  fr_handle handle,uint32_t offset,uint8_t *out,
+                                  uint32_t count);
+enum fr_status fr_bank_local_write(fr_bank *b,uint16_t owner,uint32_t bank_epoch,
+                                   fr_handle handle,uint32_t offset,
+                                   const uint8_t *in,uint32_t count);
 
 /* Stop-and-wait client. No silent abandonment or sequence reuse. Call
  * init only with a newly authorized client epoch or new bank epoch. */

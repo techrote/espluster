@@ -15,6 +15,21 @@ bool fr_bank_init(fr_bank *b,uint16_t id,uint32_t epoch,uint8_t *mem,uint32_t ca
     if(!b||!id||!epoch||!mem||!cap||cap>FR_CAPACITY||cap%FR_PAGE)return false;
     memset(b,0,sizeof *b);b->id=id;b->epoch=epoch;b->memory=mem;b->capacity=cap;return true;
 }
+bool fr_bank_init_backend(fr_bank *b,uint16_t id,uint32_t epoch,
+                          const fr_storage *storage,uint32_t cap){
+    if(!b||!id||!epoch||!storage||!storage->read||!storage->write||
+       !cap||cap>FR_CAPACITY||cap%FR_PAGE)return false;
+    fr_storage copy=*storage;
+    memset(b,0,sizeof *b);b->id=id;b->epoch=epoch;b->capacity=cap;
+    b->storage=copy;return true;
+}
+void fr_bank_quarantine(fr_bank *b){
+    if(b){if(!b->io_failed)b->io_failures++;b->io_failed=true;}
+}
+void fr_bank_set_extension(fr_bank *b,void *ctx,fr_bank_extension_fn extension,
+                           fr_bank_admission_fn admission){
+    if(b){b->extension_ctx=ctx;b->extension=extension;b->admission=admission;}
+}
 bool fr_bank_bind(fr_bank *b,uint16_t id,uint32_t epoch){
     if(!b||!id||id==b->id||!epoch)return false;
     fr_peer *p=peer(b,id);
@@ -38,6 +53,10 @@ bool fr_bank_reset(fr_bank *b,uint32_t epoch){
     }
     memset(&b->stats,0,sizeof b->stats);b->epoch=epoch;return true;
 }
+bool fr_bank_recover(fr_bank *b,uint32_t epoch,bool drained,bool admitted){
+    if(!b||!drained||!admitted||!fr_bank_reset(b,epoch))return false;
+    b->io_failed=false;return true;
+}
 void fr_bank_health(const fr_bank *b,fr_stats *out){if(b&&out)*out=b->stats;}
 static fr_object *lookup(fr_bank *b,uint16_t owner,const uint8_t *p,enum fr_status *err){
     uint32_t id=fr_get32(p),gen=fr_get32(p+4);
@@ -53,22 +72,87 @@ static bool span(const fr_object *o,uint32_t off,uint32_t n){
 static bool initialized(const fr_bank *b,uint32_t page){
     return (b->initialized[page/8]&(1u<<(page%8)))!=0;
 }
-static void read_bytes(fr_bank *b,uint32_t addr,uint8_t *p,uint32_t n){
+static bool storage_read(fr_bank *b,uint32_t addr,uint8_t *p,uint32_t n){
+    if(b->io_failed)return false;
+    if(b->storage.read){
+        if(!b->storage.read(b->storage.ctx,addr,p,n)){fr_bank_quarantine(b);return false;}
+    }else memcpy(p,b->memory+addr,n);
+    return true;
+}
+static bool storage_write(fr_bank *b,uint32_t addr,const uint8_t *p,uint32_t n){
+    if(b->io_failed)return false;
+    if(b->storage.write){
+        if(!b->storage.write(b->storage.ctx,addr,p,n)){fr_bank_quarantine(b);return false;}
+    }else memcpy(b->memory+addr,p,n);
+    return true;
+}
+static bool read_bytes(fr_bank *b,uint32_t addr,uint8_t *p,uint32_t n){
     while(n){
         uint32_t page=addr/FR_PAGE,k=FR_PAGE-addr%FR_PAGE;if(k>n)k=n;
-        if(initialized(b,page))memcpy(p,b->memory+addr,k);else memset(p,0,k);
+        if(initialized(b,page)){if(!storage_read(b,addr,p,k))return false;}
+        else memset(p,0,k);
         p+=k;addr+=k;n-=k;
     }
+    return true;
 }
-static void write_bytes(fr_bank *b,uint32_t addr,const uint8_t *p,uint32_t n){
+static bool write_bytes(fr_bank *b,uint32_t addr,const uint8_t *p,uint32_t n){
+    static const uint8_t zero[FR_PAGE]={0};
     while(n){
         uint32_t page=addr/FR_PAGE,k=FR_PAGE-addr%FR_PAGE;if(k>n)k=n;
         if(!initialized(b,page)){
-            memset(b->memory+page*FR_PAGE,0,FR_PAGE);
+            if(!storage_write(b,page*FR_PAGE,zero,FR_PAGE))return false;
             b->initialized[page/8]|=(uint8_t)(1u<<(page%8));
         }
-        memcpy(b->memory+addr,p,k);p+=k;addr+=k;n-=k;
+        if(!storage_write(b,addr,p,k))return false;
+        p+=k;addr+=k;n-=k;
     }
+    return true;
+}
+static fr_object *local_object(fr_bank *b,uint16_t owner,uint32_t epoch,
+                                fr_handle h,enum fr_status *err){
+    if(!b||!owner||!epoch){*err=FR_BAD_REQUEST;return NULL;}
+    if(epoch!=b->epoch||!peer(b,owner)){*err=FR_DENIED;return NULL;}
+    if(b->io_failed){*err=FR_IO_ERROR;return NULL;}
+    uint8_t key[8];fr_put32(key,h.id);fr_put32(key+4,h.generation);
+    return lookup(b,owner,key,err);
+}
+enum fr_status fr_bank_local_info(fr_bank *b,uint16_t owner,uint32_t epoch,
+                                  fr_handle h,uint32_t *size){
+    enum fr_status err=FR_OK;
+    if(!size)return FR_BAD_REQUEST;
+    fr_object *o=local_object(b,owner,epoch,h,&err);
+    if(!o)return err;
+    *size=o->size;return FR_OK;
+}
+enum fr_status fr_bank_local_drop(fr_bank *b,uint16_t owner,uint32_t epoch,fr_handle h){
+    if(!b||!owner||!epoch)return FR_BAD_REQUEST;
+    if(epoch!=b->epoch||!peer(b,owner))return FR_DENIED;
+    uint8_t key[8];fr_put32(key,h.id);fr_put32(key+4,h.generation);
+    enum fr_status err=FR_OK;fr_object *o=lookup(b,owner,key,&err);
+    if(!o)return err;
+    release(b,o);return FR_OK;
+}
+enum fr_status fr_bank_local_read(fr_bank *b,uint16_t owner,uint32_t epoch,
+                                  fr_handle h,uint32_t off,uint8_t *out,uint32_t n){
+    enum fr_status err=FR_OK;
+    if(!out)return FR_BAD_REQUEST;
+    fr_object *o=local_object(b,owner,epoch,h,&err);
+    if(!o)return err;
+    if(!span(o,off,n))return FR_BOUNDS;
+    if(!read_bytes(b,o->base+off,out,n)){
+        memset(out,0,n);return FR_IO_ERROR;
+    }
+    b->stats.read_bytes+=n;return FR_OK;
+}
+enum fr_status fr_bank_local_write(fr_bank *b,uint16_t owner,uint32_t epoch,
+                                   fr_handle h,uint32_t off,const uint8_t *in,uint32_t n){
+    enum fr_status err=FR_OK;
+    if(!in)return FR_BAD_REQUEST;
+    fr_object *o=local_object(b,owner,epoch,h,&err);
+    if(!o)return err;
+    if(!span(o,off,n))return FR_BOUNDS;
+    if(!write_bytes(b,o->base+off,in,n))return FR_IO_ERROR;
+    b->stats.write_bytes+=n;return FR_OK;
 }
 static enum fr_status allocate(fr_bank *b,uint16_t owner,uint32_t size,uint32_t align,uint8_t *out){
     if(!size||size>b->capacity||!align||align>4096||(align&(align-1)))return FR_BAD_REQUEST;
@@ -100,6 +184,12 @@ static enum fr_status execute(fr_bank *b,const fr_frame *f,uint8_t *out,uint16_t
     const uint8_t *p=f->payload+4;uint16_t len=(uint16_t)(f->len-4);
     enum fr_status err=FR_OK;fr_object *a,*z;uint32_t off,count,to;
     *n=0;
+    if(b->io_failed&&f->type!=FR_STATUS&&
+       !(f->type>=0x89u&&f->type<=0x8du&&b->extension))return FR_IO_ERROR;
+    if(b->admission){
+        enum fr_status admitted=b->admission(b->extension_ctx,f);
+        if(admitted!=FR_OK)return admitted;
+    }
     switch(f->type){
     case FR_ALLOC:
         if(len!=8)return FR_BAD_REQUEST;
@@ -112,6 +202,7 @@ static enum fr_status execute(fr_bank *b,const fr_frame *f,uint8_t *out,uint16_t
         release(b,a);return FR_OK;
     case FR_STATUS:
         if(len)return FR_BAD_REQUEST;
+        if(b->io_failed)return FR_IO_ERROR;
         fr_put32(out,b->stats.live_objects);fr_put32(out+4,b->stats.used_pages);
         fr_put32(out+8,b->capacity);*n=12;return FR_OK;
     case FR_READ:case FR_WRITE:case FR_FILL:case FR_CRC:
@@ -123,13 +214,16 @@ static enum fr_status execute(fr_bank *b,const fr_frame *f,uint8_t *out,uint16_t
         a=lookup(b,f->src,p,&err);if(!a)return err;
         if(!span(a,off,count))return FR_BOUNDS;
         if(f->type==FR_READ){
-            read_bytes(b,a->base+off,out,count);*n=(uint16_t)count;b->stats.read_bytes+=count;
+            if(!read_bytes(b,a->base+off,out,count))return FR_IO_ERROR;
+            *n=(uint16_t)count;b->stats.read_bytes+=count;
         }else if(f->type==FR_CRC){
-            read_bytes(b,a->base+off,b->scratch,count);fr_put32(out,fr_crc32(b->scratch,count));*n=4;b->stats.read_bytes+=count;
+            if(!read_bytes(b,a->base+off,b->scratch,count))return FR_IO_ERROR;
+            fr_put32(out,fr_crc32(b->scratch,count));*n=4;b->stats.read_bytes+=count;
         }else{
             const uint8_t *data=p+16;
             if(f->type==FR_FILL){memset(b->scratch,p[16],count);data=b->scratch;}
-            write_bytes(b,a->base+off,data,count);b->stats.write_bytes+=count;
+            if(!write_bytes(b,a->base+off,data,count))return FR_IO_ERROR;
+            b->stats.write_bytes+=count;
         }return FR_OK;
     case FR_COPY:
         if(len!=28)return FR_BAD_REQUEST;
@@ -138,9 +232,16 @@ static enum fr_status execute(fr_bank *b,const fr_frame *f,uint8_t *out,uint16_t
         z=lookup(b,f->src,p+12,&err);if(!z)return err;
         if(!span(a,off,count)||!span(z,to,count))return FR_BOUNDS;
         /* Snapshot before write gives overlap-safe within-bank copy. */
-        read_bytes(b,a->base+off,b->scratch,count);write_bytes(b,z->base+to,b->scratch,count);
+        if(!read_bytes(b,a->base+off,b->scratch,count)||
+           !write_bytes(b,z->base+to,b->scratch,count))return FR_IO_ERROR;
         b->stats.read_bytes+=count;b->stats.write_bytes+=count;return FR_OK;
-    default:return FR_UNSUPPORTED;
+    default:
+        if(f->type>=0x89u&&f->type<=0x8du&&b->extension){
+            err=b->extension(b->extension_ctx,f,out,n);
+            if(*n>FR_PAYLOAD-4u){*n=0;return FR_BAD_REQUEST;}
+            return err;
+        }
+        return FR_UNSUPPORTED;
     }
 }
 bool fr_bank_exchange(fr_bank *b,uint16_t ingress,const uint8_t *req,size_t n,uint8_t reply[FR_SLOT]){

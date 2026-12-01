@@ -1,0 +1,32 @@
+; Fixed-count mode-0 MSB-first; five PIO clocks/bit. CPU queues bitcount-1.
+.program cm_spi_slot
+.side_set 1
+    pull block          side 0
+    mov x, osr          side 0
+    pull block          side 0
+bitloop:
+    out pins, 1         side 0 [1]
+    in pins, 1          side 1 [1]
+    jmp x-- bitloop     side 0
+    irq 0 rel           side 0
+halt:
+    jmp halt            side 0
+
+; T0 owns GPIO22 clock. T1 lowers READY after payload and waits for one
+; extra ACK clock outside the payload before rearming READY.
+.program cm_peer_slot_slave
+    pull block
+    mov x, osr
+    pull block
+peer_bitloop:
+    out pins, 1
+    wait 1 gpio 22
+    in pins, 1
+    wait 0 gpio 22
+    jmp x-- peer_bitloop
+    irq 0 rel
+    wait 1 gpio 22
+    wait 0 gpio 22
+    irq 4 rel
+peer_halt:
+    jmp peer_halt
