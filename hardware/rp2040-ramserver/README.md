@@ -1,0 +1,2 @@
+# RP2040-RAMserver A0
+Draft/HOLD. Provisional dual-channel 32 MiB architecture and 1.8 V procurement research; no physical order or qualification. See [architecture](../../docs/RAMSERVER-ARCHITECTURE.md), [electrical](../../docs/RAMSERVER-HARDWARE.md), [performance](../../docs/RAMSERVER-PERFORMANCE.md), [candidate BOM](bom/README.md), [qualification](qualification/README.md). GPIO and package schedules are engineering inputs. CAD is limited to an unvalidated editable memory-only sheet; full schematic, routing, ERC/DRC, Gerbers/CPL and quote blocked.

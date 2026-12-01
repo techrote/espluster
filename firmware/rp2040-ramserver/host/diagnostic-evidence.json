@@ -1,0 +1,8 @@
+{
+  "assertions": 124383,
+  "status": "PASS arithmetic and bit-packing model only",
+  "execution": "Exact diagnostic-test.mjs executed in JS isolate",
+  "target_compile": "NOT RUN",
+  "hardware": "HOLD",
+  "date": "2026-11-30"
+}
