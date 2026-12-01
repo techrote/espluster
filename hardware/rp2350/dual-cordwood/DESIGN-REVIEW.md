@@ -52,7 +52,7 @@ a reviewed DRC rule and current supplier capability confirmation.
 ## Fabric contract
 
 Each RP has two point-to-point worker ports on GP4..11 and GP12..19. The RP
-owns worker SPI clock/CS/MOSI and STOP; S3 supplies MISO/REQ/READY/DONE.
+owns worker SPI clock/CS/MOSI, REQ and STOP; S3 supplies MISO/READY/DONE.
 The physical clock-master role is independent of logical memory-client
 ownership. Native XML checks bind the physical RP and header pin numbers.
 

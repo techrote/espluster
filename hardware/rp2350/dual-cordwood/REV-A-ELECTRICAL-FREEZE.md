@@ -15,12 +15,14 @@ Status: **implementation candidate / physical HOLD**. This document narrows PR #
 
 | State | RP core/3V3 | QSPI_IOVDD | PSRAM | QMI activity | Admission |
 |---|---|---|---|---|---|
-| OFF | off | off | off | none | safe target |
+| OFF | off | off | off | none only when attached drivers are also off | back-power behaviour remains unqualified |
 | A-SAFE debug | on | 1.8 V static | DNP | disabled | first RP/fabric bring-up |
-| A-MEM reset | on | 1.8 V static | powered | held idle until firmware owns QMI | default memory reset |
+| A-MEM reset/startup | on | 1.8 V static | powered | ROM-era activity unqualified; SRAM firmware idles pads after entry | measure reset/startup before admission |
 | A-MEM run | on | 1.8 V static | powered | firmware-controlled | default target |
 | A-PG disabled | unimplemented | unimplemented | unimplemented | none defined | FUTURE ONLY |
 | A-PG transition/run | unimplemented | unimplemented | unimplemented | none defined | FUTURE ONLY |
+
+The static rail and CE# pull-up do not establish a quiet ROM/startup interval or isolation from a powered external S3. Firmware controls pad isolation only after its SRAM entry point; verify reset, power sequencing and attached-driver states on the actual article.
 
 Only the static source exists in Rev-A. A future switched variant requires its own source review and admission; it cannot be obtained by a firmware flag or by populating nonexistent links.
 
