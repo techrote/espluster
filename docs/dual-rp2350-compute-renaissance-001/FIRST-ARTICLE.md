@@ -30,7 +30,7 @@ Three RP image families serve different tests:
 | QMI diagnostic | `espl_qmi.elf`, safe and experimental variants; PSRAM alone | SRAM/SWD, no flash installation; `qmi_mailbox`; safe variant refuses arm/probe/verify. |
 | Transport diagnostic | `espl_compute_transport_probe.elf`; one selected worker or peer role | SRAM/SWD; `cm_transport_mailbox`; no transfer before explicit ARM and TRANSFER. |
 | Integrated machine | `espl_compute_machine.elf`, safe and experimental variants; bank plus eight static kernels and two worker ports | SRAM/SWD; `cm_machine_mailbox`; default safe build rejects both SRAM and PSRAM arm. |
-| S3 counterpart | `espl_compute_s3_client.bin`; logical client, physical SPI2 slave | No fabric drive before matched IDENTC/ARMC; default eight CRC jobs, build-time count 1–512. |
+| S3 counterpart | `espl_compute_s3_client.bin`; logical client, physical SPI2 slave | No fabric drive before matched IDENTC/ARMC; default CRC mode with build-time count 1–512, or a fixed eight-job resident-FIR mode. |
 
 Preserve the ELF, binary, map, resource report, stack-usage files, build options, full application commit, pinned SDK revision and SHA-256 of every loaded/flashed component. Record the actual loader command and selected device. QMI's mailbox has no runtime source string: its provenance is the retained ELF hash and load record. Machine and transport mailboxes expose their compiled source string; S3 reports it in its console identity/result. Neither a source string nor an operator token authenticates a physical device.
 
@@ -162,7 +162,16 @@ The capture tool distinguishes a single continuous run from an aggregate of sepa
 
 ## P6 — Representative resident workload
 
-Use the offline fixture generator to prepare an actual stateful DSP workload:
+Build the actual fixed FIR client from runtime/compute/targets/esp32s3 with the pinned ESP-IDF environment:
+
+~~~
+idf.py -B build-fir set-target esp32s3
+idf.py -B build-fir -DCM_CLIENT_WORKLOAD=FIR -DCM_SOURCE_SHA=FULL_COMMIT_SHA build
+~~~
+
+Preserve this binary/configuration separately from the default CRC image. Its identity, arm record and result must identify workload FIR_Q15. The same explicit IDENTC/ARMC grammar, safe startup, one-descriptor ownership and finite deadlines apply.
+
+Use the offline fixture generator to prepare the independent stateful DSP reference:
 
 ~~~
 python3 runtime/compute/tools/qualification_capture.py fir-fixture --source-sha FULL_COMMIT_SHA --output-dir records/fir
@@ -174,11 +183,11 @@ The workload is eight CM_FIR_Q15 jobs, each processing 3,840 signed little-endia
 
 Allocate four explicit objects: source 7,680 bytes, destination 7,680 bytes, state 136 bytes and coefficients 128 bytes. With 256-byte pages they occupy 15,872 bytes, so the fixture fits the SRAM bank. Upload the source and coefficients once and write the zero state once. Keep the same state handle across all eight jobs.
 
-Each submission uses kernel 3, flags 0, count 3,840, param0 64, param1 0, zero offsets and a recorded cooperative deadline; the generated manifest supplies the descriptor fields. Bind the owner/epoch handles returned by ALLOC. Release each completed job ticket before the next submission, while retaining the four objects. Compare returned bytes or explicit remote CRCs against each expected output and inspect the final state before FREE.
+Each submission uses kernel 3, flags 0, count 3,840, param0 64, param1 0, zero offsets and a recorded cooperative deadline; the generated manifest supplies the descriptor fields. Bind the owner/epoch handles returned by ALLOC. Release each completed job ticket before the next submission, while retaining the four objects. The executable client reads all 7,680 output bytes after every job and computes their CRC locally against the independent reference. It checks the final 136-byte state byte-for-byte and by CRC before FREE. It does not substitute a remote CRC result for the full output read.
 
-The first output differs from the warmed second output; subsequent repeated blocks retain the established history. Reinitializing history between calls must fail this oracle. Repeat first on SRAM, then on an independently verified PSRAM prefix of at least 16 KiB. Record all command slots, uploads, returns, resident iterations, service memory traffic, kernel counters and wall intervals.
+The first output CRC is 0x51e766e9; outputs 2–8 have CRC 0xe134fe8a, and final history CRC is 0x5f23ec37. Reinitializing history between jobs changes the first 63 samples of each warmed output: job two begins at -256 instead of -10824. Final history alone would still match after a full block, so the output checks are essential. The actual-service host test deliberately injects this state-reset failure and refuses completion. Repeat first on SRAM, then on an independently verified PSRAM prefix of at least 16 KiB. Record all command slots, uploads, returns, resident iterations, service memory traffic, kernel counters and wall intervals.
 
-**Implementation boundary:** the stock S3 console demo submits CRC jobs. A small fixed FIR job-sequence client using the existing fr_client/cm_client_accept exchange path must be built and frozen before the physical P6 run. The server's FIR kernel, protocol and persistent-state path already compile and are host-tested. The fixture supplies exact data and expected results; it does not pretend the dedicated S3 FIR campaign has run or that it is already selected by ARMC.
+**Executable client:** the FIR mode uses the shared fir_client state machine and the existing fr_client/cm_client_accept exchange path. It reports eight completed and released jobs, eight verified output CRCs, verified final history, four allocations/frees, 1,966,080 MACs, 63,552 checked bank-read bytes and 78,848 checked bank-write bytes. These are logical service counts, not PSRAM bus transactions or target speed. The normal client requires all checks before reporting success. The default CRC image remains available and cannot satisfy the P6 FIR gate. No physical FIR run has occurred in this cloud mission.
 
 Test cancellation during a bounded quantum, then reject old output/touched-state handles as specified by the service. A cooperative deadline is checked between bounded steps; it is not a hard guarantee that arbitrary storage accesses can be interrupted.
 
@@ -203,10 +212,12 @@ The [offline capture tool](../../runtime/compute/tools/qualification_capture.py)
 ~~~
 python3 runtime/compute/tools/qualification_capture.py template --source-sha FULL_COMMIT_SHA --output record.json
 python3 runtime/compute/tools/qualification_capture.py artifact path/to/espl_compute_machine.elf --kind machine --experimental 0 --source-sha FULL_COMMIT_SHA --output machine-safe.json
-python3 runtime/compute/tools/qualification_capture.py artifact path/to/espl_compute_s3_client.bin --kind s3 --crc-repeats 128 --source-sha FULL_COMMIT_SHA --output s3-128.json
+python3 runtime/compute/tools/qualification_capture.py artifact path/to/espl_compute_s3_client.bin --kind s3 --workload CRC --crc-repeats 128 --source-sha FULL_COMMIT_SHA --output s3-128.json
+python3 runtime/compute/tools/qualification_capture.py artifact path/to/build-fir/espl_compute_s3_client.bin --kind s3 --workload FIR_Q15 --source-sha FULL_COMMIT_SHA --output s3-fir.json
 python3 runtime/compute/tools/qualification_capture.py evidence path/to/scope.csv --output scope-reference.json
 python3 runtime/compute/tools/qualification_capture.py capture-template --kind machine --tile 0 --image-id machine-safe --id p1-t0 --output p1-t0.json
 python3 runtime/compute/tools/qualification_capture.py import-s3 path/to/raw-s3.log --tile 0 --image-id s3-128 --id p5-client1 --epoch-session p5-run1 --output p5-client1.json
+python3 runtime/compute/tools/qualification_capture.py import-s3 path/to/raw-fir.log --tile 0 --image-id s3-fir --id p6-client1 --epoch-session p6-run1 --output p6-client1.json
 python3 runtime/compute/tools/qualification_capture.py validate record.json --require-stage P5 --output validation.json
 ~~~
 
@@ -228,13 +239,13 @@ Those numbers are a **format example, not assigned epochs**. Each armed capture 
 
 Additional capture fields are deliberate:
 
-- Machine: parameters.bank_mode is SRAM or PSRAM. For P4/P5/P7, parameters.client_capture_ids links its counter interval to the corresponding S3 captures.
+- Machine: parameters.bank_mode is SRAM or PSRAM. For P4/P5/P6/P7, parameters.client_capture_ids links its counter interval to the corresponding S3 captures.
 - QMI: retain both coherent snapshots, requested/test sizes, EID words and all low/high counter halves. Verification must show at least two patterns' read/write exposure. Only the actually verified prefix is admitted.
 - Transport: retain 1,024-byte before.tx and after.rx arrays, completed_slots, observed payload/ACK counts and a shared exchange_id for the two peer captures. Epochs must cross correctly.
-- S3: identity comes from COMPUTE_ARMED, while after is the unmodified COMPUTE_RESULT object. The image's configured count must equal the requested and completed count on a clean run.
+- S3: identity comes from COMPUTE_ARMED, while after is the unmodified COMPUTE_RESULT object. The artifact, identity, arm record and result must agree on CRC or FIR_Q15. CRC validates the configured repetition count; FIR validates all eight output CRCs, final history, exact counters and four-object retirement.
 - Expected fault: set expected_fault only for a separately planned fault witness. Clean captures cannot quietly absorb errors, counter decreases or an invalid output.
 - P5 plan: record minimum_elapsed_us, minimum_slots, approved_before_run_ref and scope. Aggregate runs additionally need a common timebase_ref and nonoverlapping per-capture interval_start_us/interval_end_us.
-- P6 workload: record domain DSP, kernel CM_FIR_Q15, independent_oracle_ref, result_matches_oracle, resident_bytes, resident_iterations and complete wire_bytes.
+- P6 workload: record domain DSP, kernel CM_FIR_Q15, independent_oracle_ref, result_matches_oracle, resident_bytes 15,872, resident_iterations 8 and complete wire_bytes. Here wire_bytes means full-duplex clock byte-times: 1,024 times the S3 slot count, counted once per simultaneous exchange. Summed TX+RX buffer bytes are twice that and must be recorded separately. The gate requires an actual imported FIR result; a CRC-only log cannot pass it.
 - P7: concurrency_scope_ref points to independent evidence of overlap.
 
 Validation checks prior-stage order, named operator checks, actual file hashes/sizes, source/build identities, snapshot coherence, epochs, counter monotonicity, cross-peer payloads, exact slot accounting, verified PSRAM limits and the known resident CRC result. It refuses a safe image claiming an armed bank and distinguishes requested profiles from measured clocks.

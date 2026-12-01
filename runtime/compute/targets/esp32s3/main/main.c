@@ -1,5 +1,6 @@
 /* Logical compute client / physical SPI2 slave. No fabric drive before ARMC. */
 #include "client_demo.h"
+#include "fir_client.h"
 #include "driver/gpio.h"
 #include "driver/spi_slave.h"
 #include "esp_attr.h"
@@ -17,9 +18,37 @@
 #endif
 _Static_assert(CM_CLIENT_CRC_REPEATS >= 1 && CM_CLIENT_CRC_REPEATS <= CD_MAX_REPEATS,
  "CRC repetition count must remain bounded");
+#ifndef CM_CLIENT_FIR_MODE
+#define CM_CLIENT_FIR_MODE 0
+#endif
+_Static_assert(CM_CLIENT_FIR_MODE == 0 || CM_CLIENT_FIR_MODE == 1, "Unknown client mode");
+#if CM_CLIENT_FIR_MODE
+#define CM_WORKLOAD_LABEL "FIR_Q15"
+#define workload_prepare ff_prepare
+#define workload_complete ff_complete
+#define workload_finished ff_finished
+#define workload_success ff_success
+#else
+#define CM_WORKLOAD_LABEL "CRC"
+#define workload_prepare cd_prepare
+#define workload_complete cd_complete
+#define workload_finished cd_finished
+#define workload_success cd_success
+#endif
 enum { PIN_CS=10,PIN_MOSI=11,PIN_SCK=12,PIN_MISO=13,PIN_REQ=4,PIN_READY=5,PIN_STOP=6,PIN_DONE=7,DMA_BYTES=FR_SLOT+4 };
 typedef struct {uint16_t client,bank;uint32_t client_epoch,bank_epoch;} arm_config;
+#if CM_CLIENT_FIR_MODE
+static ff_client client;
+#else
 static cd_client client;
+#endif
+static bool start_client(const arm_config *c,uint64_t started){
+#if CM_CLIENT_FIR_MODE
+ return ff_init(&client,c->client,c->bank,c->client_epoch,c->bank_epoch,started);
+#else
+ return cd_init_repeats(&client,c->client,c->bank,c->client_epoch,c->bank_epoch,CM_CLIENT_CRC_REPEATS,started);
+#endif
+}
 DMA_ATTR static uint8_t wire_tx[DMA_BYTES],wire_rx[DMA_BYTES];
 static spi_slave_transaction_t transaction;
 static volatile bool allow_ready;static bool initialized;static char token[17];
@@ -52,7 +81,11 @@ static void read_arm(arm_config *c){
    line[n]=0;
    if(!over&&!strncmp(line,"IDENTC ",7)&&token_valid(line+7)){
     memcpy(token,line+7,17);
-    printf("COMPUTE_ID {\"board\":\"esp32s3\",\"source\":\"%s\",\"token\":\"%s\",\"crc_repeats_requested\":%u,\"physical_admission\":false}\n",CM_SOURCE_SHA,token,(unsigned)CM_CLIENT_CRC_REPEATS);
+    #if CM_CLIENT_FIR_MODE
+    printf("COMPUTE_ID {\"board\":\"esp32s3\",\"source\":\"%s\",\"token\":\"%s\",\"workload\":\"FIR_Q15\",\"fir_jobs_requested\":8,\"physical_admission\":false}\n",CM_SOURCE_SHA,token);
+#else
+    printf("COMPUTE_ID {\"board\":\"esp32s3\",\"source\":\"%s\",\"token\":\"%s\",\"workload\":\"CRC\",\"crc_repeats_requested\":%u,\"physical_admission\":false}\n",CM_SOURCE_SHA,token,(unsigned)CM_CLIENT_CRC_REPEATS);
+#endif
    }else if(!over&&parse_arm(line,c))return;
    else puts("COMPUTE_REFUSED");
    fflush(stdout);n=0;over=false;
@@ -83,16 +116,16 @@ static bool wait_level(int p,int level,uint64_t deadline,bool stop){
 }
 void app_main(void){
  arm_config c;read_arm(&c);bool ok=init_link(),started=false;const char *reason=ok?"complete":"unsafe_initial_state";
- if(ok){printf("COMPUTE_ARMED {\"token\":\"%s\",\"client\":%u,\"bank\":%u,\"client_epoch\":%"PRIu32",\"bank_epoch\":%"PRIu32"}\n",
-  token,(unsigned)c.client,(unsigned)c.bank,c.client_epoch,c.bank_epoch);fflush(stdout);}
+ if(ok){printf("COMPUTE_ARMED {\"token\":\"%s\",\"client\":%u,\"bank\":%u,\"client_epoch\":%"PRIu32",\"bank_epoch\":%"PRIu32",\"workload\":\"%s\"}\n",
+  token,(unsigned)c.client,(unsigned)c.bank,c.client_epoch,c.bank_epoch,CM_WORKLOAD_LABEL);fflush(stdout);}
  uint64_t start=now(),end=start+600000000u,wait_us=0;
- while(ok&&!cd_finished(&client)){
+ while(ok&&!workload_finished(&client)){
   if(now()>=end){ok=false;reason="run_deadline";break;}
   if(!wait_level(PIN_REQ,1,now()+(started?5000000u:300000000u),true)){ok=false;reason="request_timeout_or_stop";break;}
   if(gpio_get_level(PIN_STOP)||!gpio_get_level(PIN_CS)){ok=false;reason="unsafe_select";break;}
   if(!started){started=true;start=now();end=start+600000000u;
-   if(!cd_init_repeats(&client,c.client,c.bank,c.client_epoch,c.bank_epoch,CM_CLIENT_CRC_REPEATS,start)){ok=false;reason="client_init";break;}}
-  const uint8_t *tx;if(!cd_prepare(&client,now(),&tx)){ok=false;reason=client.failure?client.failure:"prepare";break;}
+   if(!start_client(&c,start)){ok=false;reason="client_init";break;}}
+  const uint8_t *tx;if(!workload_prepare(&client,now(),&tx)){ok=false;reason=client.failure?client.failure:"prepare";break;}
   memcpy(wire_tx,tx,FR_SLOT);memset(wire_tx+FR_SLOT,0,4);memset(wire_rx,0,sizeof wire_rx);
   memset(&transaction,0,sizeof transaction);transaction.length=DMA_BYTES*8u;transaction.tx_buffer=wire_tx;transaction.rx_buffer=wire_rx;
   allow_ready=true;
@@ -103,17 +136,34 @@ void app_main(void){
   allow_ready=false;
   if(!wait_level(PIN_REQ,0,now()+1000000u,false)||!gpio_get_level(PIN_CS)){ok=false;reason="master_release";break;}
   if(transaction.trans_len!=FR_SLOT*8u){ok=false;reason="wrong_bit_count";break;}
-  if(!cd_complete(&client,wire_rx,FR_SLOT,now())){ok=false;reason=client.failure?client.failure:"client_protocol";break;}
-  if(cd_finished(&client))gpio_set_level(PIN_DONE,1);
+  if(!workload_complete(&client,wire_rx,FR_SLOT,now())){ok=false;reason=client.failure?client.failure:"client_protocol";break;}
+  if(workload_finished(&client))gpio_set_level(PIN_DONE,1);
   gpio_set_level(PIN_READY,0);
  }
  allow_ready=false;if(initialized){gpio_set_level(PIN_DONE,1);gpio_set_level(PIN_READY,0);}
- ok=ok&&cd_success(&client);
+ if(ok&&!workload_success(&client)){ok=false;reason="incomplete_verification";}
+#if CM_CLIENT_FIR_MODE
  printf("COMPUTE_RESULT {\"source\":\"%s\",\"token\":\"%s\",\"client_epoch\":%"PRIu32",\"bank_epoch\":%"PRIu32
-  ",\"workload_ok\":%s,\"reason\":\"%s\",\"slots\":%"PRIu32",\"operations\":%"PRIu32",\"retries\":%"PRIu32
+  ",\"workload\":\"FIR_Q15\",\"workload_ok\":%s,\"reason\":\"%s\",\"slots\":%"PRIu32",\"operations\":%"PRIu32",\"retries\":%"PRIu32
+  ",\"resident_bytes\":%u,\"samples_per_job\":%u,\"fir_taps\":%u,\"fir_jobs_requested\":%u,\"fir_jobs_completed\":%"PRIu32
+  ",\"fir_jobs_released\":%"PRIu32",\"outputs_verified\":%"PRIu32",\"output_crcs\":[%"PRIu32",%"PRIu32",%"PRIu32",%"PRIu32",%"PRIu32",%"PRIu32",%"PRIu32",%"PRIu32"]"
+  ",\"state_verified\":%s,\"final_state_crc\":%"PRIu32",\"allocations_completed\":%"PRIu32",\"frees_completed\":%"PRIu32
+  ",\"kernel_macs\":%"PRIu64",\"kernel_read_bytes\":%"PRIu64",\"kernel_write_bytes\":%"PRIu64
+  ",\"elapsed_us\":%"PRIu64",\"dma_wait_us\":%"PRIu64",\"physical_admission\":false}\n",
+  CM_SOURCE_SHA,token,c.client_epoch,c.bank_epoch,ok?"true":"false",reason,client.slots,client.operations,client.retries,
+  (unsigned)FF_RESIDENT_PAGE_BYTES,(unsigned)FF_SAMPLES,(unsigned)FF_TAPS,(unsigned)FF_JOBS,
+  client.jobs_completed,client.repetitions,client.outputs_verified,
+  client.output_crc[0],client.output_crc[1],client.output_crc[2],client.output_crc[3],
+  client.output_crc[4],client.output_crc[5],client.output_crc[6],client.output_crc[7],
+  client.state_verified?"true":"false",client.final_state_crc,client.allocations,client.frees,
+  client.kernel_macs,client.kernel_reads,client.kernel_writes,now()-start,wait_us);
+#else
+ printf("COMPUTE_RESULT {\"source\":\"%s\",\"token\":\"%s\",\"client_epoch\":%"PRIu32",\"bank_epoch\":%"PRIu32
+  ",\"workload\":\"CRC\",\"workload_ok\":%s,\"reason\":\"%s\",\"slots\":%"PRIu32",\"operations\":%"PRIu32",\"retries\":%"PRIu32
   ",\"resident_bytes\":%u,\"crc_repeats_requested\":%u,\"crc_repeats\":%"PRIu32",\"crc\":%"PRIu32",\"elapsed_us\":%"PRIu64",\"dma_wait_us\":%"PRIu64
   ",\"physical_admission\":false}\n",CM_SOURCE_SHA,token,c.client_epoch,c.bank_epoch,ok?"true":"false",reason,
   client.slots,client.operations,client.retries,(unsigned)CD_RESIDENT_BYTES,(unsigned)CM_CLIENT_CRC_REPEATS,client.repetitions,client.observed_crc,now()-start,wait_us);
+#endif
  fflush(stdout);
  /* Retain unresolved DMA ownership. No free/deinit/reconnect/rearm. */
  for(;;)vTaskDelay(pdMS_TO_TICKS(1000));

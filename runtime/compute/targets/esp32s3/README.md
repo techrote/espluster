@@ -5,7 +5,7 @@ untested. Uses only internal S3 RAM and no fabric drive before matched explicit
 IDENTC/ARMC. It retains TRANSPORT-003 one-descriptor ownership, READY callback,
 extra guard word, exact length, bounded waits and terminal quarantine.
 
-Workload: ALLOC4096, WRITE deterministic data once, eight CM_CRC jobs on the
+Default CRC workload: ALLOC4096, WRITE deterministic data once, eight CM_CRC jobs on the
 resident object, bounded POLL and RELEASE, READ256 verification, FREE and
 STATUS. Capability/version/bank/epoch/healthy-armed/kernel checks precede work.
 STATUS is global, so other clients may own objects. The isolated host harness
@@ -54,3 +54,44 @@ still a CRC workload, so P6 requires a separate representative domain workload.
 
 The portable harness exercises both 128 and 512 jobs, cached replies and a
 lost submission response, and rejects zero or more than 512 repetitions.
+
+## Executable persistent-FIR mode
+
+Build the fixed P6 workload with `idf.py -DCM_CLIENT_WORKLOAD=FIR build`.
+The default is `CM_CLIENT_WORKLOAD=CRC`; use distinct build directories/artifact
+names and retain the selected setting with the binary hash. The same explicit
+IDENTC/ARMC grammar, GPIO roles, DMA ownership, guard word, timeouts and terminal
+stop behavior apply to both modes.
+
+FIR mode allocates source 7,680 bytes, destination 7,680, history 136 and
+coefficients 128. The four objects occupy 15,872 bytes after page rounding.
+The 32 KiB SRAM bank fits; a PSRAM bank must expose a verified prefix of at
+least 16 KiB. Input and coefficients are uploaded once and history zeroed once.
+Eight 3,840-sample, 64-tap CM_FIR_Q15 jobs reuse that history. Each job is polled
+to DONE, all 7,680 output bytes are read and checked locally against an
+independent CRC, and the terminal ticket is released before the next job.
+The final 136-byte history is checked byte-for-byte and by CRC. All four
+objects are freed only after successful verification, followed by global STATUS.
+
+Independent references: input CRC a899490d; coefficients 61e47496; first output
+51e766e9; warmed outputs 2–8 e134fe8a; final history 5f23ec37. Resetting history
+between jobs makes the second output fail even though the eventual final
+history can look correct. The eight jobs account for 1,966,080 mathematical
+MACs, 63,552 checked bank-read bytes and 78,848 checked bank-write bytes.
+These counts are not physical PSRAM bus transactions or measured acceleration.
+
+COMPUTE_ID, COMPUTE_ARMED and COMPUTE_RESULT identify workload FIR_Q15. Results
+include requested/completed/released jobs, every output CRC, verified history,
+allocation/free counts and kernel counters. The same records identify CRC
+mode explicitly. The portable FIR client retains only bounded frame/staging
+buffers; it generates the input chunk by chunk and streams verification reads.
+
+On any unexpected status, unknown result, timeout or integrity failure, the
+client stops. It does not issue speculative FREE/retry under a new sequence.
+The RP's terminal owner-cancellation path handles active work; explicit reset
+and fresh authority epochs reclaim remaining owner state. A failed run must
+never be labelled clean because another client remains operational.
+
+The actual-service host harness covers both cached-reply behaviors, lost
+submission replies, exact input/coefficients-once accounting, successful
+four-object retirement, and deliberate history reset before job two.

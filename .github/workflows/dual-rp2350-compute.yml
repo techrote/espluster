@@ -41,6 +41,7 @@ jobs:
           name: compute-host-${{ matrix.cc }}-evidence
           path: |
             build-compute/Testing/Temporary/LastTest.log
+            build-compute/cost-model.json
             build-transport003/Testing/Temporary/LastTest.log
   rp2350:
     runs-on: ubuntu-24.04
@@ -83,26 +84,32 @@ jobs:
           path: package/
   esp32s3:
     runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        workload: [CRC, FIR]
     steps:
       - uses: actions/checkout@v4
       - name: Pinned ESP-IDF v5.4.2 build only
         run: |
-          docker run --rm -v "$PWD:/work" -w /work/runtime/compute/targets/esp32s3 -e CM_SOURCE_SHA="$(git rev-parse HEAD)" espressif/idf:v5.4.2 bash -c '
+          docker run --rm -v "$PWD:/work" -w /work/runtime/compute/targets/esp32s3 -e CM_SOURCE_SHA="$(git rev-parse HEAD)" -e CM_CLIENT_WORKLOAD="${{ matrix.workload }}" espressif/idf:v5.4.2 bash -c '
+            set -euo pipefail
             test "$(git -C "$IDF_PATH" rev-parse HEAD)" = f5c3654a1c2d2a01f7f67def7a0dc48e691f63c0
-            idf.py -DCM_SOURCE_SHA="$CM_SOURCE_SHA" set-target esp32s3
-            idf.py -DCM_SOURCE_SHA="$CM_SOURCE_SHA" build
+            idf.py -DCM_SOURCE_SHA="$CM_SOURCE_SHA" -DCM_CLIENT_WORKLOAD="$CM_CLIENT_WORKLOAD" set-target esp32s3
+            idf.py -DCM_SOURCE_SHA="$CM_SOURCE_SHA" -DCM_CLIENT_WORKLOAD="$CM_CLIENT_WORKLOAD" build
+            idf.py -DCM_SOURCE_SHA="$CM_SOURCE_SHA" -DCM_CLIENT_WORKLOAD="$CM_CLIENT_WORKLOAD" size | tee build/size.txt
           '
           sudo chown -R "$USER:$(id -gn)" runtime/compute/targets/esp32s3/build
           B=runtime/compute/targets/esp32s3/build
           mkdir -p package/bootloader package/partition_table
-          cp "$B"/espl_compute_s3_client.{elf,bin,map} "$B"/flash_args "$B"/flasher_args.json package/
+          cp "$B"/espl_compute_s3_client.{elf,bin,map} "$B"/flash_args "$B"/flasher_args.json "$B"/size.txt package/
           cp "$B"/bootloader/bootloader.bin package/bootloader/
           cp "$B"/partition_table/partition-table.bin package/partition_table/
           cp runtime/compute/targets/esp32s3/README.md package/
           git rev-parse HEAD > package/source.txt
           git rev-parse 'HEAD^{tree}' >> package/source.txt
-          (cd package && sha256sum espl* flash_args flasher_args.json README.md source.txt bootloader/* partition_table/* > SHA256SUMS)
+          (cd package && sha256sum espl* flash_args flasher_args.json size.txt README.md source.txt bootloader/* partition_table/* > SHA256SUMS)
       - uses: actions/upload-artifact@v4
         with:
-          name: compute-esp32s3-build-only
+          name: compute-esp32s3-${{ matrix.workload }}-build-only
           path: package/

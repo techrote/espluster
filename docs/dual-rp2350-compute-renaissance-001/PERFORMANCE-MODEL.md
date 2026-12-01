@@ -42,6 +42,8 @@ remote time = wire + turnaround + frame CPU + FIFO wait
 
 Wire time includes control slots. A configurable extra-copy budget represents additional copies beyond the accounted bank reads/writes. It is not an assertion about a cache, DMA engine or real memory bus. The model deliberately exposes these terms rather than hiding them inside a single effective bandwidth.
 
+The `bank_bytes` figures are logical service/staging counts, not literal physical PSRAM bus traffic. Allocation/lazy-zero and cache/QMI transaction costs have no separate calibrated estimates. The `frame_cpu_us` input remains a hypothetical, unmeasured allowance; CPU work for frame CRC and encoding/decoding has not been separately derived or measured.
+
 ## Current service versus portable prototypes
 
 | Workload | Current service support | Model boundary |
@@ -73,6 +75,8 @@ A future internal loop could retain the ping-pong world and perform halo mainten
 ## Illustrative parameters and results
 
 **Every rate and microsecond value in this section is hypothetical. These are sensitivity inputs, not proposed initial hardware settings or measured device capabilities.** The checked-in example uses worker and peer rates of 5 Mbit/s, local and remote effective work rates of 20 million units/s, a bank-movement rate of 4 MB/s, and an extra-copy rate of 100 MB/s with one extra-copy pass. It budgets 50 μs turnaround per operation, 25 μs frame CPU per slot, and 25 μs dispatch per job. Extra polling, FIFO interference and competing jobs start at zero and have separate sweeps.
+
+**The 5 Mbit/s peer example is outside the current peer diagnostic firmware's selectable range.** The peer-role admission check in [`cm_pio_link_open()`](../../runtime/compute/pico/cm_pio_link.c) accepts requested clocks from **100 kHz through 1 MHz**. The model's 5 Mbit/s serial-peer assumption is an optimistic hypothetical comparison above that software cap, **not a selectable target profile**. The included 1 Mbit/s sensitivity case falls within the software request limit; neither that limit nor any modeled rate constitutes physical qualification.
 
 | Foundry case | Useful-payload units/byte | Clocked-byte units/byte, including control | Illustrative remote seconds | Local compute-only seconds |
 |---|---:|---:|---:|---:|

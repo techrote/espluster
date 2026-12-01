@@ -57,6 +57,94 @@ class QualificationRecords(unittest.TestCase):
                          "client_epoch": 9, "bank_epoch": 7}
         return c
 
+    def fir_s3(self):
+        c = self.s3(8)
+        self.record["artifacts"][c["image_id"]].update(workload="FIR_Q15", fir_jobs=8)
+        c["identity"]["workload"] = "FIR_Q15"
+        for key in ("crc", "crc_repeats", "crc_repeats_requested"):
+            c["after"].pop(key)
+        c["after"].update(
+            workload="FIR_Q15", slots=332, resident_bytes=15872, samples_per_job=3840,
+            fir_taps=64, fir_jobs_requested=8, fir_jobs_completed=8, fir_jobs_released=8,
+            outputs_verified=8, output_crcs=list(Q.FIR_OUTPUT_CRCS), state_verified=True,
+            final_state_crc=Q.FIR_STATE_CRC, allocations_completed=4, frees_completed=4,
+            kernel_macs=1966080, kernel_read_bytes=63552, kernel_write_bytes=78848)
+        return c
+
+    def test_fir_result_requires_every_output_state_and_retirement(self):
+        c = self.fir_s3()
+        self.assertEqual(self.verify_capture(c).errors, [])
+        for field, wrong in (("final_state_crc", 0), ("frees_completed", 3),
+                             ("fir_jobs_released", 7), ("kernel_macs", 0)):
+            changed = copy.deepcopy(c)
+            changed["after"][field] = wrong
+            self.assertTrue(self.verify_capture(changed).errors, field)
+        reset = copy.deepcopy(c)
+        reset["after"]["output_crcs"][1] = Q.FIR_OUTPUT_CRCS[0]
+        self.assertTrue(self.verify_capture(reset).errors)
+        self.record["artifacts"][c["image_id"]]["workload"] = "CRC"
+        self.assertTrue(self.verify_capture(c).errors)
+
+    def test_fir_log_import_preserves_mode_and_fixed_job_count(self):
+        c = self.fir_s3()
+        ident = {"source": SOURCE, "token": "1"*16, "workload": "FIR_Q15",
+                 "fir_jobs_requested": 8, "physical_admission": False}
+        log = self.root / "synthetic-fir.log"
+        def save():
+            log.write_text("COMPUTE_ID "+json.dumps(ident)+"\n"+
+                           "COMPUTE_ARMED "+json.dumps(c["identity"])+"\n"+
+                           "COMPUTE_RESULT "+json.dumps(c["after"])+"\n", encoding="utf-8")
+        save()
+        imported = Q.import_s3(log, 0, c["image_id"], c["id"], "synthetic")
+        self.assertEqual(self.verify_capture(imported).errors, [])
+        ident["workload"] = "CRC"
+        save()
+        with self.assertRaisesRegex(ValueError, "workload mismatch"):
+            Q.import_s3(log, 0, c["image_id"], c["id"], "synthetic")
+
+    def test_p6_refuses_crc_only_evidence(self):
+        data = {"captures": [self.s3()], "workload": {
+            "domain": "DSP", "kernel": "CM_FIR_Q15", "independent_oracle_ref": "synthetic",
+            "result_matches_oracle": True, "resident_bytes": 15872,
+            "resident_iterations": 8, "wire_bytes": 1024,
+        }}
+        v = Q.Validator(self.record, self.root)
+        v.stage_rules("P6", data)
+        self.assertTrue(any("executable S3 FIR result" in e for e in v.errors))
+
+    def test_p6_rejects_orphan_fir_and_zero_compute_exposure(self):
+        crc, fir = self.s3(), self.fir_s3()
+        crc["id"], fir["id"] = "crc-result", "fir-result"
+        machine = {
+            "id": "machine", "kind": "machine", "tile": 0, "epoch_session": "synthetic",
+            "parameters": {"client_capture_ids": ["crc-result"]},
+            "before": {"port_completed": [0, 0], "job_submitted": 0, "job_completed": 0, "kernel_steps": 0},
+            "after": {"experimental": 1, "port_completed": [1302, 0],
+                      "job_submitted": 128, "job_completed": 128, "kernel_steps": 640},
+        }
+        data = {"captures": [machine, crc, fir], "workload": {
+            "domain": "DSP", "kernel": "CM_FIR_Q15", "independent_oracle_ref": "synthetic",
+            "result_matches_oracle": True, "resident_bytes": 15872,
+            "resident_iterations": 8, "wire_bytes": 332*1024,
+        }}
+        v = Q.Validator(self.record, self.root)
+        v.stage_rules("P6", data)
+        self.assertTrue(any("supporting machine" in e for e in v.errors))
+        machine["parameters"]["client_capture_ids"] = ["fir-result"]
+        machine["after"].update(port_completed=[332, 0], job_submitted=8, job_completed=8, kernel_steps=0)
+        data["captures"] = [machine, fir]
+        v = Q.Validator(self.record, self.root)
+        v.stage_rules("P6", data)
+        self.assertTrue(any("kernel_steps exposure" in e for e in v.errors))
+        machine["after"]["kernel_steps"] = 128
+        v = Q.Validator(self.record, self.root)
+        v.stage_rules("P6", data)
+        self.assertEqual(v.errors, [])
+        machine["epoch_session"] = "different-run"
+        v = Q.Validator(self.record, self.root)
+        v.stage_rules("P6", data)
+        self.assertTrue(any("supporting machine" in e for e in v.errors))
+
     def qmi(self):
         c = Q.capture_template("qmi", 0, self.image("qmi"), "qmi-synthetic")
         c["operator_arm_ref"] = "synthetic explicit arm fixture"
@@ -171,6 +259,8 @@ class QualificationRecords(unittest.TestCase):
         self.assertNotEqual(first, warm)
         self.assertEqual(warm, final)
         self.assertEqual(len((root/"expected-final-state.bin").read_bytes()), 136)
+        self.assertEqual([m["files"][name]["crc32"] for name in m["expected_outputs"]], Q.FIR_OUTPUT_CRCS)
+        self.assertEqual(m["files"]["expected-final-state.bin"]["crc32"], Q.FIR_STATE_CRC)
         for item in m["files"].values():
             self.assertEqual(Q.file_record(item["path"])["sha256"], item["sha256"])
 

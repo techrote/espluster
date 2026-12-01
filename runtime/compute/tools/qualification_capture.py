@@ -21,6 +21,8 @@ PROGRAMME = "2x2350Aw2xPSRAM-CORDWOOD"
 FREQUENCIES = (5_000_000, 10_000_000, 15_000_000, 20_000_000, 25_000_000)
 MAX_MEMORY = 8 * 1024 * 1024
 EXPECTED_CRC = 0x7A55DD55
+FIR_OUTPUT_CRCS = [0x51E766E9] + [0xE134FE8A]*7
+FIR_STATE_CRC = 0x5F23EC37
 STAGES = {
     "P0": ("Power, reset, isolation and SWD", (
         "population_and_rail_policy", "rails_within_recorded_limits",
@@ -77,9 +79,12 @@ RAW_FIELDS = {
         "wire_rx_bytes descriptor_generation transport_faults source"
     ).split(),
     "s3": (
-        "source token client_epoch bank_epoch workload_ok reason slots operations "
+        "source token client_epoch bank_epoch workload workload_ok reason slots operations "
         "retries resident_bytes crc_repeats_requested crc_repeats crc elapsed_us "
-        "dma_wait_us physical_admission"
+        "dma_wait_us physical_admission samples_per_job fir_taps fir_jobs_requested "
+        "fir_jobs_completed fir_jobs_released outputs_verified state_verified "
+        "final_state_crc allocations_completed frees_completed kernel_macs "
+        "kernel_read_bytes kernel_write_bytes"
     ).split(),
 }
 ARRAY_FIELDS = {
@@ -117,6 +122,8 @@ def nonempty(value):
 def raw_template(kind):
     result = {field: None for field in RAW_FIELDS[kind]}
     result.update({field: [None, None] for field in ARRAY_FIELDS[kind]})
+    if kind == "s3":
+        result["output_crcs"] = [None]*8
     if kind == "transport":
         result["tx"] = []
         result["rx"] = []
@@ -439,13 +446,35 @@ class Validator:
                        where, "S3 arm token mismatch")
             self.check(after.get("physical_admission") is False, where,
                        "firmware result must not claim physical admission")
-            count = image.get("crc_repeats", 8)
-            self.check(integer(count, 1, 512) and after.get("crc_repeats_requested") == count,
-                       where, "configured repetition identity mismatch")
+            mode = image.get("workload", "CRC")
+            self.check(mode in ("CRC", "FIR_Q15") and
+                       after.get("workload", "CRC") == mode and
+                       identity.get("workload", "CRC") == mode,
+                       where, "configured workload identity mismatch")
+            if mode == "CRC":
+                count = image.get("crc_repeats", 8)
+                self.check(integer(count, 1, 512) and after.get("crc_repeats_requested") == count,
+                           where, "configured repetition identity mismatch")
+            elif mode == "FIR_Q15":
+                self.check(image.get("fir_jobs", 8) == 8 and after.get("fir_jobs_requested") == 8,
+                           where, "fixed FIR job count mismatch")
             if not fault:
-                self.check(after.get("workload_ok") is True and after.get("reason") == "complete" and
-                           after.get("crc_repeats") == count and after.get("resident_bytes") == 4096 and
-                           after.get("crc") == EXPECTED_CRC, where, "resident CRC witness failed")
+                self.check(after.get("workload_ok") is True and after.get("reason") == "complete",
+                           where, "workload did not complete successfully")
+                if mode == "CRC":
+                    self.check(after.get("crc_repeats") == count and after.get("resident_bytes") == 4096 and
+                               after.get("crc") == EXPECTED_CRC, where, "resident CRC witness failed")
+                elif mode == "FIR_Q15":
+                    self.check(after.get("resident_bytes") == 15872 and
+                               after.get("samples_per_job") == 3840 and after.get("fir_taps") == 64 and
+                               after.get("fir_jobs_completed") == 8 and after.get("fir_jobs_released") == 8 and
+                               after.get("outputs_verified") == 8 and after.get("output_crcs") == FIR_OUTPUT_CRCS,
+                               where, "persistent FIR output witness failed")
+                    self.check(after.get("state_verified") is True and after.get("final_state_crc") == FIR_STATE_CRC and
+                               after.get("allocations_completed") == 4 and after.get("frees_completed") == 4,
+                               where, "FIR history/retirement witness failed")
+                    self.check(after.get("kernel_macs") == 1966080 and after.get("kernel_read_bytes") == 63552 and
+                               after.get("kernel_write_bytes") == 78848, where, "FIR kernel counters mismatch")
                 elapsed, waiting = after.get("elapsed_us"), after.get("dma_wait_us")
                 self.check(integer(elapsed, 1, (1 << 64)-1) and
                            integer(waiting, 0, (1 << 64)-1) and waiting <= elapsed and
@@ -501,14 +530,15 @@ class Validator:
         if stage in ("P4", "P5"):
             self.check(bool(by_kind("machine")) and bool(by_kind("s3")), stage,
                        "machine and S3 captures required")
-        if stage in ("P4", "P5", "P7"):
+        if stage in ("P4", "P5", "P6", "P7"):
             for machine in by_kind("machine"):
                 tile = machine.get("tile")
                 before, after = machine.get("before", {}), machine.get("after", {})
                 related = machine.get("parameters", {}).get("client_capture_ids", [])
                 self.check(isinstance(related, list) and bool(related), stage,
                            "machine capture must identify its corresponding S3 capture ids")
-                reports = [c for c in by_kind("s3") if c.get("tile") == tile and c.get("id") in related]
+                reports = [c for c in by_kind("s3") if c.get("tile") == tile and c.get("id") in related
+                           and c.get("epoch_session") == machine.get("epoch_session")]
                 self.check(len(reports) == len(related), stage, "unknown/mismatched client capture association")
                 for report in reports:
                     client = report.get("identity", {}).get("client")
@@ -519,6 +549,29 @@ class Validator:
                                    len(a) == len(b) == 2 and integer(a[port]) and integer(b[port]) and
                                    b[port]-a[port] == report.get("after", {}).get("slots"),
                                    stage, "machine completed slots differ from S3")
+        if stage in ("P4", "P5", "P6", "P7"):
+            for report in by_kind("s3"):
+                matches = [m for m in by_kind("machine")
+                           if m.get("tile") == report.get("tile") and
+                           m.get("epoch_session") == report.get("epoch_session") and
+                           m.get("after", {}).get("experimental") == 1 and
+                           report.get("id") in m.get("parameters", {}).get("client_capture_ids", [])]
+                self.check(len(matches) == 1, stage,
+                           "S3 result needs exactly one supporting machine in the same tile/epoch session")
+            for machine in by_kind("machine"):
+                related = machine.get("parameters", {}).get("client_capture_ids", [])
+                fir_count = sum(1 for c in by_kind("s3")
+                                if c.get("id") in related and c.get("tile") == machine.get("tile") and
+                                c.get("epoch_session") == machine.get("epoch_session") and
+                                c.get("after", {}).get("workload") == "FIR_Q15")
+                if fir_count:
+                    before, after = machine.get("before", {}), machine.get("after", {})
+                    for counter, minimum in (("job_submitted", 8*fir_count),
+                                             ("job_completed", 8*fir_count),
+                                             ("kernel_steps", 128*fir_count)):
+                        a, b = before.get(counter), after.get(counter)
+                        self.check(integer(a) and integer(b) and b-a >= minimum, stage,
+                                   "supporting machine lacks FIR "+counter+" exposure")
         if stage == "P5":
             plan = data.get("plan", {})
             rows = by_kind("s3")
@@ -562,6 +615,15 @@ class Validator:
                        integer(work.get("wire_bytes"), 1, (1 << 64)-1),
                        stage, "representative resident workload/oracle/accounting required")
             self.check(bool(by_kind("machine")), stage, "machine counters required")
+            fir = [c for c in by_kind("s3") if c.get("after", {}).get("workload") == "FIR_Q15"]
+            self.check(bool(fir), stage, "P6 needs the executable S3 FIR result")
+            if fir:
+                wire = sum(c.get("after", {}).get("slots", 0)*1024 for c in fir
+                           if integer(c.get("after", {}).get("slots"), 1))
+                self.check(work.get("domain") == "DSP" and work.get("kernel") == "CM_FIR_Q15" and
+                           work.get("resident_bytes") == 15872 and work.get("resident_iterations") == 8 and
+                           work.get("wire_bytes") == wire,
+                           stage, "P6 workload must match FIR result and full-duplex slot byte-times")
         if stage == "P7":
             self.check({c.get("tile") for c in by_kind("machine")} == {0, 1} and
                        {c.get("tile") for c in by_kind("s3")} == {0, 1},
@@ -683,8 +745,14 @@ def import_s3(log, tile, image_id, capture_id, epoch_session=""):
         raise ValueError("identity/arm/result token mismatch")
     if ident.get("source") != result.get("source"):
         raise ValueError("identity/result source mismatch")
-    if ident.get("crc_repeats_requested") != result.get("crc_repeats_requested"):
-        raise ValueError("identity/result requested repetition mismatch")
+    mode = ident.get("workload", "CRC")
+    if mode not in ("CRC", "FIR_Q15") or result.get("workload", "CRC") != mode or armed.get("workload", "CRC") != mode:
+        raise ValueError("identity/arm/result workload mismatch")
+    if mode == "CRC":
+        if ident.get("crc_repeats_requested") != result.get("crc_repeats_requested"):
+            raise ValueError("identity/result requested repetition mismatch")
+    elif ident.get("fir_jobs_requested") != 8 or result.get("fir_jobs_requested") != 8:
+        raise ValueError("identity/result fixed FIR count mismatch")
     item = capture_template("s3", tile, image_id, capture_id)
     item.update({"identity": armed, "after": result, "epoch_session": epoch_session,
                  "evidence": [file_record(log)],
@@ -763,6 +831,7 @@ def main(argv=None):
     artifact.add_argument("--source-sha", required=True)
     artifact.add_argument("--experimental", type=int, choices=(0, 1), default=0)
     artifact.add_argument("--crc-repeats", type=int, default=8)
+    artifact.add_argument("--workload", choices=("CRC", "FIR_Q15"), default="CRC")
     artifact.add_argument("--output")
     evidence = sub.add_parser("evidence", help="hash an existing evidence file")
     evidence.add_argument("file")
@@ -790,9 +859,15 @@ def main(argv=None):
         elif args.command == "artifact":
             if not SHA40.fullmatch(args.source_sha) or not integer(args.crc_repeats, 1, 512):
                 raise ValueError("full source SHA and repetition count 1..512 required")
-            write_json({"kind": args.kind, "source_sha": args.source_sha,
-                        "experimental": args.experimental, "crc_repeats": args.crc_repeats,
-                        "binary": file_record(args.file)}, args.output)
+            item = {"kind": args.kind, "source_sha": args.source_sha,
+                    "experimental": args.experimental, "binary": file_record(args.file)}
+            if args.kind == "s3":
+                item["workload"] = args.workload
+                if args.workload == "CRC":
+                    item["crc_repeats"] = args.crc_repeats
+                else:
+                    item["fir_jobs"] = 8
+            write_json(item, args.output)
         elif args.command == "evidence":
             write_json(file_record(args.file), args.output)
         elif args.command == "fir-fixture":
