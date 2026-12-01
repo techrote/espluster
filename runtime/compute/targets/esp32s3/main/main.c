@@ -12,6 +12,11 @@
 #ifndef CM_SOURCE_SHA
 #define CM_SOURCE_SHA "unverified-local-build"
 #endif
+#ifndef CM_CLIENT_CRC_REPEATS
+#define CM_CLIENT_CRC_REPEATS 8
+#endif
+_Static_assert(CM_CLIENT_CRC_REPEATS >= 1 && CM_CLIENT_CRC_REPEATS <= CD_MAX_REPEATS,
+ "CRC repetition count must remain bounded");
 enum { PIN_CS=10,PIN_MOSI=11,PIN_SCK=12,PIN_MISO=13,PIN_REQ=4,PIN_READY=5,PIN_STOP=6,PIN_DONE=7,DMA_BYTES=FR_SLOT+4 };
 typedef struct {uint16_t client,bank;uint32_t client_epoch,bank_epoch;} arm_config;
 static cd_client client;
@@ -47,7 +52,7 @@ static void read_arm(arm_config *c){
    line[n]=0;
    if(!over&&!strncmp(line,"IDENTC ",7)&&token_valid(line+7)){
     memcpy(token,line+7,17);
-    printf("COMPUTE_ID {\"board\":\"esp32s3\",\"source\":\"%s\",\"token\":\"%s\",\"physical_admission\":false}\n",CM_SOURCE_SHA,token);
+    printf("COMPUTE_ID {\"board\":\"esp32s3\",\"source\":\"%s\",\"token\":\"%s\",\"crc_repeats_requested\":%u,\"physical_admission\":false}\n",CM_SOURCE_SHA,token,(unsigned)CM_CLIENT_CRC_REPEATS);
    }else if(!over&&parse_arm(line,c))return;
    else puts("COMPUTE_REFUSED");
    fflush(stdout);n=0;over=false;
@@ -86,7 +91,7 @@ void app_main(void){
   if(!wait_level(PIN_REQ,1,now()+(started?5000000u:300000000u),true)){ok=false;reason="request_timeout_or_stop";break;}
   if(gpio_get_level(PIN_STOP)||!gpio_get_level(PIN_CS)){ok=false;reason="unsafe_select";break;}
   if(!started){started=true;start=now();end=start+600000000u;
-   if(!cd_init(&client,c.client,c.bank,c.client_epoch,c.bank_epoch,start)){ok=false;reason="client_init";break;}}
+   if(!cd_init_repeats(&client,c.client,c.bank,c.client_epoch,c.bank_epoch,CM_CLIENT_CRC_REPEATS,start)){ok=false;reason="client_init";break;}}
   const uint8_t *tx;if(!cd_prepare(&client,now(),&tx)){ok=false;reason=client.failure?client.failure:"prepare";break;}
   memcpy(wire_tx,tx,FR_SLOT);memset(wire_tx+FR_SLOT,0,4);memset(wire_rx,0,sizeof wire_rx);
   memset(&transaction,0,sizeof transaction);transaction.length=DMA_BYTES*8u;transaction.tx_buffer=wire_tx;transaction.rx_buffer=wire_rx;
@@ -106,9 +111,9 @@ void app_main(void){
  ok=ok&&cd_success(&client);
  printf("COMPUTE_RESULT {\"source\":\"%s\",\"token\":\"%s\",\"client_epoch\":%"PRIu32",\"bank_epoch\":%"PRIu32
   ",\"workload_ok\":%s,\"reason\":\"%s\",\"slots\":%"PRIu32",\"operations\":%"PRIu32",\"retries\":%"PRIu32
-  ",\"resident_bytes\":%u,\"crc_repeats\":%"PRIu32",\"crc\":%"PRIu32",\"elapsed_us\":%"PRIu64",\"dma_wait_us\":%"PRIu64
+  ",\"resident_bytes\":%u,\"crc_repeats_requested\":%u,\"crc_repeats\":%"PRIu32",\"crc\":%"PRIu32",\"elapsed_us\":%"PRIu64",\"dma_wait_us\":%"PRIu64
   ",\"physical_admission\":false}\n",CM_SOURCE_SHA,token,c.client_epoch,c.bank_epoch,ok?"true":"false",reason,
-  client.slots,client.operations,client.retries,(unsigned)CD_RESIDENT_BYTES,client.repetitions,client.observed_crc,now()-start,wait_us);
+  client.slots,client.operations,client.retries,(unsigned)CD_RESIDENT_BYTES,(unsigned)CM_CLIENT_CRC_REPEATS,client.repetitions,client.observed_crc,now()-start,wait_us);
  fflush(stdout);
  /* Retain unresolved DMA ownership. No free/deinit/reconnect/rearm. */
  for(;;)vTaskDelay(pdMS_TO_TICKS(1000));

@@ -5,7 +5,7 @@ Status: **implementation candidate / physical HOLD**. This document narrows PR #
 ## Rev-A decisions
 
 - Default assembled memory variant is **A-MEM**: APS6404L populated and QSPI_IOVDD + PSRAM VDD continuously powered at nominal 1.8 V.
-- A-PG remains an experimental BOM variant only. It is not required for normal operation and is never the first-power configuration.
+- A-PG is an unimplemented future study. The current schematic/BOM contains no switched regulator or source-selection links; it is not a buildable population.
 - No local boot NOR is placed on the QMI bus in the initial electrical article. Rev-A-ELECTRICAL prioritises proving RP2350 + native PSRAM + fabric. Firmware is SRAM/SWD loaded for first bring-up. A later autonomous-boot revision may add a source-proven boot device without destabilising the native memory pair.
 - Each tile is independently debuggable/resettable. No AUX and no mandatory external data router.
 - Primary brick is four S3 workers: two point-to-point worker ports per tile.
@@ -19,10 +19,10 @@ Status: **implementation candidate / physical HOLD**. This document narrows PR #
 | A-SAFE debug | on | 1.8 V static | DNP | disabled | first RP/fabric bring-up |
 | A-MEM reset | on | 1.8 V static | powered | held idle until firmware owns QMI | default memory reset |
 | A-MEM run | on | 1.8 V static | powered | firmware-controlled | default target |
-| A-PG disabled | on | 0 V experimental | 0 V | pads must be proven safe | NOT ADMITTED |
-| A-PG transition/run | on | ramp/1.8 V | ramp/powered | constrained by #4 sequence | POST-FAB experiment |
+| A-PG disabled | unimplemented | unimplemented | unimplemented | none defined | FUTURE ONLY |
+| A-PG transition/run | unimplemented | unimplemented | unimplemented | none defined | FUTURE ONLY |
 
-No firmware or BOM combination may accidentally connect both static and switched 1.8-V sources.
+Only the static source exists in Rev-A. A future switched variant requires its own source review and admission; it cannot be obtained by a firmware flag or by populating nonexistent links.
 
 ## Resource budget per RP2350A
 
@@ -37,7 +37,7 @@ Bank0 budget target:
 - PG experiment enable/sense = up to 2 when populated;
 - leave remaining pins uncommitted until exact RP2350 pin mux/strap/reference review.
 
-This is a functional budget, not a pin assignment. KiCad may not proceed to routing until an exact pin table demonstrates legal GPIO functions, boot/reset states and no collision.
+The implemented assignment is in `kicad/pinmap-reva.csv`: worker groups GP4–11 and GP12–19; peer GP20–23; GP0–3 and GP24–29 reserved NC. PIO supplies the arbitrary-pin worker SPI clock/data engine. No management UART, SYNC or PG control is implemented. Native XML tests verify the corresponding physical package pins and header ordering.
 
 ## Peer transport
 
@@ -53,11 +53,11 @@ Baseline peer is deliberately narrow. One tile is fixed clock owner for a given 
 6. Destructive PSRAM tests only after explicit diagnostic enable; full address/boundary patterns.
 7. Bring up one S3 port, then second, then both tiles concurrently.
 8. Exercise peer path independently of local service.
-9. Only after A-MEM is stable consider A-PG experimental population.
+9. Only after A-MEM is stable consider a separately reviewed future A-PG design.
 
 ## KiCad exit criteria
 
-Editable schematic must show both tiles explicitly or through a deterministic hierarchy, all supply pins, reference regulator networks, static A-MEM rail, mutually-exclusive PG experiment, SWD/RUN, two worker ports/tile, peer provision and test points. KiCad 9 ERC must be zero unreviewed errors/warnings. PCB then requires DRC, actual route-length report, uninterrupted QMI returns, pin-1/CPL review and BOM/netlist consistency before fabrication release.
+Editable schematic must show both tiles explicitly or through a deterministic hierarchy, all supply pins, reference regulator networks, static A-MEM rail, explicit absence of a PG circuit, SWD/RUN, two worker ports/tile, peer provision and test points. KiCad 9 ERC must be zero unreviewed errors/warnings. PCB then requires DRC, actual route-length report, uninterrupted QMI returns, pin-1/CPL review and BOM/netlist consistency before fabrication release.
 
 ## Explicit deferrals
 

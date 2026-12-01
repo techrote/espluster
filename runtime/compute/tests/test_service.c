@@ -148,8 +148,32 @@ static void schedules_and_faults(void){
  CHECK(rpc(0,CM_CAPS,NULL,0)==FR_OK);dest=alloc(0,2048);
  t=submit(0,(cm_submission){.kernel=CM_FILL,.destination=dest,.count=2048,.param0=7});finish(0,t);release_job(0,t);
 }
+static void owner_fault_containment(void){
+ initialize();
+ fr_handle source=alloc(0,2048),destination=alloc(0,2048),state=alloc(0,CM_DELAY_HEADER_BYTES+514);
+ fr_handle same_bank=alloc(1,2048),other_bank=alloc(2,2048);
+ cm_ticket a=submit(0,(cm_submission){.kernel=CM_DELAY_Q15,.source=source,
+  .destination=destination,.state=state,.count=1024,.param0=257,.param1=32768});
+ cm_ticket b=submit(1,(cm_submission){.kernel=CM_FILL,.destination=same_bank,.count=2048,.param0=37});
+ cm_ticket c=submit(2,(cm_submission){.kernel=CM_FILL,.destination=other_bank,.count=2048,.param0=53});
+ CHECK(cm_service_step(&machines[0],++now));CHECK(machines[0].jobs[a.id-1].touched_state);
+ CHECK(cm_service_cancel_owner(&machines[0],clients[0].id)==1);
+ CHECK(cm_service_cancel_owner(&machines[0],clients[0].id)==0);
+ CHECK(machines[0].armed);CHECK(machines[0].stats.cancelled==1);
+ uint32_t size=0;
+ CHECK(fr_bank_local_info(&banks[0],clients[0].id,banks[0].epoch,source,&size)==FR_OK);
+ CHECK(fr_bank_local_info(&banks[0],clients[0].id,banks[0].epoch,destination,&size)==FR_BAD_HANDLE);
+ CHECK(fr_bank_local_info(&banks[0],clients[0].id,banks[0].epoch,state,&size)==FR_BAD_HANDLE);
+ CHECK(job_rpc(0,CM_POLL,a)==FR_OK);CHECK(fr_get16(response.payload+12)==CM_CANCELLED);
+ release_job(0,a);finish(1,b);release_job(1,b);finish(2,c);release_job(2,c);
+ uint8_t bytes[16];read_object(1,same_bank,0,bytes,sizeof bytes);
+ for(unsigned i=0;i<sizeof bytes;i++)CHECK(bytes[i]==37);
+ read_object(2,other_bank,0,bytes,sizeof bytes);
+ for(unsigned i=0;i<sizeof bytes;i++)CHECK(bytes[i]==53);
+}
 int main(void){
  initialize();resident_crc_and_replay();kernels();fields_fft();schedules_and_faults();
+ owner_fault_containment();
  printf("compute service PASS: %u checks; two banks/four clients; modeled_rpc_clock_slots=%llu\n",checks,(unsigned long long)wire_slots);
  return 0;
 }

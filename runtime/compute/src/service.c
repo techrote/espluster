@@ -171,6 +171,14 @@ bool cm_service_arm(cm_service *s,bool arm){
  if(!arm)for(unsigned i=0;i<CM_JOBS;i++)if(active(&s->jobs[i]))fail_job(s,&s->jobs[i],CM_FAILURE_CANCEL);
  s->armed=arm;return true;
 }
+uint32_t cm_service_cancel_owner(cm_service *s,uint16_t owner){
+ if(!s||!s->bank||!owner)return 0;
+ sync_epoch(s);uint32_t count=0;
+ for(unsigned i=0;i<CM_JOBS;i++)if(active(&s->jobs[i])&&s->jobs[i].owner==owner){
+  fail_job(s,&s->jobs[i],CM_FAILURE_CANCEL);count++;
+ }
+ return count;
+}
 bool cm_service_time(cm_service *s,uint64_t now){
  if(!s||now<s->now){if(s)s->stats.bad_clock++;return false;}
  s->now=now;return true;

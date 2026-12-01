@@ -1,4 +1,8 @@
 cmake_minimum_required(VERSION 3.16)
 set(CM_SOURCE_SHA "unverified-local-build" CACHE STRING "Exact source revision")
+set(CM_CLIENT_CRC_REPEATS 8 CACHE STRING "Bounded resident CRC repetitions, 1 through 512")
+if(NOT CM_CLIENT_CRC_REPEATS MATCHES "^[1-9][0-9]*$" OR CM_CLIENT_CRC_REPEATS LESS 1 OR CM_CLIENT_CRC_REPEATS GREATER 512)
+ message(FATAL_ERROR "CM_CLIENT_CRC_REPEATS must be an integer in 1 through 512")
+endif()
 include($ENV{IDF_PATH}/tools/cmake/project.cmake)
 project(espl_compute_s3_client)

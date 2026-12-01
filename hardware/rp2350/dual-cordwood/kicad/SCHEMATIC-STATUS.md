@@ -1,28 +1,23 @@
-# Rev-A schematic provisional completion
+# Rev-A schematic source status
 
-Head: `1ad801e4082b00449a4af198b7f2d876beab7a71`
+**Draft/HOLD. Local native ERC: zero errors and zero warnings. PCB, manufacturing and physical qualification remain open.**
 
-## Engineering disposition
+The RENAISSANCE-001 correction supersedes the earlier provisional-completion note. That note relied on text/parenthesis checks which missed multiple top-level S-expressions: native KiCad silently omitted circuitry after an early root close. It also missed repeated tile references, a stale isolated-memory topology and reversed connector numbering.
 
-**PROVISIONALLY COMPLETE AT SOURCE / NATIVE ERC RE-RUN PENDING INFRASTRUCTURE.**
+The current nine-sheet hierarchy contains both explicit A-MEM tiles, four worker headers, two SWD/RUN headers, power entry,19 source-series resistors, the peer measurement header and 22 candidate idle-bias resistors. The native XML contains123 BOM components. Power declarations are schematic annotations, not purchasable parts.
 
-The last native KiCad-9 run that executed reached parse, PDF export, netlist export and artifact upload. It reported 164 findings: 28 errors and 136 warnings, reduced from 292 findings / 286 errors in the first evidence-bearing run.
+The following checks pass locally with KiCad 9.0.2:
 
-Every error class visible in that latest log has since been addressed in source:
+- Complete parse with exactly one schematic root and correctly nested library caches.
+- Unique instance references/UUIDs and correct hierarchy paths.
+- Native ERC with `--exit-code-violations`, no exclusions or severity overrides.
+- A-MEM XML checks for the12 direct QMI connections, independent static 1.8 V rails, core-power nets, SWD/RUN and deliberate NC pins.
+- Fabric XML checks for all numbered header pins,19 source-series paths, 22 idle biases and complete engineering BOM reference/quantity coverage.
 
-- unused UART/GP26-29 dangling stubs removed;
-- reserved ARM/UART/GPIO kept tile-local;
-- cross-sheet worker/peer/debug nets made explicitly global;
-- direct peer TX/RX/clock mapping closed;
-- external V3V3/GND power declarations added at board and tile ERC contexts;
-- debugger SWCLK/RUN drive direction explicitly modeled;
-- malformed hand-authored S-expressions corrected;
-- missing symbol/footprint libraries and local inductor footprint restored.
+The workflow `rp2350-dual-cordwood.yml` runs on both the original hardware branch and the mission branch. Its artifact contains the native ERC JSON, schematic PDF, XML netlist, KiCad version, source commit and source-file hashes. The final CI result is authoritative for the committed snapshot; a local pass is not a claim about another revision.
 
-Machine source-contract checks passed on the last executed run. New commits have not received an Actions workflow run despite canonical push/workflow_dispatch triggers; GitHub commit status shows pending with zero statuses. Therefore no claim of exact-head native ERC PASS is made.
+## Remaining gates
 
-## Provisional completion boundary
+There is no `.kicad_pcb` in this programme, hence no routed copper, PCB DRC, actual length report, Gerbers, drills or CPL. Connector footprints and exact passive sourcing remain unfinished. Testpoint requirements have not become accessible PCB pads. The switched A-PG population is explicitly unimplemented.
 
-The editable schematic is considered provisionally complete for design handover and PCB-start preparation, but F2/ERC remains HOLD until KiCad 9 executes the exact head and returns zero unreviewed errors. Warnings must be individually reviewed; no blanket suppression is authorized.
-
-Fabrication remains HOLD.
+ERC verifies a symbolic electrical graph. It cannot establish ROM startup behaviour, supply sequencing, PSRAM compatibility/stability, timing, SI, power, thermal behaviour or S3 interoperability. The SRAM/SWD images remain unarmed by default, and physical P0–P7 qualification is still required.

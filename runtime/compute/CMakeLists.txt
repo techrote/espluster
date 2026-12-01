@@ -48,3 +48,5 @@ add_executable(compute_foundry workloads/foundry.c)
 target_link_libraries(compute_foundry PRIVATE compute_kernels)
 add_test(NAME compute_foundry COMMAND compute_foundry)
 add_test(NAME foundry_oracle COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/workloads/check_foundry.py $<TARGET_FILE:compute_foundry>)
+
+add_test(NAME qualification_capture COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/test_qualification_capture.py)

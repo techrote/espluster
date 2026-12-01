@@ -1,27 +1,27 @@
-tile,signal,purpose,domain
-0,3V3,input rail,3V3
-0,GND,probe return,GND
-0,1V1,core rail,1V1
-0,1V8_QSPI,QSPI/PSRAM rail,1V8
-0,RUN,reset,3V3
-0,SWCLK,debug,3V3
-0,SWD,debug,3V3
-0,QMI_CS,memory measurement,1V8
-0,QMI_CLK,memory measurement,1V8
-0,QMI_DQ0,memory measurement,1V8
-0,QMI_DQ1,memory measurement,1V8
-0,QMI_DQ2,memory measurement,1V8
-0,QMI_DQ3,memory measurement,1V8
-1,3V3,input rail,3V3
-1,GND,probe return,GND
-1,1V1,core rail,1V1
-1,1V8_QSPI,QSPI/PSRAM rail,1V8
-1,RUN,reset,3V3
-1,SWCLK,debug,3V3
-1,SWD,debug,3V3
-1,QMI_CS,memory measurement,1V8
-1,QMI_CLK,memory measurement,1V8
-1,QMI_DQ0,memory measurement,1V8
-1,QMI_DQ1,memory measurement,1V8
-1,QMI_DQ2,memory measurement,1V8
-1,QMI_DQ3,memory measurement,1V8
+tile,signal,purpose,domain,source_node,status
+0,3V3,input rail,3V3,J301.1,schematic node only; PCB test-pad placement pending
+0,GND,probe return,GND,J301.5,schematic node only; PCB test-pad placement pending
+0,1V1,core rail,1V1,U1.6,schematic node only; PCB test-pad placement pending
+0,1V8_QSPI,QSPI/PSRAM rail,1V8,U3.5,schematic node only; PCB test-pad placement pending
+0,RUN,debug/reset,3V3,U1.26,schematic node only; PCB test-pad placement pending
+0,SWCLK,debug/reset,3V3,U1.24,schematic node only; PCB test-pad placement pending
+0,SWD,debug/reset,3V3,U1.25,schematic node only; PCB test-pad placement pending
+0,QMI_CS,memory integrity measurement,1V8,U1.60,schematic node only; PCB test-pad placement pending
+0,QMI_CLK,memory integrity measurement,1V8,U1.56,schematic node only; PCB test-pad placement pending
+0,QMI_DQ0,memory integrity measurement,1V8,U1.57,schematic node only; PCB test-pad placement pending
+0,QMI_DQ1,memory integrity measurement,1V8,U1.59,schematic node only; PCB test-pad placement pending
+0,QMI_DQ2,memory integrity measurement,1V8,U1.58,schematic node only; PCB test-pad placement pending
+0,QMI_DQ3,memory integrity measurement,1V8,U1.55,schematic node only; PCB test-pad placement pending
+1,3V3,input rail,3V3,J302.1,schematic node only; PCB test-pad placement pending
+1,GND,probe return,GND,J302.5,schematic node only; PCB test-pad placement pending
+1,1V1,core rail,1V1,U11.6,schematic node only; PCB test-pad placement pending
+1,1V8_QSPI,QSPI/PSRAM rail,1V8,U13.5,schematic node only; PCB test-pad placement pending
+1,RUN,debug/reset,3V3,U11.26,schematic node only; PCB test-pad placement pending
+1,SWCLK,debug/reset,3V3,U11.24,schematic node only; PCB test-pad placement pending
+1,SWD,debug/reset,3V3,U11.25,schematic node only; PCB test-pad placement pending
+1,QMI_CS,memory integrity measurement,1V8,U11.60,schematic node only; PCB test-pad placement pending
+1,QMI_CLK,memory integrity measurement,1V8,U11.56,schematic node only; PCB test-pad placement pending
+1,QMI_DQ0,memory integrity measurement,1V8,U11.57,schematic node only; PCB test-pad placement pending
+1,QMI_DQ1,memory integrity measurement,1V8,U11.59,schematic node only; PCB test-pad placement pending
+1,QMI_DQ2,memory integrity measurement,1V8,U11.58,schematic node only; PCB test-pad placement pending
+1,QMI_DQ3,memory integrity measurement,1V8,U11.55,schematic node only; PCB test-pad placement pending

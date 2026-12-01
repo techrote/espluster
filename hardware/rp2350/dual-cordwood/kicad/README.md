@@ -1,15 +1,9 @@
 # Editable KiCad source
 
-This directory begins the native schematic for RP2350-DUAL-CORDWOOD-001.
+`dual-cordwood.kicad_sch` is the current nine-sheet hierarchy. `m0.kicad_sch` and `m1.kicad_sch` implement separate direct-CS0 A-MEM domains. `MemTile.kicad_sym` and `DualCordwood.kicad_sym` contain explicit local symbols; the latter avoids pretending that custom connector pin geometry is an unchanged generic library symbol.
 
-- `dual-cordwood.kicad_sch`: root hierarchy containing M0 and M1.
-- `memtile-a.kicad_sch`: inherited editable MT-A0/A-MEM electrical tile from MEMTILE #4 / PR #10.
-- `MemTile.kicad_sym`: project-local symbols inherited from the ERC-closed MEMTILE implementation.
-- `sym-lib-table`, `fp-lib-table`: local library bindings.
-- `dual-cordwood.kicad_pro`: project metadata.
+`memtile-a.kicad_sch` is the retained predecessor reference. It is not instantiated in the dual-board hierarchy and must not be substituted for the corrected tile files.
 
-## Current boundary
+The source includes worker, debug, peer, power, series-conditioning and idle-bias sheets. `pinmap-reva.csv` records actual firmware directions and reserved NC GPIO. `SCHEMATIC-STATUS.md` records native evidence and the remaining boundary.
 
-This is real editable KiCad source, not a generated diagram. The first checkpoint intentionally duplicates the conservative continuously-powered 1.8-V native-QMI tile. Connector/fabric remapping and peer-link circuitry still require explicit pin assignment and ERC before F2 can pass.
-
-Do not fabricate from this checkpoint.
+There is no PCB layout. Do not fabricate from schematic exports or source-contract metadata. The first target is a generic-header electrical article; direct cordwood mating remains contingent on complete measured mechanical data.

@@ -55,6 +55,9 @@ typedef struct {
 } cm_service;
 bool cm_service_init(cm_service *service,fr_bank *bank);
 bool cm_service_arm(cm_service *service,bool arm);
+/* Trusted foreground owner: retire a disconnected client's active work only.
+ * No DMA/storage ownership may be changed concurrently with this call. */
+uint32_t cm_service_cancel_owner(cm_service *service,uint16_t owner);
 bool cm_service_time(cm_service *service,uint64_t now_us);
 /* One bounded scheduling quantum, false when idle or on backward clock. */
 bool cm_service_step(cm_service *service,uint64_t now_us);

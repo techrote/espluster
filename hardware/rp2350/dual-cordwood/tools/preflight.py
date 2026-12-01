@@ -4,10 +4,17 @@ def die(msg):raise SystemExit("FAIL: "+msg)
 rows=list(csv.DictReader((ROOT/"population-matrix.csv").open()))
 if {r["variant"] for r in rows}!={"A-SAFE","A-MEM","A-PG"}:die("population variants")
 for r in rows:
+    if r["variant"] == "A-PG":
+        if r["implemented"] != "no": die("A-PG is not implemented")
+        if any(r[k] != "UNIMPLEMENTED" for k in ("RP0","PSRAM0","STATIC18_0","SWITCH18_0","RP1","PSRAM1","STATIC18_1","SWITCH18_1")):
+            die("A-PG must not masquerade as a buildable population")
+        continue
+    if r["implemented"] != "yes": die("static source variant missing")
     for bank in ("0","1"):
-        static=r["STATIC18_"+bank]=="POP"; switched=r["SWITCH18_"+bank]=="POP"
-        if static==switched:die(f'{r["variant"]} bank{bank}: exactly one 1V8 source path required')
-        if r["PSRAM"+bank]=="POP" and not (static or switched):die("PSRAM without rail")
+        if r["RP"+bank] != "POP" or r["STATIC18_"+bank] != "POP" or r["SWITCH18_"+bank] != "ABSENT":
+            die(f'{r["variant"]} bank{bank}: static 1V8 source only')
+        if r["PSRAM"+bank] != ("POP" if r["variant"] == "A-MEM" else "DNP"):
+            die("PSRAM population mismatch")
 m=json.loads((ROOT/"mechanical.json").read_text())
 if m["status"]!="FIRST_ARTICLE_ELECTRICAL_UNBLOCKED__DIRECT_CORDWOOD_HOLD" or m["s3_supermini"]["plan_view_accepted"] is not True:die("mechanical datum state")
 if m["s3_supermini"]["width_mm"]!=23.50 or m["s3_supermini"]["length_mm"]!=18.00 or m["s3_supermini"]["pin_row_outer_datum_spacing_mm"]!=20.32:die("owner XY datum changed")
@@ -18,4 +25,4 @@ for p in parts:
 if not any(p["mpn"]=="RP2350A" and p["lcsc"]=="C42411118" for p in parts):die("RP identity")
 if not any(p["mpn"]=="APS6404L-SQN-SN" and p["lcsc"]=="C5360304" for p in parts):die("PSRAM identity")
 assert m["first_article"]["direct_cordwood_mating"] is False and m["first_article"]["mechanical_release_blocked"] is False
-print("PASS population exclusivity, principal identities, owner XY datum; Rev-A electrical first article independent of direct-cordwood Z datum")
+print("PASS implemented static populations, principal identities and inherited owner XY datum; source only, no PCB/electrical qualification")

@@ -5,11 +5,12 @@ frozen static A-MEM electrical topology: native QMI CS0 directly connected to
 APS6404L, with continuously valid shared 1.8 V QSPI_IOVDD/PSRAM supply. It never
 toggles a power rail or an MT-A0 GPIO2/3 bus-switch/ARM control.
 
-**Admission warning:** intake found that PR #16's editable tile sheets still
-contained inherited MT-A0 switch/NAND wiring despite the direct A-MEM freeze.
-Do not run the experimental driver on that inherited circuit merely because it
-is labelled A-MEM. The final corrected native netlist and actual population
-must establish the intended direct topology before use.
+**Admission contract:** the renaissance tile-source correction removes the
+inherited PR #16 switch/NAND circuit and native netlist checks verify the direct
+QMI topology. Use that corrected, reviewed source and actual static A-MEM
+population. The inherited PR #16/MT-A0 circuit is a different fixture. Source
+validation does not establish power-up pad behaviour, rail integrity or a
+physically assembled population; those remain first-article admission gates.
 
 ## Builds
 

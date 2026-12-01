@@ -5,14 +5,17 @@ static void handle(uint8_t *p,fr_handle h){fr_put32(p,h.id);fr_put32(p+4,h.gener
 static void ticket(uint8_t *p,cm_ticket t){fr_put32(p,t.id);fr_put32(p+4,t.generation);}
 static void span(cd_client *c,uint32_t o,uint32_t n){handle(c->body,c->object);fr_put32(c->body+8,o);fr_put32(c->body+12,n);}
 bool cd_init(cd_client *c,uint16_t id,uint16_t bank,uint32_t ce,uint32_t be,uint64_t now){
- if(!c||now>UINT64_MAX-5000000u)return false;
+ return cd_init_repeats(c,id,bank,ce,be,CD_REPEATS,now);
+}
+bool cd_init_repeats(cd_client *c,uint16_t id,uint16_t bank,uint32_t ce,uint32_t be,uint32_t repeats,uint64_t now){
+ if(!c||!repeats||repeats>CD_MAX_REPEATS||now>UINT64_MAX-5000000u)return false;
  memset(c,0,sizeof *c);if(!fr_client_init(&c->client,id,bank,ce,be))return false;
- c->phase=CD_HELLO;c->now=now;c->operation_deadline=now+5000000u;
+ c->phase=CD_HELLO;c->target_repetitions=repeats;c->now=now;c->operation_deadline=now+5000000u;
  for(uint32_t i=0;i<CD_RESIDENT_BYTES;i++)c->pattern[i]=(uint8_t)((i*37u+(i>>8)*19u)^0xa5u);
  c->expected_crc=fr_crc32(c->pattern,sizeof c->pattern);return true;
 }
 bool cd_finished(const cd_client *c){return c&&(c->phase==CD_DONE||c->phase==CD_FAILED);}
-bool cd_success(const cd_client *c){return c&&c->phase==CD_DONE&&c->repetitions==CD_REPEATS&&c->observed_crc==c->expected_crc;}
+bool cd_success(const cd_client *c){return c&&c->phase==CD_DONE&&c->repetitions==c->target_repetitions&&c->observed_crc==c->expected_crc;}
 static bool begin(cd_client *c,uint64_t now){
  size_t n=0;uint8_t k=0;
  switch(c->phase){
@@ -77,7 +80,7 @@ static bool accepted(cd_client *c,const fr_frame *f){
   }else if(s!=CM_QUEUED&&s!=CM_RUNNING)return fail(c,"kernel_failed");
   break;
  }
- case CD_RELEASE:if(++c->repetitions==CD_REPEATS)c->phase=CD_READ;else c->phase=CD_SUBMIT;break;
+ case CD_RELEASE:if(++c->repetitions==c->target_repetitions)c->phase=CD_READ;else c->phase=CD_SUBMIT;break;
  case CD_READ:if(f->len!=260||memcmp(f->payload+4,c->pattern,256))return fail(c,"readback_mismatch");c->phase=CD_FREE;break;
  case CD_FREE:c->phase=CD_STATUS;break;
  case CD_STATUS:

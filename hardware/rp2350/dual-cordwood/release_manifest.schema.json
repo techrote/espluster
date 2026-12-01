@@ -36,9 +36,9 @@
     "population": {
       "enum": [
         "A-SAFE",
-        "A-MEM",
-        "A-PG"
-      ]
+        "A-MEM"
+      ],
+      "description": "Only implemented static source populations are releasable. A-PG has no circuit/BOM implementation and is rejected."
     },
     "files": {
       "type": "object"

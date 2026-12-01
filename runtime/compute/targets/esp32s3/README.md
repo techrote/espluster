@@ -35,3 +35,22 @@ pending. Lost requests use exact sequence replay.
 COMPUTE_RESULT reports source, epochs, slots, operations, retries, CRC and
 target timers, always physical_admission=false. Scope/electrical evidence is
 separate. No automatic reset, rearm, reconnect or DMA ownership recycling.
+
+## Bounded transport-duration variant
+
+The default remains eight CRC jobs. Configure an explicit finite count with
+`idf.py -DCM_CLIENT_CRC_REPEATS=128 build`; values 1 through 512 are accepted.
+The source and image manifest must record this setting. COMPUTE_ID and
+COMPUTE_RESULT expose crc_repeats_requested, and the final result also reports
+the completed crc_repeats. The ten-minute run limit, five-second descriptor
+limit, per-operation retry bounds and no-rearm policy remain unchanged.
+
+128 or 512 resident CRC jobs provide a longer continuous integrity witness
+without repeated uploads or automatic reset. A chosen count does not guarantee
+a chosen duration or completion at an unqualified clock. Record actual slots,
+elapsed time, independent clock evidence and counter deltas. A timeout remains
+a fault; it must never be converted to a throughput result. This variant is
+still a CRC workload, so P6 requires a separate representative domain workload.
+
+The portable harness exercises both 128 and 512 jobs, cached replies and a
+lost submission response, and rejects zero or more than 512 repetitions.

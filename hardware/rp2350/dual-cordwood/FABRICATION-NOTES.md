@@ -1,11 +1,33 @@
-# JLCPCB first-article fabrication notes
+# First-article fabrication planning notes
 
-Candidate process: 4-layer FR-4, 1.6 mm nominal, 1 oz outer copper, ENIG, green soldermask for Economic PCBA compatibility unless order-time quote dictates Standard PCBA. Use a standard JLC 4-layer stackup selected at upload; the source does not invent dielectric thicknesses. Current official JLC capability snapshot is recorded in jlc-capability-snapshot.json and must be refreshed at release.
+**DRAFT/HOLD. No PCB layout, fabrication package, assembly order or physical
+qualification is established by this source.**
 
-General design rules: 0.15 mm track/space, 0.30 mm copper-to-routed-edge target, 0.30/0.60 mm via drill/diameter target. Local QFN escape may require a specifically documented rule; do not globally lower rules. L2 is uninterrupted GND. No plane split under QMI or fabric clocks.
+Candidate process: 4-layer FR-4, 1.6 mm nominal, 1 oz outer copper, ENIG.
+Select the actual supplier stackup and assembly service at release; the source
+does not invent dielectric thicknesses. The inherited capability snapshot in
+jlc-capability-snapshot.json must be refreshed against order-time requirements.
 
-Assembly: first articles use explicit population variants. A-MEM is preferred for native-memory first article. A-SAFE PSRAM DNP provides debug/fabric diagnostic boards. A-PG must be a separately identified experimental population and is not first power-on. BOM/CPL must never combine static and PG source components/links on one tile.
+Candidate design rules: 0.15 mm track/space, 0.30 mm copper-to-routed-edge,
+0.30/0.60 mm via drill/diameter. Local QFN escape may require a documented
+exception; do not globally lower rules. The layout intent is uninterrupted
+L2 GND with no split beneath QMI or fabric clocks. Actual routing/DRC is pending.
 
-Panel/rails/fiducials are selected at order release after final outline and assembly service choice. JLC Economic PCBA does not require edge rails/fiducials, but a small board may still benefit from panelization; do not add panel features until final dimensions are frozen.
+Only A-SAFE and A-MEM are implemented source populations. A-MEM includes both
+PSRAMs; A-SAFE omits them while retaining the continuously powered QSPI_IOVDD
+rails. Each tile has one always-enabled AP2112K-1.8. There are no alternative
+power-gated regulators or source-selection links in this source.
 
-No substitutions for RP2350A, APS6404L-SQN-SN, core inductor, rail topology or crystal/reference-clock parts without engineering review. Archive JLC's order-time component matching/stock report. Verify all QFN/SOP pin-1 rotations in the online assembly preview against schematic and datasheets before authorizing order.
+A-PG is an unimplemented future design study and is rejected by the release
+manifest schema/checker. It cannot be ordered by changing a population row.
+A future A-PG design requires separately reviewed electrical source, population
+rules, isolation/startup evidence and release gates.
+
+Panelization, assembly rails and fiducials must follow the selected service's
+order-time requirements after final outline and connector placement. No present
+manufacturing capability, stock, tolerance or yield is qualified here.
+
+No substitutions for RP2350A, APS6404L-SQN-SN, core inductor, rail topology or
+crystal/reference-clock parts without engineering review. Archive the supplier's
+order-time matching/stock report. Verify QFN/SOP pin-1 and placement rotations
+against reviewed footprints and datasheets before an order is authorized.

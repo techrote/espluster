@@ -14,3 +14,7 @@ if(TARGET compute_service)
   target_link_libraries(compute_service_adversarial PRIVATE compute_service)
   add_test(NAME compute_service_adversarial COMMAND compute_service_adversarial)
 endif()
+
+add_executable(compute_dual_bank_tests test_dual_bank.c)
+target_link_libraries(compute_dual_bank_tests PRIVATE compute_memory)
+add_test(NAME compute_dual_bank COMMAND compute_dual_bank_tests)

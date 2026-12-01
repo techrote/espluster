@@ -102,7 +102,10 @@ static bool arm_machine(uint32_t command){
  state=MACHINE_RUNNING;return true;
 }
 #endif
-static void port_fault(unsigned p,cm_link_status reason){cm_pio_link_quarantine(&drivers[p],reason);port_states[p]=3;}
+static void port_fault(unsigned p,cm_link_status reason){
+ cm_service_cancel_owner(&service,clients[p]);
+ cm_pio_link_quarantine(&drivers[p],reason);port_states[p]=3;
+}
 static bool receive(unsigned p,const uint8_t *rx,uint64_t now){
  fr_frame f;
  if(!fr_decode(rx,FR_SLOT,&f)||f.src!=clients[p]||f.dst!=bank.id||f.epoch!=client_epochs[p])return false;
@@ -112,14 +115,16 @@ static bool receive(unsigned p,const uint8_t *rx,uint64_t now){
 }
 static void poll_port(unsigned p,uint64_t now){
  if(!(worker_mask&(1u<<p))||port_states[p]!=1)return;
- cm_pio_link_poll(&drivers[p],now);if(links[p].quarantined){port_states[p]=3;return;}
+ cm_pio_link_poll(&drivers[p],now);if(links[p].quarantined){port_fault(p,CM_LINK_QUARANTINED);return;}
  if(pending[p]){
   const uint8_t *rx;cm_link_status result=cm_link_result(&links[p],tickets[p],&rx);if(result==CM_LINK_BUSY)return;
   if(result!=CM_LINK_OK||!rx||!receive(p,rx,time_us_64())){port_fault(p,CM_LINK_IO_ERROR);return;}
   if(cm_link_recycle(&links[p],tickets[p])!=CM_LINK_OK){port_fault(p,CM_LINK_IO_ERROR);return;}
   pending[p]=false;
   /* DONE precedes final READY-low; inspect only after ownership returns. */
-  if(gpio_get(drivers[p].done)){port_states[p]=2;return;}
+  if(gpio_get(drivers[p].done)){
+   cm_service_cancel_owner(&service,clients[p]);port_states[p]=2;return;
+  }
  }
  uint8_t *tx,*rx;
  if(cm_link_claim(&links[p],&tickets[p],&tx,&rx)!=CM_LINK_OK){port_fault(p,CM_LINK_IO_ERROR);return;}

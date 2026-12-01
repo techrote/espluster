@@ -131,10 +131,14 @@ Several other hand-authored sheets require the same structural check.
 The tile sheets still contained the MT-A0 bus switch/NAND although A-MEM prose
 declared direct QMI. This is a material pre-fabrication contradiction. The
 principal authorized convergence to the frozen static A-MEM topology, preserving
-power/core/debug and documenting actual parts/connectivity changes. At the
-executor-loss checkpoint, no tile electrical corrections had been applied.
-Only subsequent committed source plus exact native netlist/ERC evidence can
-establish closure. No PCB layout or fabrication readiness follows from prose.
+power/core/debug and documenting actual parts/connectivity changes. The subsequent source correction removes those inherited parts and gives each
+tile unique references/UUIDs, direct QMI, the continuously powered shared rail,
+explicit unused-pin markers and correct SWD connections. Native KiCad9 export
+and check_amem_netlist.py verify the resulting tile/debug topology. Remaining
+parent-sheet findings are tracked separately during integration. See
+[the source correction record](HARDWARE-SOURCE-CONVERGENCE.md) and final
+integration CI for the exact complete-source result. No PCB layout or fabrication
+readiness follows from these checks.
 
 ## Primary sources
 

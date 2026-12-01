@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 from pathlib import Path
 import re, sys
+from check_structure import check
 root=Path(__file__).resolve().parents[1]/"kicad"
-required=["dual-cordwood.kicad_sch","m0.kicad_sch","m1.kicad_sch","fabric-connectors.kicad_sch","debug-recovery.kicad_sch","signal-conditioning.kicad_sch","peer-interconnect.kicad_sch","power-entry.kicad_sch"]
+required=["dual-cordwood.kicad_sch","m0.kicad_sch","m1.kicad_sch","fabric-connectors.kicad_sch","debug-recovery.kicad_sch","signal-conditioning.kicad_sch","peer-interconnect.kicad_sch","power-entry.kicad_sch","interface-idle-bias.kicad_sch"]
 missing=[x for x in required if not (root/x).exists()]
 if missing: raise SystemExit("missing schematic files: "+", ".join(missing))
 alltext="\n".join((root/x).read_text() for x in required)
@@ -39,6 +40,7 @@ def sexpr_balance(text):
         if bal < 0: return bal
     return bal
 for name in required:
+    check(root/name)
     b=sexpr_balance((root/name).read_text())
     if b != 0: raise SystemExit(f"unbalanced KiCad S-expression {name}: {b}")
 

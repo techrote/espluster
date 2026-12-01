@@ -46,7 +46,8 @@
           "x": 4,
           "y": 25
         }
-      ]
+      ],
+      "rail_ldo_population": "one always-enabled AP2112K-1.8; no A-PG regulator or rail-select links"
     },
     {
       "tile": 1,
@@ -87,7 +88,8 @@
           "x": 54,
           "y": 25
         }
-      ]
+      ],
+      "rail_ldo_population": "one always-enabled AP2112K-1.8; no A-PG regulator or rail-select links"
     }
   ],
   "rules": {
@@ -98,7 +100,7 @@
     "power_plane": "In2.Cu local pours",
     "general_track_mm": 0.15,
     "general_space_mm": 0.15,
-    "clock_source_series_resistor": "22-47R DNP/tune footprint",
+    "clock_source_series_resistor": "worker/peer R401..R419 populated 0R source-series candidates; DNP opens path; 22-47R tuning requires measured evidence; native QMI remains direct",
     "edge_copper_mm": 0.3
   },
   "note": "Candidate floorplan sized to electrical contents, not final cordwood mechanical envelope. Final Edge.Cuts/header mating coordinates remain blocked on Z/stack measurements."

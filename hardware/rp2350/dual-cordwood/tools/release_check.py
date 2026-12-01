@@ -5,7 +5,8 @@ missing=[x for x in required if not (root/x).is_file()]
 if missing:raise SystemExit("FAIL missing "+repr(missing))
 m=json.loads((root/"source-manifest.json").read_text())
 if m.get("schema")!=1 or m.get("erc")!="PASS" or m.get("drc")!="PASS" or m.get("mechanical_measured") is not True:raise SystemExit("FAIL release manifest gates")
-if m.get("population") not in ("A-SAFE","A-MEM","A-PG"):raise SystemExit("FAIL population")
+if m.get("population")=="A-PG":raise SystemExit("FAIL A-PG is unimplemented; no releasable circuit/BOM")
+if m.get("population") not in ("A-SAFE","A-MEM"):raise SystemExit("FAIL population")
 for k in ("source_commit","source_tree"):
     if not re.fullmatch("[0-9a-f]{40}",m.get(k,"")):raise SystemExit("FAIL "+k)
 hashes={}
