@@ -58,13 +58,14 @@ A quantum that begins before its deadline can finish after it. Without a
 fresh clock observation after execution, this is a cooperative scheduling
 deadline, not a hard completion-time guarantee.
 
-The reviewed machine entry point quarantines a failed worker port. At the
-review checkpoint it did not explicitly cancel that owner's active job, so
-that job could continue until completion or the configured deadline. Ownership
-is still isolated and a later authorized client rebind invalidates its state.
-The principal was advised to add owner cancellation on port quarantine or
-document that continuation policy. Check the final integrated implementation
-for closure of this reported issue.
+The original review found that worker-port quarantine left an owner's active
+job running. This is closed in
+[commit 71ea4bb59b57eedf6effe23ed8d9f66e9507e9ef](https://github.com/techrote/espluster/commit/71ea4bb59b57eedf6effe23ed8d9f66e9507e9ef):
+cm_service_cancel_owner now runs on driver quarantine, explicit port faults
+and finite DONE retirement. The foreground service cancels only that owner's
+active work, using the same provisional-output/touched-state invalidation path.
+Other owners remain independent. The implementation is serialized with kernel
+execution; it does not introduce concurrent PSRAM or DMA ownership changes.
 
 ## Instrumentation bounds
 

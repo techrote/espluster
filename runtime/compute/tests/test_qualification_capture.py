@@ -3,6 +3,7 @@
 import copy
 import importlib.util
 import json
+import struct
 from pathlib import Path
 import tempfile
 import unittest
@@ -21,7 +22,8 @@ class QualificationRecords(unittest.TestCase):
         self.binary = self.root / "synthetic.bin"
         self.binary.write_bytes(b"synthetic software fixture, not firmware")
         self.record = Q.record_template(SOURCE)
-        self.record["session"]["epochs"].update({"101": 7, "1": 9})
+        self.record["session"]["epoch_sessions"]["synthetic"] = {
+            "order": 1, "authority_ref": "synthetic authority fixture", "epochs": {"101": 7, "1": 9}}
 
     def tearDown(self):
         self.temp.cleanup()
@@ -50,6 +52,7 @@ class QualificationRecords(unittest.TestCase):
         }
         c = Q.capture_template("s3", 0, self.image("s3", 0, repeats), "s3-synthetic")
         c["after"] = result
+        c["epoch_session"] = "synthetic"
         c["identity"] = {"token": "1"*16, "client": 1, "bank": 101,
                          "client_epoch": 9, "bank_epoch": 7}
         return c
@@ -105,12 +108,12 @@ class QualificationRecords(unittest.TestCase):
                  "COMPUTE_ARMED "+json.dumps(c["identity"]),
                  "COMPUTE_RESULT "+json.dumps(c["after"])]
         log.write_text("\n".join(lines)+"\n", encoding="utf-8")
-        imported = Q.import_s3(log, 0, c["image_id"], c["id"])
+        imported = Q.import_s3(log, 0, c["image_id"], c["id"], "synthetic")
         self.assertEqual(imported["after"], c["after"])
         self.assertEqual(self.verify_capture(imported).errors, [])
         log.write_text("\n".join(lines+[lines[-1]])+"\n", encoding="utf-8")
         with self.assertRaisesRegex(ValueError, "multiple"):
-            Q.import_s3(log, 0, c["image_id"], c["id"])
+            Q.import_s3(log, 0, c["image_id"], c["id"], "synthetic")
 
     def test_qmi_prefix_exposure_and_coherent_snapshot(self):
         c = self.qmi()
@@ -120,6 +123,13 @@ class QualificationRecords(unittest.TestCase):
             changed = copy.deepcopy(c)
             changed["after"][field] = wrong
             self.assertTrue(self.verify_capture(changed).errors, field)
+
+    def test_reset_epoch_reuse_is_refused(self):
+        self.record["session"]["epoch_sessions"]["reused"] = {
+            "order": 2, "authority_ref": "synthetic reset", "epochs": {"101": 7, "1": 9}}
+        r = Q.validate(self.record, self.root)
+        self.assertFalse(r["schema_valid"])
+        self.assertTrue(any("epoch must increase" in e for e in r["errors"]))
 
     def test_counter_reset_is_not_a_large_positive_delta(self):
         v = Q.Validator(self.record, self.root)
@@ -146,6 +156,23 @@ class QualificationRecords(unittest.TestCase):
         r = Q.validate(self.record, self.root)
         self.assertFalse(r["schema_valid"])
         self.assertFalse(r["release_authorized"])
+
+    def test_fir_fixture_keeps_state_and_never_claims_measurements(self):
+        root = self.root / "fir-synthetic"
+        m = Q.fir_fixture(root, SOURCE)
+        self.assertFalse(m["physical_evidence"])
+        self.assertEqual(m["expected_macs_total"], 1966080)
+        self.assertEqual(m["page_rounded_resident_bytes"], 15872)
+        self.assertEqual((root/"initial-state.bin").read_bytes(), bytes(136))
+        first = (root/m["expected_outputs"][0]).read_bytes()
+        warm = (root/m["expected_outputs"][1]).read_bytes()
+        final = (root/m["expected_outputs"][-1]).read_bytes()
+        self.assertEqual(struct.unpack("<h", first[:2])[0], -256)
+        self.assertNotEqual(first, warm)
+        self.assertEqual(warm, final)
+        self.assertEqual(len((root/"expected-final-state.bin").read_bytes()), 136)
+        for item in m["files"].values():
+            self.assertEqual(Q.file_record(item["path"])["sha256"], item["sha256"])
 
     def test_aggregate_exposure_cannot_double_count_overlap(self):
         a, b = self.s3(), self.s3()

@@ -12,7 +12,9 @@ import hashlib
 import json
 from pathlib import Path
 import re
+import struct
 import sys
+import zlib
 
 SCHEMA = "espluster-first-article-v1"
 PROGRAMME = "2x2350Aw2xPSRAM-CORDWOOD"
@@ -124,7 +126,7 @@ def raw_template(kind):
 def capture_template(kind, tile, image_id, capture_id):
     return {
         "id": capture_id, "kind": kind, "tile": tile, "image_id": image_id,
-        "expected_fault": False, "operator_arm_ref": "", "identity": {},
+        "expected_fault": False, "operator_arm_ref": "", "epoch_session": "", "identity": {},
         "parameters": {}, "before": {} if kind == "s3" else raw_template(kind),
         "after": raw_template(kind), "evidence": [],
     }
@@ -140,8 +142,7 @@ def record_template(source):
             "id": "", "operator": "", "started_utc": "", "fixture_ref": "",
             "population_ref": "", "rail_policy_ref": "", "epoch_authority_ref": "",
             "board_serials": ["", ""],
-            "epochs": {"101": None, "102": None, "1": None, "2": None,
-                       "3": None, "4": None},
+            "epoch_sessions": {},
         },
         "artifacts": {},
         "requested_psram_steps_hz": list(FREQUENCIES),
@@ -228,6 +229,15 @@ class Validator:
             self.file(item.get("binary"), f"artifact {key}")
             self.images_checked.add(key)
         return item
+
+    def epochs(self, capture, where):
+        sessions = self.record.get("session", {}).get("epoch_sessions", {})
+        lease = sessions.get(capture.get("epoch_session")) if isinstance(sessions, dict) else None
+        if not self.check(isinstance(lease, dict) and nonempty(lease.get("authority_ref")) and
+                          isinstance(lease.get("epochs"), dict), where,
+                          "capture needs a named fresh epoch session with authority provenance"):
+            return {}
+        return lease["epochs"]
 
     def coherent(self, snapshot, where):
         begin, end = snapshot.get("snapshot_begin"), snapshot.get("snapshot_end")
@@ -337,6 +347,17 @@ class Validator:
                        where, "transport mailbox identity mismatch")
             self.check(integer(after.get("local_epoch"), 1) and integer(after.get("remote_epoch"), 1),
                        where, "nonzero authority epochs required")
+            epochs = self.epochs(capture, where)
+            tile, role = capture["tile"], after.get("role")
+            if role in (0, 1, 2, 3):
+                remote = 102-tile if role in (2, 3) else 1+tile*2+role
+                self.check(after.get("local_epoch") == epochs.get(str(101+tile)) and
+                           after.get("remote_epoch") == epochs.get(str(remote)),
+                           where, "transport epochs do not match authority session")
+                if role in (2, 3):
+                    self.check(role == 2+tile, where, "peer role must match T0/T1 clock ownership")
+            else:
+                self.errors.append(where+": invalid transport role")
             if fault:
                 self.check(after.get("phase") == 7 and (changes.get("transport_faults") or 0) > 0,
                            where, "fault must enter terminal quarantine")
@@ -369,7 +390,7 @@ class Validator:
             tile = capture["tile"]
             self.check(after.get("tile") == tile and after.get("bank_id") == 101+tile,
                        where, "tile/bank identity mismatch")
-            epochs = self.record.get("session", {}).get("epochs", {})
+            epochs = self.epochs(capture, where)
             self.check(integer(after.get("bank_epoch"), 1) and
                        after.get("bank_epoch") == epochs.get(str(101+tile)),
                        where, "bank epoch does not match authority record")
@@ -407,7 +428,7 @@ class Validator:
                 return
             tile = capture["tile"]
             client_id = identity.get("client")
-            epochs = self.record.get("session", {}).get("epochs", {})
+            epochs = self.epochs(capture, where)
             self.check(identity.get("bank") == 101+tile and client_id in (1+2*tile, 2+2*tile),
                        where, "S3 identity bound to wrong tile")
             for key, entity in (("client_epoch", client_id), ("bank_epoch", 101+tile)):
@@ -571,6 +592,30 @@ class Validator:
             self.check(isinstance(session.get("board_serials"), list) and
                        len(session["board_serials"]) == 2 and all(nonempty(v) for v in session["board_serials"]),
                        "session", "record both board/tile serial identifiers")
+        leases = session.get("epoch_sessions", {}) if isinstance(session, dict) else {}
+        self.check(isinstance(leases, dict), "session", "epoch_sessions must be an object")
+        if isinstance(leases, dict):
+            ordered, orders = [], set()
+            for name, lease in leases.items():
+                if not self.check(nonempty(name) and isinstance(lease, dict) and
+                                  integer(lease.get("order"), 1) and
+                                  nonempty(lease.get("authority_ref")) and
+                                  isinstance(lease.get("epochs"), dict),
+                                  "epoch session "+str(name), "order, authority_ref and epochs required"):
+                    continue
+                self.check(lease["order"] not in orders, "epoch session "+name, "duplicate order")
+                orders.add(lease["order"])
+                ordered.append((lease["order"], name, lease["epochs"]))
+            prior = {}
+            for _, name, epochs in sorted(ordered):
+                for entity, value in epochs.items():
+                    self.check(entity in ("101", "102", "1", "2", "3", "4") and integer(value, 1),
+                               "epoch session "+name, "unknown entity or nonzero uint32 epoch missing")
+                    if entity in prior and integer(value, 1):
+                        self.check(value > prior[entity], "epoch session "+name,
+                                   "reset/rearm epoch must increase for "+entity)
+                    if integer(value, 1):
+                        prior[entity] = value
         previous_pass = True
         completed = None
         capture_ids = set()
@@ -622,7 +667,7 @@ def validate(record, directory):
         return validator.report(None)
 
 
-def import_s3(log, tile, image_id, capture_id):
+def import_s3(log, tile, image_id, capture_id, epoch_session=""):
     found = {}
     for line in Path(log).read_text(encoding="utf-8").splitlines():
         for tag in ("COMPUTE_ID", "COMPUTE_ARMED", "COMPUTE_RESULT"):
@@ -641,9 +686,63 @@ def import_s3(log, tile, image_id, capture_id):
     if ident.get("crc_repeats_requested") != result.get("crc_repeats_requested"):
         raise ValueError("identity/result requested repetition mismatch")
     item = capture_template("s3", tile, image_id, capture_id)
-    item.update({"identity": armed, "after": result, "evidence": [file_record(log)],
+    item.update({"identity": armed, "after": result, "epoch_session": epoch_session,
+                 "evidence": [file_record(log)],
                  "operator_arm_ref": "retained COMPUTE_ARMED line; attach fixture authorization separately"})
     return item
+
+
+
+def fir_fixture(directory, source):
+    """Synthetic resident-state stimulus and an independent integer oracle."""
+    if not SHA40.fullmatch(source):
+        raise ValueError("source must be a full commit SHA")
+    root = Path(directory)
+    root.mkdir(parents=True, exist_ok=True)
+    samples, taps, iterations = 3840, 64, 8
+    data = [(i*73+(i//17)*101) % 32768-16384 for i in range(samples)]
+    coefficients = [512]*taps
+    named = {
+        "input.bin": struct.pack("<"+"h"*samples, *data),
+        "coefficients.bin": struct.pack("<"+"h"*taps, *coefficients),
+        "initial-state.bin": bytes(136),
+    }
+    # List-based full convolution, independent of the C circular-state layout.
+    history = [0]*(taps-1)
+    expected = []
+    for iteration in range(iterations):
+        output = []
+        for value in data:
+            history.append(value)
+            total = sum(history[-taps:])*512
+            rounded = (total+16384)//32768 if total >= 0 else -((-total+16384)//32768)
+            output.append(max(-32768, min(32767, rounded)))
+        name = f"expected-output-{iteration+1:02d}.bin"
+        named[name] = struct.pack("<"+"h"*samples, *output)
+        expected.append(name)
+    # 3840 is a multiple of 64: the final circular cursor is zero.
+    named["expected-final-state.bin"] = struct.pack("<IHH64h", 0x31524946, taps, 0, *data[-taps:])
+    files = {}
+    for name, data_bytes in named.items():
+        path = root/name
+        path.write_bytes(data_bytes)
+        files[name] = {**file_record(path), "crc32": zlib.crc32(data_bytes)}
+    manifest = {
+        "kind": "synthetic_fir_stimulus_and_oracle", "physical_evidence": False,
+        "source_sha": source, "domain": "DSP", "kernel": "CM_FIR_Q15",
+        "kernel_id": 3, "samples_per_job": samples, "taps": taps, "iterations": iterations,
+        "requested_object_bytes": {"source": samples*2, "destination": samples*2,
+                                   "state": 136, "auxiliary": taps*2},
+        "page_rounded_resident_bytes": 15872, "expected_macs_total": samples*taps*iterations,
+        "submission": {"kernel": 3, "flags": 0, "count": samples, "param0": taps,
+                       "param1": 0, "source_offset": 0, "destination_offset": 0,
+                       "state_offset": 0, "deadline_us": 5000000},
+        "handle_binding": "Bind four owner/epoch handles returned by ALLOC; never send pointers.",
+        "state_rule": "Write initial-state.bin once; keep the state handle across eight jobs.",
+        "expected_outputs": expected, "files": files,
+    }
+    write_json(manifest, root/"manifest.json")
+    return manifest
 
 
 def main(argv=None):
@@ -673,7 +772,11 @@ def main(argv=None):
     importer.add_argument("--tile", type=int, choices=(0, 1), required=True)
     importer.add_argument("--image-id", required=True)
     importer.add_argument("--id", required=True)
+    importer.add_argument("--epoch-session", required=True)
     importer.add_argument("--output", required=True)
+    fir = sub.add_parser("fir-fixture", help="generate synthetic input/coefficients and eight resident-state references")
+    fir.add_argument("--source-sha", required=True)
+    fir.add_argument("--output-dir", required=True)
     check = sub.add_parser("validate", help="check records/files; never grant board release")
     check.add_argument("record")
     check.add_argument("--require-stage", choices=STAGES)
@@ -692,8 +795,12 @@ def main(argv=None):
                         "binary": file_record(args.file)}, args.output)
         elif args.command == "evidence":
             write_json(file_record(args.file), args.output)
+        elif args.command == "fir-fixture":
+            manifest = fir_fixture(args.output_dir, args.source_sha)
+            print(json.dumps({"manifest": str(Path(args.output_dir)/"manifest.json"),
+                              "files": len(manifest["files"]), "physical_evidence": False}))
         elif args.command == "import-s3":
-            write_json(import_s3(args.log, args.tile, args.image_id, args.id), args.output)
+            write_json(import_s3(args.log, args.tile, args.image_id, args.id, args.epoch_session), args.output)
         else:
             path = Path(args.record)
             report = validate(json.loads(path.read_text(encoding="utf-8")), path.parent)

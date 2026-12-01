@@ -50,3 +50,5 @@ add_test(NAME compute_foundry COMMAND compute_foundry)
 add_test(NAME foundry_oracle COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/workloads/check_foundry.py $<TARGET_FILE:compute_foundry>)
 
 add_test(NAME qualification_capture COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/test_qualification_capture.py)
+
+add_test(NAME cost_model COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/workloads/cost_model.py --self-test --output ${CMAKE_CURRENT_BINARY_DIR}/cost-model.json)
