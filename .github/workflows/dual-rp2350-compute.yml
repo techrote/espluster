@@ -1,7 +1,9 @@
 name: Dual RP2350 compute machine
 on:
   push:
-    branches: [research/dual-rp2350-compute-renaissance-001]
+    branches: [research/dual-rp2350-compute-renaissance-001, development/resident-compute-002]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read

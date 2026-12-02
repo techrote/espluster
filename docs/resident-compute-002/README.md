@@ -1,0 +1,25 @@
+# RESIDENT-COMPUTE-002 — initial implementation
+**Draft/HOLD. No physical P0–P7 results.**
+
+This stacked branch inherits PR #17 at 347207ee256c089deffbcd38a601636bb1e7d6a9. The original empty CM_CAPS query still returns v1 and mask 0xff. Query CM_CAPS with the four little-endian bytes RC02 (selector 0x32304352) to require v2 and mask 0xfff. Old clients retain the original eight IDs and wire sizes; no new frame types. New clients must verify the extended capability reply before selecting IDs 8–11. No uploaded programs. Admission, one ticket per owner, epochs, replay, cancellation and storage quarantine are inherited.
+
+| ID | Operation | Count | Parameters | Objects |
+|---|---|---|---|---|
+| 8 | CA_WORLD | total cell updates, divisible by width*height | param0 width 1..256, param1 height, flags 0 zero / 1 periodic / 2 clamp | dense byte source, destination, scratch in state |
+| 9 | DIFFUSION_WORLD | same | same | dense LE u16 source, destination, scratch in state |
+| 10 | SPECTRUM256 | input complex pairs, multiple of 256, at most 64 frames | both zero | binary32 normalized IQ source, 64-byte destination, 1032-byte average state, 1024-byte window auxiliary |
+| 11 | FIR_DECIMATE | input mono Q15 samples | param0 taps 1..64, param1 factor 2..64 | Q15 source, ceil(count/factor)*2-byte destination, 140-byte state, Q15 coefficients |
+
+All spans are checked before submission. All used handles distinct; offsets for source/destination supported, state/auxiliary offsets fixed at zero. State allocation is lazy-zero for DSP, scratch contents irrelevant for worlds. Bounds use predecessor's total work limit 1,048,576 units and deadline limit. One world row, one FFT256 frame or up to 240 FIR samples per foreground quantum.
+
+## World semantics
+Source is immutable throughout the job. Destination and scratch alternate by remaining-step parity so the last generation is always in destination. Dense inputs remove external repadding; three dense rows are read and local halos synthesized each quantum. Clamp duplicates nearest edge; periodic wraps, including degenerate dimensions. The predecessor B3/S23 and u16 diffusion (signed division toward zero) rules are unchanged. Poll progress counts cell updates, completed generation count is floor(progress/area), but **no intermediate generation is published**: owner ordinary accesses are denied while active. DONE publishes complete dense destination, result is CRC32 of that generation. CANCEL/FAILED drops destination and touched scratch; original survives except storage quarantine. Reuse final destination as the next job's immutable source with two other buffers. Full or regional readback uses inherited READ; CRC-only observation avoids any full-state export. No downsampling opcode or mid-job snapshot is promised. PSRAM allocation: three dense arrays, page rounded. A 256×256 byte world uses 192 KiB before bank overhead; diffusion 384 KiB.
+
+## Spectrum semantics
+Input pairs are finite binary32, each component within [-1,1], little endian. Auxiliary is 256 finite binary32 window coefficients in [0,1] (caller may upload periodic Hann once, or a rectangular window). Forward FFT unnormalized; bin k corresponds to k*Fs/256, bins 128..255 represent negative frequencies modulo Fs. Power is |X|²/256², no implicit window-energy compensation. State: LE magic 0x32505352, u32 cumulative frame count, 256 binary32 running mean powers. Zero state starts fresh. Per frame average uses old+(power-old)/(frames+1). The 16 contiguous 16-bin band sums are exported only at job completion; state holds all bins. Poll result is cumulative frame count. A touched state is dropped on cancellation/failure. A full FFT is a bounded nonpreemptible quantum; timing on RP2350 is not measured.
+
+## Decimation semantics
+Newest-first Q15 coefficients with predecessor rounding/saturation; caller supplies appropriate anti-alias filter. FIR processes every sample, then emits every factor-th filtered sample with phase persisting across arbitrary input partitions. State uses predecessor FIR layout except magic 0x32444352, followed by LE u16 factor and u16 phase (136 and 138). Poll result is number of valid emitted samples in this job. Only that prefix of destination is valid; a short block can emit zero samples. Reset state explicitly for coefficient/factor changes; factor mismatch rejected. Touched state drops on cancel/failure. This is a fixed bounded two-stage chain, not a general sequence interpreter.
+
+## Qualification intent
+The existing native service test now exercises actual encoded RPCs with independent scalar CA/diffusion oracles (degenerate, odd and large dimensions), final CRC and source immutability, cancellation/drop, independent double-precision DFT and cumulative spectral checks, and exact FIR decimation across irregular block boundaries. Existing v1 tests remain. CI extended to this branch and main-target PRs, reusing the pinned builds. No physical claims. Host tests, new S3 workload client, scheduling comparisons, downloadable evaluator, and target evidence require independent closure; do not equate a code commit with successful builds.

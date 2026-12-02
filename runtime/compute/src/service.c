@@ -1,10 +1,13 @@
 #include "cm_service.h"
 #include <float.h>
 #include <limits.h>
+#include <math.h>
 #include <string.h>
 _Static_assert(sizeof(float)==4 && FLT_RADIX==2 && FLT_MANT_DIG==24,"FFT requires binary32");
 #define FIR_MAGIC UINT32_C(0x31524946)
 #define DELAY_MAGIC UINT32_C(0x314c4445)
+#define DECIMATE_MAGIC UINT32_C(0x32444352)
+#define SPECTRUM_MAGIC UINT32_C(0x32505352)
 static void put64(uint8_t *p,uint64_t n){fr_put32(p,(uint32_t)n);fr_put32(p+4,(uint32_t)(n>>32));}
 static bool active(const cm_job *j){return j->state==CM_QUEUED||j->state==CM_RUNNING;}
 static bool present(fr_handle h){return h.id!=0||h.generation!=0;}
@@ -45,7 +48,8 @@ static enum fr_status check_span(cm_service *s,uint16_t owner,fr_handle h,uint32
  return n&&off<=size&&n<=size-off?FR_OK:FR_BOUNDS;
 }
 static enum fr_status validate(cm_service *s,uint16_t owner,const cm_submission *q){
- if(q->kernel>=CM_KERNEL_COUNT||q->flags||q->state_offset||!q->count||q->count>CM_MAX_UNITS||
+ if(q->kernel>=CM_RESIDENT_KERNEL_COUNT||q->state_offset||!q->count||q->count>CM_MAX_UNITS||
+    ((q->kernel==CM_CA_WORLD||q->kernel==CM_DIFFUSION_WORLD)?q->flags>CM_WORLD_CLAMP:q->flags!=0)||
     !q->deadline_us||q->deadline_us>CM_MAX_DEADLINE_US||s->now>UINT64_MAX-q->deadline_us)return FR_BAD_REQUEST;
  fr_handle hs[4]={q->source,q->destination,q->state,q->auxiliary};
  for(unsigned i=0;i<4;i++)if(present(hs[i])){
@@ -69,6 +73,19 @@ static enum fr_status validate(cm_service *s,uint16_t owner,const cm_submission 
   if(!q->param0||q->param0>EC_MAX_TILE_WIDTH||!q->param1||q->param1>CM_MAX_UNITS/q->param0||
      q->param0*q->param1!=q->count)return FR_BAD_REQUEST;
   in=(q->param0+2)*(q->param1+2);if(q->kernel==CM_DIFFUSION){in*=2;out*=2;}break;
+ case CM_CA_WORLD:case CM_DIFFUSION_WORLD:{
+  if(!q->param0||q->param0>EC_MAX_TILE_WIDTH||!q->param1||q->param1>CM_MAX_UNITS/q->param0)return FR_BAD_REQUEST;
+  uint32_t area=q->param0*q->param1;
+  if(q->count%area)return FR_BAD_REQUEST;
+  in=out=state=area*(q->kernel==CM_CA_WORLD?1u:2u);break;
+ }
+ case CM_SPECTRUM256:
+  if(q->count%256u||q->count/256u>CM_SPECTRUM_MAX_FRAMES||q->param0||q->param1)return FR_BAD_REQUEST;
+  in=q->count*8u;out=CM_SPECTRUM_BANDS*4u;state=CM_SPECTRUM_STATE_BYTES;aux=1024;break;
+ case CM_FIR_DECIMATE:
+  if(!q->param0||q->param0>EC_MAX_FIR_TAPS||q->param1<2||q->param1>64)return FR_BAD_REQUEST;
+  in=q->count*2u;out=((q->count+q->param1-1)/q->param1)*2u;
+  state=CM_DECIMATE_STATE_BYTES;aux=q->param0*2u;break;
  case CM_FFT:
   if(q->count<2||q->count>128||(q->count&(q->count-1))||q->param0||q->param1>1)return FR_BAD_REQUEST;
   in=out=q->count*8;break;
@@ -127,10 +144,11 @@ static enum fr_status admission(void *ctx,const fr_frame *f){
 static enum fr_status extension(void *ctx,const fr_frame *f,uint8_t *out,uint16_t *bytes){
  cm_service *s=ctx;sync_epoch(s);const uint8_t *p=f->payload+4;uint16_t n=(uint16_t)(f->len-4);*bytes=0;
  if(f->type==CM_CAPS){
-  if(n)return FR_BAD_REQUEST;
-  memset(out,0,CM_CAPS_BYTES);fr_put16(out,CM_VERSION);
+  bool resident=n==4&&fr_get32(p)==CM_RESIDENT_SELECTOR;
+  if(n&&!resident)return FR_BAD_REQUEST;
+  memset(out,0,CM_CAPS_BYTES);fr_put16(out,resident?CM_RESIDENT_VERSION:CM_VERSION);
   fr_put16(out+2,(uint16_t)((s->armed?CM_CAP_ARMED:0)|(!s->bank->io_failed?CM_CAP_STORAGE_HEALTHY:0)));
-  fr_put32(out+4,(1u<<CM_KERNEL_COUNT)-1);fr_put16(out+8,CM_JOBS);fr_put16(out+10,CM_CHUNK_SAMPLES);
+  fr_put32(out+4,(1u<<(resident?CM_RESIDENT_KERNEL_COUNT:CM_KERNEL_COUNT))-1);fr_put16(out+8,CM_JOBS);fr_put16(out+10,CM_CHUNK_SAMPLES);
   fr_put32(out+12,CM_MAX_UNITS);fr_put32(out+16,s->bank_epoch);fr_put16(out+20,s->bank->id);
   fr_put16(out+22,CM_SUBMIT_BYTES);fr_put32(out+24,(uint32_t)sizeof *s);*bytes=CM_CAPS_BYTES;return FR_OK;
  }
@@ -191,16 +209,23 @@ static void unpack16(int16_t *d,const uint8_t *p,uint32_t n){for(uint32_t i=0;i<
 static void pack16(uint8_t *p,const int16_t *d,uint32_t n){for(uint32_t i=0;i<n;i++)fr_put16(p+2*i,(uint16_t)d[i]);}
 static enum fr_status prepare(cm_service *s,cm_job *j){
  cm_submission *q=&j->request;enum fr_status e;
- if(q->kernel==CM_FIR_Q15){
+ if(q->kernel==CM_FIR_Q15||q->kernel==CM_FIR_DECIMATE){
+  bool decimate=q->kernel==CM_FIR_DECIMATE;
+  if(decimate)j->result=0;
   e=load_bytes(s,j,q->auxiliary,0,s->bytes,q->param0*2);if(e!=FR_OK)return e;
   unpack16(j->coefficients,s->bytes,q->param0);
   if(ec_fir_q15_init(&j->fir,(uint16_t)q->param0)!=EC_OK)return FR_BAD_REQUEST;
   if(present(q->state)){
-   e=load_bytes(s,j,q->state,0,s->bytes,CM_FIR_STATE_BYTES);if(e!=FR_OK)return e;
-   bool blank=true;for(unsigned i=0;i<CM_FIR_STATE_BYTES;i++)if(s->bytes[i])blank=false;
+   uint32_t length=decimate?CM_DECIMATE_STATE_BYTES:CM_FIR_STATE_BYTES;
+   e=load_bytes(s,j,q->state,0,s->bytes,length);if(e!=FR_OK)return e;
+   bool blank=true;for(unsigned i=0;i<length;i++)if(s->bytes[i])blank=false;
    if(!blank){
-    if(fr_get32(s->bytes)!=FIR_MAGIC||fr_get16(s->bytes+4)!=q->param0||fr_get16(s->bytes+6)>=q->param0)return FR_BAD_REQUEST;
+    if(fr_get32(s->bytes)!=(decimate?DECIMATE_MAGIC:FIR_MAGIC)||fr_get16(s->bytes+4)!=q->param0||fr_get16(s->bytes+6)>=q->param0)return FR_BAD_REQUEST;
     j->fir.cursor=fr_get16(s->bytes+6);unpack16(j->fir.history,s->bytes+8,EC_MAX_FIR_TAPS);
+    if(decimate){
+     if(fr_get16(s->bytes+136)!=q->param1||fr_get16(s->bytes+138)>=q->param1)return FR_BAD_REQUEST;
+     j->delay_cursor=fr_get16(s->bytes+138);
+    }
    }
   }
  }else if(q->kernel==CM_DELAY_Q15){
@@ -213,11 +238,123 @@ static enum fr_status prepare(cm_service *s,cm_job *j){
  }
  j->prepared=true;return FR_OK;
 }
+/* A complete job is the publication transaction. The original source is never
+ * overwritten; parity selects the working buffer so the final generation is
+ * always in destination. The owner's ordinary accesses remain denied while
+ * active. A failed job drops provisional destination and any modified scratch. */
+static enum fr_status world_quantum(cm_service *s,cm_job *j){
+ cm_submission *q=&j->request;
+ uint32_t w=q->param0,h=q->param1,area=w*h,step=j->progress/area,row=(j->progress%area)/w;
+ uint32_t repeats=q->count/area,unit=q->kernel==CM_CA_WORLD?1u:2u,stride=w+2u;
+ bool to_dest=((repeats-step)&1u)!=0;
+ fr_handle dst=to_dest?q->destination:q->state;
+ fr_handle src=step==0?q->source:(to_dest?q->state:q->destination);
+ uint32_t src_off=step==0?q->source_offset:(to_dest?0:q->destination_offset);
+ uint32_t dst_off=to_dest?q->destination_offset:0;
+ for(unsigned r=0;r<3;r++){
+  uint8_t *p=s->bytes+r*stride*unit;int32_t y=(int32_t)row+(int32_t)r-1;
+  if(y<0||y>=(int32_t)h){
+   if(q->flags==CM_WORLD_ZERO){memset(p,0,stride*unit);continue;}
+   if(q->flags==CM_WORLD_PERIODIC)y=y<0?(int32_t)h-1:0;
+   else y=y<0?0:(int32_t)h-1;
+  }
+  enum fr_status e=load_bytes(s,j,src,src_off+(uint32_t)y*w*unit,p+unit,w*unit);
+  if(e!=FR_OK)return e;
+  if(q->flags==CM_WORLD_ZERO){memset(p,0,unit);memset(p+(w+1)*unit,0,unit);}
+  else{
+   memcpy(p,p+(q->flags==CM_WORLD_PERIODIC?w:1u)*unit,unit);
+   memcpy(p+(w+1)*unit,p+(q->flags==CM_WORLD_PERIODIC?1u:w)*unit,unit);
+  }
+ }
+ uint8_t *out=s->bytes;
+ if(unit==1){
+  if(ec_ca_step_halo(s->bytes,stride,(uint8_t *)s->field_out,w,w,1,&j->metrics)!=EC_OK)return FR_BAD_REQUEST;
+  out=(uint8_t *)s->field_out;
+ }else{
+  for(uint32_t i=0;i<3*stride;i++)s->field[i]=fr_get16(s->bytes+2*i);
+  if(ec_diffusion_u16_halo(s->field,stride,s->field_out,w,w,1,&j->metrics)!=EC_OK)return FR_BAD_REQUEST;
+  for(uint32_t i=0;i<w;i++)fr_put16(out+2*i,s->field_out[i]);
+ }
+ if(!to_dest)j->touched_state=true;
+ enum fr_status e=save_bytes(s,j,dst,dst_off+row*w*unit,out,w*unit);
+ if(e!=FR_OK)return e;
+ if(step+1==repeats){
+  for(uint32_t i=0;i<w*unit;i++){
+   j->result^=out[i];for(unsigned b=0;b<8;b++)j->result=(j->result>>1)^(UINT32_C(0xedb88320)&(0u-(j->result&1u)));
+  }
+  j->metrics.scalar_ops+=(uint64_t)w*unit*8u;
+ }
+ j->progress+=w;return FR_OK;
+}
+static float get_float(const uint8_t *p){uint32_t bits=fr_get32(p);float v;memcpy(&v,&bits,4);return v;}
+static void put_float(uint8_t *p,float v){uint32_t bits;memcpy(&bits,&v,4);fr_put32(p,bits);}
+/* 256 complex normalized binary32 samples; immutable caller-supplied window;
+ * cumulative mean power per bin, with explicit frame count. One FFT per quantum.
+ * Sixteen contiguous band sums are published only after the final input frame. */
+static enum fr_status spectrum_quantum(cm_service *s,cm_job *j){
+ cm_submission *q=&j->request;enum fr_status e;
+ e=load_bytes(s,j,q->source,q->source_offset+j->progress*8u,s->bytes,2048);if(e!=FR_OK)return e;
+ for(unsigned i=0;i<256;i++){
+  float re=get_float(s->bytes+8*i),im=get_float(s->bytes+8*i+4);
+  if(!isfinite(re)||!isfinite(im)||fabsf(re)>1.0f||fabsf(im)>1.0f)return FR_BAD_REQUEST;
+  s->fft[i].real=re;s->fft[i].imag=im;
+ }
+ e=load_bytes(s,j,q->auxiliary,0,s->bytes,1024);if(e!=FR_OK)return e;
+ for(unsigned i=0;i<256;i++){
+  float w=get_float(s->bytes+4*i);if(!isfinite(w)||w<0.0f||w>1.0f)return FR_BAD_REQUEST;
+  s->fft[i].real*=w;s->fft[i].imag*=w;
+ }
+ if(ec_fft_f32(s->fft,256,0,&j->metrics)!=EC_OK)return FR_BAD_REQUEST;
+ e=load_bytes(s,j,q->state,0,s->bytes,CM_SPECTRUM_STATE_BYTES);if(e!=FR_OK)return e;
+ uint32_t magic=fr_get32(s->bytes),frames=fr_get32(s->bytes+4);
+ if((magic!=SPECTRUM_MAGIC&&(magic!=0||frames!=0))||frames==UINT32_MAX||(magic==SPECTRUM_MAGIC&&!frames))return FR_BAD_REQUEST;
+ float bands[CM_SPECTRUM_BANDS]={0};
+ for(unsigned i=0;i<256;i++){
+  float old=get_float(s->bytes+8+4*i);
+  if(!isfinite(old)||old<0.0f||old>2.001f||(!frames&&old!=0.0f))return FR_BAD_REQUEST;
+  float re=s->fft[i].real/256.0f,im=s->fft[i].imag/256.0f;
+  float power=re*re+im*im,mean=old+(power-old)/(float)(frames+1u);
+  if(!isfinite(mean)||mean<0.0f||mean>2.001f)return FR_BAD_REQUEST;
+  put_float(s->bytes+8+4*i,mean);bands[i/16]+=mean;
+ }
+ fr_put32(s->bytes,SPECTRUM_MAGIC);fr_put32(s->bytes+4,frames+1u);
+ j->touched_state=true;
+ e=save_bytes(s,j,q->state,0,s->bytes,CM_SPECTRUM_STATE_BYTES);if(e!=FR_OK)return e;
+ if(j->progress+256u==q->count){
+  for(unsigned i=0;i<CM_SPECTRUM_BANDS;i++)put_float(s->bytes+4*i,bands[i]);
+  e=save_bytes(s,j,q->destination,q->destination_offset,s->bytes,CM_SPECTRUM_BANDS*4u);if(e!=FR_OK)return e;
+ }
+ j->metrics.scalar_ops+=256u*12u;j->progress+=256u;j->result=frames+1u;return FR_OK;
+}
+static enum fr_status decimate_quantum(cm_service *s,cm_job *j){
+ cm_submission *q=&j->request;uint32_t n=q->count-j->progress;
+ if(n>CM_CHUNK_SAMPLES)n=CM_CHUNK_SAMPLES;
+ enum fr_status e=load_bytes(s,j,q->source,q->source_offset+j->progress*2u,s->bytes,n*2u);if(e!=FR_OK)return e;
+ unpack16(s->input,s->bytes,n);
+ if(ec_fir_q15_process(&j->fir,j->coefficients,s->input,s->output,n,&j->metrics)!=EC_OK)return FR_BAD_REQUEST;
+ uint32_t emitted=0;
+ for(uint32_t i=0;i<n;i++){
+  if(++j->delay_cursor==q->param1){j->delay_cursor=0;s->output[emitted++]=s->output[i];}
+ }
+ if(emitted){
+  pack16(s->bytes,s->output,emitted);
+  e=save_bytes(s,j,q->destination,q->destination_offset+j->result*2u,s->bytes,emitted*2u);if(e!=FR_OK)return e;
+ }
+ fr_put32(s->bytes,DECIMATE_MAGIC);fr_put16(s->bytes+4,j->fir.taps);fr_put16(s->bytes+6,j->fir.cursor);
+ pack16(s->bytes+8,j->fir.history,EC_MAX_FIR_TAPS);
+ fr_put16(s->bytes+136,(uint16_t)q->param1);fr_put16(s->bytes+138,(uint16_t)j->delay_cursor);
+ j->touched_state=true;
+ e=save_bytes(s,j,q->state,0,s->bytes,CM_DECIMATE_STATE_BYTES);if(e!=FR_OK)return e;
+ j->progress+=n;j->result+=emitted;j->metrics.scalar_ops+=n;return FR_OK;
+}
 static enum fr_status quantum(cm_service *s,cm_job *j){
  cm_submission *q=&j->request;uint32_t left=q->count-j->progress;
  uint32_t n=left>FR_BLOCK?FR_BLOCK:left;enum fr_status e;ec_status k;
  if(!j->prepared){e=prepare(s,j);if(e!=FR_OK)return e;}
  switch(q->kernel){
+ case CM_CA_WORLD:case CM_DIFFUSION_WORLD:return world_quantum(s,j);
+ case CM_SPECTRUM256:return spectrum_quantum(s,j);
+ case CM_FIR_DECIMATE:return decimate_quantum(s,j);
  case CM_FILL:case CM_COPY:case CM_CRC:
   if(q->kernel==CM_FILL)memset(s->bytes,(int)q->param0,n);
   else {e=load_bytes(s,j,q->source,q->source_offset+j->progress,s->bytes,n);if(e!=FR_OK)return e;}
@@ -296,7 +433,8 @@ bool cm_service_step(cm_service *s,uint64_t now){
   j->state=CM_RUNNING;enum fr_status e=quantum(s,j);
   if(e!=FR_OK){fail_job(s,j,e==FR_IO_ERROR?CM_FAILURE_STORAGE:CM_FAILURE_KERNEL);return true;}
   if(j->progress==j->request.count){
-   if(j->request.kernel==CM_CRC)j->result=~j->result;else j->result=0;
+   if(j->request.kernel==CM_CRC||j->request.kernel==CM_CA_WORLD||j->request.kernel==CM_DIFFUSION_WORLD)j->result=~j->result;
+   else if(j->request.kernel!=CM_SPECTRUM256&&j->request.kernel!=CM_FIR_DECIMATE)j->result=0;
    j->state=CM_DONE;j->flags=CM_OUTPUT_VALID;s->stats.completed++;
   }
   return true;
@@ -320,8 +458,9 @@ bool cm_client_accept(fr_client *c,const uint8_t *r,size_t n,fr_frame *f){
  }
  if(f->len!=expected)return false;
  if(expected==4+CM_CAPS_BYTES){
-  if(fr_get16(f->payload+4)!=CM_VERSION||fr_get16(f->payload+6)>3||
-     fr_get32(f->payload+8)!=((1u<<CM_KERNEL_COUNT)-1)||fr_get16(f->payload+12)!=CM_JOBS||
+  bool resident=q.len==8&&fr_get32(q.payload+4)==CM_RESIDENT_SELECTOR;
+  if(fr_get16(f->payload+4)!=(resident?CM_RESIDENT_VERSION:CM_VERSION)||fr_get16(f->payload+6)>3||
+     fr_get32(f->payload+8)!=((1u<<(resident?CM_RESIDENT_KERNEL_COUNT:CM_KERNEL_COUNT))-1)||fr_get16(f->payload+12)!=CM_JOBS||
      fr_get16(f->payload+14)!=CM_CHUNK_SAMPLES||fr_get32(f->payload+16)!=CM_MAX_UNITS||
      fr_get32(f->payload+20)!=c->bank_epoch||fr_get16(f->payload+24)!=c->bank||
      fr_get16(f->payload+26)!=CM_SUBMIT_BYTES||fr_get32(f->payload+32))return false;

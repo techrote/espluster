@@ -5,7 +5,14 @@
 /* Static ESPL v0 extension, sharing bank sequence/replay/epoch semantics. */
 enum cm_kind { CM_CAPS=0x89, CM_SUBMIT=0x8a, CM_POLL=0x8b, CM_CANCEL=0x8c, CM_RELEASE=0x8d };
 enum cm_kernel { CM_FILL=0, CM_COPY=1, CM_CRC=2, CM_FIR_Q15=3, CM_DELAY_Q15=4,
-                 CM_CA_STEP=5, CM_DIFFUSION=6, CM_FFT=7, CM_KERNEL_COUNT=8 };
+                 CM_CA_STEP=5, CM_DIFFUSION=6, CM_FFT=7, CM_KERNEL_COUNT=8,
+                 CM_CA_WORLD=8, CM_DIFFUSION_WORLD=9, CM_SPECTRUM256=10,
+                 CM_FIR_DECIMATE=11, CM_RESIDENT_KERNEL_COUNT=12 };
+/* Nonempty CM_CAPS query selects the additive resident ABI; empty retains v1. */
+#define CM_RESIDENT_SELECTOR UINT32_C(0x32304352)
+enum { CM_RESIDENT_VERSION=2, CM_WORLD_ZERO=0, CM_WORLD_PERIODIC=1,
+ CM_WORLD_CLAMP=2, CM_SPECTRUM_STATE_BYTES=1032, CM_DECIMATE_STATE_BYTES=140,
+ CM_SPECTRUM_BANDS=16, CM_SPECTRUM_MAX_FRAMES=64 };
 enum cm_job_state { CM_FREE=0, CM_QUEUED=1, CM_RUNNING=2, CM_DONE=3, CM_CANCELLED=4, CM_FAILED=5 };
 enum cm_failure { CM_FAILURE_NONE=0, CM_FAILURE_CANCEL=1, CM_FAILURE_DEADLINE=2,
  CM_FAILURE_BANK_RESET=3, CM_FAILURE_CLIENT_RESET=4, CM_FAILURE_STORAGE=5, CM_FAILURE_KERNEL=6 };
@@ -51,7 +58,7 @@ typedef struct {
  int16_t input[CM_CHUNK_SAMPLES],old[CM_CHUNK_SAMPLES];
  int16_t output[CM_CHUNK_SAMPLES],update[CM_CHUNK_SAMPLES];
  uint16_t field[3*(EC_MAX_TILE_WIDTH+2)],field_out[EC_MAX_TILE_WIDTH];
- ec_complex32 fft[128];
+ ec_complex32 fft[256];
 } cm_service;
 bool cm_service_init(cm_service *service,fr_bank *bank);
 bool cm_service_arm(cm_service *service,bool arm);

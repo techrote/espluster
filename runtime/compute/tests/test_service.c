@@ -5,7 +5,7 @@
 #include <string.h>
 static unsigned checks;
 #define CHECK(x) do{checks++;if(!(x)){fprintf(stderr,"FAIL %s:%d: %s\n",__FILE__,__LINE__,#x);exit(1);}}while(0)
-#define CAP (256u*1024u)
+#define CAP (512u*1024u)
 static fr_bank banks[2];static cm_service machines[2];static fr_client clients[4];
 static uint8_t memory[2][CAP],reply[FR_SLOT];static uint64_t now=1,wire_slots;
 static uint32_t app_job=1;static fr_frame response;
@@ -171,9 +171,131 @@ static void owner_fault_containment(void){
  read_object(2,other_bank,0,bytes,sizeof bytes);
  for(unsigned i=0;i<sizeof bytes;i++)CHECK(bytes[i]==53);
 }
+static void free_object(unsigned c,fr_handle h){
+ uint8_t p[8];fr_put32(p,h.id);fr_put32(p+4,h.generation);CHECK(rpc(c,FR_FREE,p,8)==FR_OK);
+}
+static unsigned world_get(const uint16_t *v,int x,int y,int w,int h,unsigned boundary){
+ if(x<0||x>=w||y<0||y>=h){
+  if(boundary==CM_WORLD_ZERO)return 0;
+  if(boundary==CM_WORLD_PERIODIC){x=(x+w)%w;y=(y+h)%h;}
+  else{x=x<0?0:(x>=w?w-1:x);y=y<0?0:(y>=h?h-1:y);}
+ }
+ return v[y*w+x];
+}
+static uint16_t reference_a[256*256],reference_b[256*256];
+static uint8_t world_in[2*256*256],world_out[2*256*256];
+static void world_case(unsigned w,unsigned h,unsigned steps,unsigned boundary,bool diff){
+ unsigned area=w*h,unit=diff?2u:1u;
+ for(unsigned i=0;i<area;i++){
+  unsigned v=(i*73u+i/7u+13u)%65536u;
+  reference_a[i]=(uint16_t)(diff?v:(v%5u==0));
+  if(diff)fr_put16(world_in+2*i,reference_a[i]);else world_in[i]=(uint8_t)reference_a[i];
+ }
+ uint16_t *a=reference_a,*b=reference_b;
+ for(unsigned step=0;step<steps;step++){
+  for(unsigned y=0;y<h;y++)for(unsigned x=0;x<w;x++){
+   unsigned n=0;int dx=(int)x,dy=(int)y;
+   if(diff){
+    int center=(int)a[y*w+x];
+    int lap=(int)world_get(a,dx-1,dy,(int)w,(int)h,boundary)+(int)world_get(a,dx+1,dy,(int)w,(int)h,boundary)
+      +(int)world_get(a,dx,dy-1,(int)w,(int)h,boundary)+(int)world_get(a,dx,dy+1,(int)w,(int)h,boundary)-4*center;
+    b[y*w+x]=(uint16_t)(center+lap/8);
+   }else{
+    for(int j=-1;j<=1;j++)for(int i=-1;i<=1;i++)if(i||j)n+=world_get(a,dx+i,dy+j,(int)w,(int)h,boundary)!=0;
+    b[y*w+x]=(uint16_t)(n==3||(n==2&&a[y*w+x]!=0));
+   }
+  }
+  uint16_t *tmp=a;a=b;b=tmp;
+ }
+ fr_handle src=alloc(0,area*unit),dst=alloc(0,area*unit),scratch=alloc(0,area*unit);
+ write_object(0,src,0,world_in,area*unit);
+ cm_submission q={.kernel=(uint16_t)(diff?CM_DIFFUSION_WORLD:CM_CA_WORLD),.flags=(uint16_t)boundary,.source=src,.destination=dst,.state=scratch,.count=area*steps,.param0=w,.param1=h};
+ cm_ticket ticket=submit(0,q);finish(0,ticket);
+ uint32_t crc=fr_get32(response.payload+24);release_job(0,ticket);
+ read_object(0,dst,0,world_out,area*unit);
+ CHECK(crc==fr_crc32(world_out,area*unit));
+ for(unsigned i=0;i<area;i++)CHECK((diff?fr_get16(world_out+2*i):world_out[i])==a[i]);
+ read_object(0,src,0,world_out,area*unit);CHECK(memcmp(world_in,world_out,area*unit)==0);
+ free_object(0,src);free_object(0,dst);free_object(0,scratch);
+}
+static void resident_worlds(void){
+ initialize();uint8_t selector[4];fr_put32(selector,CM_RESIDENT_SELECTOR);
+ CHECK(rpc(0,CM_CAPS,selector,4)==FR_OK);CHECK(fr_get16(response.payload+4)==CM_RESIDENT_VERSION);
+ CHECK(fr_get32(response.payload+8)==0xfffu);CHECK(rpc(0,CM_CAPS,NULL,0)==FR_OK);CHECK(fr_get32(response.payload+8)==0xffu);
+ for(unsigned boundary=0;boundary<3;boundary++){
+  world_case(1,1,3,boundary,false);world_case(1,7,2,boundary,true);
+  world_case(17,13,4,boundary,false);world_case(13,19,3,boundary,true);
+ }
+ world_case(64,64,8,CM_WORLD_PERIODIC,true);world_case(128,128,5,CM_WORLD_CLAMP,true);
+ world_case(256,256,3,CM_WORLD_PERIODIC,false);world_case(256,256,2,CM_WORLD_ZERO,true);
+ fr_handle a=alloc(0,128),b=alloc(0,128),c=alloc(0,128);
+ cm_submission q={.kernel=CM_CA_WORLD,.source=a,.destination=b,.state=c,.count=256,.param0=16,.param1=8};
+ cm_ticket job=submit(0,q);CHECK(cm_service_step(&machines[0],++now));
+ CHECK(job_rpc(0,CM_CANCEL,job)==FR_OK);CHECK(fr_get32(response.payload+28)==(CM_OUTPUT_DROPPED|CM_STATE_DROPPED));
+ release_job(0,job);uint32_t bytes=0;
+ CHECK(fr_bank_local_info(&banks[0],clients[0].id,banks[0].epoch,a,&bytes)==FR_OK);
+ CHECK(fr_bank_local_info(&banks[0],clients[0].id,banks[0].epoch,b,&bytes)==FR_BAD_HANDLE);
+ CHECK(fr_bank_local_info(&banks[0],clients[0].id,banks[0].epoch,c,&bytes)==FR_BAD_HANDLE);
+}
+static void put_f32(uint8_t *p,float v){uint32_t n;memcpy(&n,&v,4);fr_put32(p,n);}
+static float get_f32(const uint8_t *p){uint32_t n=fr_get32(p);float v;memcpy(&v,&n,4);return v;}
+static void resident_spectrum(void){
+ initialize();uint8_t input[2048],window[1024],out[CM_SPECTRUM_STATE_BYTES];
+ fr_handle a=alloc(0,sizeof input),b=alloc(0,64),c=alloc(0,CM_SPECTRUM_STATE_BYTES),d=alloc(0,sizeof window);
+ double expected[256]={0};
+ for(unsigned i=0;i<256;i++)put_f32(window+4*i,(float)(0.5-0.5*cos(6.283185307179586*(double)i/256.0)));
+ write_object(0,d,0,window,sizeof window);
+ for(unsigned frame=0;frame<4;frame++){
+  for(unsigned i=0;i<256;i++){
+   double angle=6.283185307179586*(double)i*(frame==0?0.0:17.25+frame*32.0)/256.0;
+   put_f32(input+8*i,frame==0?(i==0?1.0f:0.0f):(float)(0.5*cos(angle)));
+   put_f32(input+8*i+4,frame==0?0.0f:(float)(0.5*sin(angle)));
+  }
+  for(unsigned bin=0;bin<256;bin++){
+   double re=0,im=0;
+   for(unsigned i=0;i<256;i++){
+    double angle=-6.283185307179586*(double)bin*(double)i/256.0;
+    double r=get_f32(input+8*i)*get_f32(window+4*i),q=get_f32(input+8*i+4)*get_f32(window+4*i);
+    re+=r*cos(angle)-q*sin(angle);im+=r*sin(angle)+q*cos(angle);
+   }
+   expected[bin]+=(re*re+im*im)/(256.0*256.0);
+  }
+  write_object(0,a,0,input,sizeof input);
+  cm_ticket ticket=submit(0,(cm_submission){.kernel=CM_SPECTRUM256,.source=a,.destination=b,.state=c,.auxiliary=d,.count=256});
+  finish(0,ticket);CHECK(fr_get32(response.payload+24)==frame+1);release_job(0,ticket);
+  read_object(0,c,0,out,sizeof out);CHECK(fr_get32(out+4)==frame+1);
+  for(unsigned bin=0;bin<256;bin++)CHECK(fabs((double)get_f32(out+8+4*bin)-expected[bin]/(frame+1))<3e-6);
+  read_object(0,b,0,out,64);
+  for(unsigned band=0;band<16;band++){
+   double sum=0;for(unsigned k=0;k<16;k++)sum+=expected[band*16+k]/(frame+1);
+   CHECK(fabs((double)get_f32(out+4*band)-sum)<1e-5);
+  }
+ }
+}
+static void resident_decimation(void){
+ initialize();enum{N=1009};uint8_t input[N*2],output[N*2],state[CM_DECIMATE_STATE_BYTES],coeff[6];
+ int16_t taps[3]={8192,16384,8192};for(unsigned i=0;i<3;i++)fr_put16(coeff+2*i,(uint16_t)taps[i]);
+ for(unsigned i=0;i<N;i++)fr_put16(input+2*i,(uint16_t)((i*93u)%20000u));
+ fr_handle a=alloc(0,sizeof input),b=alloc(0,sizeof output),c=alloc(0,sizeof state),d=alloc(0,sizeof coeff);
+ write_object(0,a,0,input,sizeof input);write_object(0,d,0,coeff,sizeof coeff);
+ unsigned sizes[]={1,7,241,3,509,248},pos=0,emitted=0;
+ for(unsigned j=0;j<sizeof sizes/sizeof sizes[0];j++){
+  cm_ticket ticket=submit(0,(cm_submission){.kernel=CM_FIR_DECIMATE,.source=a,.destination=b,.state=c,.auxiliary=d,
+   .source_offset=pos*2,.destination_offset=emitted*2,.count=sizes[j],.param0=3,.param1=5});
+  finish(0,ticket);unsigned got=fr_get32(response.payload+24);release_job(0,ticket);
+  CHECK(got==(pos+sizes[j])/5-pos/5);pos+=sizes[j];emitted+=got;
+ }
+ CHECK(pos==N);CHECK(emitted==N/5);read_object(0,b,0,output,emitted*2);
+ for(unsigned i=0;i<emitted;i++){
+  unsigned n=5*i+4;int32_t sum=0;
+  for(unsigned k=0;k<3;k++)sum+=(int32_t)taps[k]*fr_get16(input+2*(n-k));
+  CHECK(fr_get16(output+2*i)==(unsigned)((sum+16384)/32768));
+ }
+ read_object(0,c,0,state,sizeof state);CHECK(fr_get16(state+136)==5);CHECK(fr_get16(state+138)==N%5);
+}
 int main(void){
  initialize();resident_crc_and_replay();kernels();fields_fft();schedules_and_faults();
- owner_fault_containment();
+ owner_fault_containment();resident_worlds();resident_spectrum();resident_decimation();
  printf("compute service PASS: %u checks; two banks/four clients; modeled_rpc_clock_slots=%llu\n",checks,(unsigned long long)wire_slots);
  return 0;
 }
