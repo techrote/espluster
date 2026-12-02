@@ -1,6 +1,7 @@
 /* Logical compute client / physical SPI2 slave. No fabric drive before ARMC. */
 #include "client_demo.h"
 #include "fir_client.h"
+#include "resident_client.h"
 #include "driver/gpio.h"
 #include "driver/spi_slave.h"
 #include "esp_attr.h"
@@ -22,7 +23,18 @@ _Static_assert(CM_CLIENT_CRC_REPEATS >= 1 && CM_CLIENT_CRC_REPEATS <= CD_MAX_REP
 #define CM_CLIENT_FIR_MODE 0
 #endif
 _Static_assert(CM_CLIENT_FIR_MODE == 0 || CM_CLIENT_FIR_MODE == 1, "Unknown client mode");
-#if CM_CLIENT_FIR_MODE
+#ifndef CM_CLIENT_RESIDENT_MODE
+#define CM_CLIENT_RESIDENT_MODE 0
+#endif
+_Static_assert(CM_CLIENT_RESIDENT_MODE==0||CM_CLIENT_RESIDENT_MODE==1,"Unknown resident mode");
+_Static_assert(!(CM_CLIENT_RESIDENT_MODE&&CM_CLIENT_FIR_MODE),"Choose one workload");
+#if CM_CLIENT_RESIDENT_MODE
+#define CM_WORKLOAD_LABEL "CA_WORLD"
+#define workload_prepare rw_prepare
+#define workload_complete rw_complete
+#define workload_finished rw_finished
+#define workload_success rw_success
+#elif CM_CLIENT_FIR_MODE
 #define CM_WORKLOAD_LABEL "FIR_Q15"
 #define workload_prepare ff_prepare
 #define workload_complete ff_complete
@@ -37,13 +49,17 @@ _Static_assert(CM_CLIENT_FIR_MODE == 0 || CM_CLIENT_FIR_MODE == 1, "Unknown clie
 #endif
 enum { PIN_CS=10,PIN_MOSI=11,PIN_SCK=12,PIN_MISO=13,PIN_REQ=4,PIN_READY=5,PIN_STOP=6,PIN_DONE=7,DMA_BYTES=FR_SLOT+4 };
 typedef struct {uint16_t client,bank;uint32_t client_epoch,bank_epoch;} arm_config;
-#if CM_CLIENT_FIR_MODE
+#if CM_CLIENT_RESIDENT_MODE
+static rw_client client;
+#elif CM_CLIENT_FIR_MODE
 static ff_client client;
 #else
 static cd_client client;
 #endif
 static bool start_client(const arm_config *c,uint64_t started){
-#if CM_CLIENT_FIR_MODE
+#if CM_CLIENT_RESIDENT_MODE
+ return rw_init(&client,c->client,c->bank,c->client_epoch,c->bank_epoch,started);
+#elif CM_CLIENT_FIR_MODE
  return ff_init(&client,c->client,c->bank,c->client_epoch,c->bank_epoch,started);
 #else
  return cd_init_repeats(&client,c->client,c->bank,c->client_epoch,c->bank_epoch,CM_CLIENT_CRC_REPEATS,started);
@@ -81,7 +97,9 @@ static void read_arm(arm_config *c){
    line[n]=0;
    if(!over&&!strncmp(line,"IDENTC ",7)&&token_valid(line+7)){
     memcpy(token,line+7,17);
-    #if CM_CLIENT_FIR_MODE
+    #if CM_CLIENT_RESIDENT_MODE
+    printf("COMPUTE_ID {\"board\":\"esp32s3\",\"source\":\"%s\",\"token\":\"%s\",\"workload\":\"CA_WORLD\",\"physical_admission\":false}\n",CM_SOURCE_SHA,token);
+#elif CM_CLIENT_FIR_MODE
     printf("COMPUTE_ID {\"board\":\"esp32s3\",\"source\":\"%s\",\"token\":\"%s\",\"workload\":\"FIR_Q15\",\"fir_jobs_requested\":8,\"physical_admission\":false}\n",CM_SOURCE_SHA,token);
 #else
     printf("COMPUTE_ID {\"board\":\"esp32s3\",\"source\":\"%s\",\"token\":\"%s\",\"workload\":\"CRC\",\"crc_repeats_requested\":%u,\"physical_admission\":false}\n",CM_SOURCE_SHA,token,(unsigned)CM_CLIENT_CRC_REPEATS);
@@ -142,7 +160,16 @@ void app_main(void){
  }
  allow_ready=false;if(initialized){gpio_set_level(PIN_DONE,1);gpio_set_level(PIN_READY,0);}
  if(ok&&!workload_success(&client)){ok=false;reason="incomplete_verification";}
-#if CM_CLIENT_FIR_MODE
+#if CM_CLIENT_RESIDENT_MODE
+ printf("COMPUTE_RESULT {\"source\":\"%s\",\"token\":\"%s\",\"client_epoch\":%"PRIu32",\"bank_epoch\":%"PRIu32
+  ",\"workload\":\"CA_WORLD\",\"workload_ok\":%s,\"reason\":\"%s\",\"slots\":%"PRIu32",\"operations\":%"PRIu32
+  ",\"retries\":%"PRIu32",\"jobs_completed\":%"PRIu32",\"observations_verified\":%"PRIu32",\"output_crcs\":[%"PRIu32",%"PRIu32"]"
+  ",\"final_verified\":%s,\"allocations_completed\":%"PRIu32",\"frees_completed\":%"PRIu32
+  ",\"kernel_read_bytes\":%"PRIu64",\"kernel_write_bytes\":%"PRIu64",\"elapsed_us\":%"PRIu64",\"dma_wait_us\":%"PRIu64",\"physical_admission\":false}\n",
+  CM_SOURCE_SHA,token,c.client_epoch,c.bank_epoch,ok?"true":"false",reason,client.slots,client.operations,
+  client.retries,client.jobs_completed,client.observations_verified,client.output_crc[0],client.output_crc[1],
+  client.final_verified?"true":"false",client.allocations,client.frees,client.kernel_reads,client.kernel_writes,now()-start,wait_us);
+#elif CM_CLIENT_FIR_MODE
  printf("COMPUTE_RESULT {\"source\":\"%s\",\"token\":\"%s\",\"client_epoch\":%"PRIu32",\"bank_epoch\":%"PRIu32
   ",\"workload\":\"FIR_Q15\",\"workload_ok\":%s,\"reason\":\"%s\",\"slots\":%"PRIu32",\"operations\":%"PRIu32",\"retries\":%"PRIu32
   ",\"resident_bytes\":%u,\"samples_per_job\":%u,\"fir_taps\":%u,\"fir_jobs_requested\":%u,\"fir_jobs_completed\":%"PRIu32

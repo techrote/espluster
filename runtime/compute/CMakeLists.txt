@@ -56,3 +56,8 @@ add_test(NAME foundry_oracle COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURC
 add_test(NAME qualification_capture COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/tests/test_qualification_capture.py)
 
 add_test(NAME cost_model COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/workloads/cost_model.py --self-test --output ${CMAKE_CURRENT_BINARY_DIR}/cost-model.json)
+
+add_executable(compute_resident_client_tests tests/test_resident_client.c targets/common/resident_client.c)
+target_include_directories(compute_resident_client_tests PRIVATE targets/common)
+target_link_libraries(compute_resident_client_tests PRIVATE compute_service)
+add_test(NAME compute_resident_client COMMAND compute_resident_client_tests)

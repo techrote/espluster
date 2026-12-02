@@ -89,7 +89,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        workload: [CRC, FIR]
+        workload: [CRC, FIR, RESIDENT]
     steps:
       - uses: actions/checkout@v4
       - name: Pinned ESP-IDF v5.4.2 build only
