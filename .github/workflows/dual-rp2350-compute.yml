@@ -1,0 +1,152 @@
+name: Dual RP2350 compute machine
+on:
+  push:
+    branches: [research/dual-rp2350-compute-renaissance-001, development/resident-compute-002]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: dual-rp-compute-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  host:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: ubuntu-24.04, cc: gcc, sanitize: 'OFF'}
+          - {os: ubuntu-24.04, cc: clang, sanitize: 'ON'}
+          - {os: windows-2025, cc: msvc, sanitize: 'OFF'}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Configure Linux
+        if: runner.os == 'Linux'
+        env:
+          CC: ${{ matrix.cc }}
+        run: cmake -S runtime/compute -B build-compute -DCMAKE_BUILD_TYPE=Debug -DCM_SANITIZE=${{ matrix.sanitize }}
+      - name: Configure Windows
+        if: runner.os == 'Windows'
+        run: cmake -S runtime/compute -B build-compute -DCM_SANITIZE=OFF
+      - run: cmake --build build-compute --config Debug --parallel 4
+      - run: ctest --test-dir build-compute -C Debug --output-on-failure -V
+      - name: Predecessor sustained transport regression
+        run: |
+          cmake -S runtime/fabric/transport003 -B build-transport003
+          cmake --build build-transport003 --config Debug --parallel 4
+          ctest --test-dir build-transport003 -C Debug --output-on-failure
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: compute-host-${{ matrix.cc }}-evidence
+          path: |
+            build-compute/Testing/Temporary/LastTest.log
+            build-compute/cost-model.json
+            build-transport003/Testing/Temporary/LastTest.log
+  rp2350:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {directory: rp2350-qmi, target: espl_qmi, option: CM_QMI_EXPERIMENTAL, enabled: 'OFF', label: qmi-safe}
+          - {directory: rp2350-qmi, target: espl_qmi, option: CM_QMI_EXPERIMENTAL, enabled: 'ON', label: qmi-experimental}
+          - {directory: rp2350-transport, target: espl_compute_transport_probe, option: CM_UNUSED, enabled: 'OFF', label: transport}
+          - {directory: rp2350-machine, target: espl_compute_machine, option: CM_MACHINE_EXPERIMENTAL, enabled: 'OFF', label: machine-safe}
+          - {directory: rp2350-machine, target: espl_compute_machine, option: CM_MACHINE_EXPERIMENTAL, enabled: 'ON', label: machine-experimental}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - run: sudo apt-get update && sudo apt-get install -y gcc-arm-none-eabi libnewlib-arm-none-eabi libstdc++-arm-none-eabi-newlib ninja-build
+      - name: Pinned Pico SDK
+        run: |
+          git clone https://github.com/raspberrypi/pico-sdk.git "$RUNNER_TEMP/pico-sdk"
+          git -C "$RUNNER_TEMP/pico-sdk" checkout a1438dff1d38bd9c65dbd693f0e5db4b9ae91779
+          test "$(git -C "$RUNNER_TEMP/pico-sdk" rev-parse HEAD)" = a1438dff1d38bd9c65dbd693f0e5db4b9ae91779
+      - name: SRAM/SWD target build only
+        env:
+          PICO_SDK_PATH: ${{ runner.temp }}/pico-sdk
+        run: |
+          cmake -S runtime/compute/targets/${{ matrix.directory }} -B build -G Ninja -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350-arm-s -DPICO_NO_PICOTOOL=1 -DCM_SOURCE_SHA="$(git rev-parse HEAD)" -D${{ matrix.option }}=${{ matrix.enabled }}
+          cmake --build build --parallel 4
+          mkdir -p package
+          cp build/${{ matrix.target }}.elf build/${{ matrix.target }}.bin package/
+          find build -maxdepth 1 -name '*.map' -exec cp {} package/ \;
+          arm-none-eabi-size build/${{ matrix.target }}.elf | tee package/size.txt
+          python3 runtime/compute/tools/check_target.py build/${{ matrix.target }}.elf --output package/resources.json
+          git rev-parse HEAD > package/source.txt
+          git rev-parse 'HEAD^{tree}' >> package/source.txt
+          cp runtime/compute/targets/${{ matrix.directory }}/README.md package/
+          printf '%s\n' 'Draft/HOLD; SRAM/SWD build only; physical tests NOT RUN.' > package/DISPOSITION.txt
+          (cd package && sha256sum * > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: compute-rp2350-${{ matrix.label }}-build-only
+          path: package/
+  esp32s3:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        workload: [CRC, FIR, RESIDENT]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Pinned ESP-IDF v5.4.2 build only
+        run: |
+          docker run --rm -v "$PWD:/work" -w /work/runtime/compute/targets/esp32s3 -e CM_SOURCE_SHA="$(git rev-parse HEAD)" -e CM_CLIENT_WORKLOAD="${{ matrix.workload }}" espressif/idf:v5.4.2 bash -c '
+            set -euo pipefail
+            test "$(git -C "$IDF_PATH" rev-parse HEAD)" = f5c3654a1c2d2a01f7f67def7a0dc48e691f63c0
+            idf.py -DCM_SOURCE_SHA="$CM_SOURCE_SHA" -DCM_CLIENT_WORKLOAD="$CM_CLIENT_WORKLOAD" set-target esp32s3
+            idf.py -DCM_SOURCE_SHA="$CM_SOURCE_SHA" -DCM_CLIENT_WORKLOAD="$CM_CLIENT_WORKLOAD" build
+            idf.py -DCM_SOURCE_SHA="$CM_SOURCE_SHA" -DCM_CLIENT_WORKLOAD="$CM_CLIENT_WORKLOAD" size | tee build/size.txt
+          '
+          sudo chown -R "$USER:$(id -gn)" runtime/compute/targets/esp32s3/build
+          B=runtime/compute/targets/esp32s3/build
+          mkdir -p package/bootloader package/partition_table
+          cp "$B"/espl_compute_s3_client.{elf,bin,map} "$B"/flash_args "$B"/flasher_args.json "$B"/size.txt package/
+          cp "$B"/bootloader/bootloader.bin package/bootloader/
+          cp "$B"/partition_table/partition-table.bin package/partition_table/
+          cp runtime/compute/targets/esp32s3/README.md package/
+          git rev-parse HEAD > package/source.txt
+          git rev-parse 'HEAD^{tree}' >> package/source.txt
+          (cd package && sha256sum espl* flash_args flasher_args.json size.txt README.md source.txt bootloader/* partition_table/* > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: compute-esp32s3-${{ matrix.workload }}-build-only
+          path: package/
+
+  owner_package:
+    name: Windows resident compute owner archive
+    if: github.ref == 'refs/heads/development/resident-compute-002' || github.head_ref == 'development/resident-compute-002'
+    needs: [host, rp2350, esp32s3]
+    runs-on: windows-2025
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: compute-*
+          path: target-artifacts
+      - name: Release host evaluator (static MSVC CRT)
+        run: |
+          cmake -S runtime/compute -B build-owner -DCM_SANITIZE=OFF -DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreaded
+          cmake --build build-owner --config Release --parallel 4
+          ctest --test-dir build-owner -C Release --output-on-failure
+      - name: Package and run extracted owner evaluation
+        run: python runtime/compute/workloads/package_resident.py --repo . --binaries build-owner/Release --artifacts target-artifacts --output owner-delivery
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ESPLUSTER-Resident-Compute-002
+          path: |
+            owner-delivery/ESPLUSTER-Resident-Compute-002.zip
+            owner-delivery/ESPLUSTER-Resident-Compute-002.zip.sha256
+            owner-delivery/extracted-qualification.json
+          if-no-files-found: error

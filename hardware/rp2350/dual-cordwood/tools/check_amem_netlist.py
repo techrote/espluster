@@ -1,0 +1,184 @@
+#!/usr/bin/env python3
+"""Assert the frozen A-MEM topology in a native KiCad XML netlist.
+
+Run kicad-cli sch export netlist --format kicadxml --output /tmp/dual.xml
+    hardware/rp2350/dual-cordwood/kicad/dual-cordwood.kicad_sch
+then python tools/check_amem_netlist.py /tmp/dual.xml.
+
+This checks electrical source connectivity and source structure. It neither
+suppresses ERC nor substitutes for a routed PCB, DRC or first-article tests.
+"""
+import argparse
+import collections
+import json
+from pathlib import Path
+import re
+import xml.etree.ElementTree as ET
+
+count = 0
+
+
+def check(condition, message):
+    global count
+    count += 1
+    if not condition:
+        raise SystemExit("FAIL A-MEM: " + message)
+
+
+def parse(text):
+    tokens = re.findall(r'"(?:\\.|[^"\\])*"|[()]|[^\s()]+', text)
+    i = 0
+
+    def read():
+        nonlocal i
+        check(i < len(tokens), "truncated S-expression")
+        tok = tokens[i]
+        i += 1
+        if tok == "(":
+            result = []
+            while i < len(tokens) and tokens[i] != ")":
+                result.append(read())
+            check(i < len(tokens), "unclosed S-expression")
+            i += 1
+            return result
+        check(tok != ")", "unexpected close parenthesis")
+        return json.loads(tok) if tok.startswith('"') else tok
+
+    roots = []
+    while i < len(tokens):
+        roots.append(read())
+    return roots
+
+
+def children(node, tag):
+    return [x for x in node if isinstance(x, list) and x and x[0] == tag]
+
+
+def child(node, tag):
+    matches = children(node, tag)
+    check(len(matches) == 1, "expected one " + tag)
+    return matches[0]
+
+
+def props(symbol):
+    return {x[1]: x[2] for x in children(symbol, "property")}
+
+
+def walk(node):
+    if isinstance(node, list):
+        yield node
+        for x in node:
+            yield from walk(x)
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("netlist", type=Path)
+    ap.add_argument("--schematic-dir", type=Path,
+                    default=Path(__file__).resolve().parents[1] / "kicad")
+    args = ap.parse_args()
+    tree = ET.parse(args.netlist).getroot()
+    component_list = list(tree.find("components"))
+    refs = [c.get("ref") for c in component_list]
+    check(len(refs) == len(set(refs)), "duplicate native component references")
+    components = {c.get("ref"): c for c in component_list}
+    check({r for r, c in components.items() if c.findtext("value", "").startswith("RP2350A")} == {"U1", "U11"},
+          "exactly two distinct RP2350A components")
+    check({r for r, c in components.items() if c.findtext("value", "").startswith("APS6404L")} == {"U2", "U12"},
+          "exactly two distinct APS6404L components")
+    check(not any("3245" in c.findtext("value", "") or "1G10" in c.findtext("value", "")
+                  for c in component_list), "inherited switch/NAND must be absent")
+    nets = []
+    by_pin = {}
+    for n in tree.find("nets"):
+        nodes = {(p.get("ref"), p.get("pin")) for p in n.findall("node")}
+        nets.append((n.get("name"), nodes))
+        for p in nodes:
+            check(p not in by_pin, "pin occurs in multiple nets: " + repr(p))
+            by_pin[p] = len(nets) - 1
+
+    def at(ref, pin):
+        key = (ref, str(pin))
+        check(key in by_pin, "missing native net node " + repr(key))
+        return by_pin[key]
+
+    def joined(*pins):
+        ids = [at(r, p) for r, p in pins]
+        check(len(set(ids)) == 1, "expected joined pins " + repr(pins))
+        return ids[0]
+
+    all_uuids = []
+    tile_sources = []
+    for tile, (rp, ram, ldo, j, prefix) in enumerate([
+            ("U1", "U2", "U3", "J301", 0), ("U11", "U12", "U13", "J302", 100)]):
+        def r(n):
+            return "R" + str(prefix + n)
+
+        def c(n):
+            return "C" + str(prefix + n)
+
+        qmi = [(60, 1, r(3)), (56, 6, r(4)), (57, 5, r(5)),
+               (59, 2, r(6)), (58, 3, r(7)), (55, 7, r(8))]
+        indexes = []
+        for rp_pin, ram_pin, pull in qmi:
+            ix = joined((rp, rp_pin), (ram, ram_pin), (pull, 1))
+            check(nets[ix][1] == {(rp, str(rp_pin)), (ram, str(ram_pin)), (pull, "1")},
+                  "QMI net includes unexpected components: " + nets[ix][0])
+            indexes.append(ix)
+        check(len(set(indexes)) == 6, "six independent QMI signals")
+        v18 = joined((rp, 54), (ram, 8), (ldo, 5), (r(3), 2),
+                     (c(6), 1), (c(19), 1), (c(20), 1))
+        tile_sources.append(v18)
+        v33 = joined((j, 1), (ldo, 1), (ldo, 3), (r(12), 2),
+                     *((rp, p) for p in [1, 11, 20, 30, 38, 44, 45, 49, 53]))
+        gnd = joined((j, 5), (ldo, 2), (ram, 4), (rp, 47), (rp, 61),
+                     *((r(p), 2) for p in range(4, 9)))
+        check(v18 != v33 and v18 != gnd and v33 != gnd, "rail isolation")
+        joined((j, 2), (rp, 24))
+        joined((j, 3), (rp, 25))
+        joined((j, 4), (rp, 26), (r(12), 1))
+        check(at("U1" if tile else "U11", 26) != at(rp, 26), "independent RUN nets")
+        inductor = "L11" if tile else "L1"
+        joined((rp, 48), (inductor, 1))
+        joined((rp, 6), (rp, 23), (rp, 39), (rp, 50), (inductor, 2))
+        joined((rp, 46), (r(1), 2))
+        joined((r(1), 1), (j, 1))
+        check(components[c(20)].findtext("value") == "1uF", "PSRAM local 1uF capacitor")
+        check(components[c(19)].findtext("value") == "100nF", "PSRAM local 100nF capacitor")
+        check(components[ram].findtext("footprint") == "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+              "SN 150mil package footprint candidate")
+        text = (args.schematic_dir / ("m%d.kicad_sch" % tile)).read_text()
+        roots = parse(text)
+        check(len(roots) == 1 and roots[0][0] == "kicad_sch", "one tile root; no ignored trailing forms")
+        root = roots[0]
+        check("QMI_ENABLE" not in text and "BUS_OE_N" not in text and "_ARM" not in text,
+              "obsolete enable/gate nets removed")
+        nc = {tuple(map(float, child(n, "at")[1:3])) for n in children(root, "no_connect")}
+        check({(60.96, 38.1), (60.96, 40.64), (60.96, 43.18), (60.96, 45.72),
+               (96.52, 46.99), (96.52, 49.53), (96.52, 57.15), (96.52, 59.69),
+               (96.52, 62.23), (96.52, 64.77)} <= nc,
+              "GP0/1/2/3/24..29 explicitly unconnected")
+        for placed in children(root, "symbol"):
+            project = child(child(placed, "instances"), "project")
+            path = child(project, "path")
+            expected = "/7d000000-0000-4000-8000-000000000001/7d000000-0000-4000-8000-0000000000" + ("20" if tile else "10")
+            check(project[1] == "dual-cordwood" and path[1] == expected,
+                  "correct tile project/hierarchy path")
+        for n in walk(root):
+            if n and n[0] == "uuid":
+                all_uuids.append(n[1])
+    check(tile_sources[0] != tile_sources[1], "two independent local 1V8 domains")
+    debug_roots = parse((args.schematic_dir / "debug-recovery.kicad_sch").read_text())
+    check(len(debug_roots) == 1 and debug_roots[0][0] == "kicad_sch", "debug source has one complete root")
+    debug = debug_roots[0]
+    check({props(n)["Reference"] for n in children(debug, "symbol")} == {"J301", "J302"}, "both debug headers are inside root")
+    for n in walk(debug):
+        if n and n[0] == "uuid":
+            all_uuids.append(n[1])
+    check(len(all_uuids) == len(set(all_uuids)), "unique tile/debug object UUIDs")
+    print("PASS native A-MEM: 2 independent RP/PSRAM domains, 12 direct QMI signals, static rails, SWD/RUN, source references and reserved GPIO")
+    print("Source/netlist evidence only; run unsuppressed ERC and later PCB/physical qualification separately.")
+
+
+if __name__ == "__main__":
+    main()

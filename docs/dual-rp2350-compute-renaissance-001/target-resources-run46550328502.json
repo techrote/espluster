@@ -1,0 +1,367 @@
+{
+  "schema": 1,
+  "repository": "techrote/espluster",
+  "source_commit": "f6a86ba6070b74a13deaf4f1ce83435d98ea34f7",
+  "run_id": 46550328502,
+  "run_url": "https://github.com/techrote/espluster/actions/runs/46550328502",
+  "sdk_commit": "a1438dff1d38bd9c65dbd693f0e5db4b9ae91779",
+  "target_platform": "rp2350-arm-s",
+  "target_c_compiler": "GNU arm-none-eabi 13.2.1",
+  "evidence": "successful target-link logs and matching artifact metadata; no board execution",
+  "note": "Historical exact source snapshot preceding later cancellation changes. Rebuild final source before quoting as final-head resources.",
+  "interpretation": {
+    "flash_usage": "not applicable: no_flash SRAM/SWD images",
+    "size_text_category": "GNU size classification; includes linker reservations here, not pure instruction bytes",
+    "all_allocated_sections_in_sram": true,
+    "linked_heap_section_bytes": 2048,
+    "linked_stack_dummy_section_bytes": 2048,
+    "additional_budget_bytes": 16384,
+    "additional_budget_is_linker_stack_configuration": false,
+    "unclaimed_is_aggregate_not_runtime_high_water": true,
+    "runtime_stack_high_water": null,
+    "runtime_heap_high_water": null,
+    "physical_performance": null
+  },
+  "targets": [
+    {
+      "variant": "transport",
+      "job_id": 142311697014,
+      "job_url": "https://github.com/techrote/espluster/actions/runs/46550328502/job/142311697014",
+      "conclusion": "success",
+      "gnu_size": {
+        "text": 18432,
+        "data": 2252,
+        "bss": 4908,
+        "total": 25592
+      },
+      "artifact": {
+        "id": 15440264099,
+        "name": "compute-rp2350-transport-build-only",
+        "digest": "sha256:68ae1347e14110c823273a740750ea4cec55f1e18712cc2fbf8bf52a6e5894fb",
+        "source_commit": "f6a86ba6070b74a13deaf4f1ce83435d98ea34f7"
+      },
+      "schema": 1,
+      "evidence": "actual-target-ELF-static-sections",
+      "physical": false,
+      "elf": "build/espl_compute_transport_probe.elf",
+      "sections": [
+        {
+          "name": ".text",
+          "bytes": 14016,
+          "address": "0x20000000"
+        },
+        {
+          "name": ".rodata",
+          "bytes": 292,
+          "address": "0x200036c0"
+        },
+        {
+          "name": ".ARM.exidx",
+          "bytes": 8,
+          "address": "0x200037e4"
+        },
+        {
+          "name": ".binary_info",
+          "bytes": 20,
+          "address": "0x200037ec"
+        },
+        {
+          "name": ".data",
+          "bytes": 2252,
+          "address": "0x20003800"
+        },
+        {
+          "name": ".bss",
+          "bytes": 4908,
+          "address": "0x200040d0"
+        },
+        {
+          "name": ".heap",
+          "bytes": 2048,
+          "address": "0x200053fc"
+        },
+        {
+          "name": ".stack_dummy",
+          "bytes": 2048,
+          "address": "0x20081000"
+        }
+      ],
+      "static_allocated_bytes": 25592,
+      "sram_total_bytes": 532480,
+      "additional_stack_budget_bytes": 16384,
+      "unclaimed_after_budget_bytes": 490504,
+      "measured_stack_high_water": null,
+      "measured_dma_throughput": null
+    },
+    {
+      "variant": "machine-safe",
+      "job_id": 142311697209,
+      "job_url": "https://github.com/techrote/espluster/actions/runs/46550328502/job/142311697209",
+      "conclusion": "success",
+      "gnu_size": {
+        "text": 21912,
+        "data": 328,
+        "bss": 18324,
+        "total": 40564
+      },
+      "artifact": {
+        "id": 15441316662,
+        "name": "compute-rp2350-machine-safe-build-only",
+        "digest": "sha256:438ee2ecce86bd61292a6d3ea65d183fee5ed2ef5583afe25ad8a117e7eadd7d",
+        "source_commit": "f6a86ba6070b74a13deaf4f1ce83435d98ea34f7"
+      },
+      "schema": 1,
+      "evidence": "actual-target-ELF-static-sections",
+      "physical": false,
+      "elf": "build/espl_compute_machine.elf",
+      "sections": [
+        {
+          "name": ".text",
+          "bytes": 17376,
+          "address": "0x20000000"
+        },
+        {
+          "name": ".rodata",
+          "bytes": 412,
+          "address": "0x200043e0"
+        },
+        {
+          "name": ".ARM.exidx",
+          "bytes": 8,
+          "address": "0x2000457c"
+        },
+        {
+          "name": ".binary_info",
+          "bytes": 20,
+          "address": "0x20004584"
+        },
+        {
+          "name": ".data",
+          "bytes": 328,
+          "address": "0x20004598"
+        },
+        {
+          "name": ".bss",
+          "bytes": 18324,
+          "address": "0x200046e0"
+        },
+        {
+          "name": ".heap",
+          "bytes": 2048,
+          "address": "0x20008e74"
+        },
+        {
+          "name": ".stack_dummy",
+          "bytes": 2048,
+          "address": "0x20081000"
+        }
+      ],
+      "static_allocated_bytes": 40564,
+      "sram_total_bytes": 532480,
+      "additional_stack_budget_bytes": 16384,
+      "unclaimed_after_budget_bytes": 475532,
+      "measured_stack_high_water": null,
+      "measured_dma_throughput": null
+    },
+    {
+      "variant": "qmi-experimental",
+      "job_id": 142311697259,
+      "job_url": "https://github.com/techrote/espluster/actions/runs/46550328502/job/142311697259",
+      "conclusion": "success",
+      "gnu_size": {
+        "text": 12480,
+        "data": 216,
+        "bss": 644,
+        "total": 13340
+      },
+      "artifact": {
+        "id": 15441008302,
+        "name": "compute-rp2350-qmi-experimental-build-only",
+        "digest": "sha256:b72a9935e4762013b447fba3db0acf87ad23efc42a8ed5fb1bf0336cad41fdf1",
+        "source_commit": "f6a86ba6070b74a13deaf4f1ce83435d98ea34f7"
+      },
+      "schema": 1,
+      "evidence": "actual-target-ELF-static-sections",
+      "physical": false,
+      "elf": "build/espl_qmi.elf",
+      "sections": [
+        {
+          "name": ".text",
+          "bytes": 8220,
+          "address": "0x20000000"
+        },
+        {
+          "name": ".rodata",
+          "bytes": 144,
+          "address": "0x2000201c"
+        },
+        {
+          "name": ".binary_info",
+          "bytes": 20,
+          "address": "0x200020ac"
+        },
+        {
+          "name": ".data",
+          "bytes": 216,
+          "address": "0x200020c0"
+        },
+        {
+          "name": ".bss",
+          "bytes": 644,
+          "address": "0x20002198"
+        },
+        {
+          "name": ".heap",
+          "bytes": 2048,
+          "address": "0x2000241c"
+        },
+        {
+          "name": ".stack_dummy",
+          "bytes": 2048,
+          "address": "0x20081000"
+        }
+      ],
+      "static_allocated_bytes": 13340,
+      "sram_total_bytes": 532480,
+      "additional_stack_budget_bytes": 16384,
+      "unclaimed_after_budget_bytes": 502756,
+      "measured_stack_high_water": null,
+      "measured_dma_throughput": null
+    },
+    {
+      "variant": "qmi-safe",
+      "job_id": 142311697443,
+      "job_url": "https://github.com/techrote/espluster/actions/runs/46550328502/job/142311697443",
+      "conclusion": "success",
+      "gnu_size": {
+        "text": 10060,
+        "data": 216,
+        "bss": 644,
+        "total": 10920
+      },
+      "artifact": {
+        "id": 15441915227,
+        "name": "compute-rp2350-qmi-safe-build-only",
+        "digest": "sha256:2be2fb1afe88fa4c7ad0aa3f3e14258cc335db7b76b058e19977703d5f7480d3",
+        "source_commit": "f6a86ba6070b74a13deaf4f1ce83435d98ea34f7"
+      },
+      "schema": 1,
+      "evidence": "actual-target-ELF-static-sections",
+      "physical": false,
+      "elf": "build/espl_qmi.elf",
+      "sections": [
+        {
+          "name": ".text",
+          "bytes": 5800,
+          "address": "0x20000000"
+        },
+        {
+          "name": ".rodata",
+          "bytes": 144,
+          "address": "0x200016a8"
+        },
+        {
+          "name": ".binary_info",
+          "bytes": 20,
+          "address": "0x20001738"
+        },
+        {
+          "name": ".data",
+          "bytes": 216,
+          "address": "0x2000174c"
+        },
+        {
+          "name": ".bss",
+          "bytes": 644,
+          "address": "0x20001828"
+        },
+        {
+          "name": ".heap",
+          "bytes": 2048,
+          "address": "0x20001aac"
+        },
+        {
+          "name": ".stack_dummy",
+          "bytes": 2048,
+          "address": "0x20081000"
+        }
+      ],
+      "static_allocated_bytes": 10920,
+      "sram_total_bytes": 532480,
+      "additional_stack_budget_bytes": 16384,
+      "unclaimed_after_budget_bytes": 505176,
+      "measured_stack_high_water": null,
+      "measured_dma_throughput": null
+    },
+    {
+      "variant": "machine-experimental",
+      "job_id": 142311697523,
+      "job_url": "https://github.com/techrote/espluster/actions/runs/46550328502/job/142311697523",
+      "conclusion": "success",
+      "gnu_size": {
+        "text": 41672,
+        "data": 328,
+        "bss": 75476,
+        "total": 117476
+      },
+      "artifact": {
+        "id": 15441530725,
+        "name": "compute-rp2350-machine-experimental-build-only",
+        "digest": "sha256:6d8c3109bd776166ebba4bef96f5664e0fa8c90addd0138dc8d10baada569345",
+        "source_commit": "f6a86ba6070b74a13deaf4f1ce83435d98ea34f7"
+      },
+      "schema": 1,
+      "evidence": "actual-target-ELF-static-sections",
+      "physical": false,
+      "elf": "build/espl_compute_machine.elf",
+      "sections": [
+        {
+          "name": ".text",
+          "bytes": 37000,
+          "address": "0x20000000"
+        },
+        {
+          "name": ".rodata",
+          "bytes": 548,
+          "address": "0x20009088"
+        },
+        {
+          "name": ".ARM.exidx",
+          "bytes": 8,
+          "address": "0x200092ac"
+        },
+        {
+          "name": ".binary_info",
+          "bytes": 20,
+          "address": "0x200092b4"
+        },
+        {
+          "name": ".data",
+          "bytes": 328,
+          "address": "0x200092c8"
+        },
+        {
+          "name": ".bss",
+          "bytes": 75476,
+          "address": "0x20009410"
+        },
+        {
+          "name": ".heap",
+          "bytes": 2048,
+          "address": "0x2001bae4"
+        },
+        {
+          "name": ".stack_dummy",
+          "bytes": 2048,
+          "address": "0x20081000"
+        }
+      ],
+      "static_allocated_bytes": 117476,
+      "sram_total_bytes": 532480,
+      "additional_stack_budget_bytes": 16384,
+      "unclaimed_after_budget_bytes": 398620,
+      "measured_stack_high_water": null,
+      "measured_dma_throughput": null
+    }
+  ]
+}

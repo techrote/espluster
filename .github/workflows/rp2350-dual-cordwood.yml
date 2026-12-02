@@ -1,0 +1,70 @@
+name: RP2350 dual cordwood preflight
+on:
+  push:
+    branches:
+      - hardware/rp2350-dual-cordwood-001
+      - research/dual-rp2350-compute-renaissance-001
+  workflow_dispatch:
+concurrency:
+  group: rp2350-dual-cordwood-${{ github.ref_name }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  source-contract:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 hardware/rp2350/dual-cordwood/tools/preflight.py
+      - run: python3 hardware/rp2350/dual-cordwood/tools/check_design.py
+      - run: python3 hardware/rp2350/dual-cordwood/tools/check_floorplan.py
+      - run: python3 hardware/rp2350/dual-cordwood/tools/check_schematic.py
+      - run: python3 hardware/rp2350/dual-cordwood/tools/check_structure.py --self-test
+      - name: Assert no premature release
+        run: |
+          test ! -d release/jlcpcb/Rev-A || { echo "Release directory exists before F2-F7 closure"; exit 1; }
+
+  kicad-schematic:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install KiCad 9
+        run: |
+          sudo add-apt-repository --yes ppa:kicad/kicad-9.0-releases
+          sudo apt-get update
+          sudo apt-get install --yes kicad
+      - name: ERC native editable schematic
+        working-directory: hardware/rp2350/dual-cordwood/kicad
+        run: |
+          kicad-cli version > kicad-version.txt
+          git rev-parse HEAD > source-commit.txt
+          sha256sum *.kicad_sch *.kicad_sym *.kicad_pro *-lib-table > source-sha256.txt
+          kicad-cli sch erc --format json --output dual-cordwood-erc.json dual-cordwood.kicad_sch
+      - name: Export schematic PDF
+        working-directory: hardware/rp2350/dual-cordwood/kicad
+        run: |
+          kicad-cli sch export pdf -o dual-cordwood.pdf dual-cordwood.kicad_sch
+      - name: Export netlist
+        working-directory: hardware/rp2350/dual-cordwood/kicad
+        run: |
+          kicad-cli sch export netlist --format kicadxml -o dual-cordwood.xml dual-cordwood.kicad_sch
+      - name: Validate exported pin graph and BOM coverage
+        working-directory: hardware/rp2350/dual-cordwood
+        run: |
+          python3 tools/check_amem_netlist.py kicad/dual-cordwood.xml
+          python3 tools/check_fabric_netlist.py kicad/dual-cordwood.xml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dual-cordwood-kicad-schematic
+          path: |
+            hardware/rp2350/dual-cordwood/kicad/dual-cordwood.pdf
+            hardware/rp2350/dual-cordwood/kicad/dual-cordwood.xml
+            hardware/rp2350/dual-cordwood/kicad/dual-cordwood-erc.json
+            hardware/rp2350/dual-cordwood/kicad/kicad-version.txt
+            hardware/rp2350/dual-cordwood/kicad/source-commit.txt
+            hardware/rp2350/dual-cordwood/kicad/source-sha256.txt
+      - name: Enforce ERC exit status
+        working-directory: hardware/rp2350/dual-cordwood/kicad
+        run: |
+          kicad-cli sch erc --exit-code-violations --output dual-cordwood-erc-final.rpt dual-cordwood.kicad_sch

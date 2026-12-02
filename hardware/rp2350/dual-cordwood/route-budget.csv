@@ -1,0 +1,7 @@
+group,tile,signals,max_endpoint_separation_mm,preferred_layer,max_vias,reference,notes
+QMI,0,CS CLK DQ0 DQ1 DQ2 DQ3,12,F.Cu,0,In1.Cu,RP and PSRAM adjacent
+QMI,1,CS CLK DQ0 DQ1 DQ2 DQ3,12,F.Cu,0,In1.Cu,RP and PSRAM adjacent
+FABRIC_A,0,SCK CS MOSI MISO REQ READY STOP DONE,30,F.Cu/B.Cu,2,In1.Cu,point-to-point S3
+FABRIC_B,0,SCK CS MOSI MISO REQ READY STOP DONE,30,F.Cu/B.Cu,2,In1.Cu,point-to-point S3
+FABRIC_A,1,SCK CS MOSI MISO REQ READY STOP DONE,30,F.Cu/B.Cu,2,In1.Cu,point-to-point S3
+FABRIC_B,1,SCK CS MOSI MISO REQ READY STOP DONE,30,F.Cu/B.Cu,2,In1.Cu,point-to-point S3

@@ -1,0 +1,47 @@
+{
+  "type": "object",
+  "required": [
+    "schema",
+    "revision",
+    "source_commit",
+    "source_tree",
+    "erc",
+    "drc",
+    "mechanical_measured",
+    "population",
+    "files"
+  ],
+  "properties": {
+    "schema": {
+      "const": 1
+    },
+    "revision": {
+      "type": "string"
+    },
+    "source_commit": {
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "source_tree": {
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "erc": {
+      "const": "PASS"
+    },
+    "drc": {
+      "const": "PASS"
+    },
+    "mechanical_measured": {
+      "const": true
+    },
+    "population": {
+      "enum": [
+        "A-SAFE",
+        "A-MEM"
+      ],
+      "description": "Only implemented static source populations are releasable. A-PG has no circuit/BOM implementation and is rejected."
+    },
+    "files": {
+      "type": "object"
+    }
+  }
+}

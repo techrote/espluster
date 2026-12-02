@@ -1,0 +1,104 @@
+{
+  "schema": 1,
+  "status": "DRAFT_HOLD_CLOUD_ONLY",
+  "board": "2x2350Aw2xPSRAM-CORDWOOD Rev-A electrical",
+  "slot_bytes": 1024,
+  "max_memory_operation_data_bytes": 960,
+  "per_link": {
+    "aligned_descriptor_pairs": 2,
+    "staging_bytes": 4096,
+    "maximum_dma_owned_descriptors": 1,
+    "dma_channels": 2,
+    "pio_state_machines": 1,
+    "automatic_rearm_after_fault": false
+  },
+  "per_rp_maximum": {
+    "worker_ports": 2,
+    "peer_ports": 1,
+    "dma_channels": 6,
+    "pio_state_machines": 3,
+    "pio_blocks": 2,
+    "staging_bytes": 12288,
+    "pio0_instruction_words": 16,
+    "pio1_instruction_words_t0": 8,
+    "pio1_instruction_words_t1": 13
+  },
+  "worker_ports": [
+    {
+      "id": 0,
+      "pio": 0,
+      "sck": 4,
+      "cs_n": 5,
+      "mosi": 6,
+      "miso": 7,
+      "req": 8,
+      "ready": 9,
+      "stop": 10,
+      "done": 11
+    },
+    {
+      "id": 1,
+      "pio": 0,
+      "sck": 12,
+      "cs_n": 13,
+      "mosi": 14,
+      "miso": 15,
+      "req": 16,
+      "ready": 17,
+      "stop": 18,
+      "done": 19
+    }
+  ],
+  "worker_rp_outputs": [
+    "sck",
+    "cs_n",
+    "mosi",
+    "req",
+    "stop"
+  ],
+  "worker_rp_inputs": [
+    "miso",
+    "ready",
+    "done"
+  ],
+  "peer": {
+    "pio": 1,
+    "tx": 20,
+    "rx": 21,
+    "clock": 22,
+    "ready": 23,
+    "clock_owner": "T0 only",
+    "ready_owner": "T1 only",
+    "data_clock_rising_edges": 8192,
+    "release_ack_rising_edges": 1,
+    "clock_ack_only_after_ready_low": true,
+    "post_fault_resynchronization": "isolate/reset with fresh external-authority epochs"
+  },
+  "candidate_clock_policy": {
+    "worker_requested_hz_min": 100000,
+    "worker_requested_hz_max": 10000000,
+    "peer_requested_hz_max": 1000000,
+    "initial_requested_hz": 100000,
+    "admitted_hz": null,
+    "measured_throughput_bytes_per_second": null,
+    "master_pio_cycles_per_bit": 5,
+    "master_clock_high_cycles_per_bit": 2,
+    "master_clock_low_cycles_per_bit": 3
+  },
+  "management": {
+    "uart": 1,
+    "tx": 24,
+    "rx": 25
+  },
+  "psram": {
+    "transport_dma_direct_psram": false,
+    "staging": "internal SRAM only"
+  },
+  "hardware_evidence": {
+    "physical": false,
+    "electrical": false,
+    "signal_integrity": false,
+    "dma_execution": false,
+    "s3_interoperation": false
+  }
+}

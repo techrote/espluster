@@ -1,0 +1,22 @@
+{
+  "schema": "espl.compute.sources.v1",
+  "library_sources": [
+    "runtime/compute/kernels/audio.c",
+    "runtime/compute/kernels/fields.c",
+    "runtime/compute/kernels/fft.c"
+  ],
+  "public_header": "runtime/compute/kernels/espl_kernels.h",
+  "private_headers": [
+    "runtime/compute/kernels/kernel_internal.h",
+    "runtime/compute/kernels/sine_table.h"
+  ],
+  "host_tests": "runtime/compute/tests/test_kernels.c",
+  "host_foundry": "runtime/compute/workloads/foundry.c",
+  "independent_oracle": "runtime/compute/workloads/check_foundry.py",
+  "c_standard": "C11",
+  "math_library": "m where required; platform math on MSVC",
+  "fast_math_permitted": false,
+  "dynamic_allocation_in_library": false,
+  "hardware_access_in_library": false,
+  "physical_acceptance": false
+}

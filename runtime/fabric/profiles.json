@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "physical_admission": false,
+  "slot_bytes": 1024,
+  "max_block": 960,
+  "profiles": [
+    {
+      "id": "aux-hat",
+      "memory_tiles": 2,
+      "aux": 1,
+      "psram_nominal_mib": 16,
+      "model_clients": 4,
+      "route": "aux-optional",
+      "bank_gpio": [],
+      "hardware_status": "HOLD"
+    },
+    {
+      "id": "aux-devbase",
+      "memory_tiles": 2,
+      "aux": 1,
+      "psram_nominal_mib": 16,
+      "model_clients": 4,
+      "route": "aux-optional",
+      "bank_gpio": [],
+      "hardware_status": "HOLD"
+    },
+    {
+      "id": "dual-cordwood",
+      "memory_tiles": 2,
+      "aux": 0,
+      "psram_nominal_mib": 16,
+      "model_clients": 4,
+      "route": "direct-or-external",
+      "bank_gpio": [],
+      "hardware_status": "HOLD"
+    },
+    {
+      "id": "quad-cordwood",
+      "memory_tiles": 4,
+      "aux": 0,
+      "psram_nominal_mib": 32,
+      "model_clients": 8,
+      "route": "direct-or-external",
+      "bank_gpio": [],
+      "hardware_status": "HOLD"
+    }
+  ]
+}

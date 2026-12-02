@@ -1,0 +1,12 @@
+{
+  "operator": "REPLACE",
+  "rp_revision": "REPLACE",
+  "s3_revision": "REPLACE",
+  "fixture_revision": "REPLACE",
+  "approved_for_run": false,
+  "logic_3v3_verified": false,
+  "isolation_reviewed": false,
+  "no_hotplug": false,
+  "scope_planned": false,
+  "admitted_rates_hz": []
+}

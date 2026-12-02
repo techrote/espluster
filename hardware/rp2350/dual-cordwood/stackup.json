@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "release_state": "CANDIDATE__ORDER_TIME_CONFIRMATION_REQUIRED",
+  "layers": [
+    {
+      "name": "F.Cu",
+      "copper_oz": 1,
+      "function": "components/high-speed signals"
+    },
+    {
+      "name": "In1.Cu",
+      "copper_oz": 0.5,
+      "function": "uninterrupted GND"
+    },
+    {
+      "name": "In2.Cu",
+      "copper_oz": 0.5,
+      "function": "3V3/1V8/1V1 local power and slow control"
+    },
+    {
+      "name": "B.Cu",
+      "copper_oz": 1,
+      "function": "components/low-speed/fabric"
+    }
+  ],
+  "nominal_total_thickness_mm": 1.6,
+  "finish": "ENIG",
+  "impedance_control": "not required for Rev-A QMI/fabric target; preserve continuous reference and short routes; re-evaluate after physical SI",
+  "manufacturer": "JLCPCB",
+  "confirmation": "select an actual JLC standard 4-layer stackup at order release and rerun geometry/DRC; do not fabricate from dielectric guesses"
+}
