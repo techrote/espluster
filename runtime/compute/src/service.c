@@ -25,7 +25,7 @@ static void sync_epoch(cm_service *s){
    uint32_t gen=j->generation;memset(j,0,sizeof *j);j->generation=gen;
   }
  }
- if(reset){s->armed=false;s->bank_epoch=s->bank->epoch;}
+ if(reset){s->armed=false;s->bank_epoch=s->bank->epoch;memset(s->resident_client_epoch,0,sizeof s->resident_client_epoch);}
 }
 void cm_submission_encode(uint8_t out[CM_SUBMIT_BYTES],const cm_submission *q){
  memset(out,0,CM_SUBMIT_BYTES);fr_put16(out,q->kernel);fr_put16(out+2,q->flags);
@@ -146,6 +146,7 @@ static enum fr_status extension(void *ctx,const fr_frame *f,uint8_t *out,uint16_
  if(f->type==CM_CAPS){
   bool resident=n==4&&fr_get32(p)==CM_RESIDENT_SELECTOR;
   if(n&&!resident)return FR_BAD_REQUEST;
+  if(resident)for(unsigned i=0;i<FR_PEERS;i++)if(s->bank->peers[i].id==f->src)s->resident_client_epoch[i]=f->epoch;
   memset(out,0,CM_CAPS_BYTES);fr_put16(out,resident?CM_RESIDENT_VERSION:CM_VERSION);
   fr_put16(out+2,(uint16_t)((s->armed?CM_CAP_ARMED:0)|(!s->bank->io_failed?CM_CAP_STORAGE_HEALTHY:0)));
   fr_put32(out+4,(1u<<(resident?CM_RESIDENT_KERNEL_COUNT:CM_KERNEL_COUNT))-1);fr_put16(out+8,CM_JOBS);fr_put16(out+10,CM_CHUNK_SAMPLES);
@@ -155,6 +156,11 @@ static enum fr_status extension(void *ctx,const fr_frame *f,uint8_t *out,uint16_
  if(f->type==CM_SUBMIT){
   if(!s->armed)return FR_DENIED;
   cm_submission q;if(!cm_submission_decode(&q,p,n))return FR_BAD_REQUEST;
+  if(q.kernel>=CM_KERNEL_COUNT&&q.kernel<CM_RESIDENT_KERNEL_COUNT){
+   bool admitted=false;
+   for(unsigned i=0;i<FR_PEERS;i++)if(s->bank->peers[i].id==f->src&&s->resident_client_epoch[i]==f->epoch)admitted=true;
+   if(!admitted)return FR_UNSUPPORTED;
+  }
   enum fr_status e=validate(s,f->src,&q);if(e!=FR_OK)return e;
   cm_job *j=NULL;uint32_t used=0;
   for(unsigned i=0;i<CM_JOBS;i++){
@@ -307,7 +313,7 @@ static enum fr_status spectrum_quantum(cm_service *s,cm_job *j){
  if(ec_fft_f32(s->fft,256,0,&j->metrics)!=EC_OK)return FR_BAD_REQUEST;
  e=load_bytes(s,j,q->state,0,s->bytes,CM_SPECTRUM_STATE_BYTES);if(e!=FR_OK)return e;
  uint32_t magic=fr_get32(s->bytes),frames=fr_get32(s->bytes+4);
- if((magic!=SPECTRUM_MAGIC&&(magic!=0||frames!=0))||frames==UINT32_MAX||(magic==SPECTRUM_MAGIC&&!frames))return FR_BAD_REQUEST;
+ if((magic!=SPECTRUM_MAGIC&&(magic!=0||frames!=0))||frames>=CM_SPECTRUM_MAX_ACCUMULATED_FRAMES||(magic==SPECTRUM_MAGIC&&!frames))return FR_BAD_REQUEST;
  float bands[CM_SPECTRUM_BANDS]={0};
  for(unsigned i=0;i<256;i++){
   float old=get_float(s->bytes+8+4*i);

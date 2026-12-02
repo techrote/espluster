@@ -1,7 +1,7 @@
 #include "resident_client.h"
 #include <string.h>
 /* Separate scalar toroidal oracle, reproduced by resident_lab.py. */
-const uint32_t rw_expected_crc[RW_JOBS]={UINT32_C(0x020fd080),UINT32_C(0x020fd080)};
+const uint32_t rw_expected_crc[RW_JOBS]={UINT32_C(0x7c92d0f5),UINT32_C(0xa045b652)};
 static bool fail(rw_client *c,const char *reason){c->failure=reason;c->phase=RW_FAILED;return false;}
 static uint64_t get64(const uint8_t *p){return (uint64_t)fr_get32(p)|(uint64_t)fr_get32(p+4)<<32;}
 static uint32_t crc_update(uint32_t crc,const uint8_t *p,uint32_t count){
@@ -12,7 +12,9 @@ static uint32_t crc_update(uint32_t crc,const uint8_t *p,uint32_t count){
 }
 
 uint8_t rw_input_byte(uint32_t offset){
- return offset<RW_BYTES?(uint8_t)(((offset*73u+offset/7u+13u)%65536u)%5u==0u):0;
+ if(offset>=RW_BYTES)return 0;
+ uint32_t v=offset+1u;v^=v<<13;v^=v>>17;v^=v<<5;
+ return (uint8_t)(v%7u<2u);
 }
 static void put_handle(uint8_t *p,fr_handle h){fr_put32(p,h.id);fr_put32(p+4,h.generation);}
 static void put_ticket(uint8_t *p,cm_ticket t){fr_put32(p,t.id);fr_put32(p+4,t.generation);}

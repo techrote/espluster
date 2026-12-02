@@ -61,3 +61,7 @@ add_executable(compute_resident_client_tests tests/test_resident_client.c target
 target_include_directories(compute_resident_client_tests PRIVATE targets/common)
 target_link_libraries(compute_resident_client_tests PRIVATE compute_service)
 add_test(NAME compute_resident_client COMMAND compute_resident_client_tests)
+
+add_executable(resident_lab workloads/resident_lab.c)
+target_link_libraries(resident_lab PRIVATE compute_service)
+add_test(NAME resident_lab COMMAND resident_lab demo ${CMAKE_CURRENT_BINARY_DIR})

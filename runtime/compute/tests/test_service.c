@@ -219,7 +219,10 @@ static void world_case(unsigned w,unsigned h,unsigned steps,unsigned boundary,bo
  free_object(0,src);free_object(0,dst);free_object(0,scratch);
 }
 static void resident_worlds(void){
- initialize();uint8_t selector[4];fr_put32(selector,CM_RESIDENT_SELECTOR);
+ initialize();uint8_t selector[4],request[CM_SUBMIT_BYTES];fr_put32(selector,CM_RESIDENT_SELECTOR);
+ cm_submission unnegotiated={.kernel=CM_CA_WORLD,.count=1,.param0=1,.param1=1,.deadline_us=1000};
+ cm_submission_encode(request,&unnegotiated);
+ CHECK(rpc(0,CM_SUBMIT,request,sizeof request)==FR_UNSUPPORTED);
  CHECK(rpc(0,CM_CAPS,selector,4)==FR_OK);CHECK(fr_get16(response.payload+4)==CM_RESIDENT_VERSION);
  CHECK(fr_get32(response.payload+8)==0xfffu);CHECK(rpc(0,CM_CAPS,NULL,0)==FR_OK);CHECK(fr_get32(response.payload+8)==0xffu);
  for(unsigned boundary=0;boundary<3;boundary++){
@@ -240,7 +243,7 @@ static void resident_worlds(void){
 static void put_f32(uint8_t *p,float v){uint32_t n;memcpy(&n,&v,4);fr_put32(p,n);}
 static float get_f32(const uint8_t *p){uint32_t n=fr_get32(p);float v;memcpy(&v,&n,4);return v;}
 static void resident_spectrum(void){
- initialize();uint8_t input[2048],window[1024],out[CM_SPECTRUM_STATE_BYTES];
+ initialize();uint8_t selector[4];fr_put32(selector,CM_RESIDENT_SELECTOR);CHECK(rpc(0,CM_CAPS,selector,4)==FR_OK);uint8_t input[2048],window[1024],out[CM_SPECTRUM_STATE_BYTES];
  fr_handle a=alloc(0,sizeof input),b=alloc(0,64),c=alloc(0,CM_SPECTRUM_STATE_BYTES),d=alloc(0,sizeof window);
  double expected[256]={0};
  for(unsigned i=0;i<256;i++)put_f32(window+4*i,(float)(0.5-0.5*cos(6.283185307179586*(double)i/256.0)));
@@ -273,7 +276,7 @@ static void resident_spectrum(void){
  }
 }
 static void resident_decimation(void){
- initialize();enum{N=1009};uint8_t input[N*2],output[N*2],state[CM_DECIMATE_STATE_BYTES],coeff[6];
+ initialize();uint8_t selector[4];fr_put32(selector,CM_RESIDENT_SELECTOR);CHECK(rpc(0,CM_CAPS,selector,4)==FR_OK);enum{N=1009};uint8_t input[N*2],output[N*2],state[CM_DECIMATE_STATE_BYTES],coeff[6];
  int16_t taps[3]={8192,16384,8192};for(unsigned i=0;i<3;i++)fr_put16(coeff+2*i,(uint16_t)taps[i]);
  for(unsigned i=0;i<N;i++)fr_put16(input+2*i,(uint16_t)((i*93u)%20000u));
  fr_handle a=alloc(0,sizeof input),b=alloc(0,sizeof output),c=alloc(0,sizeof state),d=alloc(0,sizeof coeff);
