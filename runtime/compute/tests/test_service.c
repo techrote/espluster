@@ -224,7 +224,7 @@ static void resident_worlds(void){
  cm_submission_encode(request,&unnegotiated);
  CHECK(rpc(0,CM_SUBMIT,request,sizeof request)==FR_UNSUPPORTED);
  CHECK(rpc(0,CM_CAPS,selector,4)==FR_OK);CHECK(fr_get16(response.payload+4)==CM_RESIDENT_VERSION);
- CHECK(fr_get32(response.payload+8)==0xfffu);CHECK(rpc(0,CM_CAPS,NULL,0)==FR_OK);CHECK(fr_get32(response.payload+8)==0xffu);
+ CHECK(fr_get32(response.payload+8)==0x3fffu);CHECK(rpc(0,CM_CAPS,NULL,0)==FR_OK);CHECK(fr_get32(response.payload+8)==0xffu);
  for(unsigned boundary=0;boundary<3;boundary++){
   world_case(1,1,3,boundary,false);world_case(1,7,2,boundary,true);
   world_case(17,13,4,boundary,false);world_case(13,19,3,boundary,true);
@@ -296,9 +296,90 @@ static void resident_decimation(void){
  }
  read_object(0,c,0,state,sizeof state);CHECK(fr_get16(state+136)==5);CHECK(fr_get16(state+138)==N%5);
 }
+static int test_signed16(uint16_t v){return v<32768u?(int)v:(int)v-65536;}
+static int test_sat(int64_t v){return v>32767?32767:(v< -32768?-32768:(int)v);}
+static int test_round(int64_t v){return (int)(v>=0?(v+16384)/32768:-((-v+16384)/32768));}
+static void synth_case(void){
+ initialize();uint8_t selector[4];fr_put32(selector,CM_RESIDENT_SELECTOR);CHECK(rpc(0,CM_CAPS,selector,4)==FR_OK);
+ enum {N=1001,RING=17,VOICES=2,HEADER=CM_SYNTH_HEADER_BYTES+CM_SYNTH_VOICE_BYTES*VOICES};
+ uint8_t initial[HEADER]={0},whole[2*N],split[2*N],state[HEADER+2*RING],state2[HEADER+2*RING];
+ fr_put32(initial,UINT32_C(0x32595352));fr_put16(initial+4,VOICES);fr_put32(initial+8,RING);
+ fr_put16(initial+16,16384);fr_put16(initial+18,16384);
+ fr_put32(initial+28,UINT32_C(0x40000000));fr_put16(initial+32,8192);
+ fr_put32(initial+36,UINT32_C(0x40000000));fr_put32(initial+40,UINT32_C(0x80000000));fr_put16(initial+44,4096);
+ fr_handle a=alloc(0,sizeof whole),b=alloc(0,sizeof split),c=alloc(0,sizeof state),d=alloc(0,sizeof state2);
+ write_object(0,c,0,initial,sizeof initial);write_object(0,d,0,initial,sizeof initial);
+ cm_submission q={.kernel=CM_SYNTH_DELAY_Q15,.destination=a,.state=c,.count=N,.param0=VOICES,.param1=RING};
+ cm_ticket job=submit(0,q);finish(0,job);release_job(0,job);
+ unsigned parts[]={1,239,17,411,333},pos=0;
+ for(unsigned i=0;i<sizeof parts/sizeof parts[0];i++){
+  q.destination=b;q.state=d;q.destination_offset=pos*2;q.count=parts[i];
+  job=submit(0,q);finish(0,job);release_job(0,job);pos+=parts[i];
+ }
+ CHECK(pos==N);
+ read_object(0,a,0,whole,sizeof whole);read_object(0,b,0,split,sizeof split);CHECK(memcmp(whole,split,sizeof whole)==0);
+ read_object(0,c,0,state,sizeof state);read_object(0,d,0,state2,sizeof state2);CHECK(memcmp(state,state2,sizeof state)==0);
+ int sine[4]={0,32767,0,-32767},ring[RING]={0};
+ for(unsigned i=0;i<N;i++){
+  int x=test_sat(test_round((int64_t)sine[i%4]*8192+(int64_t)sine[(1+2*i)%4]*4096));
+  int old=ring[i%RING];ring[i%RING]=test_sat((int64_t)x+test_round((int64_t)old*16384));
+  int expected=test_sat(test_round((int64_t)(x+old)*16384));
+  CHECK(test_signed16(fr_get16(whole+2*i))==expected);
+ }
+ CHECK(fr_get32(state+12)==N%RING);
+ CHECK(fr_get32(state+24)==UINT32_C(0x40000000)*(uint32_t)N);
+ CHECK(fr_get32(state+36)==UINT32_C(0x40000000)+UINT32_C(0x80000000)*(uint32_t)N);
+ for(unsigned i=0;i<RING;i++)CHECK(test_signed16(fr_get16(state+HEADER+2*i))==ring[i]);
+ q.destination=b;q.state=d;q.destination_offset=0;q.count=100;
+ job=submit(0,q);CHECK(cm_service_step(&machines[0],++now));CHECK(job_rpc(0,CM_CANCEL,job)==FR_OK);
+ CHECK(fr_get32(response.payload+28)==(CM_OUTPUT_DROPPED|CM_STATE_DROPPED));release_job(0,job);
+}
+static void observation_case(unsigned w,unsigned h,bool diff){
+ unsigned area=w*h,ow=w<32?w:32,oh=h<32?h:32,unit=diff?2u:1u;
+ uint64_t sums[1024]={0};uint32_t counts[1024]={0},total=0;uint8_t output[1024];
+ for(unsigned i=0;i<area;i++){
+  unsigned value=diff?(i*353u+i/7u)%65536u:(i*37u+i/3u)%7u<2u;
+  if(diff)fr_put16(world_in+2*i,(uint16_t)value);else world_in[i]=(uint8_t)value;
+  unsigned bin=((i/w)*oh/h)*ow+((i%w)*ow/w);
+  sums[bin]+=value;counts[bin]++;total+=value;
+ }
+ fr_handle src=alloc(0,area*unit),dst=alloc(0,ow*oh);write_object(0,src,0,world_in,area*unit);
+ cm_ticket job=submit(0,(cm_submission){.kernel=CM_FIELD_OBSERVE,.flags=(uint16_t)diff,.source=src,.destination=dst,.count=area,.param0=w,.param1=h});
+ finish(0,job);CHECK(fr_get32(response.payload+24)==total);release_job(0,job);
+ read_object(0,dst,0,output,ow*oh);
+ for(unsigned i=0;i<ow*oh;i++){
+  uint64_t denominator=(uint64_t)counts[i]*(diff?65535u:1u);
+  CHECK(denominator&&output[i]==(sums[i]*255u+denominator/2u)/denominator);
+ }
+ free_object(0,src);free_object(0,dst);
+}
+static void resident_observation(void){
+ initialize();uint8_t selector[4];fr_put32(selector,CM_RESIDENT_SELECTOR);CHECK(rpc(0,CM_CAPS,selector,4)==FR_OK);
+ observation_case(1,1,false);observation_case(65,33,false);observation_case(256,256,true);
+}
+static void resident_recovery(void){
+ initialize();uint8_t selector[4],body[CM_SUBMIT_BYTES];fr_put32(selector,CM_RESIDENT_SELECTOR);
+ CHECK(rpc(0,CM_CAPS,selector,4)==FR_OK);
+ fr_handle a=alloc(0,128),b=alloc(0,128),c=alloc(0,128);
+ cm_submission q={.kernel=CM_CA_WORLD,.source=a,.destination=b,.state=c,.count=128,.param0=16,.param1=8,.deadline_us=100000};
+ q.flags=3;cm_submission_encode(body,&q);CHECK(rpc(0,CM_SUBMIT,body,sizeof body)==FR_BAD_REQUEST);
+ q.flags=0;q.count=129;cm_submission_encode(body,&q);CHECK(rpc(0,CM_SUBMIT,body,sizeof body)==FR_BAD_REQUEST);
+ q.count=128;q.state=a;cm_submission_encode(body,&q);CHECK(rpc(0,CM_SUBMIT,body,sizeof body)==FR_BAD_REQUEST);
+ q.state=c;cm_ticket job=submit(0,q);CHECK(cm_service_step(&machines[0],++now));
+ CHECK(job_rpc(0,CM_CANCEL,job)==FR_OK);CHECK(fr_get32(response.payload+28)==CM_OUTPUT_DROPPED);
+ release_job(0,job);uint32_t size=0;
+ CHECK(fr_bank_local_info(&banks[0],clients[0].id,banks[0].epoch,a,&size)==FR_OK);
+ CHECK(fr_bank_local_info(&banks[0],clients[0].id,banks[0].epoch,c,&size)==FR_OK);
+ CHECK(fr_bank_bind(&banks[0],1,201));CHECK(fr_client_init(&clients[0],1,banks[0].id,201,banks[0].epoch));
+ cm_submission_encode(body,&q);CHECK(rpc(0,CM_SUBMIT,body,sizeof body)==FR_UNSUPPORTED);
+ CHECK(rpc(0,CM_CAPS,selector,4)==FR_OK);CHECK(rpc(0,CM_SUBMIT,body,sizeof body)==FR_BAD_HANDLE);
+ CHECK(fr_bank_reset(&banks[0],banks[0].epoch+1));CHECK(cm_service_arm(&machines[0],true));
+ CHECK(fr_client_init(&clients[0],1,banks[0].id,201,banks[0].epoch));
+ CHECK(rpc(0,CM_SUBMIT,body,sizeof body)==FR_UNSUPPORTED);
+}
 int main(void){
  initialize();resident_crc_and_replay();kernels();fields_fft();schedules_and_faults();
- owner_fault_containment();resident_worlds();resident_spectrum();resident_decimation();
+ owner_fault_containment();resident_worlds();resident_spectrum();resident_decimation();synth_case();resident_observation();resident_recovery();
  printf("compute service PASS: %u checks; two banks/four clients; modeled_rpc_clock_slots=%llu\n",checks,(unsigned long long)wire_slots);
  return 0;
 }

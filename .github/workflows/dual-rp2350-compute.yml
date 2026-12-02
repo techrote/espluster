@@ -22,6 +22,8 @@ jobs:
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - name: Configure Linux
         if: runner.os == 'Linux'
         env:
@@ -58,6 +60,8 @@ jobs:
           - {directory: rp2350-machine, target: espl_compute_machine, option: CM_MACHINE_EXPERIMENTAL, enabled: 'ON', label: machine-experimental}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - run: sudo apt-get update && sudo apt-get install -y gcc-arm-none-eabi libnewlib-arm-none-eabi libstdc++-arm-none-eabi-newlib ninja-build
       - name: Pinned Pico SDK
         run: |
@@ -92,6 +96,8 @@ jobs:
         workload: [CRC, FIR, RESIDENT]
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - name: Pinned ESP-IDF v5.4.2 build only
         run: |
           docker run --rm -v "$PWD:/work" -w /work/runtime/compute/targets/esp32s3 -e CM_SOURCE_SHA="$(git rev-parse HEAD)" -e CM_CLIENT_WORKLOAD="${{ matrix.workload }}" espressif/idf:v5.4.2 bash -c '
@@ -118,11 +124,13 @@ jobs:
 
   owner_package:
     name: Windows resident compute owner archive
-    if: github.ref == 'refs/heads/development/resident-compute-002' || github.event_name == 'pull_request'
+    if: github.ref == 'refs/heads/development/resident-compute-002' || github.head_ref == 'development/resident-compute-002'
     needs: [host, rp2350, esp32s3]
     runs-on: windows-2025
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - uses: actions/download-artifact@v4
         with:
           pattern: compute-*

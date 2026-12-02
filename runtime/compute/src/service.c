@@ -8,6 +8,7 @@ _Static_assert(sizeof(float)==4 && FLT_RADIX==2 && FLT_MANT_DIG==24,"FFT require
 #define DELAY_MAGIC UINT32_C(0x314c4445)
 #define DECIMATE_MAGIC UINT32_C(0x32444352)
 #define SPECTRUM_MAGIC UINT32_C(0x32505352)
+#define SYNTH_MAGIC UINT32_C(0x32595352)
 static void put64(uint8_t *p,uint64_t n){fr_put32(p,(uint32_t)n);fr_put32(p+4,(uint32_t)(n>>32));}
 static bool active(const cm_job *j){return j->state==CM_QUEUED||j->state==CM_RUNNING;}
 static bool present(fr_handle h){return h.id!=0||h.generation!=0;}
@@ -49,7 +50,8 @@ static enum fr_status check_span(cm_service *s,uint16_t owner,fr_handle h,uint32
 }
 static enum fr_status validate(cm_service *s,uint16_t owner,const cm_submission *q){
  if(q->kernel>=CM_RESIDENT_KERNEL_COUNT||q->state_offset||!q->count||q->count>CM_MAX_UNITS||
-    ((q->kernel==CM_CA_WORLD||q->kernel==CM_DIFFUSION_WORLD)?q->flags>CM_WORLD_CLAMP:q->flags!=0)||
+    ((q->kernel==CM_CA_WORLD||q->kernel==CM_DIFFUSION_WORLD)?q->flags>CM_WORLD_CLAMP:
+     (q->kernel==CM_FIELD_OBSERVE?q->flags>1:q->flags!=0))||
     !q->deadline_us||q->deadline_us>CM_MAX_DEADLINE_US||s->now>UINT64_MAX-q->deadline_us)return FR_BAD_REQUEST;
  fr_handle hs[4]={q->source,q->destination,q->state,q->auxiliary};
  for(unsigned i=0;i<4;i++)if(present(hs[i])){
@@ -86,6 +88,18 @@ static enum fr_status validate(cm_service *s,uint16_t owner,const cm_submission 
   if(!q->param0||q->param0>EC_MAX_FIR_TAPS||q->param1<2||q->param1>64)return FR_BAD_REQUEST;
   in=q->count*2u;out=((q->count+q->param1-1)/q->param1)*2u;
   state=CM_DECIMATE_STATE_BYTES;aux=q->param0*2u;break;
+ case CM_SYNTH_DELAY_Q15:{
+  if(!q->param0||q->param0>EC_MAX_OSCILLATORS)return FR_BAD_REQUEST;
+  uint32_t header=CM_SYNTH_HEADER_BYTES+CM_SYNTH_VOICE_BYTES*q->param0;
+  if(q->param1<2||q->param1>(FR_CAPACITY-header)/2u)return FR_BAD_REQUEST;
+  in=0;out=q->count*2u;state=header+2u*q->param1;break;
+ }
+ case CM_FIELD_OBSERVE:{
+  if(!q->param0||q->param0>256u||!q->param1||q->param1>256u||q->count!=q->param0*q->param1)return FR_BAD_REQUEST;
+  uint32_t ow=q->param0>CM_OBSERVE_EDGE?CM_OBSERVE_EDGE:q->param0;
+  uint32_t oh=q->param1>CM_OBSERVE_EDGE?CM_OBSERVE_EDGE:q->param1;
+  in=q->count*(q->flags?2u:1u);out=ow*oh;break;
+ }
  case CM_FFT:
   if(q->count<2||q->count>128||(q->count&(q->count-1))||q->param0||q->param1>1)return FR_BAD_REQUEST;
   in=out=q->count*8;break;
@@ -242,6 +256,7 @@ static enum fr_status prepare(cm_service *s,cm_job *j){
    j->delay_cursor=fr_get32(s->bytes+8);
   }
  }
+ if(q->kernel==CM_FIELD_OBSERVE)j->result=0;
  j->prepared=true;return FR_OK;
 }
 /* A complete job is the publication transaction. The original source is never
@@ -353,6 +368,70 @@ static enum fr_status decimate_quantum(cm_service *s,cm_job *j){
  e=save_bytes(s,j,q->state,0,s->bytes,CM_DECIMATE_STATE_BYTES);if(e!=FR_OK)return e;
  j->progress+=n;j->result+=emitted;j->metrics.scalar_ops+=n;return FR_OK;
 }
+/* A fixed synthesis graph: phase-accumulating oscillator bank -> feedback
+ * delay -> PCM. The entire mutable configuration/ring is one owned state
+ * object. A failed partial mutation drops that object; no mutable auxiliary. */
+static enum fr_status synth_quantum(cm_service *s,cm_job *j){
+ cm_submission *q=&j->request;
+ uint32_t header=CM_SYNTH_HEADER_BYTES+CM_SYNTH_VOICE_BYTES*q->param0;
+ enum fr_status e=load_bytes(s,j,q->state,0,s->bytes,header);if(e!=FR_OK)return e;
+ uint32_t cursor=fr_get32(s->bytes+12);uint16_t feedback=fr_get16(s->bytes+16),wet=fr_get16(s->bytes+18);
+ if(fr_get32(s->bytes)!=SYNTH_MAGIC||fr_get16(s->bytes+4)!=q->param0||fr_get16(s->bytes+6)||
+    fr_get32(s->bytes+8)!=q->param1||cursor>=q->param1||wet>32768u||fr_get32(s->bytes+20))return FR_BAD_REQUEST;
+ ec_oscillator voices[EC_MAX_OSCILLATORS];
+ for(uint32_t i=0;i<q->param0;i++){
+  uint8_t *p=s->bytes+CM_SYNTH_HEADER_BYTES+i*CM_SYNTH_VOICE_BYTES;
+  if(fr_get16(p+10))return FR_BAD_REQUEST;
+  voices[i]=(ec_oscillator){fr_get32(p),fr_get32(p+4),signed16(fr_get16(p+8))};
+ }
+ uint32_t n=q->count-j->progress;
+ if(n>CM_CHUNK_SAMPLES)n=CM_CHUNK_SAMPLES;
+ if(n>q->param1-cursor)n=q->param1-cursor;
+ if(ec_oscillator_bank_q15(voices,q->param0,s->input,n,&j->metrics)!=EC_OK)return FR_BAD_REQUEST;
+ e=load_bytes(s,j,q->state,header+2u*cursor,s->bytes,n*2u);if(e!=FR_OK)return e;
+ unpack16(s->old,s->bytes,n);
+ if(ec_delay_q15_chunk(s->input,s->old,s->update,s->output,n,signed16(feedback),wet,&j->metrics)!=EC_OK)return FR_BAD_REQUEST;
+ pack16(s->bytes,s->output,n);
+ e=save_bytes(s,j,q->destination,q->destination_offset+j->progress*2u,s->bytes,n*2u);if(e!=FR_OK)return e;
+ j->touched_state=true;
+ pack16(s->bytes,s->update,n);
+ e=save_bytes(s,j,q->state,header+2u*cursor,s->bytes,n*2u);if(e!=FR_OK)return e;
+ memset(s->bytes,0,header);
+ fr_put32(s->bytes,SYNTH_MAGIC);fr_put16(s->bytes+4,(uint16_t)q->param0);
+ fr_put32(s->bytes+8,q->param1);fr_put32(s->bytes+12,(cursor+n)%q->param1);
+ fr_put16(s->bytes+16,feedback);fr_put16(s->bytes+18,wet);
+ for(uint32_t i=0;i<q->param0;i++){
+  uint8_t *p=s->bytes+CM_SYNTH_HEADER_BYTES+i*CM_SYNTH_VOICE_BYTES;
+  fr_put32(p,voices[i].phase);fr_put32(p+4,voices[i].increment);fr_put16(p+8,(uint16_t)voices[i].amplitude);
+ }
+ e=save_bytes(s,j,q->state,0,s->bytes,header);if(e!=FR_OK)return e;
+ j->progress+=n;return FR_OK;
+}
+/* Stream dense rows into a <=32x32 box-filtered luminance field. Output
+ * bins partition the input exactly; retain only one aggregate row/job. */
+static enum fr_status observe_quantum(cm_service *s,cm_job *j){
+ cm_submission *q=&j->request;
+ uint32_t w=q->param0,h=q->param1,unit=q->flags?2u:1u,row=j->progress/w;
+ uint32_t ow=w>CM_OBSERVE_EDGE?CM_OBSERVE_EDGE:w,oh=h>CM_OBSERVE_EDGE?CM_OBSERVE_EDGE:h;
+ uint32_t y=row*oh/h;
+ enum fr_status e=load_bytes(s,j,q->source,q->source_offset+row*w*unit,s->bytes,w*unit);if(e!=FR_OK)return e;
+ for(uint32_t x=0;x<w;x++){
+  uint32_t value=unit==1?(uint32_t)(s->bytes[x]!=0):fr_get16(s->bytes+2*x);
+  uint32_t bin=x*ow/w;j->observe_sum[bin]+=value;j->observe_count[bin]++;j->result+=value;
+ }
+ j->metrics.scalar_ops+=(uint64_t)w*4u;
+ if(row+1==h||(row+1)*oh/h!=y){
+  for(uint32_t x=0;x<ow;x++){
+   uint64_t denominator=(uint64_t)j->observe_count[x]*(unit==1?1u:65535u);
+   if(!denominator)return FR_BAD_REQUEST;
+   s->bytes[x]=(uint8_t)(((uint64_t)j->observe_sum[x]*255u+denominator/2u)/denominator);
+  }
+  e=save_bytes(s,j,q->destination,q->destination_offset+y*ow,s->bytes,ow);if(e!=FR_OK)return e;
+  memset(j->observe_sum,0,sizeof j->observe_sum);memset(j->observe_count,0,sizeof j->observe_count);
+  j->metrics.scalar_ops+=(uint64_t)ow*4u;
+ }
+ j->progress+=w;return FR_OK;
+}
 static enum fr_status quantum(cm_service *s,cm_job *j){
  cm_submission *q=&j->request;uint32_t left=q->count-j->progress;
  uint32_t n=left>FR_BLOCK?FR_BLOCK:left;enum fr_status e;ec_status k;
@@ -361,6 +440,8 @@ static enum fr_status quantum(cm_service *s,cm_job *j){
  case CM_CA_WORLD:case CM_DIFFUSION_WORLD:return world_quantum(s,j);
  case CM_SPECTRUM256:return spectrum_quantum(s,j);
  case CM_FIR_DECIMATE:return decimate_quantum(s,j);
+ case CM_SYNTH_DELAY_Q15:return synth_quantum(s,j);
+ case CM_FIELD_OBSERVE:return observe_quantum(s,j);
  case CM_FILL:case CM_COPY:case CM_CRC:
   if(q->kernel==CM_FILL)memset(s->bytes,(int)q->param0,n);
   else {e=load_bytes(s,j,q->source,q->source_offset+j->progress,s->bytes,n);if(e!=FR_OK)return e;}
@@ -440,7 +521,7 @@ bool cm_service_step(cm_service *s,uint64_t now){
   if(e!=FR_OK){fail_job(s,j,e==FR_IO_ERROR?CM_FAILURE_STORAGE:CM_FAILURE_KERNEL);return true;}
   if(j->progress==j->request.count){
    if(j->request.kernel==CM_CRC||j->request.kernel==CM_CA_WORLD||j->request.kernel==CM_DIFFUSION_WORLD)j->result=~j->result;
-   else if(j->request.kernel!=CM_SPECTRUM256&&j->request.kernel!=CM_FIR_DECIMATE)j->result=0;
+   else if(j->request.kernel!=CM_SPECTRUM256&&j->request.kernel!=CM_FIR_DECIMATE&&j->request.kernel!=CM_FIELD_OBSERVE)j->result=0;
    j->state=CM_DONE;j->flags=CM_OUTPUT_VALID;s->stats.completed++;
   }
   return true;

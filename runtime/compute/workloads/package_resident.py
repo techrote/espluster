@@ -87,7 +87,7 @@ Tree: {tree}
 The model counts synthetic fixed slots, checked bank traffic and host timing separately. Neither RP2350 nor S3 physical speed, PSRAM timing, peer throughput, thermal behavior or fabrication readiness is asserted.
 """,encoding="utf-8")
     meta={"source":source,"tree":tree,"disposition":"Draft/HOLD; physical P0-P7 NOT RUN","targets":evidence,
-        "native_world_crc32":report["world"]["final_crc32"],"native_audio_crc32":report["audio"]["output_crc32"],
+        "native_world_crc32":report["world"]["final_crc32"],"native_audio_crc32":report["audio"]["output_crc32"],"native_synth_crc32":report["synthesis"]["crc32"],
         "oracle":oracle,"file_count_excluding_manifests":sum(p.is_file() for p in stage.rglob("*"))}
     write_json(stage/"MANIFEST.json",meta)
     (stage/"SHA256SUMS").write_text("".join(f"{sha(p)}  {p.relative_to(stage).as_posix()}\n" for p in sorted(stage.rglob("*")) if p.is_file()),encoding="utf-8")
@@ -111,7 +111,7 @@ The model counts synthetic fixed slots, checked bank traffic and host timing sep
         # Execute actual extracted binary package; independent output comparison.
         replay=temp/"replay"
         replay_report,_=evaluate(extracted/"bin/resident_lab.exe",replay)
-        for file in ("world-in.raw","world-out.raw","audio-in.pcm","audio-out.pcm","spectrum.f32","bands.f32"):
+        for file in ("world-in.raw","world-out.raw","audio-in.pcm","audio-out.pcm","spectrum.f32","bands.f32","synth.pcm","synth-state.bin","world-preview.raw"):
             if sha(replay/file)!=sha(extracted/"laboratory"/file):
                 raise ValueError(f"extracted replay mismatch {file}")
         logs={}
@@ -120,7 +120,7 @@ The model counts synthetic fixed slots, checked bank traffic and host timing sep
             logs[name]=result.stdout
         result={"archive":archive.name,"bytes":archive.stat().st_size,"sha256":sha(archive),"source":source,"tree":tree,
             "extracted_manifest_entries_verified":manifest_count,"target_artifacts_verified":evidence,
-            "extracted_replay_crc32":replay_report["world"]["final_crc32"],"extracted_audio_crc32":replay_report["audio"]["output_crc32"],
+            "extracted_replay_crc32":replay_report["world"]["final_crc32"],"extracted_audio_crc32":replay_report["audio"]["output_crc32"],"extracted_synth_crc32":replay_report["synthesis"]["crc32"],
             "extracted_test_logs":logs,"physical":"NOT RUN"}
         write_json(output/"extracted-qualification.json",result)
     (output/"ESPLUSTER-Resident-Compute-002.zip.sha256").write_text(f"{sha(archive)}  {archive.name}\n",encoding="ascii")

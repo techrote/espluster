@@ -136,6 +136,50 @@ def png(root, name, values, w, h, diff):
     data = b"\x89PNG\r\n\x1a\n"+chunk(b"IHDR",struct.pack(">IIBBBBB",w,h,8,2,0,0,0))+chunk(b"IDAT",zlib.compress(raw,9))+chunk(b"IEND",b"")
     (root/name).write_bytes(data)
 
+def synth_oracle(root):
+    config=(root/"synth-config.bin").read_bytes()
+    state=(root/"synth-state.bin").read_bytes()
+    magic,voices,reserved,ring_size,cursor,feedback,wet,res2=struct.unpack_from("<IHHIIHHI",config)
+    if (magic,voices,reserved,ring_size,cursor,feedback,wet,res2)!=(0x32595352,3,0,1733,0,16384,14746,0):
+        raise ValueError("synth config")
+    pcm=struct.unpack("<24000h",(root/"synth.pcm").read_bytes())
+    configs=[struct.unpack_from("<IIhH",config,24+12*i) for i in range(voices)]
+    ring=[0]*ring_size
+    maxerr=0
+    for i,actual in enumerate(pcm):
+        raw=sum(amp*math.sin(2*math.pi*((phase+inc*i)&0xffffffff)/2**32) for phase,inc,amp,_ in configs)
+        x=math.floor(raw+0.5) if raw>=0 else math.ceil(raw-0.5)
+        old=ring[i%ring_size]
+        ring[i%ring_size]=sat(x+q15(old*feedback))
+        expected=sat(q15(x*(32768-wet)+old*wet))
+        maxerr=max(maxerr,abs(actual-expected))
+    if maxerr>8 or struct.unpack_from("<I",state,12)[0]!=len(pcm)%ring_size:
+        raise ValueError("synth numerical/phase mismatch")
+    for i,(phase,inc,amp,_) in enumerate(configs):
+        if struct.unpack_from("<I",state,24+12*i)[0]!=(phase+inc*len(pcm))&0xffffffff:
+            raise ValueError("synth phase")
+    with wave.open(str(root/"synth.wav"),"wb") as f:
+        f.setparams((1,2,24000,0,"NONE","not compressed"))
+        f.writeframes((root/"synth.pcm").read_bytes())
+    return {"samples":len(pcm),"max_ideal_sine_error_samples":maxerr,"phase_continuity":True}
+
+def observation_oracle(root, report):
+    w,h,unit=(report[k] for k in ("width","height","element_bytes"))
+    meta=read_json(root/"observation.json")
+    ow,oh=meta["width"],meta["height"]
+    values=world_values(root/"world-out.raw",w*h,unit)
+    sums=[0]*(ow*oh);counts=[0]*(ow*oh)
+    for i,value in enumerate(values):
+        j=(i//w*oh//h)*ow+(i%w*ow//w)
+        sums[j]+=value if unit==2 else int(value!=0)
+        counts[j]+=1
+    scale=65535 if unit==2 else 1
+    expected=bytes((255*v+n*scale//2)//(n*scale) for v,n in zip(sums,counts))
+    if expected!=(root/"world-preview.raw").read_bytes() or sum(sums)!=meta["aggregate"]:
+        raise ValueError("compact observation mismatch")
+    png(root,"world-preview.png",[v*257 for v in expected],ow,oh,True)
+    return meta
+
 def scheduling(report):
     """Discrete deterministic model. Duration in model ticks, not target seconds.
     Transfers are charged to assigned tile; no unqualified peer link assumptions.
@@ -230,6 +274,7 @@ def render(root, report, oracle, sched):
 <h1>ESPLUSTER / Resident Compute 002</h1><p>Draft/HOLD · native encoded RPC laboratory · physical qualification NOT RUN</p>
 <h2>Resident world</h2><p>{w['width']} × {w['height']}, {w['steps']} generations, boundary {w['boundary']}; final CRC {w['final_crc32']}; independent exact parity.</p>
 <div class="pair"><figure><img src="world-in.png"><figcaption>Uploaded initial world</figcaption></figure><figure><img src="world-out.png"><figcaption>Committed final generation</figcaption></figure></div>
+<p>Compact resident observation: <a href="world-preview.png">32×32 (or smaller) field</a> · {oracle["observation"]["bytes"]} payload bytes, aggregate {oracle["observation"]["aggregate"]}.</p>
 <h2>Complete cost comparison</h2><table><tr><th>Execution mode</th><th>Jobs</th><th>Host payload bytes</th><th>Synthetic slots</th><th>Checked bank bytes</th><th>Host clock s</th></tr>{''.join(rows)}</table><p>Every mode includes final readback for parity. CRC-only slot counts appear in report.json before retirement. No physical speed estimate.</p>"""
     if "spectrum" in report:
         bins=struct.unpack("<256f",(root/"spectrum.f32").read_bytes())
@@ -238,6 +283,7 @@ def render(root, report, oracle, sched):
         content+=f"""<h2>Resident FFT256</h2><p>Four complex frames, periodic Hann, cumulative mean power. Independent DFT maximum bin error {oracle['spectrum']['max_bin_error']:.3g}.</p>
 <svg viewBox="0 0 920 180" role="img" aria-label="Mean spectrum, bins 0 through 255"><path d="M12 160 H905" stroke="#58717c"/><polyline fill="none" stroke="#65decb" stroke-width="2" points="{points}"/><text x="12" y="175" fill="#cbdbe3" font-size="11">0</text><text x="890" y="175" fill="#cbdbe3" font-size="11">255</text></svg>
 <h2>Resident audio chain</h2><p>Original generated excitation, persistent Q15 FIR decimation followed by feedback delay. 24 kHz output; all 24,000 PCM samples independently verified.</p><audio controls src="audio.wav"></audio>
+<h2>Resident synthesis</h2><p>Three resident oscillators and feedback delay execute as one static graph; no PCM input upload. Persistent phases are verified; maximum ideal-sine error {oracle["synthesis"]["max_ideal_sine_error_samples"]} PCM units.</p><audio controls src="synth.wav"></audio>
 <h2>Independent tile scheduling</h2><p>Synthetic model at 512 bytes/model tick. The interleaved native tile test is separate; this table is not a hardware speed measurement.</p><table><tr><th>Policy</th><th>Model ticks</th><th>Mean wait</th><th>Migration bytes</th><th>Utilisation</th></tr>"""
         for s in sched["runs"]:
             if s["bandwidth_model_bytes_per_tick"]==512:
@@ -255,11 +301,12 @@ def evaluate(exe, root, world=None):
     begin=time.perf_counter()
     subprocess.run([str(exe),*args],check=True)
     report=read_json(root/"report.json")
-    oracle={"world":world_oracle(root,report["world"]),"shared_client_crcs":shared_client_oracle(),"native_subprocess_elapsed_s":time.perf_counter()-begin}
+    oracle={"world":world_oracle(root,report["world"]),"observation":observation_oracle(root,report["world"]),"shared_client_crcs":shared_client_oracle(),"native_subprocess_elapsed_s":time.perf_counter()-begin}
     sched=None
     if "audio" in report:
         oracle["audio"]=audio_oracle(root)
         oracle["spectrum"]=spectrum_oracle(root)
+        oracle["synthesis"]=synth_oracle(root)
         sched=scheduling(report)
         write_json(root/"scheduling.json",sched)
     write_json(root/"oracles.json",oracle)

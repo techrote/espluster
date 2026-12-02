@@ -138,6 +138,33 @@ static void world(FILE *f,const char *dir,unsigned w,unsigned h,unsigned steps,u
   CHECK(crc==fr_crc32(reference,bytes));
   uint64_t compact_slots=m->slots,compact_download=m->downloaded;
   download(m,a,0,back,bytes);CHECK(memcmp(back,reference,bytes)==0);
+  if(batch){
+   unsigned ow=w<32?w:32,oh=h<32?h:32;uint8_t preview[1024];
+   uint64_t pre_slots=m->slots,pre_upload=m->uploaded,pre_download=m->downloaded,pre_read=m->read,pre_written=m->written,pre_steps=m->service.stats.steps,pre_scalar=m->scalar;
+   unsigned pre_jobs=m->jobs,pre_polls=m->polls;clock_t observation_start=clock();
+   fr_handle compact=alloc(m,ow*oh);
+   uint32_t sum=run(m,(cm_submission){.kernel=CM_FIELD_OBSERVE,.flags=(uint16_t)diff,.source=a,.destination=compact,.count=area,.param0=w,.param1=h});
+   download(m,compact,0,preview,ow*oh);free_object(m,compact);
+   uint64_t sums[1024]={0};uint32_t counts[1024]={0},total=0;
+   for(unsigned i=0;i<area;i++){
+    unsigned val=cell(back,i,diff),bin=((i/w)*oh/h)*ow+(i%w)*ow/w;
+    if(!diff)val=val!=0;
+    total+=val;sums[bin]+=val;counts[bin]++;
+   }
+   CHECK(sum==total);
+   for(unsigned i=0;i<ow*oh;i++){
+    uint64_t denom=(uint64_t)counts[i]*(diff?65535u:1u);CHECK(denom);
+    CHECK(preview[i]==(sums[i]*255u+denom/2u)/denom);
+   }
+   save(dir,"world-preview.raw",preview,ow*oh);
+   FILE *ob=output(dir,"observation.json","w");
+   fprintf(ob,"{\"width\":%u,\"height\":%u,\"aggregate\":%"PRIu32",\"bytes\":%u,\"rpc_slots\":%"PRIu64",\"bank_read_bytes\":%"PRIu64",\"bank_write_bytes\":%"PRIu64",\"exact_parity\":true}\n",ow,oh,sum,ow*oh,m->slots-pre_slots,m->read-pre_read,m->written-pre_written);
+   CHECK(fclose(ob)==0);
+   /* Exclude the separately reported observation job from baseline comparison. */
+   m->slots=pre_slots;m->uploaded=pre_upload;m->downloaded=pre_download;m->read=pre_read;m->written=pre_written;
+   /* Reconstruct job/row/poll/scalar counts from known bounded observation. */
+   m->jobs=pre_jobs;m->service.stats.steps=pre_steps;m->polls=pre_polls;m->scalar=pre_scalar;m->started+=clock()-observation_start;
+  }
   free_object(m,a);free_object(m,b);free_object(m,scratch);CHECK(m->bank.stats.live_objects==0);
   fprintf(f,",{\"name\":\"%s\",\"crc_only_slots_before_cleanup\":%"PRIu64",\"crc_only_download_payload_bytes\":%"PRIu64",\"metrics\":",
    batch?"resident_batch":"resident_single_step",compact_slots,compact_download);metrics(f,m);fprintf(f,"}");
@@ -221,6 +248,43 @@ static void audio(FILE *f,const char *dir){
  fprintf(f,"{\"input_rate\":48000,\"output_rate\":24000,\"samples\":%u,\"exact_parity\":true,\"no_intermediate_readback\":true,\"output_crc32\":\"%08"PRIx32"\",\"metrics\":",
   emitted,fr_crc32(pcm_out,sizeof pcm_out));metrics(f,m);fprintf(f,"}");
 }
+static void synthesis(FILE *f,const char *dir){
+ machine *m=&tiles[0];init(m,10);
+ enum{N=24000,VOICES=3,RING=1733,HEADER=CM_SYNTH_HEADER_BYTES+CM_SYNTH_VOICE_BYTES*VOICES};
+ uint8_t initial[HEADER]={0},final_state[HEADER+2*RING];static uint8_t generated[2*N];
+ uint32_t inc[VOICES];const unsigned hz[VOICES]={110,165,277};const int amp[VOICES]={5000,3300,1500};
+ fr_put32(initial,UINT32_C(0x32595352));fr_put16(initial+4,VOICES);fr_put32(initial+8,RING);
+ fr_put16(initial+16,16384);fr_put16(initial+18,14746);
+ for(unsigned i=0;i<VOICES;i++){
+  inc[i]=(uint32_t)(((uint64_t)hz[i]<<32)/24000u);
+  fr_put32(initial+CM_SYNTH_HEADER_BYTES+i*CM_SYNTH_VOICE_BYTES+4,inc[i]);
+  fr_put16(initial+CM_SYNTH_HEADER_BYTES+i*CM_SYNTH_VOICE_BYTES+8,(uint16_t)amp[i]);
+ }
+ fr_handle state=alloc(m,sizeof final_state),out=alloc(m,sizeof generated);upload(m,state,0,initial,sizeof initial);
+ const unsigned blocks[]={311,2048,73,3911,613};unsigned pos=0,j=0;
+ while(pos<N){
+  unsigned count=blocks[j++%5];if(count>N-pos)count=N-pos;
+  (void)run(m,(cm_submission){.kernel=CM_SYNTH_DELAY_Q15,.destination=out,.state=state,.destination_offset=pos*2,.count=count,.param0=VOICES,.param1=RING});
+  pos+=count;
+ }
+ download(m,out,0,generated,sizeof generated);download(m,state,0,final_state,sizeof final_state);
+ CHECK(fr_get32(final_state+12)==N%RING);
+ for(unsigned i=0;i<VOICES;i++)CHECK(fr_get32(final_state+CM_SYNTH_HEADER_BYTES+i*CM_SYNTH_VOICE_BYTES)==inc[i]*(uint32_t)N);
+ int ring[RING]={0};int max_error=0;
+ for(unsigned i=0;i<N;i++){
+  double value=0;
+  for(unsigned v=0;v<VOICES;v++)value+=amp[v]*sin(6.283185307179586*(double)(inc[v]*(uint32_t)i)/4294967296.0);
+  int x=(int)(value>=0?value+0.5:value-0.5),old=ring[i%RING];
+  ring[i%RING]=sat((int64_t)x+roundq((int64_t)old*16384));
+  int expected=sat(roundq((int64_t)x*(32768-14746)+(int64_t)old*14746));
+  int error=abs(expected-signed16(fr_get16(generated+2*i)));if(error>max_error)max_error=error;
+ }
+ CHECK(max_error<=8);
+ save(dir,"synth.pcm",generated,sizeof generated);save(dir,"synth-config.bin",initial,sizeof initial);save(dir,"synth-state.bin",final_state,sizeof final_state);
+ free_object(m,state);free_object(m,out);CHECK(m->bank.stats.live_objects==0);
+ fprintf(f,"{\"sample_rate\":24000,\"samples\":%u,\"voices\":%u,\"max_ideal_sine_error_samples\":%d,\"input_audio_upload_bytes\":0,\"crc32\":\"%08"PRIx32"\",\"metrics\":",N,VOICES,max_error,fr_crc32(generated,sizeof generated));
+ metrics(f,m);fprintf(f,"}");
+}
 static void pair(FILE *f){
  machine *a=&tiles[0],*b=&tiles[1];init(a,10);init(b,20);
  fr_handle sa=alloc(a,4096),da=alloc(a,4096),ta=alloc(a,4096);
@@ -250,6 +314,6 @@ int main(int argc,char **argv){
  CHECK(w&&h&&steps&&steps<=CM_MAX_UNITS/(w*h));const char *dir=argv[argc-1];
  FILE *f=output(dir,"report.json","w");fprintf(f,"{\"scope\":\"native encoded RPC; no physical timing\",\"world\":");
  world(f,dir,w,h,steps,boundary,diff);
- if(demo){fprintf(f,",\"spectrum\":");spectrum(f,dir);fprintf(f,",\"audio\":");audio(f,dir);fprintf(f,",\"independent_tiles\":");pair(f);}
+ if(demo){fprintf(f,",\"spectrum\":");spectrum(f,dir);fprintf(f,",\"audio\":");audio(f,dir);fprintf(f,",\"synthesis\":");synthesis(f,dir);fprintf(f,",\"independent_tiles\":");pair(f);}
  fprintf(f,"}\n");CHECK(fclose(f)==0);puts("resident laboratory PASS (native software only)");return 0;
 }
