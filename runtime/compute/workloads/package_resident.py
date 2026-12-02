@@ -2,6 +2,8 @@
 from __future__ import annotations
 import argparse
 import hashlib
+import io
+import statistics
 import json
 from pathlib import Path
 import shutil
@@ -46,10 +48,11 @@ def make(repo,binaries,artifacts,output):
         if not path.is_file():
             raise ValueError(f"missing Release native executable: {path}")
         shutil.copy2(path,bindir/path.name)
-    for rel in ("runtime/compute","runtime/fabric","docs/resident-compute-002","docs/dual-rp2350-compute-renaissance-001"):
-        shutil.copytree(repo/rel,stage/"source"/rel)
-    (stage/"source"/".github/workflows").mkdir(parents=True)
-    shutil.copy2(repo/".github/workflows/dual-rp2350-compute.yml",stage/"source/.github/workflows/dual-rp2350-compute.yml")
+    tracked=subprocess.check_output(["git","-C",str(repo),"archive","--format=zip",source,
+        "runtime/compute","runtime/fabric","docs/resident-compute-002","docs/dual-rp2350-compute-renaissance-001",
+        ".github/workflows/dual-rp2350-compute.yml"])
+    with zipfile.ZipFile(io.BytesIO(tracked)) as z:
+        z.extractall(stage/"source")
     shutil.copy2(repo/"runtime/compute/workloads/resident_lab.py",stage/"resident_lab.py")
     target_root=stage/"targets";target_root.mkdir()
     required=["compute-rp2350-"+x+"-build-only" for x in ("qmi-safe","qmi-experimental","transport","machine-safe","machine-experimental")]
@@ -68,7 +71,19 @@ def make(repo,binaries,artifacts,output):
         shutil.copytree(artifacts/name,stage/"host-evidence"/name)
     lab=stage/"laboratory"
     report,oracle=evaluate(bindir/"resident_lab.exe",lab)
-    benchmark(bindir/"resident_lab.exe",lab/"benchmarks")
+    rows=benchmark(bindir/"resident_lab.exe",lab/"benchmarks")
+    print("RESIDENT_LAB_REPORT "+json.dumps(report,sort_keys=True))
+    print("RESIDENT_ORACLES "+json.dumps(oracle,sort_keys=True))
+    sched=json.loads((lab/"scheduling.json").read_text(encoding="utf-8"))
+    print("RESIDENT_SCHEDULING_512 "+json.dumps([{k:v for k,v in s.items() if k!="assignments"} for s in sched["runs"] if s["bandwidth_model_bytes_per_tick"]==512],sort_keys=True))
+    summary=[]
+    for key in sorted({(r["kind"],r["width"],r["height"],r["steps"]) for r in rows}):
+        selected=[r for r in rows if (r["kind"],r["width"],r["height"],r["steps"])==key and not r["warmup"]]
+        summary.append({"workload":key,"modes":[{"name":m["name"],"median_host_clock_seconds":statistics.median(r["modes"][i]["metrics"]["host_clock_seconds"] for r in selected),
+            "payload_bytes":m["metrics"]["host_upload_payload_bytes"]+m["metrics"]["host_download_payload_bytes"],"rpc_slots":m["metrics"]["rpc_slots"]}
+            for i,m in enumerate(selected[0]["modes"])]})
+    write_json(lab/"benchmark-summary.json",summary)
+    print("RESIDENT_BENCHMARK_SUMMARY "+json.dumps(summary,sort_keys=True))
     (stage/"START-HERE.cmd").write_text('@echo off\r\nstart "" "%~dp0laboratory\\index.html"\r\n',encoding="ascii")
     (stage/"REPLAY.cmd").write_text('@echo off\r\nsetlocal\r\ncd /d "%~dp0"\r\nif not exist replay mkdir replay\r\nbin\\resident_lab.exe demo replay\r\nif errorlevel 1 exit /b 1\r\nstart "" "replay\\report.json"\r\n',encoding="ascii")
     (stage/"START-HERE.md").write_text(f"""# ESPLUSTER Resident Compute 002
@@ -108,6 +123,8 @@ The model counts synthetic fixed slots, checked bank traffic and host timing sep
                     raise ValueError("invalid archive path")
             z.extractall(extracted)
         manifest_count=verify_checksums(extracted)
+        if manifest_count!=sum(p.is_file() for p in extracted.rglob('*'))-1:
+            raise ValueError('archive manifest coverage mismatch')
         # Execute actual extracted binary package; independent output comparison.
         replay=temp/"replay"
         replay_report,_=evaluate(extracted/"bin/resident_lab.exe",replay)
