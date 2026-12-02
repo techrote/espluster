@@ -115,3 +115,30 @@ jobs:
         with:
           name: compute-esp32s3-${{ matrix.workload }}-build-only
           path: package/
+
+  owner_package:
+    name: Windows resident compute owner archive
+    if: github.ref == 'refs/heads/development/resident-compute-002' || github.event_name == 'pull_request'
+    needs: [host, rp2350, esp32s3]
+    runs-on: windows-2025
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: compute-*
+          path: target-artifacts
+      - name: Release host evaluator (static MSVC CRT)
+        run: |
+          cmake -S runtime/compute -B build-owner -DCM_SANITIZE=OFF -DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreaded
+          cmake --build build-owner --config Release --parallel 4
+          ctest --test-dir build-owner -C Release --output-on-failure
+      - name: Package and run extracted owner evaluation
+        run: python runtime/compute/workloads/package_resident.py --repo . --binaries build-owner/Release --artifacts target-artifacts --output owner-delivery
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ESPLUSTER-Resident-Compute-002
+          path: |
+            owner-delivery/ESPLUSTER-Resident-Compute-002.zip
+            owner-delivery/ESPLUSTER-Resident-Compute-002.zip.sha256
+            owner-delivery/extracted-qualification.json
+          if-no-files-found: error

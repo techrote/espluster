@@ -95,3 +95,6 @@ never be labelled clean because another client remains operational.
 The actual-service host harness covers both cached-reply behaviors, lost
 submission replies, exact input/coefficients-once accounting, successful
 four-object retirement, and deliberate history reset before job two.
+
+### RESIDENT candidate (Draft/HOLD)
+Select `-DCM_CLIENT_WORKLOAD=RESIDENT` to build the shared two-job CA_WORLD client. It retains a 64×64 toroidal world between jobs, observes CRCs 7c92d0f5 and a045b652, reads back the final world and retires allocations/tickets. Existing ARMC, pins and physical defaults are unchanged. This is build-only and not accepted by the prior FIR-specific P6 validator. Physical execution requires separate owner admission.
