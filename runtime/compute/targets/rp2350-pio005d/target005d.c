@@ -74,14 +74,17 @@ static bool transaction(b005d_target *t,unsigned kind,const uint32_t *tx,unsigne
  PIO p=pio2;uint sm=(uint)t->sm,off=t->offset[kind];
  pio_sm_config c=kind==0?psram005c_serial_program_get_default_config(off):kind==1?psram005c_spi_read16_program_get_default_config(off):psram005c_spi_write12_program_get_default_config(off);
  sm_config_set_sideset_pins(&c,CLK);sm_config_set_out_pins(&c,DQ,4);sm_config_set_set_pins(&c,DQ,4);sm_config_set_in_pins(&c,kind==0?DQ+1:DQ);
- sm_config_set_out_shift(&c,false,kind!=1,32);sm_config_set_in_shift(&c,false,kind!=2,32);
+ sm_config_set_out_shift(&c,false,false,32);sm_config_set_in_shift(&c,false,kind!=2,32);
  sm_config_set_fifo_join(&c,kind==2?PIO_FIFO_JOIN_TX:PIO_FIFO_JOIN_NONE);sm_config_set_clkdiv(&c,(float)div);
  sio_idle();pio_sm_init(p,sm,off,&c);pio_sm_clear_fifos(p,sm);
  pio_sm_set_pins_with_mask(p,sm,UINT32_C(1)<<CE,MASK);
  pio_sm_set_consecutive_pindirs(p,sm,CLK,2,true);pio_sm_set_consecutive_pindirs(p,sm,DQ,4,false);
- if(kind==0){pio_sm_put(p,sm,bits-1u);pio_sm_exec_wait_blocking(p,sm,pio_encode_pull(false,true)|SIDE_IDLE);pio_sm_exec_wait_blocking(p,sm,pio_encode_mov(pio_x,pio_osr)|SIDE_IDLE);}
+ if(kind==0){pio_sm_put(p,sm,bits-1u);pio_sm_exec_wait_blocking(p,sm,pio_encode_pull(false,true)|SIDE_IDLE);pio_sm_exec_wait_blocking(p,sm,pio_encode_out(pio_x,32)|SIDE_IDLE);}
  uint32_t staging[8]={0};memcpy(staging,tx,ntx*sizeof(uint32_t));unsigned words=ntx+(kind!=1);
  if(!stage(t,false,staging,words)||pio_sm_get_tx_fifo_level(p,sm)!=words||pio_sm_get_rx_fifo_level(p,sm)!=0)return false;
+ /* Enable autopull only after staging and consuming the serial count word.
+  * PULL with autopull is a fence, not a forced replacement of a full OSR. */
+ sm_config_set_out_shift(&c,false,kind!=1,32);pio_sm_set_config(p,sm,&c);
  pio_sm_exec_wait_blocking(p,sm,pio_encode_nop()|SIDE_IDLE);pio_interrupt_clear(p,0);
  pio_gpio_init(p,CLK);for(uint i=DQ;i<DQ+4;i++)pio_gpio_init(p,i);pio_gpio_init(p,CE);
  sleep_us(1);

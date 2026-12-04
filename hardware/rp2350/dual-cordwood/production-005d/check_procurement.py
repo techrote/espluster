@@ -25,7 +25,7 @@ def check(d, now):
             need(bool(x.get("datasheet_url") and x.get("datasheet_revision") and x.get("package_verified")),p+"datasheet/package")
             need(bool(x.get("assembly_verified") and x.get("order_evidence")),p+"path/evidence")
             try: age=now-datetime.datetime.fromisoformat(x["observed_at"].replace("Z","+00:00"))
-            except (TypeError,ValueError,KeyError): age=None
+            except (AttributeError,TypeError,ValueError,KeyError): age=None
             need(age is not None and datetime.timedelta(0)<=age<=datetime.timedelta(days=1),p+"freshness")
             if x.get("assembly_path")=="manual":
                 need(x["footprint"].startswith("Connector_PinHeader_") and bool(x.get("manual_purchase_source") and x.get("stock_verified")),p+"manual exception")
@@ -41,9 +41,30 @@ def check(d, now):
         need(bool(breaks) and isinstance(g.get("effective_cost_usd"),(float,int)) and abs(g["effective_cost_usd"]-q*max(breaks,key=lambda b:b["quantity"])["unit_usd"])<0.01,key+":cost")
     need(seen==set(fitted),"all fitted references assigned")
     return issues
+
+def selftest(d,now):
+    # Fully populated synthetic evidence, never supplier evidence.
+    v=copy.deepcopy(d); rows={r["reference"]:r for r in v["references"]}
+    for i,g in enumerate(v["groups"]):
+        q=g["required_2"]
+        g.update(supplier_attrition_2=0,minimum_placement_quantity=1,effective_purchase_quantity=q,effective_cost_usd=q*0.1)
+        for ref in g["references"]:
+            x=rows[ref]; x.update(manufacturer="FIXTURE",mpn="FIXTURE"+str(i),sku="FIXTURE"+str(i),datasheet_url="fixture",datasheet_revision="fixture",package_verified=True,assembly_verified=True,order_evidence="fixture",observed_at=now.isoformat(),assembly_path="SMT",jlcpcb_url="fixture",assembly_stock_verified=True,assembly_class="Basic",catalogue_eligibility="fixture",attrition_verified=True,assembly_stock=q,moq=1,multiple=1,price_breaks=[{"quantity":1,"unit_usd":0.1}])
+    assert not check(v,now), check(v,now)
+    ref=v["groups"][0]["references"][0]
+    for field,bad in [("observed_at",None),("assembly_stock",0),("assembly_stock_verified",False),("assembly_verified",False),("sku",None),("attrition_verified",False)]:
+        w=copy.deepcopy(v); next(r for r in w["references"] if r["reference"]==ref)[field]=bad
+        assert check(w,now), field
+    w=copy.deepcopy(v);w["groups"][0]["supplier_attrition_2"]=None
+    assert check(w,now)
+    w=copy.deepcopy(v);w["groups"][0]["references"].pop()
+    assert check(w,now)
+    print("synthetic procurement positive and 8 negative fixtures PASS (not supplier evidence)",file=sys.stderr)
+
 def main():
     d=json.loads((ROOT/"procurement-005d.json").read_text())
     now=datetime.datetime.now(datetime.timezone.utc)
+    selftest(d,now)
     issues=check(d,now)
     print(json.dumps({"revision":d["revision"],"reference_boards":2,"comparison_boards":5,"fitted":sum(r["fitted_B_MEM"] for r in d["references"]),"findings":issues,"disposition":"HOLD" if issues else "PASS"},indent=2))
     return int(bool(issues) != ("--expect-hold" in sys.argv))
