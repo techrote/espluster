@@ -3,7 +3,7 @@
 (generator eeschema)
 (uuid 9b000000-0000-4000-8000-000000000002)
 (paper "A2")
-(title_block (title "Dual Cordwood Rev-A M1 — A-MEM direct QMI — DRAFT / HOLD") (rev "A"))
+(title_block (title "Dual Cordwood 005C-B m1 - candidate HOLD") (rev "005C-B"))
 (lib_symbols (symbol "MemTile:RP2350A" (pin_names (offset 0.508)) (in_bom yes) (on_board yes)
  (property "Reference" "U" (at 0 43.18 0) (effects (font (size 1.016 1.016)) )) (property "Value" "RP2350A" (at 0 -43.18 0) (effects (font (size 1.016 1.016)) )) (property "Footprint" "" (at 0 0 0) (effects (font (size 1.016 1.016)) hide)) (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.016 1.016)) hide))
  (symbol "RP2350A_0_1" (rectangle (start -12.7 40.64) (end 12.7 -40.64) (stroke (width 0.254) (type default)) (fill (type background))))
