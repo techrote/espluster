@@ -1,6 +1,6 @@
 """Independent Rev-A manufacturing evidence. No electrical or F8 authorization."""
 from __future__ import annotations
-import argparse, csv, hashlib, json, math, re, subprocess, sys, zipfile
+import argparse, csv, hashlib, json, math, re, shutil, subprocess, sys, tempfile, zipfile
 from pathlib import Path, PurePosixPath
 import xml.etree.ElementTree as ET
 
@@ -8,7 +8,7 @@ HW = Path("hardware/rp2350/dual-cordwood")
 POPULATIONS = ("A-SAFE", "A-MEM")
 SHA40 = re.compile(r"[0-9a-f]{40}")
 SHA64 = re.compile(r"[0-9a-f]{64}")
-LAYERS = "F.Cu,In1.Cu,In2.Cu,B.Cu,F.Mask,B.Mask,F.Silkscreen,B.Silkscreen,Edge.Cuts"
+LAYERS = "F.Cu,In1.Cu,In2.Cu,B.Cu,F.Mask,B.Mask,F.Paste,B.Paste,F.Silkscreen,B.Silkscreen,Edge.Cuts"
 REQUIRED = {"README.md","source-manifest.json","gerbers.zip","bom-jlc.csv","cpl-jlc.csv",
             "assembly-drawing.pdf","schematic.pdf","pcb.pdf","population-matrix.csv","testpoints.csv"}
 def require(ok, msg):
@@ -24,7 +24,7 @@ def git(repo, *args):
     return subprocess.check_output(["git","-C",str(repo),*args], text=True).strip()
 def safe_name(s):
     p = PurePosixPath(s)
-    require(s and s == p.as_posix() and not p.is_absolute() and ".." not in p.parts
+    require(s and p.parts and s == p.as_posix() and not p.is_absolute() and ".." not in p.parts
             and "\\" not in s and ":" not in s and all(part not in (".","") for part in p.parts), "unsafe path: "+s)
     return p
 def inventory(root, skip=()):
@@ -173,7 +173,7 @@ def fab_signatures(items):
     for name,blob in items:
         safe_name(name)
         low=name.lower()
-        if low.endswith((".gbr",".ger",".gtl",".gbl",".g1",".g2",".gts",".gbs",".gto",".gbo",".gko",".gm1")):
+        if low.endswith((".gbr",".ger",".gtl",".gbl",".g1",".g2",".gts",".gbs",".gto",".gbo",".gko",".gm1",".gtp",".gbp")):
             k,s=gerber_signature(blob)
             require(k not in copper,"duplicate Gerber function "+k)
             copper[k]=s
@@ -192,7 +192,7 @@ def zip_items(path):
             name=info.filename;safe_name(name)
             require(name.casefold() not in names,"duplicate archive path")
             names.add(name.casefold()); total+=info.file_size
-            require(total<=256*1024*1024 and not (info.external_attr>>16)&0o170000==0o120000,"oversize/symlink archive")
+            require(total<=256*1024*1024 and ((info.external_attr>>16)&0o170000)!=0o120000,"oversize/symlink archive")
             items.append((name,z.read(info)))
         return items
 def number(s):
@@ -223,7 +223,9 @@ def package_check(root, identity, pop, hw, native_dir, fitted):
     hashes=checksums(root)
     m=read_json(root/"source-manifest.json")
     require(m.get("schema")==1 and m.get("population")==pop and m.get("revision")=="Rev-A-ELECTRICAL","release revision/population mismatch")
-    for k in ("source_commit","source_tree"): require(m.get(k)==identity[k],"release identity mismatch "+k)
+    for k in ("source_commit","source_tree","hardware_files"): require(m.get(k)==identity[k],"release identity mismatch "+k)
+    require(m.get("kicad_version")==read_json(native_dir/"erc.json")["kicad_version"],"release KiCad version mismatch")
+    require(m.get("files")=={k:v for k,v in hashes.items() if k!="source-manifest.json"},"source manifest output inventory mismatch")
     for n in ("population-matrix.csv","testpoints.csv"):
         require(digest(root/n)==digest(hw/n),"stale copied "+n)
     for n in ("assembly-drawing.pdf","schematic.pdf","pcb.pdf"):
@@ -255,22 +257,26 @@ def qualify(repo,out,pop,package=None,kicad="kicad-cli"):
             report["checks"][name]={"status":"FAIL","detail":str(e)}
             return False
     def mark(n,s,why): report["checks"][n]={"status":s,"detail":why}
-    hw=repo/HW; cad=hw/"kicad"; board=cad/"dual-cordwood.kicad_pcb"; sch=cad/"dual-cordwood.kicad_sch"
+    scratch=tempfile.TemporaryDirectory(prefix="espl-native-cad-")
+    hw=Path(scratch.name)/"dual-cordwood"; cad=hw/"kicad"; board=cad/"dual-cordwood.kicad_pcb"; sch=cad/"dual-cordwood.kicad_sch"
     identity={}; expected={}; fitted={}
     def source():
         identity.update(source_identity(repo)); report["identity"]=identity
+        shutil.copytree(repo/HW,hw)
         write_json(out/"source-identity.json",identity)
         return "exact tracked hardware input inventory"
     def population():
         a,b=ledger(hw,pop); expected.update(a); fitted.update(b)
         return {"references":len(a),"fitted":len(b)}
-    src_ok=gate("source",source); pop_ok=gate("population",population)
+    src_ok=gate("source",source)
+    pop_ok=gate("population",population) if src_ok else False
+    if not src_ok: mark("population","NOT_RUN","source identity not established")
     def schematic():
         require(sch.is_file(),"missing schematic")
         v=run_logged(out,"version",[kicad,"version"],cad)
         require(re.search(r"\b9\.",v),"KiCad 9 required")
         report["kicad_version"]=v
-        run_logged(out,"erc",[kicad,"sch","erc","--exit-code-violations","--format","json","-o",out/"erc.json",sch],cad)
+        run_logged(out,"erc",[kicad,"sch","erc","--severity-all","--exit-code-violations","--format","json","-o",out/"erc.json",sch],cad)
         rule_report(out/"erc.json","erc")
         run_logged(out,"netlist",[kicad,"sch","export","netlist","--format","kicadxml","-o",out/"netlist.xml",sch],cad)
         for script in ("check_amem_netlist.py","check_fabric_netlist.py"):
@@ -285,7 +291,7 @@ def qualify(repo,out,pop,package=None,kicad="kicad-cli"):
         mark("native_pcb","NOT_RUN","schematic or population gate incomplete")
     else:
         def pcb():
-            run_logged(out,"drc",[kicad,"pcb","drc","--schematic-parity","--exit-code-violations","--format","json","-o",out/"drc.json",board],cad)
+            run_logged(out,"drc",[kicad,"pcb","drc","--schematic-parity","--severity-all","--exit-code-violations","--format","json","-o",out/"drc.json",board],cad)
             rule_report(out/"drc.json","drc")
             a,b=board_graph(board); compare_graph(out/"netlist.xml",a,b,expected)
             return {"footprints":len(a),"numbered_pads":len(b),"copper_layers":4}
@@ -310,6 +316,7 @@ def qualify(repo,out,pop,package=None,kicad="kicad-cli"):
     mark("P0-P7","NOT_RUN","no physical evidence admitted by this tool")
     report["output_hashes"]=inventory(out)
     write_json(out/"qualification.json",report)
+    scratch.cleanup()
     return report
 def main():
     p=argparse.ArgumentParser(description=__doc__)

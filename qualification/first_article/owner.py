@@ -2,6 +2,7 @@
 from __future__ import annotations
 import argparse, datetime, hashlib, json, os, shutil, struct, subprocess, sys, tempfile, uuid, zipfile
 from pathlib import Path
+sys.dont_write_bytecode=True
 from preflight import checksums, digest, inventory, read_json, require, safe_name, write_json
 
 KINDS=("qmi-safe","qmi-experimental","transport","machine-safe","machine-experimental","CRC","FIR","RESIDENT")
@@ -25,8 +26,6 @@ def atomic(path,data):
         os.replace(tmp,path)
     finally:
         if tmp.exists(): tmp.unlink()
-def target_dir(pkg,kind):
-    return pkg/"targets"/("compute-esp32s3-" if kind in ("CRC","FIR","RESIDENT") else "compute-rp2350-")/(kind+"-build-only")
 def image_dir(pkg,kind):
     require(kind in KINDS,"unknown image")
     return pkg/"targets"/(("compute-esp32s3-" if kind in ("CRC","FIR","RESIDENT") else "compute-rp2350-")+kind+"-build-only")
@@ -117,6 +116,9 @@ def main(argv=None):
     a=sub.add_parser("import-s3");a.add_argument("session",type=Path);a.add_argument("stage",choices=("P4","P5","P6","P7"))
     a.add_argument("log",type=Path);a.add_argument("--tile",type=int,choices=(0,1),required=True);a.add_argument("--kind",choices=("CRC","FIR","RESIDENT"),required=True)
     a.add_argument("--capture-id",required=True);a.add_argument("--epoch-session",required=True)
+    a=sub.add_parser("configure");a.add_argument("session",type=Path);a.add_argument("--debugger",required=True);a.add_argument("--m0",required=True);a.add_argument("--m1",required=True);a.add_argument("--serial",action="append",default=[]);a.add_argument("--fixture-ref",required=True);a.add_argument("--rail-policy-ref",required=True);a.add_argument("--epoch-authority-ref",required=True);a.add_argument("--hardware-observation-ref")
+    a=sub.add_parser("capture-template");a.add_argument("session",type=Path);a.add_argument("stage",choices=STAGES);a.add_argument("--tile",type=int,choices=(0,1),required=True);a.add_argument("--kind",choices=KINDS[:5],required=True);a.add_argument("--capture-id",required=True)
+    a=sub.add_parser("review");a.add_argument("session",type=Path);a.add_argument("stage",choices=STAGES);a.add_argument("--status",choices=("HOLD","PASS"),required=True);a.add_argument("--operator-review-ref",required=True)
     a=sub.add_parser("export");a.add_argument("session",type=Path);a.add_argument("archive",type=Path)
     a=sub.add_parser("demo");a.add_argument("session",type=Path)
     args=p.parse_args(argv)
@@ -129,6 +131,7 @@ def main(argv=None):
         if args.cmd=="qmi-decode":
             print(json.dumps({"snapshot":qmi_snapshot(args.dump),"clock_meaning":"arithmetic estimate; not measured"},indent=2));return 0
         root=args.session.resolve()
+        require(not root.is_relative_to(pkg),"session must be outside immutable owner archive")
         if args.cmd=="init":
             new_session(root,manifest,qc,args.population,args.operator,args.board,"OFFLINE_DEMO" if args.demo else "OWNER_OBSERVATION")
         elif args.cmd=="demo":
@@ -139,14 +142,52 @@ def main(argv=None):
                 plan=d/"plan.json"
                 controller=pkg/"source/runtime/fabric/transport003/tools/benchctl.py"
                 subprocess.run([sys.executable,str(controller),"plan","smoke","--modes","AB","--max-seconds","60","--out",str(plan)],check=True)
+                (d/"native").mkdir()
                 subprocess.run([str(pkg/"bin/resident_lab.exe"),"demo",str(d/"native")],check=True)
-                for path in (d/"fir/manifest.json",plan,d/"native/report.json"):
-                    attach(root,path,qc)
+                fixture=root/"synthetic-fixtures";fixture.mkdir()
+                shutil.copytree(d/"fir",fixture/"fir")
+                shutil.copytree(d/"native",fixture/"native")
+                shutil.copyfile(plan,fixture/"plan.json")
+                fm=read_json(fixture/"fir/manifest.json")
+                for name,item in fm["files"].items():item["path"]=name
+                write_json(fixture/"fir/manifest.json",fm)
+                write_json(fixture/"CLASSIFICATION.json",{"kind":"OFFLINE_DEMO","physical_evidence":False,"native_parallelism":False})
             export_session(root,root.with_suffix(".zip"),manifest,qc)
         else:
             meta,rec,report=session(root,manifest,qc)
             if args.cmd=="attach":
                 item=attach(root,args.file,qc);rec["stages"][args.stage]["evidence"].append(item);atomic(root/"record.json",rec)
+            elif args.cmd=="configure":
+                require(meta["kind"]=="OWNER_OBSERVATION","demo cannot configure physical hardware")
+                require(args.m0!=args.m1,"explicit distinct tile debug selections required")
+                meta.update({"debugger":args.debugger,"M0_endpoint":args.m0,"M1_endpoint":args.m1,"serial_endpoints":args.serial})
+                rec["session"].update({"fixture_ref":args.fixture_ref,"rail_policy_ref":args.rail_policy_ref,
+                                       "epoch_authority_ref":args.epoch_authority_ref})
+                if args.hardware_observation_ref:
+                    meta["hardware_observation_ref"]=args.hardware_observation_ref
+                    rec["hardware_present"]=True
+                atomic(root/"session.json",meta);atomic(root/"record.json",rec)
+            elif args.cmd=="capture-template":
+                require(meta["kind"]=="OWNER_OBSERVATION","demo cannot configure physical hardware")
+                d,elf,h=verify_image(pkg,manifest,args.kind)
+                kind="qmi" if args.kind.startswith("qmi") else "machine" if args.kind.startswith("machine") else "transport"
+                image=attach(root,d/elf,qc)
+                rec["artifacts"][args.kind]={"kind":kind,"source_sha":manifest["source"],"binary":image,
+                                             "experimental":int(args.kind.endswith("experimental") or args.kind=="transport")}
+                require(all(c["id"]!=args.capture_id for s in rec["stages"].values() for c in s["captures"]),"duplicate capture")
+                rec["stages"][args.stage]["captures"].append(qc.capture_template(kind,args.tile,args.kind,args.capture_id))
+                atomic(root/"record.json",rec)
+            elif args.cmd=="review":
+                require(meta["kind"]=="OWNER_OBSERVATION","demo cannot review physical stages")
+                require(args.operator_review_ref.strip(),"operator review reference required")
+                if args.status=="PASS":
+                    require(rec["hardware_present"] is True and meta.get("hardware_observation_ref"),"explicit physical observation required")
+                    require(meta["population"]=="A-MEM" or args.stage in ("P0","P1"),"A-SAFE cannot enter A-MEM chain")
+                record=rec["stages"][args.stage];record["status"]=args.status
+                record["notes"]+="\nOwner review: "+args.operator_review_ref
+                reviewed=qc.validate(rec,root)
+                require(reviewed["schema_valid"],"stage refused: "+str(reviewed["errors"]))
+                atomic(root/"record.json",rec)
             elif args.cmd=="import-s3":
                 require(meta["kind"]=="OWNER_OBSERVATION","offline demo cannot import physical log")
                 d,elf,h=verify_image(pkg,manifest,args.kind)
