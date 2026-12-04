@@ -127,11 +127,22 @@ def board_graph(path):
     require(box.GetWidth()>0 and box.GetHeight()>0,"empty board outline")
     require(any(d.GetLayer()==pcbnew.Edge_Cuts for d in board.GetDrawings()),"missing edge geometry")
     footprints,pins={},{}
+    mechanical = {**{f"MH{i}": "MountingHole:MountingHole_2.2mm_M2" for i in range(1,5)},
+                  **{f"FID{i}": "Fiducial:Fiducial_1mm_Mask2mm" for i in range(1,4)}}
+    seen = set()
     for f in board.GetFootprints():
         ref=f.GetReference()
-        require(ref not in footprints,"duplicate PCB reference "+ref)
-        ident=f.GetFPID()
-        footprints[ref]=str(ident.GetLibNickname())+":"+str(ident.GetLibItemName())
+        require(ref not in seen,"duplicate PCB reference "+ref)
+        seen.add(ref)
+        ident=f.GetFPIDAsString()
+        flags=f.GetAttributes()
+        if ref in mechanical:
+            required=pcbnew.FP_BOARD_ONLY|pcbnew.FP_EXCLUDE_FROM_BOM|pcbnew.FP_EXCLUDE_FROM_POS_FILES
+            require(ident==mechanical[ref] and flags&required==required and all(not p.GetNetname() for p in f.Pads()),"invalid mechanical-only footprint "+ref)
+            continue
+        require(not flags&pcbnew.FP_BOARD_ONLY,"unexpected board-only electrical footprint "+ref)
+        require(bool(flags&pcbnew.FP_DNP)==(ref=="J401"),"electrical DNP mismatch "+ref)
+        footprints[ref]=ident
         for p in f.Pads():
             num=p.GetNumber()
             if not num: continue
@@ -311,6 +322,11 @@ def qualify(repo,out,pop,package=None,kicad="kicad-cli"):
     elif package:
         mark("release_package","NOT_RUN","native source/PCB/export evidence unavailable")
     else: mark("release_package","HOLD","no release package supplied")
+    policy_path=hw/"first-article-admission-004.json"
+    if src_ok and policy_path.is_file():
+        policy=read_json(policy_path)
+        require(policy["fabrication_authorized"] is False and policy["physical_qualification"]=="NOT_RUN","unsafe admission policy")
+        mark("electrical_admission","HOLD",policy["populations"][pop]["disposition"])
     mark("engineering_review","HOLD","order-time stock/assembly eligibility, stackup, SI, pin-1, mechanical and test access require independent review")
     mark("F8","HOLD","explicit owner authorization required")
     mark("P0-P7","NOT_RUN","no physical evidence admitted by this tool")

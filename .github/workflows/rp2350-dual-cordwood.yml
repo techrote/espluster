@@ -5,6 +5,7 @@ on:
       - hardware/rp2350-dual-cordwood-001
       - research/dual-rp2350-compute-renaissance-001
       - hardware/electrical-closure-003
+      - integration/first-article-manufacturing-convergence-004
   workflow_dispatch:
 concurrency:
   group: rp2350-dual-cordwood-${{ github.ref_name }}
@@ -57,7 +58,7 @@ jobs:
           python3 tools/check_amem_netlist.py kicad/dual-cordwood.xml
           python3 tools/check_fabric_netlist.py kicad/dual-cordwood.xml
       - name: Compare native graph against electrical closure baseline
-        if: github.ref_name == 'hardware/electrical-closure-003'
+        if: github.ref_name == 'hardware/electrical-closure-003' || github.ref_name == 'integration/first-article-manufacturing-convergence-004'
         run: |
           baseline=a10f71d661c7e0d7a5c7518700438345ec3dd106
           git worktree add --detach /tmp/espluster-electrical-base "$baseline"

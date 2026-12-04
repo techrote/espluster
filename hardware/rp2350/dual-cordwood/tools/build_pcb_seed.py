@@ -110,12 +110,14 @@ class Layout:
         assert path.is_file(),("missing exact footprint",ref,str(path))
         fp=k.FootprintLoad(str(folder),name)
         assert fp,("unreadable footprint",ref,identity)
-        lid=k.LIB_ID(); lid.SetLibNickname(lib); lid.SetLibItemName(name); fp.SetFPID(lid)
+        fp.SetFPIDAsString(identity)
+        assert fp.GetFPIDAsString()==identity, ("footprint ID round trip",ref,identity)
         fp.SetReference(ref); fp.SetValue(value); fp.Value().SetVisible(False)
         if component is not None:
             sheet=component.find("sheetpath"); stamp=component.findtext("tstamps","").split()
             assert sheet is not None and len(stamp)==1,("schematic path",ref)
             fp.SetPath(k.KIID_PATH(sheet.get("tstamps","").rstrip("/")+"/"+stamp[0]))
+            if ref=="J401": fp.SetAttributes(fp.GetAttributes()|k.FP_DNP)
         self.board.Add(fp); self.fps[ref]=fp
         self.lib_sources[identity]={"sha256":sha(path),"source":str(path)}
         for p in fp.Pads():
@@ -175,8 +177,7 @@ class Layout:
         for ref,pos in MECH.items():
             identity="MountingHole:MountingHole_2.2mm_M2" if ref.startswith("MH") else "Fiducial:Fiducial_1mm_Mask2mm"
             fp=self.load(ref,identity,ref)
-            flags=0
-            for name in ("FP_BOARD_ONLY","FP_EXCLUDE_FROM_BOM","FP_EXCLUDE_FROM_POS_FILES"): flags|=getattr(k,name,0)
+            flags=k.FP_BOARD_ONLY|k.FP_EXCLUDE_FROM_BOM|k.FP_EXCLUDE_FROM_POS_FILES
             fp.SetAttributes(fp.GetAttributes()|flags); fp.Reference().SetVisible(False)
             self.place(ref,*pos)
         def order(ref):
@@ -316,6 +317,9 @@ class Layout:
             r=fp.GetReference()
             if r not in self.comps: continue
             assert r not in refs; refs[r]=fp
+            assert fp.GetFPIDAsString()==self.comps[r].findtext("footprint"),("saved footprint ID",r)
+            assert fp.GetValue()==self.comps[r].findtext("value"),("saved value",r)
+            assert bool(fp.GetAttributes()&k.FP_DNP)==(r=="J401"),("saved DNP",r)
             for p in fp.Pads():
                 if not p.GetNumber() or not p.GetNetname(): continue
                 key=r,p.GetNumber()

@@ -32,6 +32,13 @@ class NegativeTests(unittest.TestCase):
         compare_graph(p,{"U1":"Lib:QFN"},{("U1","1"):"GND"},{"U1"})
         for a,b in (({},{}),({"U1":"Lib:QFN"},{("U1","1"):"VCC"}),({"U1":"Wrong"},{("U1","1"):"GND"})):
             with self.assertRaises(ValueError): compare_graph(p,a,b,{"U1"})
+    def test_assembly_dispositions(self):
+        from convergence_audit import classify
+        self.assertEqual(classify("J401",{"Population":"DNP"},"A-MEM"),"DNP")
+        self.assertEqual(classify("U2",{"Population":"A-MEM"},"A-SAFE"),"DNP")
+        self.assertEqual(classify("J101",{"Population":"A-SAFE A-MEM"},"A-SAFE"),"MANUAL_THT_CANDIDATE")
+        self.assertEqual(classify("U2",{"Population":"A-MEM"},"A-MEM"),"SMT_CANDIDATE_NOT_ORDERABLE")
+        with self.assertRaises(ValueError): classify("U2",{"Population":"A-MEM"},"A-PG")
     def test_fabrication_outputs(self):
         funcs=["Copper,L1,Top","Copper,L2,Inr","Copper,L3,Inr","Copper,L4,Bot",
                "Soldermask,Top","Soldermask,Bot","Legend,Top","Legend,Bot","Profile,NP"]

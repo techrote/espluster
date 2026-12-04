@@ -1,0 +1,86 @@
+name: Rev-A manufacturing convergence (native CAD HOLD)
+on:
+  push:
+    branches: [integration/first-article-manufacturing-convergence-004]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: first-article-convergence-native-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  native-seed:
+    if: github.ref == 'refs/heads/integration/first-article-manufacturing-convergence-004'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install native KiCad 9 and footprint libraries
+        run: |
+          sudo add-apt-repository --yes ppa:kicad/kicad-9.0-releases
+          sudo apt-get update
+          sudo apt-get install --yes kicad kicad-footprints
+      - name: Prepare immutable tracked source and isolated output
+        run: |
+          mkdir -p "$RUNNER_TEMP/convergence/evidence"
+          cp -a hardware/rp2350/dual-cordwood "$RUNNER_TEMP/convergence/project"
+          git rev-parse HEAD > "$RUNNER_TEMP/convergence/evidence/source-commit.txt"
+          git rev-parse 'HEAD^{tree}' > "$RUNNER_TEMP/convergence/evidence/source-tree.txt"
+          kicad-cli version > "$RUNNER_TEMP/convergence/evidence/kicad-version.txt"
+          dpkg-query -W kicad kicad-footprints > "$RUNNER_TEMP/convergence/evidence/cad-packages.txt"
+          printf '%s\n' 'DRAFT HOLD. Seed CAD only; do not fabricate or order.' > "$RUNNER_TEMP/convergence/evidence/DISPOSITION.txt"
+      - name: Native ERC and pin graph
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/convergence/project"
+          E="$RUNNER_TEMP/convergence/evidence"
+          kicad-cli sch erc --severity-all --exit-code-violations --format json -o "$E/erc.json" kicad/dual-cordwood.kicad_sch
+          kicad-cli sch export netlist --format kicadxml -o "$E/dual-cordwood.xml" kicad/dual-cordwood.kicad_sch
+          python3 -B tools/check_amem_netlist.py "$E/dual-cordwood.xml"
+          python3 -B tools/check_fabric_netlist.py "$E/dual-cordwood.xml"
+          kicad-cli sch export pdf -o "$E/schematic.pdf" kicad/dual-cordwood.kicad_sch
+      - name: Generate native editable PCB seed from converged schematic
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/convergence/project"
+          E="$RUNNER_TEMP/convergence/evidence"
+          /usr/bin/python3 -B tools/build_pcb_seed.py "$E/dual-cordwood.xml" --evidence "$E" 2>&1 | tee "$E/seed.log"
+      - name: Independently compare native board and population intent
+        run: |
+          set -euo pipefail
+          E="$RUNNER_TEMP/convergence/evidence"
+          /usr/bin/python3 -B qualification/first_article/convergence_audit.py --repo . --xml "$E/dual-cordwood.xml" --pcb "$RUNNER_TEMP/convergence/project/kicad/dual-cordwood.kicad_pcb" --out "$E"
+      - name: Unsuppressed native DRC and draft layer inspection
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/convergence/project/kicad"
+          E="$RUNNER_TEMP/convergence/evidence"
+          kicad-cli pcb drc --severity-all --schematic-parity --format json -o "$E/drc.json" dual-cordwood.kicad_pcb
+          python3 - "$E/drc.json" <<'PY'
+          import json,sys
+          r=json.load(open(sys.argv[1]))
+          print({k:len(v) for k,v in r.items() if isinstance(v,list)})
+          PY
+          for layer in F.Cu In1.Cu In2.Cu B.Cu F.SilkS F.Fab Edge.Cuts; do
+            kicad-cli pcb export svg --mode-single --layers "$layer" --fit-page-to-board -o "$E/${layer}.svg" dual-cordwood.kicad_pcb
+          done
+      - name: Seal draft outputs
+        if: always()
+        run: |
+          cd "$RUNNER_TEMP/convergence"
+          if test -d evidence; then
+            find evidence project/kicad -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > evidence/SHA256SUMS
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ESPLUSTER-Rev-A-convergence-004-NATIVE-DRAFT-HOLD
+          path: |
+            ${{ runner.temp }}/convergence/evidence/
+            ${{ runner.temp }}/convergence/project/kicad/
+          if-no-files-found: error
+      - name: Enforce native DRC, no fabrication release
+        run: |
+          test ! -d release/jlcpcb/Rev-A
+          cd "$RUNNER_TEMP/convergence/project/kicad"
+          kicad-cli pcb drc --severity-all --schematic-parity --exit-code-violations -o "$RUNNER_TEMP/convergence/evidence/drc-final.rpt" dual-cordwood.kicad_pcb
