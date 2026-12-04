@@ -35,7 +35,8 @@ Order-time stackup, dielectric thickness, exact passive MPNs and connector selec
 
 ## Native run history
 
-- Run 47343653192, KiCad 9.0.9: native ERC 0 violations, native A-MEM/fabric graph checks PASS, schematic PDF exported. PCB generation failed before placement on a SWIG UTF8 argument to LIB_ID.SetLibNickname. Replaced with FOOTPRINT.SetFPIDAsString and explicit equality check. Fresh native execution required.
+- Run 47343653192, KiCad 9.0.9: native ERC 0 violations, native A-MEM/fabric graph checks PASS, schematic PDF exported. PCB generation failed before placement on a SWIG UTF8 argument to LIB_ID.SetLibNickname. Replaced with FOOTPRINT.SetFPIDAsString and explicit equality check. 
+- Run 47344274843: native schematic checks passed again; footprint loading proceeded. Placement reached R611, then failed its final actual bounding-box check against C115, despite projected fit. Candidate selection now re-evaluates actual KiCad geometry before acceptance, with a 10 nm tolerance only for numerical tangency of already-expanded placement boxes. No clearance waiver. Fresh native execution required.
 
 ## Successor
 

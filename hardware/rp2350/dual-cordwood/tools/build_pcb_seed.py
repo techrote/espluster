@@ -46,7 +46,12 @@ def dist(a,b): return math.hypot(*sub(a,b))
 def cross(a,b): return a[0]*b[1]-a[1]*b[0]
 def grow(r,x): return r[0]-x,r[1]-x,r[2]+x,r[3]+x
 def move(r,p): return r[0]+p[0],r[1]+p[1],r[2]+p[0],r[3]+p[1]
-def overlap(a,b): return a[0]<b[2] and a[2]>b[0] and a[1]<b[3] and a[3]>b[1]
+def overlap(a,b):
+    # KiCad integer-nanometre quantization can differ by a few nm between
+    # translated bounding boxes and actual placement. Retain all 0.55 mm+
+    # body padding; ignore only sub-10-nm numerical tangencies.
+    eps=0.00001
+    return a[0]<b[2]-eps and a[2]>b[0]+eps and a[1]<b[3]-eps and a[3]>b[1]+eps
 def inside(r): return r[0]>=EDGE and r[1]>=EDGE and r[2]<=W-EDGE and r[3]<=H-EDGE
 def box(p):
     b=p.GetBoundingBox()
@@ -209,7 +214,12 @@ class Layout:
                         if inside(bb) and not any(overlap(bb,b) for b in self.bounds.values()):
                             possible.append((100+dist((x,y),origin),dist((x,y),origin),x,y,0))
             assert possible,("placement exhausted",ref)
-            _,_,x,y,a=min(possible); self.place(ref,x,y,a)
+            for _,_,x,y,a in sorted(possible):
+                actual=self.geom(ref,(x,y),a)
+                if inside(actual) and not any(overlap(actual,b) for b in self.bounds.values()):
+                    self.place(ref,x,y,a)
+                    break
+            else: raise AssertionError(("all actual placement candidates collided",ref))
             for _,_,q in targets: self.usage[q]+=1
         corners=[(0,0),(W,0),(W,H),(0,H),(0,0)]
         for a,b in zip(corners,corners[1:]):
