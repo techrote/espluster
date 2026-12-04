@@ -28,7 +28,7 @@ jobs:
           dpkg-query -W kicad kicad-footprints > physical-evidence/cad-packages.txt
           /usr/bin/python3 -c 'import pcbnew; print(pcbnew.Version())'
           git rev-parse HEAD > physical-evidence/source-commit.txt
-          sha256sum kicad/*.kicad_sch kicad/*.kicad_sym kicad/*.kicad_pro kicad/*-lib-table tools/build_pcb_seed.py bom-engineering.csv > physical-evidence/source-sha256.txt
+          sha256sum kicad/*.kicad_sch kicad/*.kicad_sym kicad/*.kicad_pro kicad/*-lib-table kicad/MemTileFootprints.pretty/*.kicad_mod tools/build_pcb_seed.py bom-engineering.csv > physical-evidence/source-sha256.txt
       - name: Native source checks and netlist
         run: |
           python3 tools/preflight.py

@@ -110,7 +110,8 @@ class Layout:
         assert path.is_file(),("missing exact footprint",ref,str(path))
         fp=k.FootprintLoad(str(folder),name)
         assert fp,("unreadable footprint",ref,identity)
-        lid=k.LIB_ID(); lid.SetLibNickname(lib); lid.SetLibItemName(name); fp.SetFPID(lid)
+        fp.SetFPIDAsString(identity)
+        assert fp.GetFPIDAsString()==identity, (ref,identity,fp.GetFPIDAsString())
         fp.SetReference(ref); fp.SetValue(value); fp.Value().SetVisible(False)
         if component is not None:
             sheet=component.find("sheetpath"); stamp=component.findtext("tstamps","").split()

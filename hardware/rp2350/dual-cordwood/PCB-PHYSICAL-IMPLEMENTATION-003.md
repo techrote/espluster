@@ -5,7 +5,7 @@
 ## Physical approach
 
 - 104 × 72 mm diagnostic board, intentionally not direct-mating. Original 23.50 × 18.00 mm owner datum remains untouched. The larger outline is a provisional engineering choice to allow accessible headers, probe access and mounting; it also fits the currently published standard PCBA 70 × 70 mm minimum.
-- Two identically oriented RP2350 tiles with QMI facing the adjacent PSRAM. Actual package footprints are loaded from native KiCad 9 libraries; the checked-in MemTile inductor is used without substitution. Exact footprint library file SHA-256 is recorded. Eight existing diagnostic connectors have explicit generic 2.54 mm vertical single-row THT footprints; pin assignments and all component references are unchanged. Generic connector MPN/assembly sourcing is not finished. Header V3V3 is a voltage reference, not permission to tie independently USB-powered workers together.
+- Two identically oriented RP2350 tiles with QMI facing the adjacent PSRAM. Actual package footprints are loaded from native KiCad 9 libraries; the checked-in MemTile inductor is corrected to the exact vendor land pattern without changing part identity or pad numbering. Exact footprint library file SHA-256 is recorded. Eight existing diagnostic connectors have explicit generic 2.54 mm vertical single-row THT footprints; pin assignments and all component references are unchanged. Generic connector MPN/assembly sourcing is not finished. Header V3V3 is a voltage reference, not permission to tie independently USB-powered workers together.
 - Four-layer candidate, 1.6 mm nominal, 1 oz outer/0.5 oz inner, green ENIG. F.Cu components and signals; In1.Cu reserved GND; In2.Cu reserved power distribution (not yet implemented); B.Cu secondary routing. Actual filled ground zone continuity and local connections require native DRC and review. No hidden inner-layer signal cuts.
 - Initial routing attempts use 0.15 mm signal copper, 0.15 mm nominal spacing, 0.30 mm edge clearance and 0.30/0.60 mm through vias. QMI, crystal and selected regulator nets are attempted on F.Cu only. No unreviewed via-in-pad process. The bounded router uses native pad geometry and conservative collision screening, but is not a sign-off router. Failed edges remain in the report, not silently counted as connected. Native KiCad DRC and manual correction are required.
 - The baseline has testpoint requirements but no dedicated electrical testpoint references. Do not invent new QMI stubs before electrical reconciliation. Existing SWD and connector access is retained; dedicated local rail and signal testpoint layout, exposed-pad thermal/ground connection, actual regulator-loop geometry and rail sizing remain closure items.
@@ -29,7 +29,13 @@ The native workflow records the actual installed CAD version, native ERC, native
 - Raspberry Pi https://www.raspberrypi.com/documentation/microcontrollers/microcontroller-chips.html : RP2350A QFN-60 7 × 7 mm; manufacturer package drawing has 0.4 mm pitch and nominal 3.4 × 3.4 mm EP.
 - AP Memory https://www.apmemory.com/en/downloadFiles/0324112120g3605268 : exact SN ordering suffix is SOP-8 150 mil. Land-pattern, solder-paste, actual stock and assembly review are still required.
 
+- Abracon exact AOTA-B201610S3R3-101-T drawing https://abracon.com/datasheets/AOTA-B201610S3R3-101-T.pdf (Rev A, 2024-09-13, p. 4): two 1.00 × 1.60 mm pads, 1.00 mm gap. Inherited 0.80 × 1.60 mm pads / 0.70 mm gap corrected locally; pad 1 remains dot-marked, connected to LX under the baseline pin contract. Actual reel rotation, polarity marking and switch-loop inspection remain open. No other MemTile lane modified.
+
 Order-time stackup, dielectric thickness, exact passive MPNs and connector selections, QFN paste/EP treatment, JLC rotation mapping and stock are not established. No fabrication or expenditure is authorized. F4–F7 remain HOLD.
+
+## Native run history
+
+- Run 47343653192, KiCad 9.0.9: native ERC 0 violations, native A-MEM/fabric graph checks PASS, schematic PDF exported. PCB generation failed before placement on a SWIG UTF8 argument to LIB_ID.SetLibNickname. Replaced with FOOTPRINT.SetFPIDAsString and explicit equality check. Fresh native execution required.
 
 ## Successor
 
