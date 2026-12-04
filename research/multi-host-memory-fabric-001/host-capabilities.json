@@ -1,0 +1,59 @@
+{
+  "schema": 1,
+  "status": "PROPOSED_NOT_WIRE_ABI",
+  "profiles": [
+    {
+      "id": "s3-resident",
+      "localPSRAM": null,
+      "transport": "existing physical SPI slave mode0 + sidebands",
+      "maxSlotBytes": 1024,
+      "maxDataBytes": 960,
+      "maxLiveJobsPerOwner": 1,
+      "internalDMA": true,
+      "physicalAdmitted": false
+    },
+    {
+      "id": "cyd-stock",
+      "localPSRAM": 0,
+      "transport": null,
+      "maxSlotBytes": null,
+      "internalDMA": true,
+      "physicalAdmitted": false
+    },
+    {
+      "id": "cyd-psram",
+      "physicalPSRAM": 8388608,
+      "mappedCeiling": 4194304,
+      "transport": null,
+      "internalDMA": true,
+      "directPSRAMDMA": false,
+      "physicalAdmitted": false
+    },
+    {
+      "id": "cyd-via-s3",
+      "transport": "application bridge not implemented",
+      "physicalAdmitted": false
+    },
+    {
+      "id": "cyd-direct",
+      "transport": "blocked: pins, SPI slave timing, MISO isolation",
+      "physicalAdmitted": false
+    }
+  ],
+  "requiredDiscovery": [
+    "internal_free",
+    "internal_largest",
+    "psram_physical",
+    "psram_heap_free",
+    "psram_largest",
+    "transport_latency_distribution",
+    "measured_bandwidth",
+    "remote_capacity",
+    "kernel_capabilities",
+    "epochs",
+    "max_outstanding",
+    "reset_recovery",
+    "deadline_constraints"
+  ],
+  "unknown": "null means unmeasured, not zero"
+}
