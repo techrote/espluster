@@ -14,11 +14,11 @@ C3 C4 C5 C6 C7 C9 C103 C104 C105 C106 C107 C109,12,,4.7uF,Capacitor_SMD:C_0603_1
 C8 C10 C11 C12 C13 C14 C15 C16 C17 C18 C21 C22 C108 C110 C111 C112 C113 C114 C115 C116 C117 C118 C121 C122,24,,100nF,Capacitor_SMD:C_0603_1608Metric,,A-SAFE A-MEM,rail decoupling,ENGINEERING,tile schematic only; DRAFT HOLD
 C19 C119,2,,100nF,Capacitor_SMD:C_0603_1608Metric,,A-SAFE A-MEM,PSRAM local decoupling,ENGINEERING,tile schematic only; DRAFT HOLD
 C20 C120,2,,1uF,Capacitor_SMD:C_0603_1608Metric,,A-SAFE A-MEM,PSRAM local decoupling,ENGINEERING,tile schematic only; DRAFT HOLD
-J301 J302,2,,M0/M1 SWD RUN,connector footprint pending,,A-SAFE A-MEM,independent SWD/reset,ENGINEERING,debug schematic only; DRAFT HOLD
+J301 J302,2,,M0/M1 SWD RUN,Connector_PinHeader_2.54mm:PinHeader_1x05_P2.54mm_Vertical,,A-SAFE A-MEM,independent SWD/reset,ENGINEERING,debug schematic only; DRAFT HOLD
 R401 R402 R403 R404 R405 R406 R407 R408 R409 R410 R411 R412 R413 R414 R415 R416 R417 R418 R419,19,,0R,Resistor_SMD:R_0402_1005Metric,,A-SAFE A-MEM,RP source-series candidate; 22-47R only after measured tuning,ENGINEERING,complete schematic; sourcing/layout/physical HOLD
 R601 R602 R603 R604 R605 R606 R607 R608 R609 R610 R611 R612 R613 R614 R615 R616 R617 R618 R619 R620 R621 R622,22,,47k,Resistor_SMD:R_0603_1608Metric,,A-SAFE A-MEM,worker and peer idle bias,ENGINEERING,complete schematic; sourcing/layout/physical HOLD
-J101 J102 J201 J202,4,,worker 1x10,connector footprint pending,,A-SAFE A-MEM,four diagnostic worker interfaces,ENGINEERING,complete schematic; sourcing/layout/physical HOLD
-J401,1,,PEER_TEST_DNP,connector footprint pending,,DNP,optional peer measurement header,ENGINEERING,complete schematic; sourcing/layout/physical HOLD
-J501,1,,3V3_POWER_IN,connector footprint pending,,A-SAFE A-MEM,external regulated input,ENGINEERING,complete schematic; sourcing/layout/physical HOLD
+J101 J102 J201 J202,4,,worker 1x10,Connector_PinHeader_2.54mm:PinHeader_1x10_P2.54mm_Vertical,,A-SAFE A-MEM,four diagnostic worker interfaces,ENGINEERING,complete schematic; sourcing/layout/physical HOLD
+J401,1,,PEER_TEST_DNP,Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical,,DNP,optional peer measurement header,ENGINEERING,complete schematic; sourcing/layout/physical HOLD
+J501,1,,3V3_POWER_IN,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,,A-SAFE A-MEM,external regulated input,ENGINEERING,complete schematic; sourcing/layout/physical HOLD
 C501,1,,22uF,Capacitor_SMD:C_0805_2012Metric,,A-SAFE A-MEM,input bulk candidate,ENGINEERING,complete schematic; sourcing/layout/physical HOLD
 C502,1,,1uF,Capacitor_SMD:C_0805_2012Metric,,A-SAFE A-MEM,input local bypass candidate,ENGINEERING,complete schematic; sourcing/layout/physical HOLD
