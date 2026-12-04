@@ -1,7 +1,7 @@
 (kicad_sch (version 20230121) (generator eeschema)
   (uuid 7d000000-0000-4000-8000-000000000001)
   (paper "A3")
-  (title_block (title "2x2350Aw2xPSRAM-CORDWOOD Rev-A — DRAFT/HOLD") (rev "A"))
+  (title_block (title "2x2350Aw2xPSRAM-CORDWOOD Rev-A-ISO005B — DRAFT/HOLD") (rev "A"))
   (lib_symbols)
   (sheet (at 25.4 38.1) (size 76.2 101.6)
     (stroke (width 0) (type default)) (fill (color 0 0 0 0.0000))

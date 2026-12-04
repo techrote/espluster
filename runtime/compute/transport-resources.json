@@ -86,13 +86,28 @@
     "master_clock_low_cycles_per_bit": 3
   },
   "management": {
-    "uart": 1,
-    "tx": 24,
-    "rx": 25
+    "uart": null,
+    "tx": null,
+    "rx": null,
+    "access": "independent SRAM/SWD mailboxes; ISO005B GPIO allocation excludes worker and peer"
   },
   "psram": {
     "transport_dma_direct_psram": false,
-    "staging": "internal SRAM only"
+    "staging": "internal SRAM only",
+    "isolation_gpio": {
+      "request": 2,
+      "fixture": 3,
+      "pg": 24,
+      "gate": 25
+    },
+    "interlock_gpio": {
+      "cs1": 0,
+      "ticket": 26,
+      "fault": 27,
+      "cycle": 28,
+      "window": 29,
+      "done": 1
+    }
   },
   "hardware_evidence": {
     "physical": false,

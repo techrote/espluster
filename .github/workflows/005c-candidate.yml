@@ -1,0 +1,89 @@
+name: 005C candidate qualification (HOLD)
+on:
+  push:
+    branches: [hardware/memory-tile-architectural-simplification-005c]
+  pull_request:
+    branches: [development/resident-compute-002]
+permissions:
+  contents: read
+concurrency:
+  group: 005c-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  host:
+    if: github.event_name == 'push' || github.head_ref == 'hardware/memory-tile-architectural-simplification-005c'
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - shell: bash
+        run: |
+          cd hardware/rp2350/dual-cordwood/simplification-005c
+          node compare-memory.mjs
+          node check-005c.mjs --expect-hold
+      - if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          cd hardware/rp2350/dual-cordwood/simplification-005c
+          gcc -std=c11 -Wall -Wextra -Werror -O2 block005c.c test_block005c.c -o test-gcc
+          ./test-gcc
+          clang -std=c11 -Wall -Wextra -Werror -O1 -g -fsanitize=address,undefined block005c.c test_block005c.c -o test-san
+          ./test-san
+      - if: runner.os == 'Windows'
+        uses: ilammy/msvc-dev-cmd@v1
+      - if: runner.os == 'Windows'
+        shell: cmd
+        run: |
+          cd hardware\rp2350\dual-cordwood\simplification-005c
+          cl /nologo /std:c11 /W4 /WX /O2 block005c.c test_block005c.c /Fe:test-msvc.exe
+          test-msvc.exe
+  cad:
+    if: github.event_name == 'push' || github.head_ref == 'hardware/memory-tile-architectural-simplification-005c'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y kicad kicad-symbols kicad-footprints
+          kicad-cli version
+          mkdir -p evidence
+          cd hardware/rp2350/dual-cordwood/simplification-005c/kicad
+          kicad-cli sch export netlist --format kicadxml -o "$GITHUB_WORKSPACE/evidence/005c.net.xml" dual-cordwood.kicad_sch
+          kicad-cli sch erc --exit-code-violations -o "$GITHUB_WORKSPACE/evidence/005c-erc.txt" dual-cordwood.kicad_sch
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: 005c-cad-HOLD
+          path: evidence/
+  target:
+    if: github.event_name == 'push' || github.head_ref == 'hardware/memory-tile-architectural-simplification-005c'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc-arm-none-eabi libnewlib-arm-none-eabi libstdc++-arm-none-eabi-newlib cmake ninja-build
+          git clone https://github.com/raspberrypi/pico-sdk.git "$RUNNER_TEMP/pico-sdk"
+          git -C "$RUNNER_TEMP/pico-sdk" checkout a1438dff1d38bd9c65dbd693f0e5db4b9ae91779
+          git -C "$RUNNER_TEMP/pico-sdk" submodule update --init --recursive
+          cmake -S runtime/compute/targets/rp2350-pio005c -B build-005c -G Ninja -DPICO_SDK_PATH="$RUNNER_TEMP/pico-sdk"
+          cmake --build build-005c
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: 005c-safe-build-only-HOLD
+          path: |
+            build-005c/espl_005c_safe.elf
+            build-005c/espl_005c_safe.uf2

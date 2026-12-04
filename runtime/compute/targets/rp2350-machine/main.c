@@ -31,7 +31,7 @@ typedef struct {
 /* Write arguments and command, then command_sequence LAST. */
 volatile machine_mailbox cm_machine_mailbox={
  .magic=UINT32_C(0x434d4d31),.version=1,.worker_mask=1,.requested_hz=100000,
- .psram_requested_hz=5000000,.verify_bytes=4096,.verify_seed=0x2350a,
+ .psram_requested_hz=B05_MAPPED_HZ,.verify_bytes=4096,.verify_seed=0x2350a,
  .experimental=CM_MACHINE_EXPERIMENTAL,.source=CM_SOURCE_SHA
 };
 static fr_bank bank;static cm_service service;static cm_psram memory;static cm_qmi_target qmi;
@@ -43,6 +43,7 @@ static uint8_t cached[2][FR_SLOT];static uint16_t clients[2];
 static uint32_t client_epochs[2],port_states[2],worker_mask,state,snapshot,last_command;
 static bool pending[2],initialized;static uint64_t kernel_us,last_report;
 static void report(uint32_t result){
+ cm_qmi_report_iso(&qmi);
  cm_machine_mailbox.snapshot_begin=++snapshot;__dmb();
  cm_machine_mailbox.result=result;cm_machine_mailbox.state=state;
  cm_machine_mailbox.experimental=CM_MACHINE_EXPERIMENTAL;cm_machine_mailbox.completed_sequence=last_command;
@@ -66,7 +67,13 @@ static void stop_machine(uint32_t next_state){
  for(unsigned p=0;p<2;p++)if(drivers[p].opened){
   cm_pio_link_quarantine(&drivers[p],CM_LINK_CANCEL_UNCERTAIN);if(port_states[p]==1)port_states[p]=3;
  }
- if(memory.io.stop)cm_psram_stop(&memory);else cm_qmi_safe_idle(&qmi);
+ if(memory.io.stop){
+  if(next_state==MACHINE_FAILED&&memory.state!=CM_PSRAM_IDLE&&memory.state!=CM_PSRAM_STOPPED)cm_psram_quarantine(&memory);
+  else if(memory.state!=CM_PSRAM_QUARANTINED)cm_psram_stop(&memory);
+  else cm_qmi_safe_idle(&qmi);
+ }else cm_qmi_safe_idle(&qmi);
+ bank.capacity=0;
+ memset(cached,0,sizeof cached);memset(pending,0,sizeof pending);
  state=next_state;
 }
 #if CM_MACHINE_EXPERIMENTAL
@@ -113,12 +120,18 @@ static bool receive(unsigned p,const uint8_t *rx,uint64_t now){
  if(f.type==FR_IDLE)return !f.seq&&!f.ack&&!f.job&&!f.credit&&!f.len;
  return cm_service_exchange(&service,clients[p],rx,cached[p],now);
 }
+static bool memory_healthy(void){
+ if(memory.state==CM_PSRAM_QUARANTINED||(qmi.mapped&&!cm_qmi_poll(&qmi))){stop_machine(MACHINE_FAILED);report(1);return false;}
+ return true;
+}
 static void poll_port(unsigned p,uint64_t now){
- if(!(worker_mask&(1u<<p))||port_states[p]!=1)return;
+ if(state!=MACHINE_RUNNING||!(worker_mask&(1u<<p))||port_states[p]!=1||!memory_healthy())return;
  cm_pio_link_poll(&drivers[p],now);if(links[p].quarantined){port_fault(p,CM_LINK_QUARANTINED);return;}
  if(pending[p]){
   const uint8_t *rx;cm_link_status result=cm_link_result(&links[p],tickets[p],&rx);if(result==CM_LINK_BUSY)return;
-  if(result!=CM_LINK_OK||!rx||!receive(p,rx,time_us_64())){port_fault(p,CM_LINK_IO_ERROR);return;}
+  bool ok=result==CM_LINK_OK&&rx&&receive(p,rx,time_us_64());
+  if(!memory_healthy())return;
+  if(!ok){port_fault(p,CM_LINK_IO_ERROR);return;}
   if(cm_link_recycle(&links[p],tickets[p])!=CM_LINK_OK){port_fault(p,CM_LINK_IO_ERROR);return;}
   pending[p]=false;
   /* DONE precedes final READY-low; inspect only after ownership returns. */
@@ -128,6 +141,7 @@ static void poll_port(unsigned p,uint64_t now){
  }
  uint8_t *tx,*rx;
  if(cm_link_claim(&links[p],&tickets[p],&tx,&rx)!=CM_LINK_OK){port_fault(p,CM_LINK_IO_ERROR);return;}
+ if(!memory_healthy())return;
  memcpy(tx,cached[p],FR_SLOT);now=time_us_64();
  if(cm_link_submit(&links[p],tickets[p],now,now+5000000u)!=CM_LINK_OK){port_fault(p,CM_LINK_IO_ERROR);return;}
  pending[p]=true;
@@ -135,9 +149,10 @@ static void poll_port(unsigned p,uint64_t now){
 int main(void){
  qmi.abort_requested=&cm_machine_mailbox.abort_requested;cm_qmi_safe_idle(&qmi);
  cm_psram_profile profile;cm_psram_io io=cm_qmi_io(&qmi);
- if(!cm_psram_make_profile(clock_get_hz(clk_sys),5000000,&profile)||!cm_psram_init(&memory,&io,&profile))state=MACHINE_FAILED;
+ if(!cm_psram_make_profile(clock_get_hz(clk_sys),B05_MAPPED_HZ,&profile)||!cm_psram_init(&memory,&io,&profile))state=MACHINE_FAILED;
  report(0);
  for(;;){
+  if(state==MACHINE_RUNNING)(void)memory_healthy();
   if(cm_machine_mailbox.abort_requested&&state==MACHINE_RUNNING){stop_machine(MACHINE_STOPPED);report(0);}
   uint32_t sequence=cm_machine_mailbox.command_sequence;
   if(sequence&&sequence!=last_command){
@@ -155,7 +170,7 @@ int main(void){
   }
   if(state==MACHINE_RUNNING){
    for(unsigned p=0;p<2;p++)poll_port(p,time_us_64());
-   uint64_t before=time_us_64();(void)cm_service_step(&service,before);kernel_us+=time_us_64()-before;
+   if(state==MACHINE_RUNNING){uint64_t before=time_us_64();(void)cm_service_step(&service,before);kernel_us+=time_us_64()-before;(void)memory_healthy();}
   }
   uint64_t now=time_us_64();if(now-last_report>=100000u){last_report=now;report(cm_machine_mailbox.result);}
   tight_loop_contents();
