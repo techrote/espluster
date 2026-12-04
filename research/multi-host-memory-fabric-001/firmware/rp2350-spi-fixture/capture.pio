@@ -1,0 +1,17 @@
+; Separate isolated synthetic fixture, SPI mode 0, no output pins.
+; Caller only arms while CS high and SCK low. CS GP2, SCK GP3, MOSI GP4.
+; Captures fixed 32-bit command+address, then waits for select release.
+; CPU timeout/early select release resets SM, never drives a bus.
+.program capture32
+.wrap_target
+    wait 0 gpio 2
+    set x, 31
+bit_loop:
+    wait 1 gpio 3
+    in pins, 1
+    wait 0 gpio 3
+    jmp x-- bit_loop
+    push block
+    wait 1 gpio 2
+    irq 0 rel
+.wrap
