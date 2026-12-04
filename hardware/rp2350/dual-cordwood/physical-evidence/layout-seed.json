@@ -1,0 +1,1532 @@
+{
+  "board_sha256": "3c21c6ce22dcd1c818c25ebf138f803b8d0ca61de279b5b1cca6bbae4af5af31",
+  "dimensions_mm": [
+    104.0,
+    72.0
+  ],
+  "electrical_references": 123,
+  "footprint_sources": {
+    "Capacitor_SMD:C_0603_1608Metric": {
+      "sha256": "86a101f1dbc512aa9a73532f4b837db141edd5bded65094b0d13dca3fc3f6c68",
+      "source": "/usr/share/kicad/footprints/Capacitor_SMD.pretty/C_0603_1608Metric.kicad_mod"
+    },
+    "Capacitor_SMD:C_0805_2012Metric": {
+      "sha256": "1e9871a31457c9d9932d22edb68ed91c275a6270066239b08d192eead990c301",
+      "source": "/usr/share/kicad/footprints/Capacitor_SMD.pretty/C_0805_2012Metric.kicad_mod"
+    },
+    "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical": {
+      "sha256": "5a656ff149fccf131618c4f56ab3c7f72c2a14c2d763fbfaacd61a8581e3b4c5",
+      "source": "/usr/share/kicad/footprints/Connector_PinHeader_2.54mm.pretty/PinHeader_1x02_P2.54mm_Vertical.kicad_mod"
+    },
+    "Connector_PinHeader_2.54mm:PinHeader_1x05_P2.54mm_Vertical": {
+      "sha256": "df0f8b4ac6fe51a1bb80f5e97680a3c1d84252ef4a674aa5dd82552deb10ec67",
+      "source": "/usr/share/kicad/footprints/Connector_PinHeader_2.54mm.pretty/PinHeader_1x05_P2.54mm_Vertical.kicad_mod"
+    },
+    "Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical": {
+      "sha256": "3821ebb872b33c89cde71f9dead0ad6976eef18d74dd72b249e795f315294ff8",
+      "source": "/usr/share/kicad/footprints/Connector_PinHeader_2.54mm.pretty/PinHeader_1x06_P2.54mm_Vertical.kicad_mod"
+    },
+    "Connector_PinHeader_2.54mm:PinHeader_1x10_P2.54mm_Vertical": {
+      "sha256": "935645a9963c1b4978d58519c3ca87a0cf14cf1a65b5745fec73591fc25816fc",
+      "source": "/usr/share/kicad/footprints/Connector_PinHeader_2.54mm.pretty/PinHeader_1x10_P2.54mm_Vertical.kicad_mod"
+    },
+    "Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm": {
+      "sha256": "4d7cc6e99752c0973cd8d87fa2e5a52df5611eccce0fb95165d67c22dbf6716b",
+      "source": "/usr/share/kicad/footprints/Crystal.pretty/Crystal_SMD_3225-4Pin_3.2x2.5mm.kicad_mod"
+    },
+    "Fiducial:Fiducial_1mm_Mask2mm": {
+      "sha256": "b24e5e47cbab9ee79e179426cfb96a2e5670c35426a20ac08400d4868369e173",
+      "source": "/usr/share/kicad/footprints/Fiducial.pretty/Fiducial_1mm_Mask2mm.kicad_mod"
+    },
+    "MemTileFootprints:L_AOTA_B201610S_2016": {
+      "sha256": "0e9d1c85cbb2c51b0d42c5643f677b58f041f9b85e5ca2747002ed1f80764319",
+      "source": "/home/runner/work/espluster/espluster/hardware/rp2350/dual-cordwood/kicad/MemTileFootprints.pretty/L_AOTA_B201610S_2016.kicad_mod"
+    },
+    "MountingHole:MountingHole_2.2mm_M2": {
+      "sha256": "3ac1576b6ab02080ac7c2c716030f13550ab602a7a0f61ae0c461ead5263ecc7",
+      "source": "/usr/share/kicad/footprints/MountingHole.pretty/MountingHole_2.2mm_M2.kicad_mod"
+    },
+    "Package_DFN_QFN:QFN-60-1EP_7x7mm_P0.4mm_EP3.4x3.4mm": {
+      "sha256": "75db4050716334ff79afacf85f463ff59690a56190480611ee316b9c318ea2b7",
+      "source": "/usr/share/kicad/footprints/Package_DFN_QFN.pretty/QFN-60-1EP_7x7mm_P0.4mm_EP3.4x3.4mm.kicad_mod"
+    },
+    "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm": {
+      "sha256": "623e154d907cd3e49387a81775898feee35c4ed5fd3317865ad11c322f72adfb",
+      "source": "/usr/share/kicad/footprints/Package_SO.pretty/SOIC-8_3.9x4.9mm_P1.27mm.kicad_mod"
+    },
+    "Package_TO_SOT_SMD:SOT-23-5": {
+      "sha256": "2a5c9e030fb192cd2393b5f95872fe796deb29ae7570c83050e19f7b78ceea71",
+      "source": "/usr/share/kicad/footprints/Package_TO_SOT_SMD.pretty/SOT-23-5.kicad_mod"
+    },
+    "Resistor_SMD:R_0402_1005Metric": {
+      "sha256": "3d0936db48c6ab489699460947c0404419ffeb7b715a627460c54e101212ce02",
+      "source": "/usr/share/kicad/footprints/Resistor_SMD.pretty/R_0402_1005Metric.kicad_mod"
+    },
+    "Resistor_SMD:R_0603_1608Metric": {
+      "sha256": "32e6f926b4be772aeabae6060210133fbf78854a3fe12ca7011b4916ed49f134",
+      "source": "/usr/share/kicad/footprints/Resistor_SMD.pretty/R_0603_1608Metric.kicad_mod"
+    }
+  },
+  "limits": [
+    "Native DRC is authoritative; router attempts are not native unrouted counts.",
+    "GND/V3V3 inner planes require native filled-zone, continuity and island review; EP, local 1V1/1V8 rail and regulator-loop sizing require manual review.",
+    "Net copper length is not QMI point-to-point delay or SI qualification.",
+    "Dedicated testpoints, passive/connector MPNs and rotation qualification remain open."
+  ],
+  "mechanical_references": 7,
+  "netlist_pins": 428,
+  "nets": 115,
+  "origin_mm": [
+    30.0,
+    30.0
+  ],
+  "pin_graph": "PASS_NATIVE_RELOAD",
+  "routes": {
+    "/M0_A_MEM/LX": {
+      "layers": [
+        "F.Cu"
+      ],
+      "length_mm": 4.6784,
+      "segments": 2,
+      "vias": 0
+    },
+    "/M0_A_MEM/Q_CS": {
+      "layers": [
+        "F.Cu"
+      ],
+      "length_mm": 10.132,
+      "segments": 5,
+      "vias": 0
+    },
+    "/M0_A_MEM/Q_D1": {
+      "layers": [
+        "F.Cu"
+      ],
+      "length_mm": 4.0966,
+      "segments": 2,
+      "vias": 0
+    },
+    "/M0_A_MEM/Q_D2": {
+      "layers": [
+        "F.Cu"
+      ],
+      "length_mm": 10.0288,
+      "segments": 4,
+      "vias": 0
+    },
+    "/M0_A_MEM/V1V1": {
+      "layers": [
+        "F.Cu"
+      ],
+      "length_mm": 20.5108,
+      "segments": 9,
+      "vias": 0
+    },
+    "/M0_A_MEM/V1V8": {
+      "layers": [
+        "F.Cu",
+        "B.Cu"
+      ],
+      "length_mm": 35.8259,
+      "segments": 14,
+      "vias": 4
+    },
+    "/M0_A_MEM/VREG_A": {
+      "layers": [
+        "F.Cu"
+      ],
+      "length_mm": 5.5564,
+      "segments": 4,
+      "vias": 0
+    },
+    "/M0_A_MEM/XIN": {
+      "layers": [
+        "F.Cu"
+      ],
+      "length_mm": 13.65,
+      "segments": 5,
+      "vias": 0
+    },
+    "/M0_A_MEM/XOUT": {
+      "layers": [
+        "F.Cu"
+      ],
+      "length_mm": 7.625,
+      "segments": 2,
+      "vias": 0
+    },
+    "/M0_A_MEM/XTAL_OUT": {
+      "layers": [
+        "F.Cu"
+      ],
+      "length_mm": 6.8781,
+      "segments": 3,
+      "vias": 0
+    },
+    "/M1_A_MEM/LX": {
+      "layers": [
+        "F.Cu"
+      ],
+      "length_mm": 4.6784,
+      "segments": 2,
+      "vias": 0
+    },
+    "/M1_A_MEM/Q_CS": {
+      "layers": [
+        "F.Cu"
+      ],
+      "length_mm": 10.132,
+      "segments": 5,
+      "vias": 0
+    },
+    "/M1_A_MEM/Q_D1": {
+      "layers": [
+        "F.Cu"
+      ],
+      "length_mm": 4.0966,
+      "segments": 2,
+      "vias": 0
+    },
+    "/M1_A_MEM/Q_D2": {
+      "layers": [
+        "F.Cu"
+      ],
+      "length_mm": 10.0288,
+      "segments": 4,
+      "vias": 0
+    },
+    "/M1_A_MEM/V1V1": {
+      "layers": [
+        "F.Cu"
+      ],
+      "length_mm": 27.0469,
+      "segments": 13,
+      "vias": 0
+    },
+    "/M1_A_MEM/V1V8": {
+      "layers": [
+        "F.Cu",
+        "B.Cu"
+      ],
+      "length_mm": 23.8635,
+      "segments": 10,
+      "vias": 2
+    },
+    "/M1_A_MEM/VREG_A": {
+      "layers": [
+        "F.Cu"
+      ],
+      "length_mm": 5.5564,
+      "segments": 4,
+      "vias": 0
+    },
+    "/M1_A_MEM/XOUT": {
+      "layers": [
+        "F.Cu"
+      ],
+      "length_mm": 6.4,
+      "segments": 3,
+      "vias": 0
+    },
+    "/M1_A_MEM/XTAL_OUT": {
+      "layers": [
+        "F.Cu"
+      ],
+      "length_mm": 9.8768,
+      "segments": 5,
+      "vias": 0
+    },
+    "GND": {
+      "layers": [
+        "F.Cu"
+      ],
+      "length_mm": 89.9705,
+      "segments": 82,
+      "vias": 82
+    },
+    "M0_PEER_CLK": {
+      "layers": [
+        "F.Cu",
+        "B.Cu"
+      ],
+      "length_mm": 15.0067,
+      "segments": 4,
+      "vias": 2
+    },
+    "M0_PEER_CLK_PHY": {
+      "layers": [
+        "F.Cu",
+        "B.Cu"
+      ],
+      "length_mm": 22.6697,
+      "segments": 6,
+      "vias": 2
+    },
+    "M0_PEER_TX": {
+      "layers": [
+        "F.Cu"
+      ],
+      "length_mm": 15.09,
+      "segments": 3,
+      "vias": 0
+    },
+    "M0_PEER_TX_PHY": {
+      "layers": [
+        "F.Cu"
+      ],
+      "length_mm": 21.5629,
+      "segments": 2,
+      "vias": 0
+    },
+    "M0_RUN": {
+      "layers": [
+        "F.Cu",
+        "B.Cu"
+      ],
+      "length_mm": 23.7579,
+      "segments": 6,
+      "vias": 2
+    },
+    "M0_SWCLK": {
+      "layers": [
+        "F.Cu",
+        "B.Cu"
+      ],
+      "length_mm": 24.3874,
+      "segments": 4,
+      "vias": 2
+    },
+    "M0_W0_CS_N": {
+      "layers": [
+        "F.Cu",
+        "B.Cu"
+      ],
+      "length_mm": 13.9759,
+      "segments": 4,
+      "vias": 2
+    },
+    "M0_W0_CS_N_PHY": {
+      "layers": [
+        "F.Cu",
+        "B.Cu"
+      ],
+      "length_mm": 21.9267,
+      "segments": 6,
+      "vias": 2
+    },
+    "M0_W0_DONE": {
+      "layers": [
+        "F.Cu",
+        "B.Cu"
+      ],
+      "length_mm": 9.6285,
+      "segments": 4,
+      "vias": 2
+    },
+    "M0_W0_MISO": {
+      "layers": [
+        "F.Cu",
+        "B.Cu"
+      ],
+      "length_mm": 42.1501,
+      "segments": 4,
+      "vias": 2
+    },
+    "M0_W0_MOSI_PHY": {
+      "layers": [
+        "F.Cu"
+      ],
+      "length_mm": 12.1358,
+      "segments": 2,
+      "vias": 0
+    },
+    "M0_W0_READY": {
+      "layers": [
+        "F.Cu",
+        "B.Cu"
+      ],
+      "length_mm": 16.9625,
+      "segments": 4,
+      "vias": 2
+    },
+    "M0_W0_REQ": {
+      "layers": [
+        "F.Cu",
+        "B.Cu"
+      ],
+      "length_mm": 9.6645,
+      "segments": 4,
+      "vias": 2
+    },
+    "M0_W0_SCK": {
+      "layers": [
+        "F.Cu",
+        "B.Cu"
+      ],
+      "length_mm": 17.9428,
+      "segments": 4,
+      "vias": 2
+    },
+    "M0_W0_SCK_PHY": {
+      "layers": [
+        "F.Cu"
+      ],
+      "length_mm": 14.7351,
+      "segments": 2,
+      "vias": 0
+    },
+    "M0_W0_STOP_PHY": {
+      "layers": [
+        "F.Cu"
+      ],
+      "length_mm": 8.37,
+      "segments": 4,
+      "vias": 0
+    },
+    "M0_W1_CS_N": {
+      "layers": [
+        "F.Cu",
+        "B.Cu"
+      ],
+      "length_mm": 15.1389,
+      "segments": 4,
+      "vias": 2
+    },
+    "M0_W1_CS_N_PHY": {
+      "layers": [
+        "F.Cu",
+        "B.Cu"
+      ],
+      "length_mm": 16.7209,
+      "segments": 8,
+      "vias": 4
+    },
+    "M0_W1_DONE": {
+      "layers": [
+        "F.Cu",
+        "B.Cu"
+      ],
+      "length_mm": 16.7503,
+      "segments": 5,
+      "vias": 2
+    },
+    "M0_W1_MISO": {
+      "layers": [
+        "F.Cu",
+        "B.Cu"
+      ],
+      "length_mm": 29.4186,
+      "segments": 4,
+      "vias": 2
+    },
+    "M0_W1_MOSI_PHY": {
+      "layers": [
+        "F.Cu"
+      ],
+      "length_mm": 13.4134,
+      "segments": 2,
+      "vias": 0
+    },
+    "M0_W1_REQ": {
+      "layers": [
+        "F.Cu",
+        "B.Cu"
+      ],
+      "length_mm": 11.575,
+      "segments": 5,
+      "vias": 2
+    },
+    "M0_W1_SCK": {
+      "layers": [
+        "F.Cu"
+      ],
+      "length_mm": 9.89,
+      "segments": 3,
+      "vias": 0
+    },
+    "M0_W1_SCK_PHY": {
+      "layers": [
+        "F.Cu"
+      ],
+      "length_mm": 12.84,
+      "segments": 3,
+      "vias": 0
+    },
+    "M0_W1_STOP": {
+      "layers": [
+        "F.Cu",
+        "B.Cu"
+      ],
+      "length_mm": 26.29,
+      "segments": 5,
+      "vias": 2
+    },
+    "M0_W1_STOP_PHY": {
+      "layers": [
+        "F.Cu"
+      ],
+      "length_mm": 20.5275,
+      "segments": 5,
+      "vias": 0
+    },
+    "M1_PEER_TX": {
+      "layers": [
+        "F.Cu",
+        "B.Cu"
+      ],
+      "length_mm": 16.7978,
+      "segments": 4,
+      "vias": 2
+    },
+    "M1_PEER_TX_PHY": {
+      "layers": [
+        "F.Cu"
+      ],
+      "length_mm": 28.9387,
+      "segments": 2,
+      "vias": 0
+    },
+    "M1_RUN": {
+      "layers": [
+        "F.Cu"
+      ],
+      "length_mm": 14.9989,
+      "segments": 2,
+      "vias": 0
+    },
+    "M1_SWCLK": {
+      "layers": [
+        "F.Cu",
+        "B.Cu"
+      ],
+      "length_mm": 35.55,
+      "segments": 5,
+      "vias": 2
+    },
+    "M1_W0_CS_N": {
+      "layers": [
+        "F.Cu",
+        "B.Cu"
+      ],
+      "length_mm": 10.6797,
+      "segments": 4,
+      "vias": 2
+    },
+    "M1_W0_CS_N_PHY": {
+      "layers": [
+        "F.Cu",
+        "B.Cu"
+      ],
+      "length_mm": 39.2515,
+      "segments": 6,
+      "vias": 2
+    },
+    "M1_W0_DONE": {
+      "layers": [
+        "F.Cu"
+      ],
+      "length_mm": 10.875,
+      "segments": 3,
+      "vias": 0
+    },
+    "M1_W0_MISO": {
+      "layers": [
+        "F.Cu",
+        "B.Cu"
+      ],
+      "length_mm": 32.9888,
+      "segments": 4,
+      "vias": 2
+    },
+    "M1_W0_MOSI_PHY": {
+      "layers": [
+        "F.Cu",
+        "B.Cu"
+      ],
+      "length_mm": 41.4901,
+      "segments": 4,
+      "vias": 2
+    },
+    "M1_W0_READY": {
+      "layers": [
+        "F.Cu"
+      ],
+      "length_mm": 8.275,
+      "segments": 1,
+      "vias": 0
+    },
+    "M1_W0_SCK": {
+      "layers": [
+        "F.Cu",
+        "B.Cu"
+      ],
+      "length_mm": 17.3374,
+      "segments": 4,
+      "vias": 2
+    },
+    "M1_W0_SCK_PHY": {
+      "layers": [
+        "F.Cu"
+      ],
+      "length_mm": 21.2949,
+      "segments": 2,
+      "vias": 0
+    },
+    "M1_W0_STOP_PHY": {
+      "layers": [
+        "F.Cu"
+      ],
+      "length_mm": 30.1975,
+      "segments": 5,
+      "vias": 0
+    },
+    "M1_W1_CS_N": {
+      "layers": [
+        "F.Cu",
+        "B.Cu"
+      ],
+      "length_mm": 19.79,
+      "segments": 4,
+      "vias": 2
+    },
+    "M1_W1_CS_N_PHY": {
+      "layers": [
+        "F.Cu",
+        "B.Cu"
+      ],
+      "length_mm": 35.9153,
+      "segments": 10,
+      "vias": 4
+    },
+    "M1_W1_MOSI_PHY": {
+      "layers": [
+        "F.Cu"
+      ],
+      "length_mm": 10.9788,
+      "segments": 2,
+      "vias": 0
+    },
+    "M1_W1_READY": {
+      "layers": [
+        "F.Cu",
+        "B.Cu"
+      ],
+      "length_mm": 24.8272,
+      "segments": 4,
+      "vias": 2
+    },
+    "M1_W1_REQ": {
+      "layers": [
+        "F.Cu",
+        "B.Cu"
+      ],
+      "length_mm": 20.8094,
+      "segments": 4,
+      "vias": 2
+    },
+    "M1_W1_SCK_PHY": {
+      "layers": [
+        "F.Cu"
+      ],
+      "length_mm": 12.0977,
+      "segments": 2,
+      "vias": 0
+    },
+    "M1_W1_STOP_PHY": {
+      "layers": [
+        "F.Cu"
+      ],
+      "length_mm": 11.1544,
+      "segments": 4,
+      "vias": 0
+    },
+    "PEER_READY": {
+      "layers": [
+        "F.Cu",
+        "B.Cu"
+      ],
+      "length_mm": 33.608,
+      "segments": 4,
+      "vias": 2
+    },
+    "V3V3": {
+      "layers": [
+        "F.Cu"
+      ],
+      "length_mm": 41.528,
+      "segments": 40,
+      "vias": 40
+    }
+  },
+  "status": "DRAFT_HOLD_NOT_FOR_FABRICATION",
+  "tracks": 407,
+  "uncompleted_router_attempts": [
+    {
+      "a": [
+        "U1",
+        "56"
+      ],
+      "b": [
+        "U2",
+        "6"
+      ],
+      "front_only": true,
+      "net": "/M0_A_MEM/Q_CLK"
+    },
+    {
+      "a": [
+        "U1",
+        "56"
+      ],
+      "b": [
+        "R4",
+        "1"
+      ],
+      "front_only": true,
+      "net": "/M0_A_MEM/Q_CLK"
+    },
+    {
+      "a": [
+        "U1",
+        "57"
+      ],
+      "b": [
+        "U2",
+        "5"
+      ],
+      "front_only": true,
+      "net": "/M0_A_MEM/Q_D0"
+    },
+    {
+      "a": [
+        "U1",
+        "57"
+      ],
+      "b": [
+        "R5",
+        "1"
+      ],
+      "front_only": true,
+      "net": "/M0_A_MEM/Q_D0"
+    },
+    {
+      "a": [
+        "U1",
+        "59"
+      ],
+      "b": [
+        "R6",
+        "1"
+      ],
+      "front_only": true,
+      "net": "/M0_A_MEM/Q_D1"
+    },
+    {
+      "a": [
+        "U1",
+        "55"
+      ],
+      "b": [
+        "U2",
+        "7"
+      ],
+      "front_only": true,
+      "net": "/M0_A_MEM/Q_D3"
+    },
+    {
+      "a": [
+        "U1",
+        "55"
+      ],
+      "b": [
+        "R8",
+        "1"
+      ],
+      "front_only": true,
+      "net": "/M0_A_MEM/Q_D3"
+    },
+    {
+      "a": [
+        "U11",
+        "56"
+      ],
+      "b": [
+        "U12",
+        "6"
+      ],
+      "front_only": true,
+      "net": "/M1_A_MEM/Q_CLK"
+    },
+    {
+      "a": [
+        "U11",
+        "56"
+      ],
+      "b": [
+        "R104",
+        "1"
+      ],
+      "front_only": true,
+      "net": "/M1_A_MEM/Q_CLK"
+    },
+    {
+      "a": [
+        "U11",
+        "57"
+      ],
+      "b": [
+        "U12",
+        "5"
+      ],
+      "front_only": true,
+      "net": "/M1_A_MEM/Q_D0"
+    },
+    {
+      "a": [
+        "U11",
+        "57"
+      ],
+      "b": [
+        "R105",
+        "1"
+      ],
+      "front_only": true,
+      "net": "/M1_A_MEM/Q_D0"
+    },
+    {
+      "a": [
+        "U11",
+        "59"
+      ],
+      "b": [
+        "R106",
+        "1"
+      ],
+      "front_only": true,
+      "net": "/M1_A_MEM/Q_D1"
+    },
+    {
+      "a": [
+        "U11",
+        "55"
+      ],
+      "b": [
+        "U12",
+        "7"
+      ],
+      "front_only": true,
+      "net": "/M1_A_MEM/Q_D3"
+    },
+    {
+      "a": [
+        "U11",
+        "55"
+      ],
+      "b": [
+        "R108",
+        "1"
+      ],
+      "front_only": true,
+      "net": "/M1_A_MEM/Q_D3"
+    },
+    {
+      "a": [
+        "C101",
+        "1"
+      ],
+      "b": [
+        "U11",
+        "21"
+      ],
+      "front_only": true,
+      "net": "/M1_A_MEM/XIN"
+    },
+    {
+      "a": [
+        "C101",
+        "1"
+      ],
+      "b": [
+        "Y11",
+        "1"
+      ],
+      "front_only": true,
+      "net": "/M1_A_MEM/XIN"
+    },
+    {
+      "a": [
+        "U1",
+        "50"
+      ],
+      "b": [
+        "U1",
+        "39"
+      ],
+      "front_only": true,
+      "net": "/M0_A_MEM/V1V1"
+    },
+    {
+      "a": [
+        "U1",
+        "39"
+      ],
+      "b": [
+        "U1",
+        "23"
+      ],
+      "front_only": true,
+      "net": "/M0_A_MEM/V1V1"
+    },
+    {
+      "a": [
+        "U1",
+        "50"
+      ],
+      "b": [
+        "U1",
+        "6"
+      ],
+      "front_only": true,
+      "net": "/M0_A_MEM/V1V1"
+    },
+    {
+      "a": [
+        "U1",
+        "6"
+      ],
+      "b": [
+        "C4",
+        "1"
+      ],
+      "front_only": true,
+      "net": "/M0_A_MEM/V1V1"
+    },
+    {
+      "a": [
+        "U11",
+        "39"
+      ],
+      "b": [
+        "U11",
+        "50"
+      ],
+      "front_only": true,
+      "net": "/M1_A_MEM/V1V1"
+    },
+    {
+      "a": [
+        "U11",
+        "50"
+      ],
+      "b": [
+        "U11",
+        "6"
+      ],
+      "front_only": true,
+      "net": "/M1_A_MEM/V1V1"
+    },
+    {
+      "a": [
+        "U11",
+        "6"
+      ],
+      "b": [
+        "C108",
+        "1"
+      ],
+      "front_only": true,
+      "net": "/M1_A_MEM/V1V1"
+    },
+    {
+      "a": [
+        "J301",
+        "3"
+      ],
+      "b": [
+        "U1",
+        "25"
+      ],
+      "front_only": false,
+      "net": "M0_SWDIO"
+    },
+    {
+      "a": [
+        "R403",
+        "1"
+      ],
+      "b": [
+        "U1",
+        "9"
+      ],
+      "front_only": false,
+      "net": "M0_W0_MOSI"
+    },
+    {
+      "a": [
+        "R404",
+        "1"
+      ],
+      "b": [
+        "U1",
+        "14"
+      ],
+      "front_only": false,
+      "net": "M0_W0_STOP"
+    },
+    {
+      "a": [
+        "R407",
+        "1"
+      ],
+      "b": [
+        "U1",
+        "18"
+      ],
+      "front_only": false,
+      "net": "M0_W1_MOSI"
+    },
+    {
+      "a": [
+        "J302",
+        "3"
+      ],
+      "b": [
+        "U11",
+        "25"
+      ],
+      "front_only": false,
+      "net": "M1_SWDIO"
+    },
+    {
+      "a": [
+        "R411",
+        "1"
+      ],
+      "b": [
+        "U11",
+        "9"
+      ],
+      "front_only": false,
+      "net": "M1_W0_MOSI"
+    },
+    {
+      "a": [
+        "R412",
+        "1"
+      ],
+      "b": [
+        "U11",
+        "14"
+      ],
+      "front_only": false,
+      "net": "M1_W0_STOP"
+    },
+    {
+      "a": [
+        "J202",
+        "4"
+      ],
+      "b": [
+        "U11",
+        "19"
+      ],
+      "front_only": false,
+      "net": "M1_W1_MISO"
+    },
+    {
+      "a": [
+        "R415",
+        "1"
+      ],
+      "b": [
+        "U11",
+        "18"
+      ],
+      "front_only": false,
+      "net": "M1_W1_MOSI"
+    },
+    {
+      "a": [
+        "R413",
+        "1"
+      ],
+      "b": [
+        "U11",
+        "16"
+      ],
+      "front_only": false,
+      "net": "M1_W1_SCK"
+    },
+    {
+      "a": [
+        "R416",
+        "1"
+      ],
+      "b": [
+        "U11",
+        "29"
+      ],
+      "front_only": false,
+      "net": "M1_W1_STOP"
+    },
+    {
+      "a": [
+        "J401",
+        "1"
+      ],
+      "b": [
+        "U11",
+        "33"
+      ],
+      "front_only": false,
+      "net": "M0_PEER_TX_PHY"
+    },
+    {
+      "a": [
+        "J101",
+        "8"
+      ],
+      "b": [
+        "U1",
+        "15"
+      ],
+      "front_only": false,
+      "net": "M0_W0_DONE"
+    },
+    {
+      "a": [
+        "R603",
+        "1"
+      ],
+      "b": [
+        "U1",
+        "13"
+      ],
+      "front_only": false,
+      "net": "M0_W0_READY"
+    },
+    {
+      "a": [
+        "J101",
+        "5"
+      ],
+      "b": [
+        "R602",
+        "1"
+      ],
+      "front_only": false,
+      "net": "M0_W0_REQ"
+    },
+    {
+      "a": [
+        "J102",
+        "8"
+      ],
+      "b": [
+        "U1",
+        "31"
+      ],
+      "front_only": false,
+      "net": "M0_W1_DONE"
+    },
+    {
+      "a": [
+        "J102",
+        "6"
+      ],
+      "b": [
+        "U1",
+        "28"
+      ],
+      "front_only": false,
+      "net": "M0_W1_READY"
+    },
+    {
+      "a": [
+        "U1",
+        "28"
+      ],
+      "b": [
+        "R608",
+        "1"
+      ],
+      "front_only": false,
+      "net": "M0_W1_READY"
+    },
+    {
+      "a": [
+        "J102",
+        "5"
+      ],
+      "b": [
+        "U1",
+        "27"
+      ],
+      "front_only": false,
+      "net": "M0_W1_REQ"
+    },
+    {
+      "a": [
+        "J401",
+        "2"
+      ],
+      "b": [
+        "U1",
+        "33"
+      ],
+      "front_only": false,
+      "net": "M1_PEER_TX_PHY"
+    },
+    {
+      "a": [
+        "R112",
+        "1"
+      ],
+      "b": [
+        "U11",
+        "26"
+      ],
+      "front_only": false,
+      "net": "M1_RUN"
+    },
+    {
+      "a": [
+        "J201",
+        "8"
+      ],
+      "b": [
+        "U11",
+        "15"
+      ],
+      "front_only": false,
+      "net": "M1_W0_DONE"
+    },
+    {
+      "a": [
+        "J201",
+        "6"
+      ],
+      "b": [
+        "U11",
+        "13"
+      ],
+      "front_only": false,
+      "net": "M1_W0_READY"
+    },
+    {
+      "a": [
+        "J201",
+        "5"
+      ],
+      "b": [
+        "U11",
+        "12"
+      ],
+      "front_only": false,
+      "net": "M1_W0_REQ"
+    },
+    {
+      "a": [
+        "U11",
+        "12"
+      ],
+      "b": [
+        "R612",
+        "1"
+      ],
+      "front_only": false,
+      "net": "M1_W0_REQ"
+    },
+    {
+      "a": [
+        "J202",
+        "8"
+      ],
+      "b": [
+        "R620",
+        "1"
+      ],
+      "front_only": false,
+      "net": "M1_W1_DONE"
+    },
+    {
+      "a": [
+        "R620",
+        "1"
+      ],
+      "b": [
+        "U11",
+        "31"
+      ],
+      "front_only": false,
+      "net": "M1_W1_DONE"
+    },
+    {
+      "a": [
+        "R618",
+        "1"
+      ],
+      "b": [
+        "U11",
+        "28"
+      ],
+      "front_only": false,
+      "net": "M1_W1_READY"
+    },
+    {
+      "a": [
+        "R617",
+        "1"
+      ],
+      "b": [
+        "U11",
+        "27"
+      ],
+      "front_only": false,
+      "net": "M1_W1_REQ"
+    },
+    {
+      "a": [
+        "J401",
+        "3"
+      ],
+      "b": [
+        "U11",
+        "34"
+      ],
+      "front_only": false,
+      "net": "M0_PEER_CLK_PHY"
+    },
+    {
+      "a": [
+        "R622",
+        "1"
+      ],
+      "b": [
+        "U1",
+        "35"
+      ],
+      "front_only": false,
+      "net": "PEER_READY"
+    },
+    {
+      "a": [
+        "J401",
+        "4"
+      ],
+      "b": [
+        "U11",
+        "35"
+      ],
+      "front_only": false,
+      "net": "PEER_READY"
+    },
+    {
+      "a": [
+        "U1",
+        "54"
+      ],
+      "b": [
+        "R3",
+        "2"
+      ],
+      "front_only": false,
+      "net": "/M0_A_MEM/V1V8"
+    },
+    {
+      "a": [
+        "U12",
+        "8"
+      ],
+      "b": [
+        "U11",
+        "54"
+      ],
+      "front_only": false,
+      "net": "/M1_A_MEM/V1V8"
+    },
+    {
+      "a": [
+        "U11",
+        "54"
+      ],
+      "b": [
+        "R103",
+        "2"
+      ],
+      "front_only": false,
+      "net": "/M1_A_MEM/V1V8"
+    },
+    {
+      "a": [
+        "R614",
+        "2"
+      ],
+      "net": "GND",
+      "reason": "no legal dogbone; local plane entry requires review"
+    },
+    {
+      "a": [
+        "U1",
+        "61"
+      ],
+      "net": "GND",
+      "reason": "no legal dogbone; local plane entry requires review"
+    },
+    {
+      "a": [
+        "U11",
+        "61"
+      ],
+      "net": "GND",
+      "reason": "no legal dogbone; local plane entry requires review"
+    },
+    {
+      "a": [
+        "Y11",
+        "4"
+      ],
+      "net": "GND",
+      "reason": "no legal dogbone; local plane entry requires review"
+    },
+    {
+      "a": [
+        "C121",
+        "1"
+      ],
+      "net": "V3V3",
+      "reason": "no legal dogbone; local plane entry requires review"
+    },
+    {
+      "a": [
+        "C16",
+        "1"
+      ],
+      "net": "V3V3",
+      "reason": "no legal dogbone; local plane entry requires review"
+    },
+    {
+      "a": [
+        "C3",
+        "1"
+      ],
+      "net": "V3V3",
+      "reason": "no legal dogbone; local plane entry requires review"
+    },
+    {
+      "a": [
+        "C7",
+        "1"
+      ],
+      "net": "V3V3",
+      "reason": "no legal dogbone; local plane entry requires review"
+    },
+    {
+      "a": [
+        "U1",
+        "1"
+      ],
+      "net": "V3V3",
+      "reason": "no legal dogbone; local plane entry requires review"
+    },
+    {
+      "a": [
+        "U1",
+        "11"
+      ],
+      "net": "V3V3",
+      "reason": "no legal dogbone; local plane entry requires review"
+    },
+    {
+      "a": [
+        "U1",
+        "20"
+      ],
+      "net": "V3V3",
+      "reason": "no legal dogbone; local plane entry requires review"
+    },
+    {
+      "a": [
+        "U1",
+        "30"
+      ],
+      "net": "V3V3",
+      "reason": "no legal dogbone; local plane entry requires review"
+    },
+    {
+      "a": [
+        "U1",
+        "45"
+      ],
+      "net": "V3V3",
+      "reason": "no legal dogbone; local plane entry requires review"
+    },
+    {
+      "a": [
+        "U1",
+        "49"
+      ],
+      "net": "V3V3",
+      "reason": "no legal dogbone; local plane entry requires review"
+    },
+    {
+      "a": [
+        "U1",
+        "53"
+      ],
+      "net": "V3V3",
+      "reason": "no legal dogbone; local plane entry requires review"
+    },
+    {
+      "a": [
+        "U11",
+        "1"
+      ],
+      "net": "V3V3",
+      "reason": "no legal dogbone; local plane entry requires review"
+    },
+    {
+      "a": [
+        "U11",
+        "20"
+      ],
+      "net": "V3V3",
+      "reason": "no legal dogbone; local plane entry requires review"
+    },
+    {
+      "a": [
+        "U11",
+        "38"
+      ],
+      "net": "V3V3",
+      "reason": "no legal dogbone; local plane entry requires review"
+    },
+    {
+      "a": [
+        "U11",
+        "45"
+      ],
+      "net": "V3V3",
+      "reason": "no legal dogbone; local plane entry requires review"
+    },
+    {
+      "a": [
+        "U11",
+        "49"
+      ],
+      "net": "V3V3",
+      "reason": "no legal dogbone; local plane entry requires review"
+    }
+  ],
+  "vias": 190,
+  "zones": [
+    {
+      "layer": "In1.Cu",
+      "net": "GND"
+    },
+    {
+      "layer": "In2.Cu",
+      "net": "V3V3"
+    }
+  ]
+}

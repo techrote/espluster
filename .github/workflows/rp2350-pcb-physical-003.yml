@@ -1,0 +1,86 @@
+name: Rev-A native PCB physical seed (HOLD)
+on:
+  push:
+    branches: [hardware/pcb-physical-implementation-003]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: espluster-pcb-physical-003
+  cancel-in-progress: false
+jobs:
+  native-layout:
+    if: github.ref == 'refs/heads/hardware/pcb-physical-implementation-003'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    defaults:
+      run:
+        working-directory: hardware/rp2350/dual-cordwood
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install native KiCad 9 and footprint libraries
+        run: |
+          sudo add-apt-repository --yes ppa:kicad/kicad-9.0-releases
+          sudo apt-get update
+          sudo apt-get install --yes kicad kicad-footprints
+          mkdir -p physical-evidence
+          kicad-cli version > physical-evidence/kicad-version.txt
+          dpkg-query -W kicad kicad-footprints > physical-evidence/cad-packages.txt
+          /usr/bin/python3 -c 'import pcbnew; print(pcbnew.Version())'
+          git rev-parse HEAD > physical-evidence/source-commit.txt
+          sha256sum kicad/*.kicad_sch kicad/*.kicad_sym kicad/*.kicad_pro kicad/*-lib-table kicad/MemTileFootprints.pretty/*.kicad_mod tools/build_pcb_seed.py bom-engineering.csv > physical-evidence/source-sha256.txt
+      - name: Native source checks and netlist
+        run: |
+          python3 tools/preflight.py
+          python3 tools/check_design.py
+          python3 tools/check_schematic.py
+          kicad-cli sch erc --exit-code-violations --format json -o physical-evidence/erc.json kicad/dual-cordwood.kicad_sch
+          kicad-cli sch export netlist --format kicadxml -o physical-evidence/dual-cordwood.xml kicad/dual-cordwood.kicad_sch
+          python3 tools/check_amem_netlist.py physical-evidence/dual-cordwood.xml
+          python3 tools/check_fabric_netlist.py physical-evidence/dual-cordwood.xml
+          kicad-cli sch export pdf -o physical-evidence/schematic.pdf kicad/dual-cordwood.kicad_sch
+      - name: Generate native editable PCB and route seed
+        run: |
+          /usr/bin/python3 -m py_compile tools/build_pcb_seed.py
+          /usr/bin/python3 tools/build_pcb_seed.py physical-evidence/dual-cordwood.xml --evidence physical-evidence
+      - name: Unsuppressed DRC and preliminary inspection plots
+        if: always()
+        run: |
+          if ! test -s kicad/dual-cordwood.kicad_pcb; then echo 'No native board saved; DRC unavailable'; exit 1; fi
+          kicad-cli pcb drc --severity-all --schematic-parity --format json -o physical-evidence/drc.json kicad/dual-cordwood.kicad_pcb
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          d=json.loads(Path("physical-evidence/drc.json").read_text())
+          print({key:len(value) for key,value in d.items() if isinstance(value,list)})
+          PY
+          for layer in F.Cu In1.Cu In2.Cu B.Cu F.SilkS F.Fab Edge.Cuts; do
+            kicad-cli pcb export svg --mode-single --layers "$layer" --fit-page-to-board -o "physical-evidence/${layer}.svg" kicad/dual-cordwood.kicad_pcb
+          done
+          sha256sum kicad/dual-cordwood.kicad_pcb physical-evidence/*.json physical-evidence/*.csv physical-evidence/*.svg > physical-evidence/output-sha256.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rev-a-physical-seed-HOLD
+          path: |
+            hardware/rp2350/dual-cordwood/kicad/dual-cordwood.kicad_pcb
+            hardware/rp2350/dual-cordwood/physical-evidence/
+      - name: Retain editable draft on the isolated branch
+        if: always() && github.event_name == 'push'
+        run: |
+          test "$GITHUB_REF" = refs/heads/hardware/pcb-physical-implementation-003
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          if ! test -s kicad/dual-cordwood.kicad_pcb; then echo 'No native board to retain'; exit 0; fi
+          if ! test -s physical-evidence/drc.json; then echo 'No native DRC evidence; board available only in artifact'; exit 1; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add kicad/dual-cordwood.kicad_pcb physical-evidence/kicad-version.txt physical-evidence/cad-packages.txt physical-evidence/source-commit.txt physical-evidence/source-sha256.txt physical-evidence/drc.json
+          for file in physical-evidence/layout-seed.json physical-evidence/placement-review.csv physical-evidence/output-sha256.txt; do if test -s "$file"; then git add "$file"; fi; done
+          if ! git diff --cached --quiet; then
+            git commit -m 'Retain native PCB seed and unsuppressed DRC evidence (HOLD)'
+            git push origin HEAD:refs/heads/hardware/pcb-physical-implementation-003
+          fi
+      - name: Enforce no premature admission
+        run: |
+          test ! -d ../../../release/jlcpcb/Rev-A
+          kicad-cli pcb drc --severity-all --schematic-parity --exit-code-violations -o physical-evidence/drc-final.rpt kicad/dual-cordwood.kicad_pcb
