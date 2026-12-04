@@ -86,9 +86,10 @@
     "master_clock_low_cycles_per_bit": 3
   },
   "management": {
-    "uart": 1,
-    "tx": 24,
-    "rx": 25
+    "uart": null,
+    "tx": null,
+    "rx": null,
+    "access": "independent SRAM/SWD mailboxes; GP24/25 reserved NC in Rev-A electrical source"
   },
   "psram": {
     "transport_dma_direct_psram": false,
