@@ -44,17 +44,28 @@ jobs:
           set -euo pipefail
           cd "$RUNNER_TEMP/convergence/project"
           E="$RUNNER_TEMP/convergence/evidence"
-          /usr/bin/python3 -B tools/build_pcb_seed.py "$E/dual-cordwood.xml" --evidence "$E" 2>&1 | tee "$E/seed.log"
+          /usr/bin/python3 -B -X faulthandler tools/build_pcb_seed.py "$E/dual-cordwood.xml" --evidence "$E" 2>&1 | tee "$E/seed.log"
       - name: Independently compare native board and population intent
         run: |
           set -euo pipefail
           E="$RUNNER_TEMP/convergence/evidence"
           /usr/bin/python3 -B qualification/first_article/convergence_audit.py --repo . --xml "$E/dual-cordwood.xml" --pcb "$RUNNER_TEMP/convergence/project/kicad/dual-cordwood.kicad_pcb" --out "$E"
+      - name: Attempt separate native L2 ground fill (retain route checkpoint on failure)
+        id: plane
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/convergence/project"
+          E="$RUNNER_TEMP/convergence/evidence"
+          cp kicad/dual-cordwood.kicad_pcb "$E/route-checkpoint.kicad_pcb"
+          /usr/bin/python3 -B -X faulthandler tools/fill_seed_ground.py kicad/dual-cordwood.kicad_pcb kicad/dual-cordwood-filled.kicad_pcb 2>&1 | tee "$E/plane.log"
+          mv kicad/dual-cordwood-filled.kicad_pcb kicad/dual-cordwood.kicad_pcb
       - name: Unsuppressed native DRC and draft layer inspection
+        if: always()
         run: |
           set -euo pipefail
           cd "$RUNNER_TEMP/convergence/project/kicad"
           E="$RUNNER_TEMP/convergence/evidence"
+          test -s dual-cordwood.kicad_pcb
           kicad-cli pcb drc --severity-all --schematic-parity --format json -o "$E/drc.json" dual-cordwood.kicad_pcb
           python3 - "$E/drc.json" <<'PY'
           import json,sys
@@ -80,6 +91,7 @@ jobs:
             ${{ runner.temp }}/convergence/project/kicad/
           if-no-files-found: error
       - name: Enforce native DRC, no fabrication release
+        if: always()
         run: |
           test ! -d release/jlcpcb/Rev-A
           cd "$RUNNER_TEMP/convergence/project/kicad"

@@ -315,16 +315,8 @@ class Layout:
             pos=self.position(key); options=self.dogbones(pos,"GND")
             if options: self.emit([pos,options[0]],F,"GND"); self.via(options[0],"GND")
             else: self.failed.append({"net":"GND","a":list(key),"reason":"no legal dogbone; EP and local ground closure require review"})
-        k.SaveBoard(str(self.out),self.board)
-        self.board.BuildConnectivity()
-        z=k.ZONE(self.board); z.SetLayer(G); z.SetNetCode(self.nets["GND"].GetNetCode())
-        z.SetLocalClearance(mm(GAP)); z.SetMinThickness(mm(.15)); z.SetThermalReliefGap(mm(.25)); z.SetThermalReliefSpokeWidth(mm(.25))
-        poly=z.Outline(); poly.NewOutline()
-        for p in ((EDGE,EDGE),(W-EDGE,EDGE),(W-EDGE,H-EDGE),(EDGE,H-EDGE)):
-            v=vec(p); poly.Append(v.x,v.y)
-        self.board.Add(z); self.board.BuildConnectivity()
-        k.ZONE_FILLER(self.board).Fill(self.board.Zones())
-        k.SaveBoard(str(self.out),self.board)
+        assert k.SaveBoard(str(self.out),self.board), "route checkpoint save failed"
+        print("Copper checkpoint saved; ground-plane creation is a separate native process",flush=True)
 
     def report(self):
         board=k.LoadBoard(str(self.out)); assert board.GetCopperLayerCount()==4
@@ -358,7 +350,7 @@ class Layout:
                 "uncompleted_router_attempts":self.failed,"routes":dict(sorted(routes.items())),
                 "footprint_sources":self.lib_sources,"board_sha256":sha(self.out),
                 "limits":["Native DRC is authoritative; router attempts are not native unrouted counts.",
-                          "L3 power planes, EP thermal/ground, rail and regulator-loop sizing require manual review.",
+                          "L2 ground fill is separate and unqualified until verified; L3 power planes, EP thermal/ground, rail and regulator-loop sizing require manual review.",
                           "Net copper length is not QMI point-to-point delay or SI qualification.",
                           "Dedicated testpoints, passive/connector MPNs and rotation qualification remain open."]}
         self.evidence.mkdir(parents=True,exist_ok=True)
@@ -375,4 +367,6 @@ if __name__=="__main__":
     p.add_argument("netlist",type=Path); p.add_argument("--board",type=Path,default=KICAD/"dual-cordwood.kicad_pcb")
     p.add_argument("--evidence",type=Path,required=True)
     a=p.parse_args(); layout=Layout(a.netlist,a.board,a.evidence)
-    layout.placement(); layout.routing(); layout.report()
+    print("Placement start",flush=True); layout.placement()
+    print("Routing start",flush=True); layout.routing()
+    print("Native reload audit start",flush=True); layout.report()
