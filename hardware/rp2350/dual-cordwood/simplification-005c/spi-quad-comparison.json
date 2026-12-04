@@ -1,0 +1,31 @@
+{
+  "revision": "005C-B2",
+  "mode": "SPI with quad address/data; no persistent QPI mode",
+  "source": "https://cdn-shop.adafruit.com/product-files/6130/APM_PSRAM_E3_QSPI%20(APS6404L-3SQR%20KGD_PKG)%20v2.7.pdf",
+  "clocks": {
+    "read": 52,
+    "write": 38
+  },
+  "pio_words": {
+    "read": 19,
+    "write": 12,
+    "total": 31
+  },
+  "rates": [
+    {
+      "hz": 18750000,
+      "ideal_read_MBps": 5.769230769230769,
+      "ideal_write_MBps": 5.921052631578948,
+      "wire_read_us": 2.773333333333333,
+      "wire_write_us": 2.0266666666666664
+    },
+    {
+      "hz": 37500000,
+      "ideal_read_MBps": 11.538461538461538,
+      "ideal_write_MBps": 11.842105263157896,
+      "wire_read_us": 1.3866666666666665,
+      "wire_write_us": 1.0133333333333332
+    }
+  ],
+  "limit": "Arithmetic only; extra CE setup/hold, instruction gaps, CPU, DMA, RMW, input synchronizers, reset and independent timeout not measured. 37.5MHz not admitted."
+}

@@ -1,0 +1,150 @@
+{
+  "schema": 1,
+  "baseline": "a10f71d661c7e0d7a5c7518700438345ec3dd106",
+  "status": "PARTIAL_DRAFT_HOLD",
+  "rail_domains": {
+    "input": {
+      "nominal_v": 3.3,
+      "assumed_supply_tolerance_percent": 5,
+      "board_only_supply_rating_a": 0.5
+    },
+    "core": {
+      "nominal_v": 1.1,
+      "converter_output_budget_ma": 200
+    },
+    "memory": {
+      "nominal_v": 1.8,
+      "min_v": 1.62,
+      "max_v": 1.98,
+      "independent_per_tile": true,
+      "static": true,
+      "allocated_input_ma_per_tile": 25
+    }
+  },
+  "budget": {
+    "allocated_per_tile_ma": 200,
+    "allocated_dual_ma": 400,
+    "workers_excluded": true,
+    "measured": false
+  },
+  "workers": {
+    "headers": [
+      "J101",
+      "J102",
+      "J201",
+      "J202"
+    ],
+    "gpio_groups": [
+      [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      [
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ]
+    ],
+    "pins": [
+      "SCK",
+      "CS_N",
+      "MOSI",
+      "MISO",
+      "REQ",
+      "READY",
+      "STOP",
+      "DONE",
+      "3V3_REFERENCE_NO_POWER_WIRE",
+      "GND"
+    ],
+    "direction": [
+      "RP_OUT",
+      "RP_OUT",
+      "RP_OUT",
+      "RP_IN",
+      "RP_OUT",
+      "RP_IN",
+      "RP_OUT",
+      "RP_IN"
+    ],
+    "independent_power": "both valid before traffic; no hot plug; no unpowered driver; external power isolation absent"
+  },
+  "peer": {
+    "gpio": {
+      "tx": 20,
+      "rx": 21,
+      "clk": 22,
+      "ready": 23
+    },
+    "clock_owner": "M0",
+    "ready_owner": "M1",
+    "header": "J401",
+    "dnp": true
+  },
+  "debug": {
+    "headers": [
+      "J301",
+      "J302"
+    ],
+    "pins": [
+      "3V3_REFERENCE",
+      "SWCLK",
+      "SWDIO",
+      "RUN",
+      "GND"
+    ]
+  },
+  "power_entry": {
+    "header": "J501",
+    "pins": [
+      "V3V3",
+      "GND"
+    ]
+  },
+  "qmi": {
+    "topology": "native CS0 direct; experimental HOLD",
+    "r_dq_ohm": 10000,
+    "r_clk_ohm": 2200,
+    "r_ce_ohm": 1000,
+    "ce_low_max_us": 8,
+    "ce_high_min_ns": 18,
+    "rail_stable_wait_us": 150,
+    "clock_and_dq_low_during_init": true,
+    "ce_tracks_supply_mv": 200,
+    "mapped_initial_mhz": 5,
+    "cache_aliases_allowed": false,
+    "max_endpoint_separation_mm": 12,
+    "target_vias": 0,
+    "reference": "In1.Cu continuous",
+    "rom_probe_risk": "documented CS0 serial flash probe ~1MHz; no ordinary A-MEM release until mitigated"
+  },
+  "population": {
+    "A-SAFE": "memory DNP; static rail valid; conditional first article",
+    "A-MEM": "experimental HOLD",
+    "A-PG": "not implemented"
+  },
+  "layout": {
+    "testpoints": "see testpoints.csv; minimize stubs and probe capacitance; close ground",
+    "core": "polarized inductor LX orientation; short loop; FB sense; local decoupling",
+    "connector": "generic 1-row 2.54mm THT; placement and assembly review needed"
+  },
+  "unclosed": [
+    "ROM isolation",
+    "latest manufacturer revision comparison",
+    "complete MPN and footprint audit",
+    "effective capacitance",
+    "native CI exact head",
+    "PCB and physical gates"
+  ]
+}

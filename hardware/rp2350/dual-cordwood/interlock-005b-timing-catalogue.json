@@ -1,0 +1,179 @@
+{
+  "schema": 1,
+  "revision": "Rev-A-ISO005B",
+  "disposition": "ELECTRICAL_HOLD",
+  "admitted": false,
+  "part": {
+    "mpn": "APS6404L-SQN-SN",
+    "revision": "Rev4.0 2024-01-05",
+    "temperature_case_c": [
+      -40,
+      85
+    ],
+    "ce_max_ns": 8000,
+    "ce_min_high_ns": 18,
+    "extended_grade_mpn": "APS6404L-SQNX-SN",
+    "extended_ce_max_ns": 3000,
+    "extended_grade_admitted": false,
+    "startup_stable_us": 150
+  },
+  "clocks": {
+    "sys_hz": [
+      120000000,
+      150000000
+    ],
+    "direct_ceiling_hz": 30000000,
+    "mapped_request_hz": 15000000,
+    "divider": "ceil(sys_hz/ceiling_hz)",
+    "scope": "arithmetic nominal; actual clock and QMI wire expansion NOT_RUN"
+  },
+  "timer": {
+    "mpn": "LTC6993IS6-1#TRPBF",
+    "ndiv": 1,
+    "cycle_r_ohm": 604000,
+    "window_r_ohm": 316000,
+    "pulse_formula": "1us * RSET/50k",
+    "timer_fractional_error": 0.06,
+    "resistor_fractional_allocation": 0.005,
+    "conditions": "Conditional valid 3V3 operating region, SET resistor intact, valid pulse edges/load, datasheet timing conditions. Resistor allocation is a proposed bound including tolerance/temperature/aging, not qualification."
+  },
+  "allocations_ns": {
+    "normal_total_non_wire": 1500,
+    "cutoff_after_window": 500,
+    "inter_timer_skew_and_release": 500,
+    "guaranteed_normal_non_wire": null,
+    "guaranteed_complete_cutoff": null,
+    "guaranteed_reset_ordering": null
+  },
+  "transactions": [
+    {
+      "name": "reset_enable",
+      "opcode": "66h",
+      "prefix_bits": 8,
+      "address_bits": 0,
+      "dummy_clocks": 0,
+      "data_bits": 0,
+      "data_width": 1,
+      "wire_clocks": 8,
+      "mode": "direct_serial",
+      "max_payload_bytes": 0,
+      "profile": "candidate"
+    },
+    {
+      "name": "reset",
+      "opcode": "99h",
+      "prefix_bits": 8,
+      "address_bits": 0,
+      "dummy_clocks": 0,
+      "data_bits": 0,
+      "data_width": 1,
+      "wire_clocks": 8,
+      "mode": "direct_serial",
+      "max_payload_bytes": 0,
+      "profile": "candidate"
+    },
+    {
+      "name": "read_id",
+      "opcode": "9Fh",
+      "prefix_bits": 8,
+      "address_bits": 24,
+      "address_width": 1,
+      "dummy_clocks": 0,
+      "data_bits": 64,
+      "data_width": 1,
+      "wire_clocks": 96,
+      "mode": "direct_serial",
+      "max_payload_bytes": 8,
+      "profile": "candidate"
+    },
+    {
+      "name": "mapped_read_byte",
+      "opcode": "EBh",
+      "prefix_bits": 8,
+      "address_bits": 24,
+      "address_width": 4,
+      "dummy_clocks": 6,
+      "data_bits": 8,
+      "data_width": 4,
+      "wire_clocks": 22,
+      "mode": "mapped_quad",
+      "max_payload_bytes": 1,
+      "profile": "candidate"
+    },
+    {
+      "name": "mapped_write_byte",
+      "opcode": "38h",
+      "prefix_bits": 8,
+      "address_bits": 24,
+      "address_width": 4,
+      "dummy_clocks": 0,
+      "data_bits": 8,
+      "data_width": 4,
+      "wire_clocks": 16,
+      "mode": "mapped_quad",
+      "max_payload_bytes": 1,
+      "profile": "candidate"
+    },
+    {
+      "name": "controller_expands_read_to_word",
+      "opcode": "EBh",
+      "prefix_bits": 8,
+      "address_bits": 24,
+      "address_width": 4,
+      "dummy_clocks": 6,
+      "data_bits": 32,
+      "data_width": 4,
+      "wire_clocks": 28,
+      "mode": "mapped_quad",
+      "max_payload_bytes": 4,
+      "profile": "unadmitted_countercheck"
+    },
+    {
+      "name": "controller_expands_write_to_word",
+      "opcode": "38h",
+      "prefix_bits": 8,
+      "address_bits": 24,
+      "address_width": 4,
+      "dummy_clocks": 0,
+      "data_bits": 32,
+      "data_width": 4,
+      "wire_clocks": 22,
+      "mode": "mapped_quad",
+      "max_payload_bytes": 4,
+      "profile": "unadmitted_countercheck"
+    },
+    {
+      "name": "cache_line_32",
+      "opcode": "EBh",
+      "prefix_bits": 8,
+      "address_bits": 24,
+      "address_width": 4,
+      "dummy_clocks": 6,
+      "data_bits": 256,
+      "data_width": 4,
+      "wire_clocks": 84,
+      "mode": "mapped_quad",
+      "max_payload_bytes": 32,
+      "profile": "forbidden"
+    }
+  ],
+  "forbidden": [
+    "cacheable XIP",
+    "wide mapped CPU access",
+    "DMA to PSRAM",
+    "unbounded bursts",
+    "cross-page multi-byte transfer",
+    "ROM configured CS1",
+    "legacy population key",
+    "legacy opt-in",
+    "physical activation"
+  ],
+  "required_observations": [
+    "actual CE assertion/deassertion and minimum high interval at memory pin",
+    "direct serial 96 clocks and reset recovery interval",
+    "mapped byte bus expansion and controller overhead",
+    "guard startup/edge/rearm/timeout at rail and temperature corners",
+    "clock/DQ behaviour before and after asynchronous reset",
+    "data integrity and terminal bank quarantine"
+  ]
+}

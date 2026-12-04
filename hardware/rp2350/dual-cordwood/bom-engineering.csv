@@ -1,24 +1,149 @@
 Designator,Qty,MPN,Value,Package,LCSC,Population,Function,Substitution,Scope
 U1 U11,2,RP2350A,RP2350A A4 candidate,Package_DFN_QFN:QFN-60-1EP_7x7mm_P0.4mm_EP3.4x3.4mm,C42411118,A-SAFE A-MEM,MCU,NO without review,tile schematic only; DRAFT HOLD
 U2 U12,2,APS6404L-SQN-SN,APS6404L-SQN-SN,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,C5360304,A-MEM,PSRAM,NO without review,tile schematic only; DRAFT HOLD
-U3 U13,2,AP2112K-1.8TRG1,AP2112K-1.8TRG1,Package_TO_SOT_SMD:SOT-23-5,,A-SAFE A-MEM,static QSPI rail,NO without review,tile schematic only; DRAFT HOLD
+U3 U13,2,AP2112K-1.8TRG1,AP2112K-1.8TRG1,Package_TO_SOT_SMD:SOT-23-5,C176944,A-SAFE A-MEM,static QSPI rail,NO without review,catalogue identity candidate; order-time availability and electrical checks remain HOLD
 L1 L11,2,AOTA-B201610S3R3-101-T,AOTA-B201610S3R3-101-T,MemTileFootprints:L_AOTA_B201610S_2016,C42411119,A-SAFE A-MEM,core buck,NO without review,tile schematic only; DRAFT HOLD
 R1 R101,2,,33R,Resistor_SMD:R_0603_1608Metric,,A-SAFE A-MEM,VREG_AVDD RC filter,ENGINEERING,tile schematic only; DRAFT HOLD
 R2 R102,2,,1k,Resistor_SMD:R_0603_1608Metric,,A-SAFE A-MEM,crystal series,ENGINEERING,tile schematic only; DRAFT HOLD
-Y1 Y11,2,ABM8-272-T3,ABM8-272-T3 12MHz,Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm,,A-SAFE A-MEM,crystal,NO without review,tile schematic only; DRAFT HOLD
-C1 C2 C101 C102,4,,15pF,Capacitor_SMD:C_0603_1608Metric,,A-SAFE A-MEM,crystal load,ENGINEERING,tile schematic only; DRAFT HOLD
+Y1 Y11,2,ABM8-272-T3,ABM8-272-T3 12MHz,Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm,C20625731,A-SAFE A-MEM,crystal,NO without review,catalogue identity candidate; order-time availability and electrical checks remain HOLD
+C1 C2 C101 C102,4,GRM1885C1H150JA01D,15pF,Capacitor_SMD:C_0603_1608Metric,C71651,A-SAFE A-MEM,crystal load,ENGINEERING,catalogue identity candidate; order-time availability and electrical checks remain HOLD
 R3 R103,2,,1k,Resistor_SMD:R_0603_1608Metric,,A-SAFE A-MEM,CE pullup to local 1V8,ENGINEERING,tile schematic only; DRAFT HOLD
-R4 R5 R6 R7 R8 R104 R105 R106 R107 R108,10,,2.2k,Resistor_SMD:R_0603_1608Metric,,A-SAFE A-MEM,QMI startup pulldown,ENGINEERING,tile schematic only; DRAFT HOLD
+R4 R104,2,,2.2k,Resistor_SMD:R_0603_1608Metric,,A-SAFE A-MEM,QMI CLK startup pulldown,ENGINEERING,exact sourcing open; DRAFT HOLD
+R5 R6 R7 R8 R105 R106 R107 R108,8,RC0603FR-0710KL,10k,Resistor_SMD:R_0603_1608Metric,C98220,A-SAFE A-MEM,QMI DQ startup pulldown,NO without review,1% 100mW; startup waveform and assembly availability remain HOLD
 R12 R112,2,,10k,Resistor_SMD:R_0603_1608Metric,,A-SAFE A-MEM,RUN pullup,ENGINEERING,tile schematic only; DRAFT HOLD
-C3 C4 C5 C6 C7 C9 C103 C104 C105 C106 C107 C109,12,,4.7uF,Capacitor_SMD:C_0603_1608Metric,,A-SAFE A-MEM,rail decoupling,ENGINEERING,tile schematic only; DRAFT HOLD
-C8 C10 C11 C12 C13 C14 C15 C16 C17 C18 C21 C22 C108 C110 C111 C112 C113 C114 C115 C116 C117 C118 C121 C122,24,,100nF,Capacitor_SMD:C_0603_1608Metric,,A-SAFE A-MEM,rail decoupling,ENGINEERING,tile schematic only; DRAFT HOLD
-C19 C119,2,,100nF,Capacitor_SMD:C_0603_1608Metric,,A-SAFE A-MEM,PSRAM local decoupling,ENGINEERING,tile schematic only; DRAFT HOLD
+C3 C4 C5 C6 C7 C9 C103 C104 C105 C106 C107 C109,12,GRM188Z71A475KE15D,4.7uF,Capacitor_SMD:C_0603_1608Metric,C913474,A-SAFE A-MEM,rail decoupling,ENGINEERING,catalogue candidate; effective capacitance under DC bias and regulator requirements unresolved; HOLD
+C8 C10 C11 C12 C13 C14 C15 C16 C17 C18 C21 C22 C108 C110 C111 C112 C113 C114 C115 C116 C117 C118 C121 C122,24,GRM188R71H104KA93D,100nF,Capacitor_SMD:C_0603_1608Metric,C77055,A-SAFE A-MEM,rail decoupling,ENGINEERING,catalogue identity candidate; order-time availability and electrical checks remain HOLD
+C19 C119,2,GRM188R71H104KA93D,100nF,Capacitor_SMD:C_0603_1608Metric,C77055,A-SAFE A-MEM,PSRAM local decoupling,ENGINEERING,catalogue identity candidate; order-time availability and electrical checks remain HOLD
 C20 C120,2,,1uF,Capacitor_SMD:C_0603_1608Metric,,A-SAFE A-MEM,PSRAM local decoupling,ENGINEERING,tile schematic only; DRAFT HOLD
-J301 J302,2,,M0/M1 SWD RUN,connector footprint pending,,A-SAFE A-MEM,independent SWD/reset,ENGINEERING,debug schematic only; DRAFT HOLD
+J301 J302,2,,M0/M1 SWD RUN,Connector_PinHeader_2.54mm:PinHeader_1x05_P2.54mm_Vertical,,A-SAFE A-MEM,independent SWD/reset,ENGINEERING,generic THT candidate; owner-install or separately confirm JLC through-hole service; DRAFT HOLD
 R401 R402 R403 R404 R405 R406 R407 R408 R409 R410 R411 R412 R413 R414 R415 R416 R417 R418 R419,19,,0R,Resistor_SMD:R_0402_1005Metric,,A-SAFE A-MEM,RP source-series candidate; 22-47R only after measured tuning,ENGINEERING,complete schematic; sourcing/layout/physical HOLD
 R601 R602 R603 R604 R605 R606 R607 R608 R609 R610 R611 R612 R613 R614 R615 R616 R617 R618 R619 R620 R621 R622,22,,47k,Resistor_SMD:R_0603_1608Metric,,A-SAFE A-MEM,worker and peer idle bias,ENGINEERING,complete schematic; sourcing/layout/physical HOLD
-J101 J102 J201 J202,4,,worker 1x10,connector footprint pending,,A-SAFE A-MEM,four diagnostic worker interfaces,ENGINEERING,complete schematic; sourcing/layout/physical HOLD
-J401,1,,PEER_TEST_DNP,connector footprint pending,,DNP,optional peer measurement header,ENGINEERING,complete schematic; sourcing/layout/physical HOLD
-J501,1,,3V3_POWER_IN,connector footprint pending,,A-SAFE A-MEM,external regulated input,ENGINEERING,complete schematic; sourcing/layout/physical HOLD
+J101 J102 J201 J202,4,,worker 1x10,Connector_PinHeader_2.54mm:PinHeader_1x10_P2.54mm_Vertical,,A-SAFE A-MEM,four diagnostic worker interfaces,ENGINEERING,generic THT candidate; owner-install or separately confirm JLC through-hole service; DRAFT HOLD
+J401,1,,PEER_TEST_DNP,Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical,,DNP,optional peer measurement header,ENGINEERING,generic THT candidate; owner-install or separately confirm JLC through-hole service; DRAFT HOLD
+J501,1,,3V3_POWER_IN,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,,A-SAFE A-MEM,external regulated input,ENGINEERING,generic THT candidate; owner-install or separately confirm JLC through-hole service; DRAFT HOLD
 C501,1,,22uF,Capacitor_SMD:C_0805_2012Metric,,A-SAFE A-MEM,input bulk candidate,ENGINEERING,complete schematic; sourcing/layout/physical HOLD
 C502,1,,1uF,Capacitor_SMD:C_0805_2012Metric,,A-SAFE A-MEM,input local bypass candidate,ENGINEERING,complete schematic; sourcing/layout/physical HOLD
+U4,1,TMUX1511PWR,TMUX1511PWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,,A-SAFE A-MEM,four bidirectional DQ paths,NO without review,ISO005 candidate; exact sourcing and electrical admission HOLD
+U5,1,TMUX1511PWR,TMUX1511PWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,,A-SAFE A-MEM,CS and CLK isolation; unused channels tied low,NO without review,ISO005 candidate; exact sourcing and electrical admission HOLD
+U7,1,TPS3808G18DBVR,TPS3808G18DBVR,Package_TO_SOT_SMD:SOT-23-6,,A-SAFE A-MEM,local undervoltage supervisor; CT open,NO without review,ISO005 candidate; exact sourcing and electrical admission HOLD
+J601,1,,ISO_FIXTURE_PERMIT,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,,A-SAFE A-MEM,external active-high permit; no permanent strap,NO without review,ISO005 candidate; exact sourcing and electrical admission HOLD
+R9,1,RC0603FR-072K2L,2.2k,Resistor_SMD:R_0603_1608Metric,,A-SAFE A-MEM,control bias,NO without review,ISO005 candidate; exact sourcing and electrical admission HOLD
+R10,1,RC0603FR-0710KL,10k,Resistor_SMD:R_0603_1608Metric,,A-SAFE A-MEM,control bias,NO without review,ISO005 candidate; exact sourcing and electrical admission HOLD
+R11,1,RC0603FR-0710KL,10k,Resistor_SMD:R_0603_1608Metric,,A-SAFE A-MEM,control bias,NO without review,ISO005 candidate; exact sourcing and electrical admission HOLD
+R13,1,RC0603FR-0710KL,10k,Resistor_SMD:R_0603_1608Metric,,A-SAFE A-MEM,control bias,NO without review,ISO005 candidate; exact sourcing and electrical admission HOLD
+C23,1,GRM188R71H104KA93D,100nF,Capacitor_SMD:C_0603_1608Metric,,A-SAFE A-MEM,local isolation IC bypass,NO without review,ISO005 candidate; exact sourcing and electrical admission HOLD
+C24,1,GRM188R71H104KA93D,100nF,Capacitor_SMD:C_0603_1608Metric,,A-SAFE A-MEM,local isolation IC bypass,NO without review,ISO005 candidate; exact sourcing and electrical admission HOLD
+C25,1,GRM188R71H104KA93D,100nF,Capacitor_SMD:C_0603_1608Metric,,A-SAFE A-MEM,local isolation IC bypass,NO without review,ISO005 candidate; exact sourcing and electrical admission HOLD
+C26,1,GRM188R71H104KA93D,100nF,Capacitor_SMD:C_0603_1608Metric,,A-SAFE A-MEM,local isolation IC bypass,NO without review,ISO005 candidate; exact sourcing and electrical admission HOLD
+U14,1,TMUX1511PWR,TMUX1511PWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,,A-SAFE A-MEM,four bidirectional DQ paths,NO without review,ISO005 candidate; exact sourcing and electrical admission HOLD
+U15,1,TMUX1511PWR,TMUX1511PWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,,A-SAFE A-MEM,CS and CLK isolation; unused channels tied low,NO without review,ISO005 candidate; exact sourcing and electrical admission HOLD
+U17,1,TPS3808G18DBVR,TPS3808G18DBVR,Package_TO_SOT_SMD:SOT-23-6,,A-SAFE A-MEM,local undervoltage supervisor; CT open,NO without review,ISO005 candidate; exact sourcing and electrical admission HOLD
+J602,1,,ISO_FIXTURE_PERMIT,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,,A-SAFE A-MEM,external active-high permit; no permanent strap,NO without review,ISO005 candidate; exact sourcing and electrical admission HOLD
+R109,1,RC0603FR-072K2L,2.2k,Resistor_SMD:R_0603_1608Metric,,A-SAFE A-MEM,control bias,NO without review,ISO005 candidate; exact sourcing and electrical admission HOLD
+R110,1,RC0603FR-0710KL,10k,Resistor_SMD:R_0603_1608Metric,,A-SAFE A-MEM,control bias,NO without review,ISO005 candidate; exact sourcing and electrical admission HOLD
+R111,1,RC0603FR-0710KL,10k,Resistor_SMD:R_0603_1608Metric,,A-SAFE A-MEM,control bias,NO without review,ISO005 candidate; exact sourcing and electrical admission HOLD
+R113,1,RC0603FR-0710KL,10k,Resistor_SMD:R_0603_1608Metric,,A-SAFE A-MEM,control bias,NO without review,ISO005 candidate; exact sourcing and electrical admission HOLD
+C123,1,GRM188R71H104KA93D,100nF,Capacitor_SMD:C_0603_1608Metric,,A-SAFE A-MEM,local isolation IC bypass,NO without review,ISO005 candidate; exact sourcing and electrical admission HOLD
+C124,1,GRM188R71H104KA93D,100nF,Capacitor_SMD:C_0603_1608Metric,,A-SAFE A-MEM,local isolation IC bypass,NO without review,ISO005 candidate; exact sourcing and electrical admission HOLD
+C125,1,GRM188R71H104KA93D,100nF,Capacitor_SMD:C_0603_1608Metric,,A-SAFE A-MEM,local isolation IC bypass,NO without review,ISO005 candidate; exact sourcing and electrical admission HOLD
+C126,1,GRM188R71H104KA93D,100nF,Capacitor_SMD:C_0603_1608Metric,,A-SAFE A-MEM,local isolation IC bypass,NO without review,ISO005 candidate; exact sourcing and electrical admission HOLD
+U6,1,SN74LVC1G97DBVR,SN74LVC1G97DBVR,Package_TO_SOT_SMD:SOT-23-6,,A-SAFE A-MEM,request AND fixture permit,NO without review,ISO005 candidate; exact sourcing and electrical admission HOLD
+U8,1,SN74LVC1G97DBVR,SN74LVC1G97DBVR,Package_TO_SOT_SMD:SOT-23-6,,A-SAFE A-MEM,rail supervisor AND RUN,NO without review,ISO005 candidate; exact sourcing and electrical admission HOLD
+U9,1,SN74LVC1G97DBVR,SN74LVC1G97DBVR,Package_TO_SOT_SMD:SOT-23-6,,A-SAFE A-MEM,final independent arm gate,NO without review,ISO005 candidate; exact sourcing and electrical admission HOLD
+C27,1,GRM188R71H104KA93D,100nF,Capacitor_SMD:C_0603_1608Metric,,A-SAFE A-MEM,additional control gate local bypass,NO without review,ISO005 candidate; exact sourcing and electrical admission HOLD
+C28,1,GRM188R71H104KA93D,100nF,Capacitor_SMD:C_0603_1608Metric,,A-SAFE A-MEM,additional control gate local bypass,NO without review,ISO005 candidate; exact sourcing and electrical admission HOLD
+U16,1,SN74LVC1G97DBVR,SN74LVC1G97DBVR,Package_TO_SOT_SMD:SOT-23-6,,A-SAFE A-MEM,request AND fixture permit,NO without review,ISO005 candidate; exact sourcing and electrical admission HOLD
+U18,1,SN74LVC1G97DBVR,SN74LVC1G97DBVR,Package_TO_SOT_SMD:SOT-23-6,,A-SAFE A-MEM,rail supervisor AND RUN,NO without review,ISO005 candidate; exact sourcing and electrical admission HOLD
+U19,1,SN74LVC1G97DBVR,SN74LVC1G97DBVR,Package_TO_SOT_SMD:SOT-23-6,,A-SAFE A-MEM,final independent arm gate,NO without review,ISO005 candidate; exact sourcing and electrical admission HOLD
+C127,1,GRM188R71H104KA93D,100nF,Capacitor_SMD:C_0603_1608Metric,,A-SAFE A-MEM,additional control gate local bypass,NO without review,ISO005 candidate; exact sourcing and electrical admission HOLD
+C128,1,GRM188R71H104KA93D,100nF,Capacitor_SMD:C_0603_1608Metric,,A-SAFE A-MEM,additional control gate local bypass,NO without review,ISO005 candidate; exact sourcing and electrical admission HOLD
+U51,1,SN74LVC1G04DBVR,SN74LVC1G04DBVR,Package_TO_SOT_SMD:SOT-23-5,,A-SAFE A-MEM,CS1 polarity and voltage conversion,NO without review,005B candidate; no assembly release
+U52,1,LTC6993IS6-1#TRPBF,LTC6993IS6-1#TRPBF,Package_TO_SOT_SMD:TSOT-23-6,,A-SAFE A-MEM,12.08us nonretriggerable cycle timer,NO without review,005B candidate; no assembly release
+U53,1,LTC6993IS6-1#TRPBF,LTC6993IS6-1#TRPBF,Package_TO_SOT_SMD:TSOT-23-6,,A-SAFE A-MEM,6.32us nonretriggerable window timer,NO without review,005B candidate; no assembly release
+U54,1,SN74LVC1G97DBVR,SN74LVC1G97DBVR,Package_TO_SOT_SMD:SOT-23-6,,A-SAFE A-MEM,session AND no latched fault,NO without review,005B candidate; no assembly release
+U55,1,SN74LVC1G11DBVR,SN74LVC1G11DBVR,Package_TO_SOT_SMD:SOT-23-6,,A-SAFE A-MEM,armed session AND cycle AND window,NO without review,005B candidate; no assembly release
+U56,1,SN74LVC1G04DBVR,SN74LVC1G04DBVR,Package_TO_SOT_SMD:SOT-23-5,,A-SAFE A-MEM,gate inactive detection,NO without review,005B candidate; no assembly release
+U57,1,SN74LVC1G10DBVR,SN74LVC1G10DBVR,Package_TO_SOT_SMD:SOT-23-6,,A-SAFE A-MEM,assert fault when selected outside actual gate,NO without review,005B candidate; no assembly release
+U58,1,SN74LVC1G74DCUR,SN74LVC1G74DCUR,Package_SO:VSSOP-8_2.3x2mm_P0.5mm,,A-SAFE A-MEM,asynchronous retained fault latch,NO without review,005B candidate; no assembly release
+U59,1,TPS3808G33DBVR,TPS3808G33DBVR,Package_TO_SOT_SMD:SOT-23-6,,A-SAFE A-MEM,3.3V control domain supervisor,NO without review,005B candidate; no assembly release
+R14,1,RC0603FR-072K2L,2.2k,Resistor_SMD:R_0603_1608Metric,,A-SAFE A-MEM,005B control or timer resistor,NO without review,005B candidate; no assembly release
+R15,1,RC0603FR-072K2L,2.2k,Resistor_SMD:R_0603_1608Metric,,A-SAFE A-MEM,005B control or timer resistor,NO without review,005B candidate; no assembly release
+R16,1,RT0603BRD07604KL,604k,Resistor_SMD:R_0603_1608Metric,C861493,A-SAFE A-MEM,005B control or timer resistor,NO without review,005B candidate; no assembly release
+R17,1,RT0603BRD07316KL,316k,Resistor_SMD:R_0603_1608Metric,C861317,A-SAFE A-MEM,005B control or timer resistor,NO without review,005B candidate; no assembly release
+R18,1,RC0603FR-0710KL,10k,Resistor_SMD:R_0603_1608Metric,,A-SAFE A-MEM,005B control or timer resistor,NO without review,005B candidate; no assembly release
+C29,1,GRM188R71H104KA93D,100nF,Capacitor_SMD:C_0603_1608Metric,,A-SAFE A-MEM,local new IC bypass,NO without review,005B candidate; no assembly release
+C30,1,GRM188R71H104KA93D,100nF,Capacitor_SMD:C_0603_1608Metric,,A-SAFE A-MEM,local new IC bypass,NO without review,005B candidate; no assembly release
+C31,1,GRM188R71H104KA93D,100nF,Capacitor_SMD:C_0603_1608Metric,,A-SAFE A-MEM,local new IC bypass,NO without review,005B candidate; no assembly release
+C32,1,GRM188R71H104KA93D,100nF,Capacitor_SMD:C_0603_1608Metric,,A-SAFE A-MEM,local new IC bypass,NO without review,005B candidate; no assembly release
+C33,1,GRM188R71H104KA93D,100nF,Capacitor_SMD:C_0603_1608Metric,,A-SAFE A-MEM,local new IC bypass,NO without review,005B candidate; no assembly release
+C34,1,GRM188R71H104KA93D,100nF,Capacitor_SMD:C_0603_1608Metric,,A-SAFE A-MEM,local new IC bypass,NO without review,005B candidate; no assembly release
+C35,1,GRM188R71H104KA93D,100nF,Capacitor_SMD:C_0603_1608Metric,,A-SAFE A-MEM,local new IC bypass,NO without review,005B candidate; no assembly release
+C36,1,GRM188R71H104KA93D,100nF,Capacitor_SMD:C_0603_1608Metric,,A-SAFE A-MEM,local new IC bypass,NO without review,005B candidate; no assembly release
+C37,1,GRM188R71H104KA93D,100nF,Capacitor_SMD:C_0603_1608Metric,,A-SAFE A-MEM,local new IC bypass,NO without review,005B candidate; no assembly release
+U61,1,SN74LVC1G04DBVR,SN74LVC1G04DBVR,Package_TO_SOT_SMD:SOT-23-5,,A-SAFE A-MEM,CS1 polarity and voltage conversion,NO without review,005B candidate; no assembly release
+U62,1,LTC6993IS6-1#TRPBF,LTC6993IS6-1#TRPBF,Package_TO_SOT_SMD:TSOT-23-6,,A-SAFE A-MEM,12.08us nonretriggerable cycle timer,NO without review,005B candidate; no assembly release
+U63,1,LTC6993IS6-1#TRPBF,LTC6993IS6-1#TRPBF,Package_TO_SOT_SMD:TSOT-23-6,,A-SAFE A-MEM,6.32us nonretriggerable window timer,NO without review,005B candidate; no assembly release
+U64,1,SN74LVC1G97DBVR,SN74LVC1G97DBVR,Package_TO_SOT_SMD:SOT-23-6,,A-SAFE A-MEM,session AND no latched fault,NO without review,005B candidate; no assembly release
+U65,1,SN74LVC1G11DBVR,SN74LVC1G11DBVR,Package_TO_SOT_SMD:SOT-23-6,,A-SAFE A-MEM,armed session AND cycle AND window,NO without review,005B candidate; no assembly release
+U66,1,SN74LVC1G04DBVR,SN74LVC1G04DBVR,Package_TO_SOT_SMD:SOT-23-5,,A-SAFE A-MEM,gate inactive detection,NO without review,005B candidate; no assembly release
+U67,1,SN74LVC1G10DBVR,SN74LVC1G10DBVR,Package_TO_SOT_SMD:SOT-23-6,,A-SAFE A-MEM,assert fault when selected outside actual gate,NO without review,005B candidate; no assembly release
+U68,1,SN74LVC1G74DCUR,SN74LVC1G74DCUR,Package_SO:VSSOP-8_2.3x2mm_P0.5mm,,A-SAFE A-MEM,asynchronous retained fault latch,NO without review,005B candidate; no assembly release
+U69,1,TPS3808G33DBVR,TPS3808G33DBVR,Package_TO_SOT_SMD:SOT-23-6,,A-SAFE A-MEM,3.3V control domain supervisor,NO without review,005B candidate; no assembly release
+R114,1,RC0603FR-072K2L,2.2k,Resistor_SMD:R_0603_1608Metric,,A-SAFE A-MEM,005B control or timer resistor,NO without review,005B candidate; no assembly release
+R115,1,RC0603FR-072K2L,2.2k,Resistor_SMD:R_0603_1608Metric,,A-SAFE A-MEM,005B control or timer resistor,NO without review,005B candidate; no assembly release
+R116,1,RT0603BRD07604KL,604k,Resistor_SMD:R_0603_1608Metric,C861493,A-SAFE A-MEM,005B control or timer resistor,NO without review,005B candidate; no assembly release
+R117,1,RT0603BRD07316KL,316k,Resistor_SMD:R_0603_1608Metric,C861317,A-SAFE A-MEM,005B control or timer resistor,NO without review,005B candidate; no assembly release
+R118,1,RC0603FR-0710KL,10k,Resistor_SMD:R_0603_1608Metric,,A-SAFE A-MEM,005B control or timer resistor,NO without review,005B candidate; no assembly release
+C129,1,GRM188R71H104KA93D,100nF,Capacitor_SMD:C_0603_1608Metric,,A-SAFE A-MEM,local new IC bypass,NO without review,005B candidate; no assembly release
+C130,1,GRM188R71H104KA93D,100nF,Capacitor_SMD:C_0603_1608Metric,,A-SAFE A-MEM,local new IC bypass,NO without review,005B candidate; no assembly release
+C131,1,GRM188R71H104KA93D,100nF,Capacitor_SMD:C_0603_1608Metric,,A-SAFE A-MEM,local new IC bypass,NO without review,005B candidate; no assembly release
+C132,1,GRM188R71H104KA93D,100nF,Capacitor_SMD:C_0603_1608Metric,,A-SAFE A-MEM,local new IC bypass,NO without review,005B candidate; no assembly release
+C133,1,GRM188R71H104KA93D,100nF,Capacitor_SMD:C_0603_1608Metric,,A-SAFE A-MEM,local new IC bypass,NO without review,005B candidate; no assembly release
+C134,1,GRM188R71H104KA93D,100nF,Capacitor_SMD:C_0603_1608Metric,,A-SAFE A-MEM,local new IC bypass,NO without review,005B candidate; no assembly release
+C135,1,GRM188R71H104KA93D,100nF,Capacitor_SMD:C_0603_1608Metric,,A-SAFE A-MEM,local new IC bypass,NO without review,005B candidate; no assembly release
+C136,1,GRM188R71H104KA93D,100nF,Capacitor_SMD:C_0603_1608Metric,,A-SAFE A-MEM,local new IC bypass,NO without review,005B candidate; no assembly release
+C137,1,GRM188R71H104KA93D,100nF,Capacitor_SMD:C_0603_1608Metric,,A-SAFE A-MEM,local new IC bypass,NO without review,005B candidate; no assembly release
+U101,1,SN74LVC1G74DCUR,SN74LVC1G74DCUR,Package_SO:VSSOP-8_2.3x2mm_P0.5mm,,A-SAFE A-MEM,fresh fixture edge required after PG reset,NO without review,005B candidate; no assembly release
+U102,1,SN74LVC1G97DBVR,SN74LVC1G97DBVR,Package_TO_SOT_SMD:SOT-23-6,,A-SAFE A-MEM,Schmitt fixture edge conditioning,NO without review,005B candidate; no assembly release
+U103,1,SN74LVC1G74DCUR,SN74LVC1G74DCUR,Package_SO:VSSOP-8_2.3x2mm_P0.5mm,,A-SAFE A-MEM,remember first attempted hardware cycle,NO without review,005B candidate; no assembly release
+U104,1,SN74LVC1G04DBVR,SN74LVC1G04DBVR,Package_TO_SOT_SMD:SOT-23-5,,A-SAFE A-MEM,detect loss of admitted session,NO without review,005B candidate; no assembly release
+U105,1,SN74LVC1G10DBVR,SN74LVC1G10DBVR,Package_TO_SOT_SMD:SOT-23-6,,A-SAFE A-MEM,latch loss of active permission,NO without review,005B candidate; no assembly release
+U106,1,SN74LVC1G97DBVR,SN74LVC1G97DBVR,Package_TO_SOT_SMD:SOT-23-6,,A-SAFE A-MEM,combine asynchronous fault assertions,NO without review,005B candidate; no assembly release
+U107,1,SN74LVC1G97DBVR,SN74LVC1G97DBVR,Package_TO_SOT_SMD:SOT-23-6,,A-SAFE A-MEM,physical fixture token required,NO without review,005B candidate; no assembly release
+U108,1,SN74AXC1T45DBVR,SN74AXC1T45DBVR,Package_TO_SOT_SMD:SOT-23-6,C2677376,A-SAFE A-MEM,memory-side CE digital completion witness,NO without review,005B candidate; no assembly release
+U109,1,SN74LVC1G74DCUR,SN74LVC1G74DCUR,Package_SO:VSSOP-8_2.3x2mm_P0.5mm,,A-SAFE A-MEM,completion latch holds through cycle cooldown,NO without review,005B candidate; no assembly release
+U110,1,SN74LVC1G97DBVR,SN74LVC1G97DBVR,Package_TO_SOT_SMD:SOT-23-6,,A-SAFE A-MEM,first completion consumes window,NO without review,005B candidate; no assembly release
+C38,1,GRM188R71H104KA93D,100nF,Capacitor_SMD:C_0603_1608Metric,,A-SAFE A-MEM,local interlock latch or gate bypass,NO without review,005B candidate; no assembly release
+C39,1,GRM188R71H104KA93D,100nF,Capacitor_SMD:C_0603_1608Metric,,A-SAFE A-MEM,local interlock latch or gate bypass,NO without review,005B candidate; no assembly release
+C40,1,GRM188R71H104KA93D,100nF,Capacitor_SMD:C_0603_1608Metric,,A-SAFE A-MEM,local interlock latch or gate bypass,NO without review,005B candidate; no assembly release
+C41,1,GRM188R71H104KA93D,100nF,Capacitor_SMD:C_0603_1608Metric,,A-SAFE A-MEM,local interlock latch or gate bypass,NO without review,005B candidate; no assembly release
+C42,1,GRM188R71H104KA93D,100nF,Capacitor_SMD:C_0603_1608Metric,,A-SAFE A-MEM,local interlock latch or gate bypass,NO without review,005B candidate; no assembly release
+C43,1,GRM188R71H104KA93D,100nF,Capacitor_SMD:C_0603_1608Metric,,A-SAFE A-MEM,local interlock latch or gate bypass,NO without review,005B candidate; no assembly release
+C44,1,GRM188R71H104KA93D,100nF,Capacitor_SMD:C_0603_1608Metric,,A-SAFE A-MEM,local interlock latch or gate bypass,NO without review,005B candidate; no assembly release
+C45,1,GRM188R71H104KA93D,100nF,Capacitor_SMD:C_0603_1608Metric,,A-SAFE A-MEM,local interlock latch or gate bypass,NO without review,005B candidate; no assembly release
+C46,1,GRM188R71H104KA93D,100nF,Capacitor_SMD:C_0603_1608Metric,,A-SAFE A-MEM,local interlock latch or gate bypass,NO without review,005B candidate; no assembly release
+C47,1,GRM188R71H104KA93D,100nF,Capacitor_SMD:C_0603_1608Metric,,A-SAFE A-MEM,local interlock latch or gate bypass,NO without review,005B candidate; no assembly release
+U111,1,SN74LVC1G74DCUR,SN74LVC1G74DCUR,Package_SO:VSSOP-8_2.3x2mm_P0.5mm,,A-SAFE A-MEM,fresh fixture edge required after PG reset,NO without review,005B candidate; no assembly release
+U112,1,SN74LVC1G97DBVR,SN74LVC1G97DBVR,Package_TO_SOT_SMD:SOT-23-6,,A-SAFE A-MEM,Schmitt fixture edge conditioning,NO without review,005B candidate; no assembly release
+U113,1,SN74LVC1G74DCUR,SN74LVC1G74DCUR,Package_SO:VSSOP-8_2.3x2mm_P0.5mm,,A-SAFE A-MEM,remember first attempted hardware cycle,NO without review,005B candidate; no assembly release
+U114,1,SN74LVC1G04DBVR,SN74LVC1G04DBVR,Package_TO_SOT_SMD:SOT-23-5,,A-SAFE A-MEM,detect loss of admitted session,NO without review,005B candidate; no assembly release
+U115,1,SN74LVC1G10DBVR,SN74LVC1G10DBVR,Package_TO_SOT_SMD:SOT-23-6,,A-SAFE A-MEM,latch loss of active permission,NO without review,005B candidate; no assembly release
+U116,1,SN74LVC1G97DBVR,SN74LVC1G97DBVR,Package_TO_SOT_SMD:SOT-23-6,,A-SAFE A-MEM,combine asynchronous fault assertions,NO without review,005B candidate; no assembly release
+U117,1,SN74LVC1G97DBVR,SN74LVC1G97DBVR,Package_TO_SOT_SMD:SOT-23-6,,A-SAFE A-MEM,physical fixture token required,NO without review,005B candidate; no assembly release
+U118,1,SN74AXC1T45DBVR,SN74AXC1T45DBVR,Package_TO_SOT_SMD:SOT-23-6,C2677376,A-SAFE A-MEM,memory-side CE digital completion witness,NO without review,005B candidate; no assembly release
+U119,1,SN74LVC1G74DCUR,SN74LVC1G74DCUR,Package_SO:VSSOP-8_2.3x2mm_P0.5mm,,A-SAFE A-MEM,completion latch holds through cycle cooldown,NO without review,005B candidate; no assembly release
+U120,1,SN74LVC1G97DBVR,SN74LVC1G97DBVR,Package_TO_SOT_SMD:SOT-23-6,,A-SAFE A-MEM,first completion consumes window,NO without review,005B candidate; no assembly release
+C138,1,GRM188R71H104KA93D,100nF,Capacitor_SMD:C_0603_1608Metric,,A-SAFE A-MEM,local interlock latch or gate bypass,NO without review,005B candidate; no assembly release
+C139,1,GRM188R71H104KA93D,100nF,Capacitor_SMD:C_0603_1608Metric,,A-SAFE A-MEM,local interlock latch or gate bypass,NO without review,005B candidate; no assembly release
+C140,1,GRM188R71H104KA93D,100nF,Capacitor_SMD:C_0603_1608Metric,,A-SAFE A-MEM,local interlock latch or gate bypass,NO without review,005B candidate; no assembly release
+C141,1,GRM188R71H104KA93D,100nF,Capacitor_SMD:C_0603_1608Metric,,A-SAFE A-MEM,local interlock latch or gate bypass,NO without review,005B candidate; no assembly release
+C142,1,GRM188R71H104KA93D,100nF,Capacitor_SMD:C_0603_1608Metric,,A-SAFE A-MEM,local interlock latch or gate bypass,NO without review,005B candidate; no assembly release
+C143,1,GRM188R71H104KA93D,100nF,Capacitor_SMD:C_0603_1608Metric,,A-SAFE A-MEM,local interlock latch or gate bypass,NO without review,005B candidate; no assembly release
+C144,1,GRM188R71H104KA93D,100nF,Capacitor_SMD:C_0603_1608Metric,,A-SAFE A-MEM,local interlock latch or gate bypass,NO without review,005B candidate; no assembly release
+C145,1,GRM188R71H104KA93D,100nF,Capacitor_SMD:C_0603_1608Metric,,A-SAFE A-MEM,local interlock latch or gate bypass,NO without review,005B candidate; no assembly release
+C146,1,GRM188R71H104KA93D,100nF,Capacitor_SMD:C_0603_1608Metric,,A-SAFE A-MEM,local interlock latch or gate bypass,NO without review,005B candidate; no assembly release
+C147,1,GRM188R71H104KA93D,100nF,Capacitor_SMD:C_0603_1608Metric,,A-SAFE A-MEM,local interlock latch or gate bypass,NO without review,005B candidate; no assembly release
+C48,1,GRM188R71H104KA93D,100nF,Capacitor_SMD:C_0603_1608Metric,,A-SAFE A-MEM,CE witness VCCA bypass,NO without review,005B candidate; no assembly release
+R19,1,RC0603FR-0710KL,10k,Resistor_SMD:R_0603_1608Metric,,A-SAFE A-MEM,CE witness fail-low bias,NO without review,005B candidate; no assembly release
+C148,1,GRM188R71H104KA93D,100nF,Capacitor_SMD:C_0603_1608Metric,,A-SAFE A-MEM,CE witness VCCA bypass,NO without review,005B candidate; no assembly release
+R119,1,RC0603FR-0710KL,10k,Resistor_SMD:R_0603_1608Metric,,A-SAFE A-MEM,CE witness fail-low bias,NO without review,005B candidate; no assembly release

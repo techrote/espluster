@@ -1,0 +1,114 @@
+name: 005D corrective candidate qualification (HOLD)
+on:
+  push:
+    branches: [hardware/pio-memory-tile-production-closure-005d]
+  pull_request:
+    branches: [development/resident-compute-002]
+permissions:
+  contents: read
+concurrency:
+  group: 005d-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  host:
+    if: github.event_name == 'push' || github.head_ref == 'hardware/pio-memory-tile-production-closure-005d'
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - shell: bash
+        run: |
+          cd hardware/rp2350/dual-cordwood/simplification-005c
+          node compare-memory.mjs
+          node check-005c.mjs --expect-hold
+          cd ../production-005d
+          python check_procurement.py --expect-hold
+      - if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          cd hardware/rp2350/dual-cordwood/simplification-005c
+          gcc -std=c11 -Wall -Wextra -Werror -O2 block005c.c test_block005c.c -o test-gcc
+          ./test-gcc
+          clang -std=c11 -Wall -Wextra -Werror -O1 -g -fsanitize=address,undefined block005c.c test_block005c.c -o test-san
+          ./test-san
+          cd ../production-005d
+          gcc -std=c11 -Wall -Wextra -Werror -O2 test_timing005d.c -o timing-gcc
+          ./timing-gcc
+          clang -std=c11 -Wall -Wextra -Werror -fsanitize=address,undefined test_timing005d.c -o timing-san
+          ./timing-san
+      - if: runner.os == 'Windows'
+        uses: ilammy/msvc-dev-cmd@v1
+      - if: runner.os == 'Windows'
+        shell: cmd
+        run: |
+          cd hardware\rp2350\dual-cordwood\simplification-005c
+          cl /nologo /std:c11 /W4 /WX /O2 block005c.c test_block005c.c /Fe:test-msvc.exe
+          test-msvc.exe
+          cd ..\production-005d
+          cl /nologo /std:c11 /W4 /WX /O2 test_timing005d.c /Fe:timing-msvc.exe
+          timing-msvc.exe
+  cad:
+    if: github.event_name == 'push' || github.head_ref == 'hardware/pio-memory-tile-production-closure-005d'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - run: |
+          sudo add-apt-repository --yes ppa:kicad/kicad-9.0-releases
+          sudo apt-get update
+          sudo apt-get install -y kicad kicad-symbols kicad-footprints
+          test "$(kicad-cli version | cut -d. -f1)" = 9
+          kicad-cli version
+          mkdir -p evidence
+          cd hardware/rp2350/dual-cordwood/production-005d/kicad
+          kicad-cli sch export netlist --format kicadxml -o "$GITHUB_WORKSPACE/evidence/005d.net.xml" dual-cordwood.kicad_sch
+          set +e
+          python3 ../check_native_xml.py "$GITHUB_WORKSPACE/evidence/005d.net.xml" > "$GITHUB_WORKSPACE/evidence/005d-native-xml-check.json"
+          xml_status=$?
+          kicad-cli sch erc --exit-code-violations -o "$GITHUB_WORKSPACE/evidence/005d-erc.txt" dual-cordwood.kicad_sch
+          erc_status=$?
+          test "$xml_status" = 0 && test "$erc_status" = 0
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: 005d-cad-HOLD
+          path: evidence/
+  target:
+    if: github.event_name == 'push' || github.head_ref == 'hardware/pio-memory-tile-production-closure-005d'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc-arm-none-eabi libnewlib-arm-none-eabi libstdc++-arm-none-eabi-newlib cmake ninja-build
+          git clone https://github.com/raspberrypi/pico-sdk.git "$RUNNER_TEMP/pico-sdk"
+          git -C "$RUNNER_TEMP/pico-sdk" checkout a1438dff1d38bd9c65dbd693f0e5db4b9ae91779
+          git -C "$RUNNER_TEMP/pico-sdk" submodule update --init --recursive
+          sha=$(git rev-parse HEAD)
+          for mode in OFF ON; do
+            cmake -S runtime/compute/targets/rp2350-pio005d -B "build-005d-$mode" -G Ninja -DPICO_SDK_PATH="$RUNNER_TEMP/pico-sdk" -DCM_SOURCE_SHA="$sha" -DCM_MACHINE_EXPERIMENTAL="$mode"
+            cmake --build "build-005d-$mode"
+          done
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: 005d-NOR-machine-build-only-HOLD
+          path: |
+            build-005d-*/espl_005d_machine.elf
+            build-005d-*/espl_005d_machine.bin
+            build-005d-*/espl_005d_machine.uf2
+            build-005d-*/espl_005d_machine.elf.map

@@ -1,0 +1,44 @@
+; 005C-B HOLD / experimental source only. QPI already initialized externally.
+; side bit 0=GP24 CLK, bit 1=GP25 CE_n. DQ0..3=GP26..29.
+; Write: TX joined, preload header + three data words + spare word before mux/enable.
+; Read: TX header, RX FIFO empty, unjoined, auto-push 32 bits.
+; No DMA or CPU traffic during selection. One transaction, terminal idle.
+; A stopped PIO/system clock, unexpected reset, or FIFO invariant violation
+; is NOT independently contained by this program.
+.program psram005c_write12
+.side_set 2
+.wrap_target
+    pull block        side 2
+    set pindirs, 15   side 2
+    set x, 31         side 2
+wloop:
+    out pins, 4       side 0
+    jmp x-- wloop     side 1
+    nop               side 0
+    irq 0             side 2
+wend:
+    jmp wend          side 2
+.wrap
+
+.program psram005c_read16
+.side_set 2
+.wrap_target
+    pull block        side 2
+    set pindirs, 15   side 2
+    set x, 7          side 2
+header:
+    out pins, 4       side 0
+    jmp x-- header    side 1
+    set pindirs, 0    side 0
+    set x, 4          side 1
+dummy:
+    nop               side 0
+    jmp x-- dummy     side 1
+    set x, 31         side 0
+rloop:
+    in pins, 4        side 1
+    jmp x-- rloop     side 0
+    irq 0             side 2
+rend:
+    jmp rend          side 2
+.wrap

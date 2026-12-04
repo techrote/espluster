@@ -1,0 +1,41 @@
+{
+  "planner_cases": 77418,
+  "invalid_extents_rejected": 5,
+  "timing": [
+    {
+      "sys": 150000000,
+      "div": 4,
+      "sck": 37500000,
+      "read_clocks": 46,
+      "write_clocks": 32,
+      "read_ce_us": 1.7266666666666666,
+      "write_ce_us": 1.3533333333333335,
+      "ideal_read_MBps": 13.043478260869565,
+      "ideal_write_MBps": 14.0625,
+      "native_illustrative_max_select_us": 3.4133333333333336,
+      "native_illustrative_tail_us": 2.24,
+      "margin_note": "Arithmetic allocations only; no independently guaranteed timing, reset or clock-stop bound."
+    },
+    {
+      "sys": 150000000,
+      "div": 8,
+      "sck": 18750000,
+      "read_clocks": 46,
+      "write_clocks": 32,
+      "read_ce_us": 2.953333333333333,
+      "write_ce_us": 2.206666666666667,
+      "ideal_read_MBps": 6.521739130434782,
+      "ideal_write_MBps": 7.03125,
+      "native_illustrative_max_select_us": 3.4133333333333336,
+      "native_illustrative_tail_us": 4.48,
+      "margin_note": "Arithmetic allocations only; no independently guaranteed timing, reset or clock-stop bound."
+    }
+  ],
+  "unresolved": [
+    "clock stop while CE asserted",
+    "peripheral retention/restart",
+    "unexpected FIFO manipulation",
+    "PIO input phase and pad timing",
+    "DMA and target execution not run"
+  ]
+}

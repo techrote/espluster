@@ -1,0 +1,443 @@
+{
+  "status": "DRAFT_HOLD",
+  "revision": "Rev-A-ISO005",
+  "base_pcb": "8d4377729ed1a68c752cacc77c6f566e62b857e7",
+  "retain": "retained-pcb-21/dual-cordwood.kicad_pcb",
+  "added": [
+    {
+      "tile": 0,
+      "ref": "U4",
+      "mpn": "TMUX1511PWR",
+      "footprint": "Package_SO:TSSOP-14_4.4x5mm_P0.65mm",
+      "pins": {
+        "1": "ISO_EN",
+        "2": "Q_D0",
+        "3": "M_D0",
+        "4": "ISO_EN",
+        "5": "Q_D1",
+        "6": "M_D1",
+        "7": "GND",
+        "8": "M_D2",
+        "9": "Q_D2",
+        "10": "ISO_EN",
+        "11": "M_D3",
+        "12": "Q_D3",
+        "13": "ISO_EN",
+        "14": "V1V8"
+      }
+    },
+    {
+      "tile": 0,
+      "ref": "U5",
+      "mpn": "TMUX1511PWR",
+      "footprint": "Package_SO:TSSOP-14_4.4x5mm_P0.65mm",
+      "pins": {
+        "1": "ISO_EN",
+        "2": "Q_CS",
+        "3": "M_CS",
+        "4": "ISO_EN",
+        "5": "Q_CLK",
+        "6": "M_CLK",
+        "7": "GND",
+        "8": "GND",
+        "9": "GND",
+        "10": "GND",
+        "11": "GND",
+        "12": "GND",
+        "13": "GND",
+        "14": "V1V8"
+      }
+    },
+    {
+      "tile": 0,
+      "ref": "U7",
+      "mpn": "TPS3808G18DBVR",
+      "footprint": "Package_TO_SOT_SMD:SOT-23-6",
+      "pins": {
+        "1": "PG_OK",
+        "2": "GND",
+        "3": "M0_RUN",
+        "4": null,
+        "5": "V1V8",
+        "6": "V3V3"
+      }
+    },
+    {
+      "tile": 0,
+      "ref": "J601",
+      "mpn": "",
+      "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical",
+      "pins": {
+        "1": "FIXTURE_PERMIT",
+        "2": "GND"
+      }
+    },
+    {
+      "tile": 0,
+      "ref": "R9",
+      "mpn": "RC0603FR-072K2L",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "pins": {
+        "1": "QMI_REQUEST",
+        "2": "GND"
+      }
+    },
+    {
+      "tile": 0,
+      "ref": "R10",
+      "mpn": "RC0603FR-0710KL",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "pins": {
+        "1": "FIXTURE_PERMIT",
+        "2": "GND"
+      }
+    },
+    {
+      "tile": 0,
+      "ref": "R11",
+      "mpn": "RC0603FR-0710KL",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "pins": {
+        "1": "ISO_EN",
+        "2": "GND"
+      }
+    },
+    {
+      "tile": 0,
+      "ref": "R13",
+      "mpn": "RC0603FR-0710KL",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "pins": {
+        "1": "PG_OK",
+        "2": "V3V3"
+      }
+    },
+    {
+      "tile": 0,
+      "ref": "C23",
+      "mpn": "GRM188R71H104KA93D",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "pins": {
+        "1": "V1V8",
+        "2": "GND"
+      }
+    },
+    {
+      "tile": 0,
+      "ref": "C24",
+      "mpn": "GRM188R71H104KA93D",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "pins": {
+        "1": "V1V8",
+        "2": "GND"
+      }
+    },
+    {
+      "tile": 0,
+      "ref": "C25",
+      "mpn": "GRM188R71H104KA93D",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "pins": {
+        "1": "V3V3",
+        "2": "GND"
+      }
+    },
+    {
+      "tile": 0,
+      "ref": "C26",
+      "mpn": "GRM188R71H104KA93D",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "pins": {
+        "1": "V3V3",
+        "2": "GND"
+      }
+    },
+    {
+      "tile": 1,
+      "ref": "U14",
+      "mpn": "TMUX1511PWR",
+      "footprint": "Package_SO:TSSOP-14_4.4x5mm_P0.65mm",
+      "pins": {
+        "1": "ISO_EN",
+        "2": "Q_D0",
+        "3": "M_D0",
+        "4": "ISO_EN",
+        "5": "Q_D1",
+        "6": "M_D1",
+        "7": "GND",
+        "8": "M_D2",
+        "9": "Q_D2",
+        "10": "ISO_EN",
+        "11": "M_D3",
+        "12": "Q_D3",
+        "13": "ISO_EN",
+        "14": "V1V8"
+      }
+    },
+    {
+      "tile": 1,
+      "ref": "U15",
+      "mpn": "TMUX1511PWR",
+      "footprint": "Package_SO:TSSOP-14_4.4x5mm_P0.65mm",
+      "pins": {
+        "1": "ISO_EN",
+        "2": "Q_CS",
+        "3": "M_CS",
+        "4": "ISO_EN",
+        "5": "Q_CLK",
+        "6": "M_CLK",
+        "7": "GND",
+        "8": "GND",
+        "9": "GND",
+        "10": "GND",
+        "11": "GND",
+        "12": "GND",
+        "13": "GND",
+        "14": "V1V8"
+      }
+    },
+    {
+      "tile": 1,
+      "ref": "U17",
+      "mpn": "TPS3808G18DBVR",
+      "footprint": "Package_TO_SOT_SMD:SOT-23-6",
+      "pins": {
+        "1": "PG_OK",
+        "2": "GND",
+        "3": "M1_RUN",
+        "4": null,
+        "5": "V1V8",
+        "6": "V3V3"
+      }
+    },
+    {
+      "tile": 1,
+      "ref": "J602",
+      "mpn": "",
+      "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical",
+      "pins": {
+        "1": "FIXTURE_PERMIT",
+        "2": "GND"
+      }
+    },
+    {
+      "tile": 1,
+      "ref": "R109",
+      "mpn": "RC0603FR-072K2L",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "pins": {
+        "1": "QMI_REQUEST",
+        "2": "GND"
+      }
+    },
+    {
+      "tile": 1,
+      "ref": "R110",
+      "mpn": "RC0603FR-0710KL",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "pins": {
+        "1": "FIXTURE_PERMIT",
+        "2": "GND"
+      }
+    },
+    {
+      "tile": 1,
+      "ref": "R111",
+      "mpn": "RC0603FR-0710KL",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "pins": {
+        "1": "ISO_EN",
+        "2": "GND"
+      }
+    },
+    {
+      "tile": 1,
+      "ref": "R113",
+      "mpn": "RC0603FR-0710KL",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "pins": {
+        "1": "PG_OK",
+        "2": "V3V3"
+      }
+    },
+    {
+      "tile": 1,
+      "ref": "C123",
+      "mpn": "GRM188R71H104KA93D",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "pins": {
+        "1": "V1V8",
+        "2": "GND"
+      }
+    },
+    {
+      "tile": 1,
+      "ref": "C124",
+      "mpn": "GRM188R71H104KA93D",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "pins": {
+        "1": "V1V8",
+        "2": "GND"
+      }
+    },
+    {
+      "tile": 1,
+      "ref": "C125",
+      "mpn": "GRM188R71H104KA93D",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "pins": {
+        "1": "V3V3",
+        "2": "GND"
+      }
+    },
+    {
+      "tile": 1,
+      "ref": "C126",
+      "mpn": "GRM188R71H104KA93D",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "pins": {
+        "1": "V3V3",
+        "2": "GND"
+      }
+    },
+    {
+      "tile": 0,
+      "ref": "U6",
+      "mpn": "SN74LVC1G97DBVR",
+      "footprint": "Package_TO_SOT_SMD:SOT-23-6",
+      "pins": {
+        "1": "GND",
+        "2": "GND",
+        "3": "QMI_REQUEST",
+        "4": "REQ_PERMIT",
+        "5": "V3V3",
+        "6": "FIXTURE_PERMIT"
+      }
+    },
+    {
+      "tile": 0,
+      "ref": "U8",
+      "mpn": "SN74LVC1G97DBVR",
+      "footprint": "Package_TO_SOT_SMD:SOT-23-6",
+      "pins": {
+        "1": "GND",
+        "2": "GND",
+        "3": "PG_OK",
+        "4": "RAIL_RUN",
+        "5": "V3V3",
+        "6": "M0_RUN"
+      }
+    },
+    {
+      "tile": 0,
+      "ref": "U9",
+      "mpn": "SN74LVC1G97DBVR",
+      "footprint": "Package_TO_SOT_SMD:SOT-23-6",
+      "pins": {
+        "1": "GND",
+        "2": "GND",
+        "3": "REQ_PERMIT",
+        "4": "ISO_EN",
+        "5": "V3V3",
+        "6": "RAIL_RUN"
+      }
+    },
+    {
+      "tile": 0,
+      "ref": "C27",
+      "mpn": "GRM188R71H104KA93D",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "pins": {
+        "1": "V3V3",
+        "2": "GND"
+      }
+    },
+    {
+      "tile": 0,
+      "ref": "C28",
+      "mpn": "GRM188R71H104KA93D",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "pins": {
+        "1": "V3V3",
+        "2": "GND"
+      }
+    },
+    {
+      "tile": 1,
+      "ref": "U16",
+      "mpn": "SN74LVC1G97DBVR",
+      "footprint": "Package_TO_SOT_SMD:SOT-23-6",
+      "pins": {
+        "1": "GND",
+        "2": "GND",
+        "3": "QMI_REQUEST",
+        "4": "REQ_PERMIT",
+        "5": "V3V3",
+        "6": "FIXTURE_PERMIT"
+      }
+    },
+    {
+      "tile": 1,
+      "ref": "U18",
+      "mpn": "SN74LVC1G97DBVR",
+      "footprint": "Package_TO_SOT_SMD:SOT-23-6",
+      "pins": {
+        "1": "GND",
+        "2": "GND",
+        "3": "PG_OK",
+        "4": "RAIL_RUN",
+        "5": "V3V3",
+        "6": "M1_RUN"
+      }
+    },
+    {
+      "tile": 1,
+      "ref": "U19",
+      "mpn": "SN74LVC1G97DBVR",
+      "footprint": "Package_TO_SOT_SMD:SOT-23-6",
+      "pins": {
+        "1": "GND",
+        "2": "GND",
+        "3": "REQ_PERMIT",
+        "4": "ISO_EN",
+        "5": "V3V3",
+        "6": "RAIL_RUN"
+      }
+    },
+    {
+      "tile": 1,
+      "ref": "C127",
+      "mpn": "GRM188R71H104KA93D",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "pins": {
+        "1": "V3V3",
+        "2": "GND"
+      }
+    },
+    {
+      "tile": 1,
+      "ref": "C128",
+      "mpn": "GRM188R71H104KA93D",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "pins": {
+        "1": "V3V3",
+        "2": "GND"
+      }
+    }
+  ],
+  "removed": [],
+  "changed": {
+    "existing_footprints": [],
+    "nets": "six Q_* processor paths retain original names; PSRAM and six existing bias resistor pin 1 assignments move to corresponding M_* local nets on each tile",
+    "gpio": {
+      "GP2": "QMI_REQUEST",
+      "GP3": "FIXTURE_PERMIT",
+      "GP24": "PG_OK",
+      "GP25": "ISO_EN"
+    },
+    "supply": "continuous 1V8 retained; two switches on local 1V8, logic and supervisor on 3V3",
+    "logic": "three independent SN74LVC1G97DBVR Schmitt AND configurations per tile replace preliminary HCS11; two parallel gates feed final AND; no input slew restriction in Rev O"
+  },
+  "routing": "Remove only old direct QMI copper and any local affected connections. Retain existing placement, filled plane geometry and all unrelated routes. Place U4/U5 between RP and memory, bypass adjacent. Refill planes, native ERC/DRC, pin/net verification; no source parity claimed.",
+  "qualification": "HOLD"
+}
