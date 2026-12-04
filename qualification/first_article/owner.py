@@ -90,13 +90,13 @@ def qmi_snapshot(path):
     return d
 def isolation_snapshot(path):
     """Separate 005B diagnostic object; no analogue or physical claim."""
-    fields="begin magic version state reason request fixture pg gate dwell_us requests build_enable fault cycle window selected completed grade_ce_ns profile_hz end".split()
-    b=path.read_bytes();require(len(b)==80,"incorrect ISO005B diagnostic dump length")
-    d=dict(zip(fields,struct.unpack("<20I",b)))
-    require(d["magic"]==0x49303542 and d["version"]==2,"ISO005B identity mismatch")
+    fields="begin magic version state reason request fixture pg gate dwell_us requests build_enable fault cycle window selected completed grade_ce_ns profile_hz done end".split()
+    b=path.read_bytes();require(len(b)==84,"incorrect ISO005B diagnostic dump length")
+    d=dict(zip(fields,struct.unpack("<21I",b)))
+    require(d["magic"]==0x49303542 and d["version"]==3,"ISO005B identity mismatch")
     require(d["begin"]==d["end"] and d["begin"]!=0 and not d["begin"]%2,"incoherent 005B snapshot")
     require(d["state"]<=6 and d["reason"]<=7,"invalid diagnostic enum")
-    require(all(d[k] in (0,1) for k in ("request","fixture","pg","gate","build_enable","fault","cycle","window","selected")),"invalid digital observation")
+    require(all(d[k] in (0,1) for k in ("request","fixture","pg","gate","build_enable","fault","cycle","window","selected","done")),"invalid digital observation")
     require(d["grade_ce_ns"]==8000 and d["profile_hz"]==15000000 and d["completed"]<=d["requests"],"invalid standard-grade profile or ticket counts")
     return d
 def mailbox_snapshot(kind,path,source,repeat=None):

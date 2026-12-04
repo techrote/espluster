@@ -14,12 +14,14 @@ class OwnerTests(unittest.TestCase):
             with self.assertRaises(ValueError):qmi_snapshot(p)
     def test_iso005_snapshot(self):
         with tempfile.TemporaryDirectory() as t:
-            p=Path(t)/"iso.bin";w=[8,0x49534f35,1,4,0,1,1,1,1,1000,1,1,8]
-            p.write_bytes(struct.pack("<13I",*w))
+            p=Path(t)/"iso.bin";w=[8,0x49303542,3,2,0,1,1,1,0,1000,1,1,0,1,1,0,1,8000,15000000,1,8]
+            p.write_bytes(struct.pack("<21I",*w))
             self.assertEqual(isolation_snapshot(p)["dwell_us"],1000)
-            for i,bad in ((12,10),(1,0),(2,2),(6,2),(3,7),(4,8)):
-                v=w.copy();v[i]=bad;p.write_bytes(struct.pack("<13I",*v))
+            for i,bad in ((20,10),(1,0),(2,2),(6,2),(3,7),(4,8),(19,2),(17,3000),(18,5000000),(16,2)):
+                v=w.copy();v[i]=bad;p.write_bytes(struct.pack("<21I",*v))
                 with self.assertRaises(ValueError):isolation_snapshot(p)
+            p.write_bytes(struct.pack("<13I",*([0]*13)))
+            with self.assertRaises(ValueError):isolation_snapshot(p)
             p.write_bytes(b"short")
             with self.assertRaises(ValueError):isolation_snapshot(p)
     def test_synthetic_stage_and_source_refusal(self):

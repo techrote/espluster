@@ -4,9 +4,10 @@
   "default_population": "A-SAFE",
   "sources": {
     "rp2350": "Raspberry Pi RP2350 DS-4 2026-11-20 + official Minimal KiCAD/design guide; full current DS-4 not independently retrieved; exact reset/pad guarantees HOLD",
-    "psram": "AP Memory APS6404L-SQN Rev4 2024-01-05; Rev4 identity and constraints inherited from donor, exact applicable grade and full revision reauthentication HOLD",
+    "psram": "AP Memory APS6404L-SQN Rev4.0 2024-01-05 authenticated ordering table, SQN-SN standard grade 8us CE; incoming identity still required",
     "manufacturing": "JLCPCB capabilities checked 2026-11-30",
-    "isolation": "TI TMUX1511, SN74LVC1G97, TPS3808 manufacturer datasheets; see ISO005 report for conditions and revision gaps"
+    "isolation": "TI TMUX1511, SN74LVC1G97, TPS3808 manufacturer datasheets; see ISO005 report for conditions and revision gaps",
+    "interlock": "ADI LTC6993 Rev F; TI LVC1G74/04/10/97 and TPS3808; full operating/ramp/cutoff guarantees HOLD"
   },
   "board": {
     "layers": 4,
@@ -284,7 +285,7 @@
     "No PCB, routing, manufacturing or electrical qualification is implied by source/netlist checks",
     "Diagnostic connector pin 9 is a 3V3 reference; omit the power wire for independently powered ESP32 workers. No hot plug or driving into unpowered devices; external hardware isolation not provided.",
     "Generic vertical 2.54 mm 1-row THT pin headers assigned; mechanical clearance and assembly method require PCB specialist confirmation.",
-    "A-SAFE default; A-MEM-ISO005 populated candidate remains HOLD; A-PG unimplemented",
+    "A-SAFE default; A-MEM-ISO005B populated candidate remains HOLD; A-PG unimplemented",
     "No uncontrolled warm reset or debugger halt with memory enabled; external fixture must revoke permit first; asynchronous fault closure unproven",
     "Memory-side CE 1k pull-up, CLK 2.2k pull-down, DQ 10k pull-downs; no shared direct QMI nets",
     "005B replaces continuous session gating; nominal 12us cycle/6.4us window; no electrical admission",

@@ -6,6 +6,8 @@
 #include "hardware/structs/qmi.h"
 #include "hardware/structs/pads_qspi.h"
 #include "hardware/structs/io_qspi.h"
+#include "hardware/structs/io_bank0.h"
+#include "hardware/regs/io_bank0.h"
 #include "hardware/structs/xip.h"
 #include "hardware/regs/qmi.h"
 #include "hardware/regs/xip.h"
@@ -18,7 +20,7 @@ static b05_inputs inputs(const cm_qmi_target *t){
     return (b05_inputs){.fixture=gpio_get(ISO005_GPIO_FIXTURE),.pg=gpio_get(ISO005_GPIO_PG),
         .gate=gpio_get(ISO005_GPIO_GATE),.cycle=gpio_get(ISO005B_GPIO_CYCLE),
         .window=gpio_get(ISO005B_GPIO_WINDOW),.fault=gpio_get(ISO005B_GPIO_FAULT),
-        .selected=gpio_get(ISO005B_GPIO_CS1),.abort=t->abort_requested&&*t->abort_requested};
+        .done=gpio_get(ISO005B_GPIO_DONE),.selected=gpio_get(ISO005B_GPIO_CS1),.abort=t->abort_requested&&*t->abort_requested};
 }
 static void isolate(cm_qmi_target *t){
     gpio_put(ISO005_GPIO_REQUEST,0);
@@ -26,8 +28,8 @@ static void isolate(cm_qmi_target *t){
     if(t&&!t->gpio_initialized){
         const uint outputs[]={ISO005_GPIO_REQUEST,ISO005B_GPIO_TICKET};
         for(unsigned i=0;i<2;i++){gpio_init(outputs[i]);gpio_put(outputs[i],0);gpio_set_dir(outputs[i],GPIO_OUT);}
-        const uint pins[]={ISO005_GPIO_FIXTURE,ISO005_GPIO_PG,ISO005_GPIO_GATE,ISO005B_GPIO_FAULT,ISO005B_GPIO_CYCLE,ISO005B_GPIO_WINDOW};
-        for(unsigned i=0;i<6;i++){gpio_init(pins[i]);gpio_disable_pulls(pins[i]);}
+        const uint pins[]={ISO005_GPIO_FIXTURE,ISO005_GPIO_PG,ISO005_GPIO_GATE,ISO005B_GPIO_FAULT,ISO005B_GPIO_CYCLE,ISO005B_GPIO_WINDOW,ISO005B_GPIO_DONE};
+        for(unsigned i=0;i<sizeof(pins)/sizeof(pins[0]);i++){gpio_init(pins[i]);gpio_disable_pulls(pins[i]);}
         gpio_init(ISO005B_GPIO_CS1);gpio_pull_down(ISO005B_GPIO_CS1);
         t->gpio_initialized=true;
     }
@@ -36,14 +38,14 @@ static void isolate(cm_qmi_target *t){
 void cm_qmi_report_iso(const cm_qmi_target *t){
     b05_inputs s=inputs(t);
     iso005b_diag.begin=++iso_seq;__dmb();
-    iso005b_diag.magic=0x49303542u;iso005b_diag.version=2;
+    iso005b_diag.magic=0x49303542u;iso005b_diag.version=3;
     iso005b_diag.state=t->iso.state;iso005b_diag.reason=t->iso.reason;
     iso005b_diag.request=t->iso.request;iso005b_diag.fixture=s.fixture;
     iso005b_diag.pg=s.pg;iso005b_diag.gate=s.gate;
     iso005b_diag.dwell_us=t->iso.dwell_us;iso005b_diag.requests=t->iso.requests;
     iso005b_diag.build_enable=CM_QMI_ISO005B_ENABLE;
     iso005b_diag.fault=s.fault;iso005b_diag.cycle=s.cycle;iso005b_diag.window=s.window;
-    iso005b_diag.selected=s.selected;iso005b_diag.completed=t->iso.completed;
+    iso005b_diag.selected=s.selected;iso005b_diag.done=s.done;iso005b_diag.completed=t->iso.completed;
     iso005b_diag.grade_ce_ns=8000u;iso005b_diag.profile_hz=B05_MAPPED_HZ;
     __dmb();iso005b_diag.end=++iso_seq;__dmb();iso005b_diag.begin=iso_seq;
 }
@@ -51,9 +53,11 @@ void cm_qmi_safe_idle(cm_qmi_target *t){
     isolate(t); /* disconnect before controller or pin changes */
     if(t){t->mapped=false;if(t->iso.state!=B05_OFF)b05_stop(&t->iso);}
     gpio_set_oeover(ISO005B_GPIO_CS1,GPIO_OVERRIDE_LOW);
-    gpio_set_outover(ISO005B_GPIO_CS1,GPIO_OVERRIDE_NORMAL);
-    gpio_set_function(ISO005B_GPIO_CS1,GPIO_FUNC_SIO);
     gpio_set_dir(ISO005B_GPIO_CS1,GPIO_IN);
+    gpio_put(ISO005B_GPIO_CS1,0);
+    io_bank0_hw->io[ISO005B_GPIO_CS1].ctrl =
+        (GPIO_FUNC_SIO<<IO_BANK0_GPIO0_CTRL_FUNCSEL_LSB) |
+        (GPIO_OVERRIDE_LOW<<IO_BANK0_GPIO0_CTRL_OEOVER_LSB);
     gpio_pull_down(ISO005B_GPIO_CS1);
     qmi_hw->direct_csr=0;
     xip_ctrl_hw->ctrl&=~(XIP_CTRL_WRITABLE_M0_BITS|XIP_CTRL_WRITABLE_M1_BITS);
@@ -77,7 +81,7 @@ static bool fail(cm_qmi_target *t,unsigned reason){b05_fail(&t->iso,reason);cm_q
 static bool window_open(cm_qmi_target *t){
     uint32_t deadline=time_us_32()+B05_WAIT_US;
     b05_inputs s=inputs(t);
-    while(s.cycle||s.window||s.gate){
+    while(s.cycle||s.window||s.gate||s.done){
         /* Normal previous window can finish; only a completed transaction is
          * allowed to reach READY. No new ticket during independent cooldown. */
         if(!b05_valid(s)||s.selected||!before(deadline))return fail(t,B05_LOST);
@@ -97,16 +101,19 @@ static bool window_open(cm_qmi_target *t){
 static bool window_done(cm_qmi_target *t){
     /* Ensure completion is witnessed before deadline; fail if window fell
      * even when the CPU eventually returns from a stalled access. */
-    if(!b05_complete(&t->iso,inputs(t)))return fail(t,B05_LOST);
-    return true;
+    uint32_t deadline=time_us_32()+2u;
+    for(;;){
+        b05_inputs s=inputs(t);
+        if(!b05_valid(s)||!s.cycle||!s.window||!before(deadline))return fail(t,B05_LOST);
+        if(s.done&&!s.gate&&!s.selected)return b05_complete(&t->iso,s);
+    }
 }
 static bool finish(cm_qmi_target *t,uint32_t csr,uint32_t deadline){
     bool ok=wait_csr(QMI_DIRECT_CSR_TXEMPTY_BITS,true,deadline)&&
         wait_csr(QMI_DIRECT_CSR_BUSY_BITS,false,deadline)&&b05_live(&t->iso,inputs(t));
     if(!ok)return fail(t,B05_TIMEOUT);
     qmi_hw->direct_csr=csr;__dmb();
-    /* Propagation of active-low QMI through IO override is not instantaneous. */
-    busy_wait_at_least_cycles(16);
+    /* The external completion latch witnesses the select release. */
     return window_done(t);
 }
 static bool command(cm_qmi_target *t,uint32_t csr,uint8_t cmd){
@@ -165,9 +172,13 @@ static bool probe(void *ctx,const cm_psram_profile *p,uint8_t id[8]){
     }
     /* GPIO0 active high external select; default low is memory CE high.
      * Keep pad output disabled while switching function and inversion. */
-    gpio_set_oeover(ISO005B_GPIO_CS1,GPIO_OVERRIDE_LOW);
-    gpio_set_function(ISO005B_GPIO_CS1,GPIO_FUNC_XIP_CS1);
-    gpio_set_outover(ISO005B_GPIO_CS1,GPIO_OVERRIDE_INVERT);
+    /* SDK gpio_set_function resets override fields. Set function, polarity
+     * and disabled OE together; only then enable the physical output. */
+    io_bank0_hw->io[ISO005B_GPIO_CS1].ctrl =
+        (GPIO_FUNC_XIP_CS1<<IO_BANK0_GPIO0_CTRL_FUNCSEL_LSB) |
+        (GPIO_OVERRIDE_INVERT<<IO_BANK0_GPIO0_CTRL_OUTOVER_LSB) |
+        (GPIO_OVERRIDE_LOW<<IO_BANK0_GPIO0_CTRL_OEOVER_LSB);
+    __dmb();
     gpio_set_oeover(ISO005B_GPIO_CS1,GPIO_OVERRIDE_NORMAL);
     __dmb();
     if(!b05_ready(&t->iso,inputs(t)))goto bad;
@@ -204,7 +215,7 @@ static bool read_bytes(void *ctx,uint32_t off,uint8_t *out,uint32_t n){
     volatile const uint8_t *ram=(volatile const uint8_t *)(uintptr_t)(XIP_NOCACHE_NOALLOC_NOTRANSLATE_BASE+0x01000000u);
     for(uint32_t i=0;i<n;i++){
         uint32_t irq=save_and_disable_interrupts();bool ok=window_open(t);uint8_t v=0;
-        if(ok){v=ram[off+i];__dmb();busy_wait_at_least_cycles(32);ok=window_done(t);}
+        if(ok){v=ram[off+i];__dsb();ok=window_done(t);}
         restore_interrupts(irq);if(!ok)return false;out[i]=v;
     }
     return true;
@@ -215,7 +226,7 @@ static bool write_bytes(void *ctx,uint32_t off,const uint8_t *in,uint32_t n){
     volatile uint8_t *ram=(volatile uint8_t *)(uintptr_t)(XIP_NOCACHE_NOALLOC_NOTRANSLATE_BASE+0x01000000u);
     for(uint32_t i=0;i<n;i++){
         uint32_t irq=save_and_disable_interrupts();bool ok=window_open(t);
-        if(ok){ram[off+i]=in[i];__dsb();busy_wait_at_least_cycles(32);ok=window_done(t);}
+        if(ok){ram[off+i]=in[i];__dsb();ok=window_done(t);}
         restore_interrupts(irq);if(!ok)return false;
     }
     return true;

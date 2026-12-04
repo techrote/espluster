@@ -7,6 +7,7 @@
 #define ISO005_GPIO_PG 24u
 #define ISO005_GPIO_GATE 25u
 #define ISO005B_GPIO_CS1 0u
+#define ISO005B_GPIO_DONE 1u
 #define ISO005B_GPIO_TICKET 26u
 #define ISO005B_GPIO_FAULT 27u
 #define ISO005B_GPIO_CYCLE 28u
@@ -23,10 +24,10 @@ typedef struct {
     bool gpio_initialized;
 } cm_qmi_target;
 void cm_qmi_safe_idle(cm_qmi_target *target);
-/* Version 2, independent diagnostic object. The original command mailboxes
+/* Version 3, independent diagnostic object. The original command mailboxes
  * retain their layouts. Digital inputs are not analogue rail/CE measurements. */
 typedef struct { uint32_t begin,magic,version,state,reason,request,fixture,pg,gate,
- dwell_us,requests,build_enable,fault,cycle,window,selected,completed,grade_ce_ns,profile_hz,end; } cm_iso005b_diag;
+ dwell_us,requests,build_enable,fault,cycle,window,selected,completed,grade_ce_ns,profile_hz,done,end; } cm_iso005b_diag;
 extern volatile cm_iso005b_diag iso005b_diag;
 bool cm_qmi_poll(cm_qmi_target *target);
 void cm_qmi_report_iso(const cm_qmi_target *target);

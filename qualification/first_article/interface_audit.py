@@ -31,14 +31,12 @@ def audit(repo):
         require(m,"peer pin assignment missing "+field)
         gpio=int(m[1]);row=pinmap["GP"+str(gpio)]
         require(row["net"]==signal and row["direction"]==direction and resources["peer"][resource]==gpio,"peer pin mismatch "+signal)
-    for n in (1,):
-        require(pinmap["GP"+str(n)]["net"]=="UNASSIGNED","reserved pin reassigned")
     iso=(cm/"targets/rp2350-qmi/rp2350_qmi.h").read_text()
     for n,net,direction,key in ((2,"QMI_REQUEST","out","REQUEST"),(3,"FIXTURE_PERMIT","in","FIXTURE"),(24,"PG_OK","in","PG"),(25,"ISO_EN","in","GATE")):
         require(pinmap["GP"+str(n)]["net"]==net and pinmap["GP"+str(n)]["direction"]==direction,"ISO005 GPIO ledger mismatch")
         require(re.search(r"#define ISO005_GPIO_"+key+r"\s+"+str(n)+r"u\b",iso),"ISO005 firmware pin mismatch")
         require(resources["psram"]["isolation_gpio"][key.lower()]==n,"ISO005 resource mismatch")
-    for n,net,direction,key in ((0,"CS1_SELECT","out","CS1"),(26,"TX_TICKET","out","TICKET"),(27,"TX_FAULT","in","FAULT"),(28,"TX_CYCLE","in","CYCLE"),(29,"TX_WINDOW","in","WINDOW")):
+    for n,net,direction,key in ((0,"CS1_SELECT","out","CS1"),(1,"TX_DONE","in","DONE"),(26,"TX_TICKET","out","TICKET"),(27,"TX_FAULT","in","FAULT"),(28,"TX_CYCLE","in","CYCLE"),(29,"TX_WINDOW","in","WINDOW")):
         require(pinmap["GP"+str(n)]["net"]==net and pinmap["GP"+str(n)]["direction"]==direction,"005B GPIO ledger mismatch")
         require(re.search(r"#define ISO005B_GPIO_"+key+r"\s+"+str(n)+r"u\b",iso),"005B firmware GPIO mismatch")
         require(resources["psram"]["interlock_gpio"][key.lower()]==n,"005B resource mismatch")

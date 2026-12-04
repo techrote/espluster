@@ -89,7 +89,7 @@
     "uart": null,
     "tx": null,
     "rx": null,
-    "access": "independent SRAM/SWD mailboxes; ISO005 GPIO allocation excludes worker and peer"
+    "access": "independent SRAM/SWD mailboxes; ISO005B GPIO allocation excludes worker and peer"
   },
   "psram": {
     "transport_dma_direct_psram": false,
@@ -105,7 +105,8 @@
       "ticket": 26,
       "fault": 27,
       "cycle": 28,
-      "window": 29
+      "window": 29,
+      "done": 1
     }
   },
   "hardware_evidence": {
