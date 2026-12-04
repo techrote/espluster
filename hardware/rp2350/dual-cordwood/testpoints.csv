@@ -25,3 +25,23 @@ tile,signal,purpose,domain,source_node,status
 1,QMI_DQ1,memory integrity measurement,1V8,U11.59,schematic node only; PCB test-pad placement pending
 1,QMI_DQ2,memory integrity measurement,1V8,U11.58,schematic node only; PCB test-pad placement pending
 1,QMI_DQ3,memory integrity measurement,1V8,U11.55,schematic node only; PCB test-pad placement pending
+0,MEM_CS,memory-side startup and isolation waveform,1V8,U2.1,schematic node only; PCB test-pad placement pending
+0,MEM_CLK,memory-side startup and isolation waveform,1V8,U2.6,schematic node only; PCB test-pad placement pending
+0,MEM_DQ0,memory-side startup and isolation waveform,1V8,U2.5,schematic node only; PCB test-pad placement pending
+0,MEM_DQ1,memory-side startup and isolation waveform,1V8,U2.2,schematic node only; PCB test-pad placement pending
+0,MEM_DQ2,memory-side startup and isolation waveform,1V8,U2.3,schematic node only; PCB test-pad placement pending
+0,MEM_DQ3,memory-side startup and isolation waveform,1V8,U2.7,schematic node only; PCB test-pad placement pending
+0,ISO_REQUEST,control waveform and independent reset capture,3V3,U1.4,schematic node only; PCB test-pad placement pending
+0,ISO_FIXTURE,control waveform and independent reset capture,3V3,U1.5,schematic node only; PCB test-pad placement pending
+0,ISO_PG,control waveform and independent reset capture,3V3,U1.36,schematic node only; PCB test-pad placement pending
+0,ISO_GATE,control waveform and independent reset capture,3V3,U1.37,schematic node only; PCB test-pad placement pending
+1,MEM_CS,memory-side startup and isolation waveform,1V8,U12.1,schematic node only; PCB test-pad placement pending
+1,MEM_CLK,memory-side startup and isolation waveform,1V8,U12.6,schematic node only; PCB test-pad placement pending
+1,MEM_DQ0,memory-side startup and isolation waveform,1V8,U12.5,schematic node only; PCB test-pad placement pending
+1,MEM_DQ1,memory-side startup and isolation waveform,1V8,U12.2,schematic node only; PCB test-pad placement pending
+1,MEM_DQ2,memory-side startup and isolation waveform,1V8,U12.3,schematic node only; PCB test-pad placement pending
+1,MEM_DQ3,memory-side startup and isolation waveform,1V8,U12.7,schematic node only; PCB test-pad placement pending
+1,ISO_REQUEST,control waveform and independent reset capture,3V3,U11.4,schematic node only; PCB test-pad placement pending
+1,ISO_FIXTURE,control waveform and independent reset capture,3V3,U11.5,schematic node only; PCB test-pad placement pending
+1,ISO_PG,control waveform and independent reset capture,3V3,U11.36,schematic node only; PCB test-pad placement pending
+1,ISO_GATE,control waveform and independent reset capture,3V3,U11.37,schematic node only; PCB test-pad placement pending

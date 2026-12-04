@@ -23,3 +23,29 @@ J401,1,,PEER_TEST_DNP,Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical
 J501,1,,3V3_POWER_IN,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,,A-SAFE A-MEM,external regulated input,ENGINEERING,generic THT candidate; owner-install or separately confirm JLC through-hole service; DRAFT HOLD
 C501,1,,22uF,Capacitor_SMD:C_0805_2012Metric,,A-SAFE A-MEM,input bulk candidate,ENGINEERING,complete schematic; sourcing/layout/physical HOLD
 C502,1,,1uF,Capacitor_SMD:C_0805_2012Metric,,A-SAFE A-MEM,input local bypass candidate,ENGINEERING,complete schematic; sourcing/layout/physical HOLD
+U4,1,TMUX1511PWR,TMUX1511PWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,,A-SAFE A-MEM,four bidirectional DQ paths,NO without review,ISO005 candidate; exact sourcing and electrical admission HOLD
+U5,1,TMUX1511PWR,TMUX1511PWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,,A-SAFE A-MEM,CS and CLK isolation; unused channels tied low,NO without review,ISO005 candidate; exact sourcing and electrical admission HOLD
+U6,1,SN74HCS11PWR,SN74HCS11PWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,,A-SAFE A-MEM,fixture request rail and RUN interlock,NO without review,ISO005 candidate; exact sourcing and electrical admission HOLD
+U7,1,TPS3808G18DBVR,TPS3808G18DBVR,Package_TO_SOT_SMD:SOT-23-6,,A-SAFE A-MEM,local undervoltage supervisor; CT open,NO without review,ISO005 candidate; exact sourcing and electrical admission HOLD
+J601,1,,ISO_FIXTURE_PERMIT,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,,A-SAFE A-MEM,external active-high permit; no permanent strap,NO without review,ISO005 candidate; exact sourcing and electrical admission HOLD
+R9,1,RC0603FR-072K2L,2.2k,Resistor_SMD:R_0603_1608Metric,,A-SAFE A-MEM,control bias,NO without review,ISO005 candidate; exact sourcing and electrical admission HOLD
+R10,1,RC0603FR-0710KL,10k,Resistor_SMD:R_0603_1608Metric,,A-SAFE A-MEM,control bias,NO without review,ISO005 candidate; exact sourcing and electrical admission HOLD
+R11,1,RC0603FR-0710KL,10k,Resistor_SMD:R_0603_1608Metric,,A-SAFE A-MEM,control bias,NO without review,ISO005 candidate; exact sourcing and electrical admission HOLD
+R13,1,RC0603FR-0710KL,10k,Resistor_SMD:R_0603_1608Metric,,A-SAFE A-MEM,control bias,NO without review,ISO005 candidate; exact sourcing and electrical admission HOLD
+C23,1,GRM188R71H104KA93D,100nF,Capacitor_SMD:C_0603_1608Metric,,A-SAFE A-MEM,local isolation IC bypass,NO without review,ISO005 candidate; exact sourcing and electrical admission HOLD
+C24,1,GRM188R71H104KA93D,100nF,Capacitor_SMD:C_0603_1608Metric,,A-SAFE A-MEM,local isolation IC bypass,NO without review,ISO005 candidate; exact sourcing and electrical admission HOLD
+C25,1,GRM188R71H104KA93D,100nF,Capacitor_SMD:C_0603_1608Metric,,A-SAFE A-MEM,local isolation IC bypass,NO without review,ISO005 candidate; exact sourcing and electrical admission HOLD
+C26,1,GRM188R71H104KA93D,100nF,Capacitor_SMD:C_0603_1608Metric,,A-SAFE A-MEM,local isolation IC bypass,NO without review,ISO005 candidate; exact sourcing and electrical admission HOLD
+U14,1,TMUX1511PWR,TMUX1511PWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,,A-SAFE A-MEM,four bidirectional DQ paths,NO without review,ISO005 candidate; exact sourcing and electrical admission HOLD
+U15,1,TMUX1511PWR,TMUX1511PWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,,A-SAFE A-MEM,CS and CLK isolation; unused channels tied low,NO without review,ISO005 candidate; exact sourcing and electrical admission HOLD
+U16,1,SN74HCS11PWR,SN74HCS11PWR,Package_SO:TSSOP-14_4.4x5mm_P0.65mm,,A-SAFE A-MEM,fixture request rail and RUN interlock,NO without review,ISO005 candidate; exact sourcing and electrical admission HOLD
+U17,1,TPS3808G18DBVR,TPS3808G18DBVR,Package_TO_SOT_SMD:SOT-23-6,,A-SAFE A-MEM,local undervoltage supervisor; CT open,NO without review,ISO005 candidate; exact sourcing and electrical admission HOLD
+J602,1,,ISO_FIXTURE_PERMIT,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,,A-SAFE A-MEM,external active-high permit; no permanent strap,NO without review,ISO005 candidate; exact sourcing and electrical admission HOLD
+R109,1,RC0603FR-072K2L,2.2k,Resistor_SMD:R_0603_1608Metric,,A-SAFE A-MEM,control bias,NO without review,ISO005 candidate; exact sourcing and electrical admission HOLD
+R110,1,RC0603FR-0710KL,10k,Resistor_SMD:R_0603_1608Metric,,A-SAFE A-MEM,control bias,NO without review,ISO005 candidate; exact sourcing and electrical admission HOLD
+R111,1,RC0603FR-0710KL,10k,Resistor_SMD:R_0603_1608Metric,,A-SAFE A-MEM,control bias,NO without review,ISO005 candidate; exact sourcing and electrical admission HOLD
+R113,1,RC0603FR-0710KL,10k,Resistor_SMD:R_0603_1608Metric,,A-SAFE A-MEM,control bias,NO without review,ISO005 candidate; exact sourcing and electrical admission HOLD
+C123,1,GRM188R71H104KA93D,100nF,Capacitor_SMD:C_0603_1608Metric,,A-SAFE A-MEM,local isolation IC bypass,NO without review,ISO005 candidate; exact sourcing and electrical admission HOLD
+C124,1,GRM188R71H104KA93D,100nF,Capacitor_SMD:C_0603_1608Metric,,A-SAFE A-MEM,local isolation IC bypass,NO without review,ISO005 candidate; exact sourcing and electrical admission HOLD
+C125,1,GRM188R71H104KA93D,100nF,Capacitor_SMD:C_0603_1608Metric,,A-SAFE A-MEM,local isolation IC bypass,NO without review,ISO005 candidate; exact sourcing and electrical admission HOLD
+C126,1,GRM188R71H104KA93D,100nF,Capacitor_SMD:C_0603_1608Metric,,A-SAFE A-MEM,local isolation IC bypass,NO without review,ISO005 candidate; exact sourcing and electrical admission HOLD
