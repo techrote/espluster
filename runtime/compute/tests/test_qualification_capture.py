@@ -71,6 +71,30 @@ class QualificationRecords(unittest.TestCase):
             kernel_macs=1966080, kernel_read_bytes=63552, kernel_write_bytes=78848)
         return c
 
+    def test_resident_world_requires_all_witnesses(self):
+        c=self.s3(8)
+        self.record["artifacts"][c["image_id"]].update(workload="CA_WORLD",world_jobs=2)
+        c["identity"]["workload"]="CA_WORLD"
+        c["after"].update(workload="CA_WORLD",jobs_completed=2,observations_verified=2,
+                          output_crcs=list(Q.WORLD_OUTPUT_CRCS),final_verified=True,
+                          allocations_completed=3,frees_completed=3,
+                          kernel_read_bytes=196608,kernel_write_bytes=65536)
+        self.assertEqual(self.verify_capture(c).errors,[])
+        for field,value in (("jobs_completed",1),("observations_verified",1),("output_crcs",[0,0]),
+                            ("final_verified",False),("frees_completed",2),("kernel_read_bytes",0),
+                            ("source","b"*40),("workload","CRC")):
+            bad=copy.deepcopy(c);bad["after"][field]=value
+            self.assertTrue(self.verify_capture(bad).errors,field)
+        log=self.root/"world.log"
+        ident={"source":SOURCE,"token":"1"*16,"workload":"CA_WORLD","physical_admission":False}
+        log.write_text("COMPUTE_ID "+json.dumps(ident)+"\n"+
+                       "COMPUTE_ARMED "+json.dumps(c["identity"])+"\n"+
+                       "COMPUTE_RESULT "+json.dumps(c["after"])+"\n",encoding="utf-8")
+        imported=Q.import_s3(log,0,c["image_id"],c["id"],"synthetic")
+        self.assertEqual(self.verify_capture(imported).errors,[])
+        log.write_text("COMPUTE_ID "+json.dumps(ident)+"\nCOMPUTE_ARMED "+json.dumps(c["identity"])+"\n",encoding="utf-8")
+        with self.assertRaises(ValueError):Q.import_s3(log,0,c["image_id"],c["id"],"synthetic")
+
     def test_fir_result_requires_every_output_state_and_retirement(self):
         c = self.fir_s3()
         self.assertEqual(self.verify_capture(c).errors, [])
