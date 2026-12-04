@@ -48,7 +48,17 @@
       "DQ0..3 low"
     ],
     "rom_probe": "03h 24-bit address ~1MHz; isolation candidate prevents direct path when switches truly disabled",
-    "required_remediation": "Qualify ISO005 switch, gate and supervisor electrical limits, cold and warm reset races, independent fixture and CE timing; no automatic admission"
+    "required_remediation": "Qualify ISO005 switch, gate and supervisor electrical limits, cold and warm reset races, independent fixture and CE timing; no automatic admission",
+    "diagnostic_build_enable_default": false,
+    "firmware_dwell_us": 1000,
+    "nominal_mapped_candidate_hz": 5000000,
+    "source_gap": "Full current DS-4 and exact applicable PSRAM grade/revision not independently closed.",
+    "remaining": [
+      "Partial-power/ramp switch and control validity",
+      "Internal reset race and independent fixture fail-safe authority",
+      "Hard bound on CE assertion under stalls and debugger halt; grade-specific direct and mapped transaction limits",
+      "Physical evidence and routing parasitics"
+    ]
   },
   "pcb": {
     "status": "IMMUTABLE_DIRECT_QMI_PCB_DONOR_RETAINED; CURRENT_ISO005_NOT_ROUTED",

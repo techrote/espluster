@@ -25,6 +25,8 @@ int main(void){
  CHECK(!iso005_request(&b,1)&&b.reason==ISO005_PROTOCOL);
  b=(iso005_guard){0};CHECK(iso005_begin(&b,true,true,true,false,0));iso005_stop(&b);
  CHECK(!b.request&&b.state==ISO005_STOPPED&&!iso005_begin(&b,true,true,true,false,0));
+ b=(iso005_guard){.state=(enum iso005_state)99,.request=true};
+ CHECK(!iso005_sample(&b,true,true,true,false,0)&&!b.request&&b.reason==ISO005_PROTOCOL);
  /* Exhaustive discrete state-input combinations, including independent tile faults. */
  for(unsigned mask=0;mask<16;mask++){
   b=(iso005_guard){.state=ISO005_ACTIVE,.request=true};

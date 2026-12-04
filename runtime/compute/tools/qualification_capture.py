@@ -16,9 +16,9 @@ import struct
 import sys
 import zlib
 
-SCHEMA = "espluster-first-article-v1"
+SCHEMA = "espluster-first-article-v2-iso005"
 PROGRAMME = "2x2350Aw2xPSRAM-CORDWOOD"
-FREQUENCIES = (5_000_000, 10_000_000, 15_000_000, 20_000_000, 25_000_000)
+FREQUENCIES = (5_000_000,)
 MAX_MEMORY = 8 * 1024 * 1024
 EXPECTED_CRC = 0x7A55DD55
 FIR_OUTPUT_CRCS = [0x51E766E9] + [0xE134FE8A]*7
@@ -27,12 +27,16 @@ WORLD_OUTPUT_CRCS = [0x7C92D0F5, 0xA045B652]
 STAGES = {
     "P0": ("Power, reset, isolation and SWD", (
         "population_and_rail_policy", "rails_within_recorded_limits",
-        "reset_and_isolation", "swd_identity", "safe_idle_scope")),
+        "reset_and_isolation", "swd_identity", "safe_idle_scope",
+        "cold_ramp_both_sides_ce_clk_dq", "fixture_fail_low_and_rail_sequence")),
     "P1": ("Each RP independently", (
         "tile0_boot_and_identity", "tile1_boot_and_identity",
-        "independent_reset", "safe_build_refuses_arm")),
+        "independent_reset", "safe_build_refuses_arm",
+        "warm_reset_isolation_race", "debugger_loss_and_safe_recovery")),
     "P2": ("Each PSRAM independently", (
-        "direct_a_mem_population", "continuous_1v8_observed",
+        "iso005_a_mem_population", "continuous_1v8_observed",
+        "exact_grade_and_ce_limit", "isolation_enable_and_initialization_dwell",
+        "scope_both_sides_clock_select_deselect", "stalled_select_fault_containment",
         "each_tile_verified_prefix", "manual_frequency_admission",
         "psram_fault_quarantine")),
     "P3": ("Peer link", (
@@ -54,7 +58,7 @@ STAGES = {
     "P7": ("Concurrent dual RP operation", (
         "both_tile_identities", "separate_banks_and_authority_epochs",
         "concurrent_integrity", "one_tile_fault_local_continuity",
-        "rails_observed_during_load")),
+        "rails_observed_during_load", "independent_isolation_fault_and_reset")),
 }
 
 RAW_FIELDS = {

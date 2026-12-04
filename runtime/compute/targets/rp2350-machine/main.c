@@ -67,7 +67,12 @@ static void stop_machine(uint32_t next_state){
  for(unsigned p=0;p<2;p++)if(drivers[p].opened){
   cm_pio_link_quarantine(&drivers[p],CM_LINK_CANCEL_UNCERTAIN);if(port_states[p]==1)port_states[p]=3;
  }
- if(memory.io.stop)cm_psram_stop(&memory);else cm_qmi_safe_idle(&qmi);
+ if(memory.io.stop){
+  if(next_state==MACHINE_FAILED&&memory.state!=CM_PSRAM_IDLE&&memory.state!=CM_PSRAM_STOPPED)cm_psram_quarantine(&memory);
+  else if(memory.state!=CM_PSRAM_QUARANTINED)cm_psram_stop(&memory);
+  else cm_qmi_safe_idle(&qmi);
+ }else cm_qmi_safe_idle(&qmi);
+ bank.capacity=0;
  state=next_state;
 }
 #if CM_MACHINE_EXPERIMENTAL

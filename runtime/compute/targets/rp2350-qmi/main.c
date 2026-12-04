@@ -38,7 +38,10 @@ int main(void){
         uint32_t seq=qmi_mailbox.command_seq;
         if(seq==last){tight_loop_contents();continue;}
         __dmb();uint32_t cmd=qmi_mailbox.command;
-        if(seq<last||!seq){cm_psram_stop(&memory);report(2,last);continue;}
+        if(last==UINT32_MAX||seq!=last+1u){
+            qmi_mailbox.arm_key=0;qmi_mailbox.population_key=0;
+            cm_psram_quarantine(&memory);report(2,last);continue;
+        }
         bool ok=false;
         if(cmd==CM_QMI_STATUS)ok=true;
         else if(cmd==CM_QMI_STOP){cm_psram_stop(&memory);ok=true;}

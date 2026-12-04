@@ -34,7 +34,9 @@ static inline bool iso005_sample(iso005_guard *g,bool fixture,bool pg,bool gate,
  }else if(g->state==ISO005_WAIT_GATE){
   if(now-g->start>=ISO005_GATE_TIMEOUT_US)return iso005_fail(g,ISO005_GATE_TIMEOUT);
   if(gate)g->state=ISO005_ACTIVE;
- }else if(g->state==ISO005_ACTIVE&&!gate)return iso005_fail(g,ISO005_CONTROL_LOST);
+ }else if(g->state==ISO005_ACTIVE){
+  if(!gate)return iso005_fail(g,ISO005_CONTROL_LOST);
+ }else return iso005_fail(g,ISO005_PROTOCOL);
  return true;
 }
 static inline bool iso005_request(iso005_guard *g,uint32_t now){

@@ -3,9 +3,10 @@
   "revision": "Rev-A-ISO005",
   "default_population": "A-SAFE",
   "sources": {
-    "rp2350": "Raspberry Pi RP2350 DS-4 2026-11-20 + official Minimal KiCAD/design guide",
-    "psram": "AP Memory APS6404L-SQN Rev4 2024-01-05",
-    "manufacturing": "JLCPCB capabilities checked 2026-11-30"
+    "rp2350": "Raspberry Pi RP2350 DS-4 2026-11-20 + official Minimal KiCAD/design guide; full current DS-4 not independently retrieved; exact reset/pad guarantees HOLD",
+    "psram": "AP Memory APS6404L-SQN Rev4 2024-01-05; Rev4 identity and constraints inherited from donor, exact applicable grade and full revision reauthentication HOLD",
+    "manufacturing": "JLCPCB capabilities checked 2026-11-30",
+    "isolation": "TI TMUX1511, SN74LVC1G97, TPS3808 manufacturer datasheets; see ISO005 report for conditions and revision gaps"
   },
   "board": {
     "layers": 4,

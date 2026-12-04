@@ -44,13 +44,13 @@ def new_session(root, manifest,qc,pop,operator,board,kind):
     record["session"].update({"id":uuid.uuid4().hex,"operator":operator,"started_utc":datetime.datetime.now(datetime.timezone.utc).isoformat(),
                               "population_ref":pop,"board_serials":[board+"/M0",board+"/M1"]})
     meta={"schema":1,"kind":kind,"physical_admission":False,"source":manifest["source"],"tree":manifest["tree"],
-          "revision":"Rev-A-ELECTRICAL","population":pop,"board":board,"debugger":"","M0_endpoint":"","M1_endpoint":"",
+          "revision":"Rev-A-ISO005","population":pop,"board":board,"debugger":"","M0_endpoint":"","M1_endpoint":"",
           "serial_endpoints":{},"status":"DRAFT_HOLD"}
     atomic(root/"session.json",meta);atomic(root/"record.json",record)
 def session(root, manifest,qc):
     meta=read_json(root/"session.json");rec=read_json(root/"record.json")
     require(meta["source"]==manifest["source"]==rec["source_sha"] and meta["tree"]==manifest["tree"],"session source mismatch")
-    require(meta["revision"]=="Rev-A-ELECTRICAL" and meta["population"] in ("A-SAFE","A-MEM")
+    require(meta["revision"]=="Rev-A-ISO005" and meta["population"] in ("A-SAFE","A-MEM")
             and rec["session"]["population_ref"]==meta["population"],"session board/population mismatch")
     require(rec["session"]["board_serials"]==[meta["board"]+"/M0",meta["board"]+"/M1"],"session tile identity mismatch")
     require(meta["kind"] in ("OFFLINE_DEMO","OWNER_OBSERVATION") and meta["physical_admission"] is False,"unrecognized evidence category")
@@ -87,6 +87,17 @@ def qmi_snapshot(path):
     d=dict(zip(fields,struct.unpack("<"+"I"*len(fields),b)))
     require(d["snapshot_begin"]==d["snapshot_end"] and not d["snapshot_begin"]%2,"incoherent mailbox snapshot")
     d["id"]=[d.pop("id0"),d.pop("id1")]
+    return d
+def isolation_snapshot(path):
+    """Read the separate ISO005 diagnostic ABI. Not an electrical observation."""
+    fields="begin magic version state reason request fixture pg gate dwell_us requests build_enable end".split()
+    b=path.read_bytes()
+    require(len(b)==52,"incorrect ISO005 diagnostic dump length")
+    d=dict(zip(fields,struct.unpack("<13I",b)))
+    require(d["magic"]==0x49534f35 and d["version"]==1,"ISO005 diagnostic identity mismatch")
+    require(d["begin"]==d["end"] and d["begin"]!=0 and not d["begin"]%2,"incoherent ISO005 snapshot")
+    require(d["state"]<=6 and d["reason"]<=7,"invalid ISO005 diagnostic enum")
+    require(all(d[k] in (0,1) for k in ("request","fixture","pg","gate","build_enable")),"invalid ISO005 boolean")
     return d
 def mailbox_snapshot(kind,path,source,repeat=None):
     """Decode externally captured idle SRAM bytes; never connect to a probe."""
@@ -157,6 +168,7 @@ def main(argv=None):
     a=sub.add_parser("image");a.add_argument("kind",choices=KINDS)
     a=sub.add_parser("attach");a.add_argument("session",type=Path);a.add_argument("stage",choices=STAGES);a.add_argument("file",type=Path)
     a=sub.add_parser("qmi-decode");a.add_argument("dump",type=Path)
+    a=sub.add_parser("isolation-decode");a.add_argument("dump",type=Path)
     a=sub.add_parser("mailbox-decode");a.add_argument("kind",choices=("qmi","machine","transport"));a.add_argument("dump",type=Path);a.add_argument("--repeat",type=Path)
     a=sub.add_parser("snapshot");a.add_argument("session",type=Path);a.add_argument("stage",choices=STAGES);a.add_argument("capture_id");a.add_argument("position",choices=("before","after"));a.add_argument("dump",type=Path);a.add_argument("--repeat",type=Path)
     a=sub.add_parser("rail");a.add_argument("session",type=Path);a.add_argument("--node",required=True);a.add_argument("--minimum-v",type=float,required=True);a.add_argument("--maximum-v",type=float,required=True);a.add_argument("--measured-v",type=float,required=True);a.add_argument("--limit-ref",required=True);a.add_argument("--instrument-ref",required=True);a.add_argument("--evidence",type=Path,required=True)
@@ -179,6 +191,8 @@ def main(argv=None):
                               "build_only":True,"physical_admission":False},indent=2));return 0
         if args.cmd=="qmi-decode":
             print(json.dumps({"snapshot":qmi_snapshot(args.dump),"clock_meaning":"arithmetic estimate; not measured"},indent=2));return 0
+        if args.cmd=="isolation-decode":
+            print(json.dumps({"snapshot":isolation_snapshot(args.dump),"observation":"sampled digital control only; no analogue or timing proof","physical_admission":False},indent=2));return 0
         if args.cmd=="mailbox-decode":
             print(json.dumps({"snapshot":mailbox_snapshot(args.kind,args.dump,manifest["source"],args.repeat),"clock_meaning":"arithmetic estimate; not measured","physical_admission":False},indent=2));return 0
         root=args.session.resolve()

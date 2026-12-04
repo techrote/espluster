@@ -1,6 +1,6 @@
 import tempfile, unittest, struct
 from pathlib import Path
-from owner import qmi_snapshot, mailbox_snapshot, rail_record, new_session, session
+from owner import isolation_snapshot, qmi_snapshot, mailbox_snapshot, rail_record, new_session, session
 from preflight import read_json,write_json
 class OwnerTests(unittest.TestCase):
     def test_snapshot(self):
@@ -12,6 +12,16 @@ class OwnerTests(unittest.TestCase):
             with self.assertRaises(ValueError):qmi_snapshot(p)
             p.write_bytes(b"short")
             with self.assertRaises(ValueError):qmi_snapshot(p)
+    def test_iso005_snapshot(self):
+        with tempfile.TemporaryDirectory() as t:
+            p=Path(t)/"iso.bin";w=[8,0x49534f35,1,4,0,1,1,1,1,1000,1,1,8]
+            p.write_bytes(struct.pack("<13I",*w))
+            self.assertEqual(isolation_snapshot(p)["dwell_us"],1000)
+            for i,bad in ((12,10),(1,0),(2,2),(6,2),(3,7),(4,8)):
+                v=w.copy();v[i]=bad;p.write_bytes(struct.pack("<13I",*v))
+                with self.assertRaises(ValueError):isolation_snapshot(p)
+            p.write_bytes(b"short")
+            with self.assertRaises(ValueError):isolation_snapshot(p)
     def test_synthetic_stage_and_source_refusal(self):
         import sys
         sys.path.insert(0,str(Path(__file__).resolve().parents[2]/"runtime/compute/tools"))

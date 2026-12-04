@@ -28,19 +28,19 @@ def make(repo,original,cad,output):
             report=read_json(cad/pop/"qualification.json")
             ident=report["identity"]
             require((ident["source_commit"],ident["source_tree"])==(src,tree),"CAD evidence source mismatch")
-            require(report["population"]==pop and report["fabrication_authorized"] is False,"CAD population/admission mismatch")
+            require(report["revision"]=="Rev-A-ISO005" and report["population"]==pop and report["fabrication_authorized"] is False,"CAD population/admission mismatch")
             require(report["output_hashes"]==inventory(cad/pop,("qualification.json",)),"CAD report hash mismatch")
             require(all(c["status"]!="FAIL" for c in report["checks"].values()),"CAD gate failure")
         shutil.copytree(cad,stage/"first-article-cad-evidence")
         (stage/"FIRST-ARTICLE.cmd").write_text('@echo off\r\nsetlocal\r\nwhere py >nul 2>nul\r\nif not errorlevel 1 (\r\n  py -3 -B "%~dp0source\\qualification\\first_article\\owner.py" --package "%~dp0." %*\r\n) else (\r\n  python -B "%~dp0source\\qualification\\first_article\\owner.py" --package "%~dp0." %*\r\n)\r\nexit /b %errorlevel%\r\n',encoding="ascii")
         shutil.copyfile(stage/"source/qualification/first_article/README.md",stage/"FIRST-ARTICLE.md")
         write_json(stage/"FIRST-ARTICLE-MANIFEST.json",{"schema":1,"source":src,"tree":tree,"resident_archive_sha256":digest(original),
-                   "resident_file_count":len(previous),"revision":"Rev-A-ELECTRICAL","physical":"NOT_RUN","disposition":"DRAFT_HOLD",
+                   "resident_file_count":len(previous),"revision":"Rev-A-ISO005","physical":"NOT_RUN","disposition":"DRAFT_HOLD",
                    "physical_admission":False,"manufacturing_authorized":False,
                    "cad_report_hashes":{p:digest(cad/p/"qualification.json") for p in ("A-SAFE","A-MEM")}})
         files=inventory(stage,("SHA256SUMS",))
         (stage/"SHA256SUMS").write_text("".join(f"{v}  {k}\n" for k,v in files.items()),encoding="utf-8")
-        name="ESPLUSTER-First-Article-Qualification-003.zip";out=output/name
+        name="ESPLUSTER-First-Article-ISO005.zip";out=output/name
         with zipfile.ZipFile(out,"x",zipfile.ZIP_DEFLATED) as z:
             for n in sorted(inventory(stage)):z.write(stage/n,n)
         ext=t/"extracted";extract(out,ext)
