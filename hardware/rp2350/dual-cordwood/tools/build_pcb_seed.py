@@ -6,6 +6,8 @@ actual library pad geometry; a bounded geometric router attempts real copper.
 Failed connections remain explicit. Only native DRC determines connectivity.
 """
 import argparse
+import faulthandler
+faulthandler.enable()
 import collections
 import csv
 import hashlib
@@ -21,8 +23,10 @@ KICAD=ROOT/"kicad"
 LIB=Path("/usr/share/kicad/footprints")
 W,H=104.,72.
 ORIGIN=(30.,30.)
-TRACE,GAP,EDGE,VIA,DRILL=.15,.15,.30,.60,.30
-F,B,G=k.F_Cu,k.B_Cu,k.In1_Cu
+TRACE,GAP,EDGE,VIA,DRILL=.15,.205,.30,.60,.30
+# Native CLI reported the effective 0.20 mm clearance. Route above it
+# rather than reduce the native DRC requirement. QFN lands are unchanged.
+F,B,G,P=k.F_Cu,k.B_Cu,k.In1_Cu,k.In2_Cu
 ANCHOR={
     "U1":(26,34,0),"U2":(23.7,24.2,90),"U3":(35,23,0),
     "L1":(29,26.7,180),"Y1":(24,43,0),
@@ -32,8 +36,8 @@ ANCHOR={
     "J301":(17,57,90),"J302":(69,57,90),"J401":(44,65,90),"J501":(49,5,90),
     "C501":(46,10,0),"C502":(52,10,0),
 }
-MECH={"MH1":(3,3,0),"MH2":(101,3,0),"MH3":(3,69,0),"MH4":(101,69,0),
-      "FID1":(9,4,0),"FID2":(95,4,0),"FID3":(95,68,0)}
+MECH={"MH1":(3,3,0),"MH2":(101,3,0),"MH3":(11,69,0),"MH4":(93,69,0),
+      "FID1":(9,4,0),"FID2":(95,4,0),"FID3":(85,68,0)}
 QMI=[(60,1,3),(56,6,4),(57,5,5),(59,2,6),(58,3,7),(55,7,8)]
 
 def mm(x): return k.FromMM(float(x))
@@ -122,6 +126,8 @@ class Layout:
             sheet=component.find("sheetpath"); stamp=component.findtext("tstamps","").split()
             assert sheet is not None and len(stamp)==1,("schematic path",ref)
             fp.SetPath(k.KIID_PATH(sheet.get("tstamps","").rstrip("/")+"/"+stamp[0]))
+            if any(p.get("name")=="dnp" for p in component.findall("property")):
+                fp.SetAttributes(fp.GetAttributes()|k.FP_DNP)
         self.board.Add(fp); self.fps[ref]=fp
         self.lib_sources[identity]={"sha256":sha(path),"source":str(path)}
         for p in fp.Pads():
@@ -298,27 +304,49 @@ class Layout:
                 nearest=min((p,q),key=lambda z:dist(self.position(z),self.position(rr)))
                 self.attempt(nearest,rr,net,True)
             for pin in (21,22,46,48,50): critical.add(self.pins[rp,str(pin)])
-        for net in sorted(set(self.nodes)-qmi-{"GND"},key=lambda n:(n not in critical,len(self.nodes[n]),n)):
+        for net in sorted(set(self.nodes)-qmi-{"GND","V3V3"},key=lambda n:(n not in critical,len(self.nodes[n]),n)):
             nodes=sorted(set(self.nodes[net])); reached={nodes[0]}; remaining=set(nodes[1:])
             while remaining:
                 a,b=min(itertools.product(reached,remaining),key=lambda q:(dist(self.position(q[0]),self.position(q[1])),q))
                 self.attempt(a,b,net,net in critical); reached.add(b); remaining.remove(b)
-        for key in sorted(self.nodes["GND"]):
-            p=self.pad[key][0]
-            if p.IsOnLayer(G): continue
-            pos=self.position(key); options=self.dogbones(pos,"GND")
-            if options: self.emit([pos,options[0]],F,"GND"); self.via(options[0],"GND")
-            else: self.failed.append({"net":"GND","a":list(key),"reason":"no legal dogbone; EP and local ground closure require review"})
+        for net,layer in (("GND",G),("V3V3",P)):
+            for key in sorted(self.nodes[net]):
+                p=self.pad[key][0]
+                if p.IsOnLayer(layer): continue
+                pos=self.position(key); options=self.dogbones(pos,net)
+                if options: self.emit([pos,options[0]],F,net); self.via(options[0],net)
+                else: self.failed.append({"net":net,"a":list(key),"reason":"no legal dogbone; local plane entry requires review"})
         k.SaveBoard(str(self.out),self.board)
-        self.board.BuildConnectivity()
-        z=k.ZONE(self.board); z.SetLayer(G); z.SetNetCode(self.nets["GND"].GetNetCode())
-        z.SetLocalClearance(mm(GAP)); z.SetMinThickness(mm(.15)); z.SetThermalReliefGap(mm(.25)); z.SetThermalReliefSpokeWidth(mm(.25))
-        poly=z.Outline(); poly.NewOutline()
-        for p in ((EDGE,EDGE),(W-EDGE,EDGE),(W-EDGE,H-EDGE),(EDGE,H-EDGE)):
-            v=vec(p); poly.Append(v.x,v.y)
-        self.board.Add(z); self.board.BuildConnectivity()
-        k.ZONE_FILLER(self.board).Fill(self.board.Zones())
-        k.SaveBoard(str(self.out),self.board)
+        print("ROUTED BOARD SAVED",len(self.tracks),"segments",len(self.vias),"vias",flush=True)
+
+    def planes(self):
+        # The board created from scratch segfaulted in the native connectivity/
+        # zone stage. Reload the actual saved board/project, build real zones
+        # on the unbroken reference and distribution layers, and save before
+        # filling. Keep the routed checkpoint and independent report available.
+        print("Reloading routed board for zone construction",flush=True)
+        board=k.LoadBoard(str(self.out))
+        for net,layer in (("GND",G),("V3V3",P)):
+            print("Constructing zone",net,flush=True)
+            z=k.ZONE(board); z.SetLayer(layer)
+            ni=board.FindNet(net)
+            assert ni is not None,net
+            z.SetNet(ni)
+            z.SetLocalClearance(mm(.20)); z.SetMinThickness(mm(.15)); z.SetThermalReliefGap(mm(.25)); z.SetThermalReliefSpokeWidth(mm(.25))
+            poly=z.Outline(); poly.NewOutline()
+            for p in ((EDGE+.05,EDGE+.05),(W-EDGE-.05,EDGE+.05),(W-EDGE-.05,H-EDGE-.05),(EDGE+.05,H-EDGE-.05)):
+                v=vec(p); poly.Append(v.x,v.y)
+            board.Add(z)
+        k.SaveBoard(str(self.out),board)
+        print("Unfilled zone geometry saved; reload for native fill",flush=True)
+        board=k.LoadBoard(str(self.out))
+        print("Build native connectivity",flush=True)
+        board.BuildConnectivity()
+        print("Native zone fill",flush=True)
+        k.ZONE_FILLER(board).Fill(board.Zones())
+        print("Native fill complete",flush=True)
+        k.SaveBoard(str(self.out),board)
+
 
     def report(self):
         board=k.LoadBoard(str(self.out)); assert board.GetCopperLayerCount()==4
@@ -348,8 +376,9 @@ class Layout:
                 "netlist_pins":len(seen),"nets":len(self.nets),"tracks":len(self.tracks),"vias":len(self.vias),
                 "uncompleted_router_attempts":self.failed,"routes":dict(sorted(routes.items())),
                 "footprint_sources":self.lib_sources,"board_sha256":sha(self.out),
+                "zones":[{"net":z.GetNetname(),"layer":board.GetLayerName(z.GetLayer())} for z in board.Zones()],
                 "limits":["Native DRC is authoritative; router attempts are not native unrouted counts.",
-                          "L3 power planes, EP thermal/ground, rail and regulator-loop sizing require manual review.",
+                          "GND/V3V3 inner planes require native filled-zone, continuity and island review; EP, local 1V1/1V8 rail and regulator-loop sizing require manual review.",
                           "Net copper length is not QMI point-to-point delay or SI qualification.",
                           "Dedicated testpoints, passive/connector MPNs and rotation qualification remain open."]}
         self.evidence.mkdir(parents=True,exist_ok=True)
@@ -366,4 +395,4 @@ if __name__=="__main__":
     p.add_argument("netlist",type=Path); p.add_argument("--board",type=Path,default=KICAD/"dual-cordwood.kicad_pcb")
     p.add_argument("--evidence",type=Path,required=True)
     a=p.parse_args(); layout=Layout(a.netlist,a.board,a.evidence)
-    layout.placement(); layout.routing(); layout.report()
+    layout.placement(); layout.routing(); layout.report(); layout.planes(); layout.report()
