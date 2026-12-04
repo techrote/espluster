@@ -12,20 +12,12 @@
 (pin passive line (at 17.78 -2.54 180) (length 5.08) (name "S4" (effects (font (size 1.016 1.016)))) (number "12" (effects (font (size 1.016 1.016)))))
 (pin input line (at 17.78 -5.08 180) (length 5.08) (name "SEL4" (effects (font (size 1.016 1.016)))) (number "13" (effects (font (size 1.016 1.016)))))
 (pin power_in line (at 17.78 -7.62 180) (length 5.08) (name "VDD" (effects (font (size 1.016 1.016)))) (number "14" (effects (font (size 1.016 1.016)))))))
-(symbol "MemTile:SN74HCS11" (pin_names (offset 0.508)) (in_bom yes) (on_board yes) (property "Reference" "U" (at 0 12.7 0) (effects (font (size 1.016 1.016)))) (property "Value" "SN74HCS11" (at 0 -12.7 0) (effects (font (size 1.016 1.016)))) (property "Footprint" "Package_SO:TSSOP-14_4.4x5mm_P0.65mm" (at 0 0 0) (effects (font (size 1.016 1.016)) hide)) (property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74hcs11.pdf" (at 0 0 0) (effects (font (size 1.016 1.016)) hide)) (symbol "SN74HCS11_0_1" (rectangle (start -12.7 10.16) (end 12.7 -10.16) (stroke (width 0.254) (type default)) (fill (type background)))) (symbol "SN74HCS11_1_1" (pin input line (at -17.78 7.62 0) (length 5.08) (name "1A" (effects (font (size 1.016 1.016)))) (number "1" (effects (font (size 1.016 1.016)))))
-(pin input line (at -17.78 5.08 0) (length 5.08) (name "1B" (effects (font (size 1.016 1.016)))) (number "2" (effects (font (size 1.016 1.016)))))
-(pin input line (at -17.78 2.54 0) (length 5.08) (name "2A" (effects (font (size 1.016 1.016)))) (number "3" (effects (font (size 1.016 1.016)))))
-(pin input line (at -17.78 0 0) (length 5.08) (name "2B" (effects (font (size 1.016 1.016)))) (number "4" (effects (font (size 1.016 1.016)))))
-(pin input line (at -17.78 -2.54 0) (length 5.08) (name "2C" (effects (font (size 1.016 1.016)))) (number "5" (effects (font (size 1.016 1.016)))))
-(pin output line (at -17.78 -5.08 0) (length 5.08) (name "2Y" (effects (font (size 1.016 1.016)))) (number "6" (effects (font (size 1.016 1.016)))))
-(pin power_in line (at -17.78 -7.62 0) (length 5.08) (name "GND" (effects (font (size 1.016 1.016)))) (number "7" (effects (font (size 1.016 1.016)))))
-(pin output line (at 17.78 7.62 180) (length 5.08) (name "3Y" (effects (font (size 1.016 1.016)))) (number "8" (effects (font (size 1.016 1.016)))))
-(pin input line (at 17.78 5.08 180) (length 5.08) (name "3A" (effects (font (size 1.016 1.016)))) (number "9" (effects (font (size 1.016 1.016)))))
-(pin input line (at 17.78 2.54 180) (length 5.08) (name "3B" (effects (font (size 1.016 1.016)))) (number "10" (effects (font (size 1.016 1.016)))))
-(pin input line (at 17.78 0 180) (length 5.08) (name "3C" (effects (font (size 1.016 1.016)))) (number "11" (effects (font (size 1.016 1.016)))))
-(pin output line (at 17.78 -2.54 180) (length 5.08) (name "1Y" (effects (font (size 1.016 1.016)))) (number "12" (effects (font (size 1.016 1.016)))))
-(pin input line (at 17.78 -5.08 180) (length 5.08) (name "1C" (effects (font (size 1.016 1.016)))) (number "13" (effects (font (size 1.016 1.016)))))
-(pin power_in line (at 17.78 -7.62 180) (length 5.08) (name "VCC" (effects (font (size 1.016 1.016)))) (number "14" (effects (font (size 1.016 1.016)))))))
+(symbol "MemTile:SN74LVC1G97" (pin_names (offset 0.508)) (in_bom yes) (on_board yes) (property "Reference" "U" (at 0 7.62 0) (effects (font (size 1.016 1.016)))) (property "Value" "SN74LVC1G97" (at 0 -7.62 0) (effects (font (size 1.016 1.016)))) (property "Footprint" "Package_TO_SOT_SMD:SOT-23-6" (at 0 0 0) (effects (font (size 1.016 1.016)) hide)) (property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74lvc1g97.pdf" (at 0 0 0) (effects (font (size 1.016 1.016)) hide)) (symbol "SN74LVC1G97_0_1" (rectangle (start -12.7 5.08) (end 12.7 -5.08) (stroke (width 0.254) (type default)) (fill (type background)))) (symbol "SN74LVC1G97_1_1" (pin input line (at -17.78 2.54 0) (length 5.08) (name "IN1" (effects (font (size 1.016 1.016)))) (number "1" (effects (font (size 1.016 1.016)))))
+(pin power_in line (at -17.78 0 0) (length 5.08) (name "GND" (effects (font (size 1.016 1.016)))) (number "2" (effects (font (size 1.016 1.016)))))
+(pin input line (at -17.78 -2.54 0) (length 5.08) (name "IN0" (effects (font (size 1.016 1.016)))) (number "3" (effects (font (size 1.016 1.016)))))
+(pin output line (at 17.78 2.54 180) (length 5.08) (name "Y" (effects (font (size 1.016 1.016)))) (number "4" (effects (font (size 1.016 1.016)))))
+(pin power_in line (at 17.78 0 180) (length 5.08) (name "VCC" (effects (font (size 1.016 1.016)))) (number "5" (effects (font (size 1.016 1.016)))))
+(pin input line (at 17.78 -2.54 180) (length 5.08) (name "IN2" (effects (font (size 1.016 1.016)))) (number "6" (effects (font (size 1.016 1.016)))))))
 (symbol "MemTile:TPS3808G18" (pin_names (offset 0.508)) (in_bom yes) (on_board yes) (property "Reference" "U" (at 0 7.62 0) (effects (font (size 1.016 1.016)))) (property "Value" "TPS3808G18" (at 0 -7.62 0) (effects (font (size 1.016 1.016)))) (property "Footprint" "Package_TO_SOT_SMD:SOT-23-6" (at 0 0 0) (effects (font (size 1.016 1.016)) hide)) (property "Datasheet" "https://www.ti.com/lit/ds/symlink/tps3808.pdf" (at 0 0 0) (effects (font (size 1.016 1.016)) hide)) (symbol "TPS3808G18_0_1" (rectangle (start -12.7 5.08) (end 12.7 -5.08) (stroke (width 0.254) (type default)) (fill (type background)))) (symbol "TPS3808G18_1_1" (pin open_collector line (at -17.78 2.54 0) (length 5.08) (name "RESET_N" (effects (font (size 1.016 1.016)))) (number "1" (effects (font (size 1.016 1.016)))))
 (pin power_in line (at -17.78 0 0) (length 5.08) (name "GND" (effects (font (size 1.016 1.016)))) (number "2" (effects (font (size 1.016 1.016)))))
 (pin input line (at -17.78 -2.54 0) (length 5.08) (name "MR_N" (effects (font (size 1.016 1.016)))) (number "3" (effects (font (size 1.016 1.016)))))
@@ -609,34 +601,34 @@
 (global_label "GND" (shape bidirectional) (at 187.96 355.6 0) (effects (font (size 1.016 1.016)) (justify left bottom)) (uuid f0050000-0000-4000-8000-00000000005c))
 (wire (pts (xy 182.88 358.14) (xy 187.96 358.14)) (stroke (width 0) (type default)) (uuid f0050000-0000-4000-8000-00000000005d))
 (label "V1V8" (at 187.96 358.14 0) (effects (font (size 1.016 1.016)) (justify left bottom)) (uuid f0050000-0000-4000-8000-00000000005e))
-(symbol (lib_id "MemTile:SN74HCS11") (at 335.28 292.1 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid f0050000-0000-4000-8000-00000000006d) (property "Reference" "U6" (at 335.28 279.4 0) (effects (font (size 1.016 1.016)))) (property "Value" "SN74HCS11PWR" (at 335.28 304.8 0) (effects (font (size 1.016 1.016)))) (property "Footprint" "Package_SO:TSSOP-14_4.4x5mm_P0.65mm" (at 335.28 292.1 0) (effects (font (size 1.016 1.016)) hide)) (property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74hcs11.pdf" (at 335.28 292.1 0) (effects (font (size 1.016 1.016)) hide)) (pin "1" (uuid f0050000-0000-4000-8000-00000000005f)) (pin "2" (uuid f0050000-0000-4000-8000-000000000060)) (pin "3" (uuid f0050000-0000-4000-8000-000000000061)) (pin "4" (uuid f0050000-0000-4000-8000-000000000062)) (pin "5" (uuid f0050000-0000-4000-8000-000000000063)) (pin "6" (uuid f0050000-0000-4000-8000-000000000064)) (pin "7" (uuid f0050000-0000-4000-8000-000000000065)) (pin "8" (uuid f0050000-0000-4000-8000-000000000066)) (pin "9" (uuid f0050000-0000-4000-8000-000000000067)) (pin "10" (uuid f0050000-0000-4000-8000-000000000068)) (pin "11" (uuid f0050000-0000-4000-8000-000000000069)) (pin "12" (uuid f0050000-0000-4000-8000-00000000006a)) (pin "13" (uuid f0050000-0000-4000-8000-00000000006b)) (pin "14" (uuid f0050000-0000-4000-8000-00000000006c)) (instances (project "dual-cordwood" (path "/7d000000-0000-4000-8000-000000000001/7d000000-0000-4000-8000-000000000010" (reference "U6") (unit 1)))))
-(wire (pts (xy 317.5 284.48) (xy 312.42 284.48)) (stroke (width 0) (type default)) (uuid f0050000-0000-4000-8000-00000000006e))
-(label "QMI_REQUEST" (at 312.42 284.48 180) (effects (font (size 1.016 1.016)) (justify right bottom)) (uuid f0050000-0000-4000-8000-00000000006f))
-(wire (pts (xy 317.5 287.02) (xy 312.42 287.02)) (stroke (width 0) (type default)) (uuid f0050000-0000-4000-8000-000000000070))
-(label "FIXTURE_PERMIT" (at 312.42 287.02 180) (effects (font (size 1.016 1.016)) (justify right bottom)) (uuid f0050000-0000-4000-8000-000000000071))
-(wire (pts (xy 317.5 289.56) (xy 312.42 289.56)) (stroke (width 0) (type default)) (uuid f0050000-0000-4000-8000-000000000072))
-(label "PRE_ENABLE" (at 312.42 289.56 180) (effects (font (size 1.016 1.016)) (justify right bottom)) (uuid f0050000-0000-4000-8000-000000000073))
-(wire (pts (xy 317.5 292.1) (xy 312.42 292.1)) (stroke (width 0) (type default)) (uuid f0050000-0000-4000-8000-000000000074))
-(global_label "M0_RUN" (shape bidirectional) (at 312.42 292.1 180) (effects (font (size 1.016 1.016)) (justify right bottom)) (uuid f0050000-0000-4000-8000-000000000075))
-(wire (pts (xy 317.5 294.64) (xy 312.42 294.64)) (stroke (width 0) (type default)) (uuid f0050000-0000-4000-8000-000000000076))
-(global_label "V3V3" (shape bidirectional) (at 312.42 294.64 180) (effects (font (size 1.016 1.016)) (justify right bottom)) (uuid f0050000-0000-4000-8000-000000000077))
-(wire (pts (xy 317.5 297.18) (xy 312.42 297.18)) (stroke (width 0) (type default)) (uuid f0050000-0000-4000-8000-000000000078))
-(label "ISO_EN" (at 312.42 297.18 180) (effects (font (size 1.016 1.016)) (justify right bottom)) (uuid f0050000-0000-4000-8000-000000000079))
-(wire (pts (xy 317.5 299.72) (xy 312.42 299.72)) (stroke (width 0) (type default)) (uuid f0050000-0000-4000-8000-00000000007a))
-(global_label "GND" (shape bidirectional) (at 312.42 299.72 180) (effects (font (size 1.016 1.016)) (justify right bottom)) (uuid f0050000-0000-4000-8000-00000000007b))
-(no_connect (at 353.06 284.48) (uuid f0050000-0000-4000-8000-00000000007c))
-(wire (pts (xy 353.06 287.02) (xy 358.14 287.02)) (stroke (width 0) (type default)) (uuid f0050000-0000-4000-8000-00000000007d))
-(global_label "GND" (shape bidirectional) (at 358.14 287.02 0) (effects (font (size 1.016 1.016)) (justify left bottom)) (uuid f0050000-0000-4000-8000-00000000007e))
-(wire (pts (xy 353.06 289.56) (xy 358.14 289.56)) (stroke (width 0) (type default)) (uuid f0050000-0000-4000-8000-00000000007f))
-(global_label "GND" (shape bidirectional) (at 358.14 289.56 0) (effects (font (size 1.016 1.016)) (justify left bottom)) (uuid f0050000-0000-4000-8000-000000000080))
-(wire (pts (xy 353.06 292.1) (xy 358.14 292.1)) (stroke (width 0) (type default)) (uuid f0050000-0000-4000-8000-000000000081))
-(global_label "GND" (shape bidirectional) (at 358.14 292.1 0) (effects (font (size 1.016 1.016)) (justify left bottom)) (uuid f0050000-0000-4000-8000-000000000082))
-(wire (pts (xy 353.06 294.64) (xy 358.14 294.64)) (stroke (width 0) (type default)) (uuid f0050000-0000-4000-8000-000000000083))
-(label "PRE_ENABLE" (at 358.14 294.64 0) (effects (font (size 1.016 1.016)) (justify left bottom)) (uuid f0050000-0000-4000-8000-000000000084))
-(wire (pts (xy 353.06 297.18) (xy 358.14 297.18)) (stroke (width 0) (type default)) (uuid f0050000-0000-4000-8000-000000000085))
-(label "PG_OK" (at 358.14 297.18 0) (effects (font (size 1.016 1.016)) (justify left bottom)) (uuid f0050000-0000-4000-8000-000000000086))
-(wire (pts (xy 353.06 299.72) (xy 358.14 299.72)) (stroke (width 0) (type default)) (uuid f0050000-0000-4000-8000-000000000087))
-(global_label "V3V3" (shape bidirectional) (at 358.14 299.72 0) (effects (font (size 1.016 1.016)) (justify left bottom)) (uuid f0050000-0000-4000-8000-000000000088))
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 (symbol (lib_id "MemTile:TPS3808G18") (at 335.28 350.52 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid f0050000-0000-4000-8000-00000000008f) (property "Reference" "U7" (at 335.28 342.9 0) (effects (font (size 1.016 1.016)))) (property "Value" "TPS3808G18DBVR" (at 335.28 358.14 0) (effects (font (size 1.016 1.016)))) (property "Footprint" "Package_TO_SOT_SMD:SOT-23-6" (at 335.28 350.52 0) (effects (font (size 1.016 1.016)) hide)) (property "Datasheet" "https://www.ti.com/lit/ds/symlink/tps3808.pdf" (at 335.28 350.52 0) (effects (font (size 1.016 1.016)) hide)) (pin "1" (uuid f0050000-0000-4000-8000-000000000089)) (pin "2" (uuid f0050000-0000-4000-8000-00000000008a)) (pin "3" (uuid f0050000-0000-4000-8000-00000000008b)) (pin "4" (uuid f0050000-0000-4000-8000-00000000008c)) (pin "5" (uuid f0050000-0000-4000-8000-00000000008d)) (pin "6" (uuid f0050000-0000-4000-8000-00000000008e)) (instances (project "dual-cordwood" (path "/7d000000-0000-4000-8000-000000000001/7d000000-0000-4000-8000-000000000010" (reference "U7") (unit 1)))))
 (wire (pts (xy 317.5 347.98) (xy 312.42 347.98)) (stroke (width 0) (type default)) (uuid f0050000-0000-4000-8000-000000000090))
 (label "PG_OK" (at 312.42 347.98 180) (effects (font (size 1.016 1.016)) (justify right bottom)) (uuid f0050000-0000-4000-8000-000000000091))
@@ -694,4 +686,54 @@
 (global_label "V3V3" (shape bidirectional) (at 525.78 353.06 180) (effects (font (size 1.016 1.016)) (justify right bottom)) (uuid f0050000-0000-4000-8000-0000000000d7))
 (wire (pts (xy 551.18 353.06) (xy 556.26 353.06)) (stroke (width 0) (type default)) (uuid f0050000-0000-4000-8000-0000000000d8))
 (global_label "GND" (shape bidirectional) (at 556.26 353.06 0) (effects (font (size 1.016 1.016)) (justify left bottom)) (uuid f0050000-0000-4000-8000-0000000000d9))
+
+(symbol (lib_id "MemTile:SN74LVC1G97") (at 275.59 292.1 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid f0050001-0000-4000-8000-000000000001) (property "Reference" "U6" (at 275.59 284.48 0) (effects (font (size 1.016 1.016)))) (property "Value" "SN74LVC1G97DBVR" (at 275.59 299.72 0) (effects (font (size 1.016 1.016)))) (property "Footprint" "Package_TO_SOT_SMD:SOT-23-6" (at 275.59 292.1 0) (effects (font (size 1.016 1.016)) hide)) (property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74lvc1g97.pdf" (at 275.59 292.1 0) (effects (font (size 1.016 1.016)) hide)) (pin "1" (uuid f0050001-0000-4000-8000-000000000002)) (pin "2" (uuid f0050001-0000-4000-8000-000000000003)) (pin "3" (uuid f0050001-0000-4000-8000-000000000004)) (pin "4" (uuid f0050001-0000-4000-8000-000000000005)) (pin "5" (uuid f0050001-0000-4000-8000-000000000006)) (pin "6" (uuid f0050001-0000-4000-8000-000000000007)) (instances (project "dual-cordwood" (path "/7d000000-0000-4000-8000-000000000001/7d000000-0000-4000-8000-000000000010" (reference "U6") (unit 1)))))
+(wire (pts (xy 257.81 289.56) (xy 252.73 289.56)) (stroke (width 0) (type default)) (uuid f0050001-0000-4000-8000-000000000008))
+(global_label "GND" (shape bidirectional) (at 252.73 289.56 180) (effects (font (size 1.016 1.016)) (justify right bottom)) (uuid f0050001-0000-4000-8000-000000000009))
+(wire (pts (xy 257.81 292.1) (xy 252.73 292.1)) (stroke (width 0) (type default)) (uuid f0050001-0000-4000-8000-00000000000a))
+(global_label "GND" (shape bidirectional) (at 252.73 292.1 180) (effects (font (size 1.016 1.016)) (justify right bottom)) (uuid f0050001-0000-4000-8000-00000000000b))
+(wire (pts (xy 257.81 294.64) (xy 252.73 294.64)) (stroke (width 0) (type default)) (uuid f0050001-0000-4000-8000-00000000000c))
+(label "QMI_REQUEST" (at 252.73 294.64 180) (effects (font (size 1.016 1.016)) (justify right bottom)) (uuid f0050001-0000-4000-8000-00000000000d))
+(wire (pts (xy 293.37 289.56) (xy 298.45 289.56)) (stroke (width 0) (type default)) (uuid f0050001-0000-4000-8000-00000000000e))
+(label "REQ_PERMIT" (at 298.45 289.56 0) (effects (font (size 1.016 1.016)) (justify left bottom)) (uuid f0050001-0000-4000-8000-00000000000f))
+(wire (pts (xy 293.37 292.1) (xy 298.45 292.1)) (stroke (width 0) (type default)) (uuid f0050001-0000-4000-8000-000000000010))
+(global_label "V3V3" (shape bidirectional) (at 298.45 292.1 0) (effects (font (size 1.016 1.016)) (justify left bottom)) (uuid f0050001-0000-4000-8000-000000000011))
+(wire (pts (xy 293.37 294.64) (xy 298.45 294.64)) (stroke (width 0) (type default)) (uuid f0050001-0000-4000-8000-000000000012))
+(label "FIXTURE_PERMIT" (at 298.45 294.64 0) (effects (font (size 1.016 1.016)) (justify left bottom)) (uuid f0050001-0000-4000-8000-000000000013))
+(symbol (lib_id "MemTile:SN74LVC1G97") (at 378.46 292.1 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid f0050001-0000-4000-8000-000000000014) (property "Reference" "U8" (at 378.46 284.48 0) (effects (font (size 1.016 1.016)))) (property "Value" "SN74LVC1G97DBVR" (at 378.46 299.72 0) (effects (font (size 1.016 1.016)))) (property "Footprint" "Package_TO_SOT_SMD:SOT-23-6" (at 378.46 292.1 0) (effects (font (size 1.016 1.016)) hide)) (property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74lvc1g97.pdf" (at 378.46 292.1 0) (effects (font (size 1.016 1.016)) hide)) (pin "1" (uuid f0050001-0000-4000-8000-000000000015)) (pin "2" (uuid f0050001-0000-4000-8000-000000000016)) (pin "3" (uuid f0050001-0000-4000-8000-000000000017)) (pin "4" (uuid f0050001-0000-4000-8000-000000000018)) (pin "5" (uuid f0050001-0000-4000-8000-000000000019)) (pin "6" (uuid f0050001-0000-4000-8000-00000000001a)) (instances (project "dual-cordwood" (path "/7d000000-0000-4000-8000-000000000001/7d000000-0000-4000-8000-000000000010" (reference "U8") (unit 1)))))
+(wire (pts (xy 360.68 289.56) (xy 355.6 289.56)) (stroke (width 0) (type default)) (uuid f0050001-0000-4000-8000-00000000001b))
+(global_label "GND" (shape bidirectional) (at 355.6 289.56 180) (effects (font (size 1.016 1.016)) (justify right bottom)) (uuid f0050001-0000-4000-8000-00000000001c))
+(wire (pts (xy 360.68 292.1) (xy 355.6 292.1)) (stroke (width 0) (type default)) (uuid f0050001-0000-4000-8000-00000000001d))
+(global_label "GND" (shape bidirectional) (at 355.6 292.1 180) (effects (font (size 1.016 1.016)) (justify right bottom)) (uuid f0050001-0000-4000-8000-00000000001e))
+(wire (pts (xy 360.68 294.64) (xy 355.6 294.64)) (stroke (width 0) (type default)) (uuid f0050001-0000-4000-8000-00000000001f))
+(label "PG_OK" (at 355.6 294.64 180) (effects (font (size 1.016 1.016)) (justify right bottom)) (uuid f0050001-0000-4000-8000-000000000020))
+(wire (pts (xy 396.24 289.56) (xy 401.32 289.56)) (stroke (width 0) (type default)) (uuid f0050001-0000-4000-8000-000000000021))
+(label "RAIL_RUN" (at 401.32 289.56 0) (effects (font (size 1.016 1.016)) (justify left bottom)) (uuid f0050001-0000-4000-8000-000000000022))
+(wire (pts (xy 396.24 292.1) (xy 401.32 292.1)) (stroke (width 0) (type default)) (uuid f0050001-0000-4000-8000-000000000023))
+(global_label "V3V3" (shape bidirectional) (at 401.32 292.1 0) (effects (font (size 1.016 1.016)) (justify left bottom)) (uuid f0050001-0000-4000-8000-000000000024))
+(wire (pts (xy 396.24 294.64) (xy 401.32 294.64)) (stroke (width 0) (type default)) (uuid f0050001-0000-4000-8000-000000000025))
+(global_label "M0_RUN" (shape bidirectional) (at 401.32 294.64 0) (effects (font (size 1.016 1.016)) (justify left bottom)) (uuid f0050001-0000-4000-8000-000000000026))
+(symbol (lib_id "MemTile:SN74LVC1G97") (at 275.59 320.04 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid f0050001-0000-4000-8000-000000000027) (property "Reference" "U9" (at 275.59 312.42 0) (effects (font (size 1.016 1.016)))) (property "Value" "SN74LVC1G97DBVR" (at 275.59 327.66 0) (effects (font (size 1.016 1.016)))) (property "Footprint" "Package_TO_SOT_SMD:SOT-23-6" (at 275.59 320.04 0) (effects (font (size 1.016 1.016)) hide)) (property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74lvc1g97.pdf" (at 275.59 320.04 0) (effects (font (size 1.016 1.016)) hide)) (pin "1" (uuid f0050001-0000-4000-8000-000000000028)) (pin "2" (uuid f0050001-0000-4000-8000-000000000029)) (pin "3" (uuid f0050001-0000-4000-8000-00000000002a)) (pin "4" (uuid f0050001-0000-4000-8000-00000000002b)) (pin "5" (uuid f0050001-0000-4000-8000-00000000002c)) (pin "6" (uuid f0050001-0000-4000-8000-00000000002d)) (instances (project "dual-cordwood" (path "/7d000000-0000-4000-8000-000000000001/7d000000-0000-4000-8000-000000000010" (reference "U9") (unit 1)))))
+(wire (pts (xy 257.81 317.5) (xy 252.73 317.5)) (stroke (width 0) (type default)) (uuid f0050001-0000-4000-8000-00000000002e))
+(global_label "GND" (shape bidirectional) (at 252.73 317.5 180) (effects (font (size 1.016 1.016)) (justify right bottom)) (uuid f0050001-0000-4000-8000-00000000002f))
+(wire (pts (xy 257.81 320.04) (xy 252.73 320.04)) (stroke (width 0) (type default)) (uuid f0050001-0000-4000-8000-000000000030))
+(global_label "GND" (shape bidirectional) (at 252.73 320.04 180) (effects (font (size 1.016 1.016)) (justify right bottom)) (uuid f0050001-0000-4000-8000-000000000031))
+(wire (pts (xy 257.81 322.58) (xy 252.73 322.58)) (stroke (width 0) (type default)) (uuid f0050001-0000-4000-8000-000000000032))
+(label "REQ_PERMIT" (at 252.73 322.58 180) (effects (font (size 1.016 1.016)) (justify right bottom)) (uuid f0050001-0000-4000-8000-000000000033))
+(wire (pts (xy 293.37 317.5) (xy 298.45 317.5)) (stroke (width 0) (type default)) (uuid f0050001-0000-4000-8000-000000000034))
+(label "ISO_EN" (at 298.45 317.5 0) (effects (font (size 1.016 1.016)) (justify left bottom)) (uuid f0050001-0000-4000-8000-000000000035))
+(wire (pts (xy 293.37 320.04) (xy 298.45 320.04)) (stroke (width 0) (type default)) (uuid f0050001-0000-4000-8000-000000000036))
+(global_label "V3V3" (shape bidirectional) (at 298.45 320.04 0) (effects (font (size 1.016 1.016)) (justify left bottom)) (uuid f0050001-0000-4000-8000-000000000037))
+(wire (pts (xy 293.37 322.58) (xy 298.45 322.58)) (stroke (width 0) (type default)) (uuid f0050001-0000-4000-8000-000000000038))
+(label "RAIL_RUN" (at 298.45 322.58 0) (effects (font (size 1.016 1.016)) (justify left bottom)) (uuid f0050001-0000-4000-8000-000000000039))
+(symbol (lib_id "MemTile:C") (at 480.06 373.38 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid f0050001-0000-4000-8000-00000000003a) (property "Reference" "C27" (at 480.06 365.76 0) (effects (font (size 1.016 1.016)))) (property "Value" "100nF" (at 480.06 381 0) (effects (font (size 1.016 1.016)))) (property "Footprint" "Capacitor_SMD:C_0603_1608Metric" (at 480.06 373.38 0) (effects (font (size 1.016 1.016)) hide)) (property "Datasheet" "" (at 480.06 373.38 0) (effects (font (size 1.016 1.016)) hide)) (pin "1" (uuid f0050001-0000-4000-8000-00000000003b)) (pin "2" (uuid f0050001-0000-4000-8000-00000000003c)) (instances (project "dual-cordwood" (path "/7d000000-0000-4000-8000-000000000001/7d000000-0000-4000-8000-000000000010" (reference "C27") (unit 1)))))
+(wire (pts (xy 469.9 373.38) (xy 464.82 373.38)) (stroke (width 0) (type default)) (uuid f0050001-0000-4000-8000-00000000003d))
+(global_label "V3V3" (shape bidirectional) (at 464.82 373.38 180) (effects (font (size 1.016 1.016)) (justify right bottom)) (uuid f0050001-0000-4000-8000-00000000003e))
+(wire (pts (xy 490.22 373.38) (xy 495.3 373.38)) (stroke (width 0) (type default)) (uuid f0050001-0000-4000-8000-00000000003f))
+(global_label "GND" (shape bidirectional) (at 495.3 373.38 0) (effects (font (size 1.016 1.016)) (justify left bottom)) (uuid f0050001-0000-4000-8000-000000000040))
+(symbol (lib_id "MemTile:C") (at 541.02 373.38 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid f0050001-0000-4000-8000-000000000041) (property "Reference" "C28" (at 541.02 365.76 0) (effects (font (size 1.016 1.016)))) (property "Value" "100nF" (at 541.02 381 0) (effects (font (size 1.016 1.016)))) (property "Footprint" "Capacitor_SMD:C_0603_1608Metric" (at 541.02 373.38 0) (effects (font (size 1.016 1.016)) hide)) (property "Datasheet" "" (at 541.02 373.38 0) (effects (font (size 1.016 1.016)) hide)) (pin "1" (uuid f0050001-0000-4000-8000-000000000042)) (pin "2" (uuid f0050001-0000-4000-8000-000000000043)) (instances (project "dual-cordwood" (path "/7d000000-0000-4000-8000-000000000001/7d000000-0000-4000-8000-000000000010" (reference "C28") (unit 1)))))
+(wire (pts (xy 530.86 373.38) (xy 525.78 373.38)) (stroke (width 0) (type default)) (uuid f0050001-0000-4000-8000-000000000044))
+(global_label "V3V3" (shape bidirectional) (at 525.78 373.38 180) (effects (font (size 1.016 1.016)) (justify right bottom)) (uuid f0050001-0000-4000-8000-000000000045))
+(wire (pts (xy 551.18 373.38) (xy 556.26 373.38)) (stroke (width 0) (type default)) (uuid f0050001-0000-4000-8000-000000000046))
+(global_label "GND" (shape bidirectional) (at 556.26 373.38 0) (effects (font (size 1.016 1.016)) (justify left bottom)) (uuid f0050001-0000-4000-8000-000000000047))
 )

@@ -117,7 +117,7 @@ def main():
         def c(n):
             return "C" + str(prefix + n)
 
-        swd, swc, logic, sup = ("U" + str(i + tile * 10) for i in (4, 5, 6, 7))
+        swd, swc, req, sup, rail, logic = ("U" + str(i + tile * 10) for i in (4, 5, 6, 7, 8, 9))
         fixture = "J" + str(601 + tile)
         qmi = [(60, 1, r(3), swc, 2, 3), (56, 6, r(4), swc, 5, 6),
                (57, 5, r(5), swd, 2, 3), (59, 2, r(6), swd, 5, 6),
@@ -134,21 +134,23 @@ def main():
             check(components[ref].findtext("value") == "TMUX1511PWR", "exact switch")
             joined((ref, 14), (ram, 8))
             joined((ref, 7), (ram, 4))
-        joined((logic, 6), (rp, 37), (r(11), 1),
+        joined((logic, 4), (rp, 37), (r(11), 1),
                *((swd, p) for p in (1, 4, 10, 13)), (swc, 1), (swc, 4))
-        joined((rp, 4), (r(9), 1), (logic, 1))
-        joined((rp, 5), (r(10), 1), (fixture, 1), (logic, 2))
-        joined((rp, 36), (sup, 1), (r(13), 1), (logic, 13))
-        joined((logic, 12), (logic, 3))
-        joined((rp, 26), (logic, 4), (sup, 3))
+        joined((rp, 4), (r(9), 1), (req, 3))
+        joined((rp, 5), (r(10), 1), (fixture, 1), (req, 6))
+        joined((rp, 36), (sup, 1), (r(13), 1), (rail, 3))
+        joined((req, 4), (logic, 3))
+        joined((rail, 4), (logic, 6))
+        joined((rp, 26), (rail, 6), (sup, 3))
         joined((ram, 8), (sup, 5), (c(23), 1), (c(24), 1))
-        joined((ldo, 1), (sup, 6), (logic, 14), (logic, 5), (r(13), 2), (c(25), 1), (c(26), 1))
-        joined((ram, 4), (sup, 2), (logic, 7), (fixture, 2),
-               *((logic, p) for p in (9, 10, 11)),
+        joined((ldo, 1), (sup, 6), (logic, 5), (req, 5), (rail, 5), (r(13), 2), (c(25), 1), (c(26), 1), (c(27), 1), (c(28), 1))
+        joined((ram, 4), (sup, 2), (fixture, 2),
+               *((gate, p) for gate in (req, rail, logic) for p in (1, 2)),
                *((swc, p) for p in (8, 9, 10, 11, 12, 13)),
                *((r(p), 2) for p in (9, 10, 11)),
-               *((c(p), 2) for p in (23, 24, 25, 26)))
-        check(components[logic].findtext("value") == "SN74HCS11PWR", "exact gate")
+               *((c(p), 2) for p in (23, 24, 25, 26, 27, 28)))
+        for gate in (req, rail, logic):
+            check(components[gate].findtext("value") == "SN74LVC1G97DBVR", "exact gate")
         check(components[sup].findtext("value") == "TPS3808G18DBVR", "exact supervisor")
         v18 = joined((rp, 54), (ram, 8), (ldo, 5), (r(3), 2),
                      (c(6), 1), (c(19), 1), (c(20), 1))

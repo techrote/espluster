@@ -27,7 +27,7 @@ for mpn in ("RP2350A", "APS6404L-SQN-SN", "AOTA-B201610S3R3-101-T"):
     assert any(x["MPN"] == mpn for x in bom), mpn
 refs = [ref for x in bom for ref in x["Designator"].split()]
 assert len(refs) == len(set(refs))
-assert {"U4", "U5", "U6", "U7", "U14", "U15", "U16", "U17", "J601", "J602"} <= set(refs)
+assert {"U4", "U5", "U6", "U7", "U8", "U9", "U14", "U15", "U16", "U17", "U18", "U19", "J601", "J602"} <= set(refs)
 assert all("A-PG" not in x["Population"] for x in bom)
 tp = list(csv.DictReader((r / "testpoints.csv").open()))
 for tile in ("0", "1"):

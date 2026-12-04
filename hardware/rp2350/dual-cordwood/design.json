@@ -55,7 +55,11 @@
           "U4",
           "U5"
         ],
-        "logic": "U6",
+        "logic": [
+          "U6",
+          "U8",
+          "U9"
+        ],
         "supervisor": "U7",
         "fixture": "J601",
         "gpio": {
@@ -100,7 +104,11 @@
           "U14",
           "U15"
         ],
-        "logic": "U16",
+        "logic": [
+          "U16",
+          "U18",
+          "U19"
+        ],
         "supervisor": "U17",
         "fixture": "J602",
         "gpio": {
