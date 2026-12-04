@@ -141,7 +141,7 @@ def main(argv=None):
                 qc.fir_fixture(d/"fir",manifest["source"])
                 plan=d/"plan.json"
                 controller=pkg/"source/runtime/fabric/transport003/tools/benchctl.py"
-                subprocess.run([sys.executable,str(controller),"plan","smoke","--modes","AB","--max-seconds","60","--out",str(plan)],check=True)
+                subprocess.run([sys.executable,"-B",str(controller),"plan","smoke","--modes","AB","--max-seconds","60","--out",str(plan)],check=True,env={**os.environ,"PYTHONDONTWRITEBYTECODE":"1"})
                 (d/"native").mkdir()
                 subprocess.run([str(pkg/"bin/resident_lab.exe"),"demo",str(d/"native")],check=True)
                 fixture=root/"synthetic-fixtures";fixture.mkdir()

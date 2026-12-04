@@ -51,9 +51,11 @@ def make(repo,original,cad,output):
         cmd=[sys.executable,"-B",str(controller),"--package",str(ext)]
         demo=t/"demo"
         subprocess.run(cmd+["demo",str(demo)],check=True)
+        require(checksums(ext,"SHA256SUMS")==files,"offline demo modified immutable extracted package")
         subprocess.run(cmd+["status",str(demo)],check=True)
         for mode in ("qmi-safe","qmi-experimental","transport","machine-safe","machine-experimental","CRC","FIR","RESIDENT"):
             subprocess.run(cmd+["image",mode],check=True)
+        require(checksums(ext,"SHA256SUMS")==files,"offline image/status modified immutable extracted package")
         # The exported demo has no stage PASS and cannot claim physical admission.
         rec=read_json(demo/"record.json")
         require(rec["hardware_present"] is False and all(s["status"]=="NOT_RUN" for s in rec["stages"].values()),"demo contaminated physical stages")

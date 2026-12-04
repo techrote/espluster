@@ -195,7 +195,7 @@ class Layout:
                     for j in range(-20,21):
                         p=(round((origin[0]+i*.65)*20)/20,round((origin[1]+j*.65)*20)/20)
                         if not cx-21<=p[0]<=cx+21 or not 7<=p[1]<=60: continue
-                        bb=move(rect,p)
+                        bb=grow(move(rect,p),.05)
                         if not inside(bb) or any(overlap(bb,b) for b in self.bounds.values()): continue
                         score=sum(dist(add(p,offsets[pin]),q) for pin,q,_ in targets) if targets else dist(p,origin)
                         # Keep a north-facing QMI corridor available for escape.
@@ -205,11 +205,27 @@ class Layout:
                 rect=self.geom(ref,(0,0),0)
                 for x in range(int(cx-20),int(cx+21),2):
                     for y in range(9,61,2):
-                        bb=move(rect,(x,y))
+                        bb=grow(move(rect,(x,y)),.05)
                         if inside(bb) and not any(overlap(bb,b) for b in self.bounds.values()):
                             possible.append((100+dist((x,y),origin),dist((x,y),origin),x,y,0))
-            assert possible,("placement exhausted",ref)
-            _,_,x,y,a=min(possible); self.place(ref,x,y,a)
+            # Cached translated pad boxes can differ from the native rotated/translated
+            # footprint by quantisation or geometry cache effects. Verify actual geometry
+            # before choosing each candidate; never relax placement clearance.
+            chosen=None
+            for _,_,x,y,a in sorted(possible):
+                actual=self.geom(ref,(x,y),a)
+                if inside(actual) and not any(overlap(grow(actual,.02),b) for b in self.bounds.values()):
+                    chosen=(x,y,a);break
+            if chosen is None:
+                # Exhaustive bounded coarse fall-back across the tile for actual geometry.
+                for y in range(9,61,2):
+                    for x in range(int(cx-20),int(cx+21),2):
+                        actual=self.geom(ref,(x,y),0)
+                        if inside(actual) and not any(overlap(grow(actual,.02),b) for b in self.bounds.values()):
+                            chosen=(x,y,0);break
+                    if chosen is not None: break
+            assert chosen is not None,("placement exhausted",ref,len(possible))
+            self.place(ref,*chosen)
             for _,_,q in targets: self.usage[q]+=1
         corners=[(0,0),(W,0),(W,H),(0,H),(0,0)]
         for a,b in zip(corners,corners[1:]):
