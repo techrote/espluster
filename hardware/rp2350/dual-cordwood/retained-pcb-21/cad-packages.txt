@@ -1,0 +1,2 @@
+kicad	9.0.9~ubuntu24.04.1
+kicad-footprints	9.0.9~ubuntu24.04.1
