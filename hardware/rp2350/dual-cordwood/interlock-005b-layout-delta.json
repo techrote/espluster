@@ -58,7 +58,7 @@
         "1": "GND",
         "2": "GND",
         "3": "SESSION_OK",
-        "4": "UNFAULTED_SESSION",
+        "4": "SESSION_FAULT_OK",
         "5": "V3V3",
         "6": "FAULT_N"
       }
@@ -72,8 +72,8 @@
       "pins": {
         "1": "GND",
         "2": "GND",
-        "3": "UNFAULTED_SESSION",
-        "4": "ISO_EN",
+        "3": "ARMED_SESSION",
+        "4": "SESSION_WINDOW",
         "5": "V3V3",
         "6": "TX_WINDOW"
       }
@@ -102,7 +102,7 @@
         "1": "CS1_SELECT",
         "2": "GND",
         "3": "NOT_ISO_EN",
-        "4": "FAULT_PRE_N",
+        "4": "SELECT_FAULT_N",
         "5": "V3V3",
         "6": "PG_OK"
       }
@@ -347,7 +347,7 @@
         "1": "GND",
         "2": "GND",
         "3": "SESSION_OK",
-        "4": "UNFAULTED_SESSION",
+        "4": "SESSION_FAULT_OK",
         "5": "V3V3",
         "6": "FAULT_N"
       }
@@ -361,8 +361,8 @@
       "pins": {
         "1": "GND",
         "2": "GND",
-        "3": "UNFAULTED_SESSION",
-        "4": "ISO_EN",
+        "3": "ARMED_SESSION",
+        "4": "SESSION_WINDOW",
         "5": "V3V3",
         "6": "TX_WINDOW"
       }
@@ -391,7 +391,7 @@
         "1": "CS1_SELECT",
         "2": "GND",
         "3": "NOT_ISO_EN",
-        "4": "FAULT_PRE_N",
+        "4": "SELECT_FAULT_N",
         "5": "V3V3",
         "6": "PG_OK"
       }
@@ -581,6 +581,534 @@
         "1": "V3V3",
         "2": "GND"
       }
+    },
+    {
+      "tile": 0,
+      "ref": "U101",
+      "mpn": "SN74LVC1G74DCUR",
+      "value": "SN74LVC1G74DCUR",
+      "footprint": "Package_SO:VSSOP-8_2.3x2mm_P0.5mm",
+      "pins": {
+        "1": "FIXTURE_EDGE",
+        "2": "V3V3",
+        "3": null,
+        "4": "GND",
+        "5": "FIXTURE_ARMED",
+        "6": "PG_OK",
+        "7": "V3V3",
+        "8": "V3V3"
+      }
+    },
+    {
+      "tile": 0,
+      "ref": "U102",
+      "mpn": "SN74LVC1G97DBVR",
+      "value": "SN74LVC1G97DBVR",
+      "footprint": "Package_TO_SOT_SMD:SOT-23-6",
+      "pins": {
+        "1": "GND",
+        "2": "GND",
+        "3": "FIXTURE_PERMIT",
+        "4": "FIXTURE_EDGE",
+        "5": "V3V3",
+        "6": "V3V3"
+      }
+    },
+    {
+      "tile": 0,
+      "ref": "U103",
+      "mpn": "SN74LVC1G74DCUR",
+      "value": "SN74LVC1G74DCUR",
+      "footprint": "Package_SO:VSSOP-8_2.3x2mm_P0.5mm",
+      "pins": {
+        "1": "TX_CYCLE",
+        "2": "V3V3",
+        "3": null,
+        "4": "GND",
+        "5": "SESSION_STARTED",
+        "6": "PG_OK",
+        "7": "V3V3",
+        "8": "V3V3"
+      }
+    },
+    {
+      "tile": 0,
+      "ref": "U104",
+      "mpn": "SN74LVC1G04DBVR",
+      "value": "SN74LVC1G04DBVR",
+      "footprint": "Package_TO_SOT_SMD:SOT-23-5",
+      "pins": {
+        "1": null,
+        "2": "SESSION_OK",
+        "3": "GND",
+        "4": "NOT_SESSION_OK",
+        "5": "V3V3"
+      }
+    },
+    {
+      "tile": 0,
+      "ref": "U105",
+      "mpn": "SN74LVC1G10DBVR",
+      "value": "SN74LVC1G10DBVR",
+      "footprint": "Package_TO_SOT_SMD:SOT-23-6",
+      "pins": {
+        "1": "SESSION_STARTED",
+        "2": "GND",
+        "3": "NOT_SESSION_OK",
+        "4": "SESSION_FAULT_N",
+        "5": "V3V3",
+        "6": "PG_OK"
+      }
+    },
+    {
+      "tile": 0,
+      "ref": "U106",
+      "mpn": "SN74LVC1G97DBVR",
+      "value": "SN74LVC1G97DBVR",
+      "footprint": "Package_TO_SOT_SMD:SOT-23-6",
+      "pins": {
+        "1": "GND",
+        "2": "GND",
+        "3": "SELECT_FAULT_N",
+        "4": "FAULT_PRE_N",
+        "5": "V3V3",
+        "6": "SESSION_FAULT_N"
+      }
+    },
+    {
+      "tile": 0,
+      "ref": "U107",
+      "mpn": "SN74LVC1G97DBVR",
+      "value": "SN74LVC1G97DBVR",
+      "footprint": "Package_TO_SOT_SMD:SOT-23-6",
+      "pins": {
+        "1": "GND",
+        "2": "GND",
+        "3": "SESSION_FAULT_OK",
+        "4": "ARMED_SESSION",
+        "5": "V3V3",
+        "6": "FIXTURE_ARMED"
+      }
+    },
+    {
+      "tile": 0,
+      "ref": "U108",
+      "mpn": "SN74LVC1G04DBVR",
+      "value": "SN74LVC1G04DBVR",
+      "footprint": "Package_TO_SOT_SMD:SOT-23-5",
+      "pins": {
+        "1": null,
+        "2": "CS1_SELECT",
+        "3": "GND",
+        "4": "NOT_SELECT",
+        "5": "V3V3"
+      }
+    },
+    {
+      "tile": 0,
+      "ref": "U109",
+      "mpn": "SN74LVC1G74DCUR",
+      "value": "SN74LVC1G74DCUR",
+      "footprint": "Package_SO:VSSOP-8_2.3x2mm_P0.5mm",
+      "pins": {
+        "1": "NOT_SELECT",
+        "2": "V3V3",
+        "3": "TX_DONE_N",
+        "4": "GND",
+        "5": "TX_DONE",
+        "6": "TX_CYCLE",
+        "7": "V3V3",
+        "8": "V3V3"
+      }
+    },
+    {
+      "tile": 0,
+      "ref": "U110",
+      "mpn": "SN74LVC1G97DBVR",
+      "value": "SN74LVC1G97DBVR",
+      "footprint": "Package_TO_SOT_SMD:SOT-23-6",
+      "pins": {
+        "1": "GND",
+        "2": "GND",
+        "3": "SESSION_WINDOW",
+        "4": "ISO_EN",
+        "5": "V3V3",
+        "6": "TX_DONE_N"
+      }
+    },
+    {
+      "tile": 0,
+      "ref": "C38",
+      "mpn": "GRM188R71H104KA93D",
+      "value": "100nF",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "pins": {
+        "1": "V3V3",
+        "2": "GND"
+      }
+    },
+    {
+      "tile": 0,
+      "ref": "C39",
+      "mpn": "GRM188R71H104KA93D",
+      "value": "100nF",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "pins": {
+        "1": "V3V3",
+        "2": "GND"
+      }
+    },
+    {
+      "tile": 0,
+      "ref": "C40",
+      "mpn": "GRM188R71H104KA93D",
+      "value": "100nF",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "pins": {
+        "1": "V3V3",
+        "2": "GND"
+      }
+    },
+    {
+      "tile": 0,
+      "ref": "C41",
+      "mpn": "GRM188R71H104KA93D",
+      "value": "100nF",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "pins": {
+        "1": "V3V3",
+        "2": "GND"
+      }
+    },
+    {
+      "tile": 0,
+      "ref": "C42",
+      "mpn": "GRM188R71H104KA93D",
+      "value": "100nF",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "pins": {
+        "1": "V3V3",
+        "2": "GND"
+      }
+    },
+    {
+      "tile": 0,
+      "ref": "C43",
+      "mpn": "GRM188R71H104KA93D",
+      "value": "100nF",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "pins": {
+        "1": "V3V3",
+        "2": "GND"
+      }
+    },
+    {
+      "tile": 0,
+      "ref": "C44",
+      "mpn": "GRM188R71H104KA93D",
+      "value": "100nF",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "pins": {
+        "1": "V3V3",
+        "2": "GND"
+      }
+    },
+    {
+      "tile": 0,
+      "ref": "C45",
+      "mpn": "GRM188R71H104KA93D",
+      "value": "100nF",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "pins": {
+        "1": "V3V3",
+        "2": "GND"
+      }
+    },
+    {
+      "tile": 0,
+      "ref": "C46",
+      "mpn": "GRM188R71H104KA93D",
+      "value": "100nF",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "pins": {
+        "1": "V3V3",
+        "2": "GND"
+      }
+    },
+    {
+      "tile": 0,
+      "ref": "C47",
+      "mpn": "GRM188R71H104KA93D",
+      "value": "100nF",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "pins": {
+        "1": "V3V3",
+        "2": "GND"
+      }
+    },
+    {
+      "tile": 1,
+      "ref": "U111",
+      "mpn": "SN74LVC1G74DCUR",
+      "value": "SN74LVC1G74DCUR",
+      "footprint": "Package_SO:VSSOP-8_2.3x2mm_P0.5mm",
+      "pins": {
+        "1": "FIXTURE_EDGE",
+        "2": "V3V3",
+        "3": null,
+        "4": "GND",
+        "5": "FIXTURE_ARMED",
+        "6": "PG_OK",
+        "7": "V3V3",
+        "8": "V3V3"
+      }
+    },
+    {
+      "tile": 1,
+      "ref": "U112",
+      "mpn": "SN74LVC1G97DBVR",
+      "value": "SN74LVC1G97DBVR",
+      "footprint": "Package_TO_SOT_SMD:SOT-23-6",
+      "pins": {
+        "1": "GND",
+        "2": "GND",
+        "3": "FIXTURE_PERMIT",
+        "4": "FIXTURE_EDGE",
+        "5": "V3V3",
+        "6": "V3V3"
+      }
+    },
+    {
+      "tile": 1,
+      "ref": "U113",
+      "mpn": "SN74LVC1G74DCUR",
+      "value": "SN74LVC1G74DCUR",
+      "footprint": "Package_SO:VSSOP-8_2.3x2mm_P0.5mm",
+      "pins": {
+        "1": "TX_CYCLE",
+        "2": "V3V3",
+        "3": null,
+        "4": "GND",
+        "5": "SESSION_STARTED",
+        "6": "PG_OK",
+        "7": "V3V3",
+        "8": "V3V3"
+      }
+    },
+    {
+      "tile": 1,
+      "ref": "U114",
+      "mpn": "SN74LVC1G04DBVR",
+      "value": "SN74LVC1G04DBVR",
+      "footprint": "Package_TO_SOT_SMD:SOT-23-5",
+      "pins": {
+        "1": null,
+        "2": "SESSION_OK",
+        "3": "GND",
+        "4": "NOT_SESSION_OK",
+        "5": "V3V3"
+      }
+    },
+    {
+      "tile": 1,
+      "ref": "U115",
+      "mpn": "SN74LVC1G10DBVR",
+      "value": "SN74LVC1G10DBVR",
+      "footprint": "Package_TO_SOT_SMD:SOT-23-6",
+      "pins": {
+        "1": "SESSION_STARTED",
+        "2": "GND",
+        "3": "NOT_SESSION_OK",
+        "4": "SESSION_FAULT_N",
+        "5": "V3V3",
+        "6": "PG_OK"
+      }
+    },
+    {
+      "tile": 1,
+      "ref": "U116",
+      "mpn": "SN74LVC1G97DBVR",
+      "value": "SN74LVC1G97DBVR",
+      "footprint": "Package_TO_SOT_SMD:SOT-23-6",
+      "pins": {
+        "1": "GND",
+        "2": "GND",
+        "3": "SELECT_FAULT_N",
+        "4": "FAULT_PRE_N",
+        "5": "V3V3",
+        "6": "SESSION_FAULT_N"
+      }
+    },
+    {
+      "tile": 1,
+      "ref": "U117",
+      "mpn": "SN74LVC1G97DBVR",
+      "value": "SN74LVC1G97DBVR",
+      "footprint": "Package_TO_SOT_SMD:SOT-23-6",
+      "pins": {
+        "1": "GND",
+        "2": "GND",
+        "3": "SESSION_FAULT_OK",
+        "4": "ARMED_SESSION",
+        "5": "V3V3",
+        "6": "FIXTURE_ARMED"
+      }
+    },
+    {
+      "tile": 1,
+      "ref": "U118",
+      "mpn": "SN74LVC1G04DBVR",
+      "value": "SN74LVC1G04DBVR",
+      "footprint": "Package_TO_SOT_SMD:SOT-23-5",
+      "pins": {
+        "1": null,
+        "2": "CS1_SELECT",
+        "3": "GND",
+        "4": "NOT_SELECT",
+        "5": "V3V3"
+      }
+    },
+    {
+      "tile": 1,
+      "ref": "U119",
+      "mpn": "SN74LVC1G74DCUR",
+      "value": "SN74LVC1G74DCUR",
+      "footprint": "Package_SO:VSSOP-8_2.3x2mm_P0.5mm",
+      "pins": {
+        "1": "NOT_SELECT",
+        "2": "V3V3",
+        "3": "TX_DONE_N",
+        "4": "GND",
+        "5": "TX_DONE",
+        "6": "TX_CYCLE",
+        "7": "V3V3",
+        "8": "V3V3"
+      }
+    },
+    {
+      "tile": 1,
+      "ref": "U120",
+      "mpn": "SN74LVC1G97DBVR",
+      "value": "SN74LVC1G97DBVR",
+      "footprint": "Package_TO_SOT_SMD:SOT-23-6",
+      "pins": {
+        "1": "GND",
+        "2": "GND",
+        "3": "SESSION_WINDOW",
+        "4": "ISO_EN",
+        "5": "V3V3",
+        "6": "TX_DONE_N"
+      }
+    },
+    {
+      "tile": 1,
+      "ref": "C138",
+      "mpn": "GRM188R71H104KA93D",
+      "value": "100nF",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "pins": {
+        "1": "V3V3",
+        "2": "GND"
+      }
+    },
+    {
+      "tile": 1,
+      "ref": "C139",
+      "mpn": "GRM188R71H104KA93D",
+      "value": "100nF",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "pins": {
+        "1": "V3V3",
+        "2": "GND"
+      }
+    },
+    {
+      "tile": 1,
+      "ref": "C140",
+      "mpn": "GRM188R71H104KA93D",
+      "value": "100nF",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "pins": {
+        "1": "V3V3",
+        "2": "GND"
+      }
+    },
+    {
+      "tile": 1,
+      "ref": "C141",
+      "mpn": "GRM188R71H104KA93D",
+      "value": "100nF",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "pins": {
+        "1": "V3V3",
+        "2": "GND"
+      }
+    },
+    {
+      "tile": 1,
+      "ref": "C142",
+      "mpn": "GRM188R71H104KA93D",
+      "value": "100nF",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "pins": {
+        "1": "V3V3",
+        "2": "GND"
+      }
+    },
+    {
+      "tile": 1,
+      "ref": "C143",
+      "mpn": "GRM188R71H104KA93D",
+      "value": "100nF",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "pins": {
+        "1": "V3V3",
+        "2": "GND"
+      }
+    },
+    {
+      "tile": 1,
+      "ref": "C144",
+      "mpn": "GRM188R71H104KA93D",
+      "value": "100nF",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "pins": {
+        "1": "V3V3",
+        "2": "GND"
+      }
+    },
+    {
+      "tile": 1,
+      "ref": "C145",
+      "mpn": "GRM188R71H104KA93D",
+      "value": "100nF",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "pins": {
+        "1": "V3V3",
+        "2": "GND"
+      }
+    },
+    {
+      "tile": 1,
+      "ref": "C146",
+      "mpn": "GRM188R71H104KA93D",
+      "value": "100nF",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "pins": {
+        "1": "V3V3",
+        "2": "GND"
+      }
+    },
+    {
+      "tile": 1,
+      "ref": "C147",
+      "mpn": "GRM188R71H104KA93D",
+      "value": "100nF",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "pins": {
+        "1": "V3V3",
+        "2": "GND"
+      }
     }
   ],
   "changed": [
@@ -695,6 +1223,20 @@
       "pin": 3,
       "before": "M1_RUN",
       "after": "V3V3"
+    },
+    {
+      "tile": 0,
+      "ref": "U1",
+      "pin": 3,
+      "before": null,
+      "after": "TX_DONE"
+    },
+    {
+      "tile": 1,
+      "ref": "U11",
+      "pin": 3,
+      "before": null,
+      "after": "TX_DONE"
     }
   ],
   "removed": [],
@@ -815,5 +1357,5 @@
       }
     ]
   },
-  "notes": "Move PSRAM select from CS0 to GP0 via local inverter; route timer control separately from QMI; retain original PCB immutable. 005B added local circuitry not placed or routed."
+  "notes": "Move PSRAM select from CS0 to GP0 via local inverter; route timer control separately from QMI; retain original PCB immutable. 005B added local circuitry not placed or routed. Fresh fixture edge latch; SESSION_STARTED loss of permission sticky fault; completion latch cleared at cycle end, gates off on first select release. No guaranteed sub-propagation glitch containment."
 }

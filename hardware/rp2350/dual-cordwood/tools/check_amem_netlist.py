@@ -120,6 +120,7 @@ def main():
         swd, swc, req, sup, rail, logic = ("U" + str(i + tile * 10) for i in (4, 5, 6, 7, 8, 9))
         fixture = "J" + str(601 + tile)
         inv, cyc, win, sess, gate2, ng, nand, latch, sup33 = ("U"+str(51+tile*10+i) for i in range(9))
+        arm, edge, started, ns, nf, merge, armed, ni, done, final = ("U"+str(101+tile*10+i) for i in range(10))
         qmi = [(60, 1, r(3), swc, 2, 3), (56, 6, r(4), swc, 5, 6),
                (57, 5, r(5), swd, 2, 3), (59, 2, r(6), swd, 5, 6),
                (58, 3, r(7), swd, 9, 8), (55, 7, r(8), swd, 12, 11)]
@@ -136,7 +137,7 @@ def main():
             check(components[ref].findtext("value") == "TMUX1511PWR", "exact switch")
             joined((ref, 14), (ram, 8))
             joined((ref, 7), (ram, 4))
-        joined((gate2, 4), (rp, 37), (r(11), 1),
+        joined((final, 4), (rp, 37), (r(11), 1),
                *((swd, p) for p in (1, 4, 10, 13)), (swc, 1), (swc, 4))
         joined((rp, 4), (r(9), 1), (req, 3))
         joined((rp, 5), (r(10), 1), (fixture, 1), (req, 6))
@@ -155,17 +156,22 @@ def main():
             check(components[gate].findtext("value") == "SN74LVC1G97DBVR", "exact gate")
         check(components[sup].findtext("value") == "TPS3808G18DBVR", "exact supervisor")
         joined((logic,4),(sess,3))
-        joined((sess,4),(gate2,3))
+        joined((sess,4),(armed,3))
+        joined((armed,4),(gate2,3))
+        joined((gate2,4),(final,3))
+        joined((arm,5),(armed,6))
         joined((win,6),(gate2,6),(rp,43))
         joined((cyc,6),(win,1),(rp,42))
         joined((rp,40),(cyc,1),(r(15),1))
         joined((rp,2),(inv,2),(nand,1),(r(14),1))
-        joined((gate2,4),(ng,2))
+        joined((final,4),(ng,2))
         joined((ng,4),(nand,3))
-        joined((nand,4),(latch,7))
+        joined((nand,4),(merge,3))
+        joined((nf,4),(merge,6))
+        joined((merge,4),(latch,7))
         joined((latch,3),(sess,6),(r(18),1))
         joined((latch,5),(rp,41))
-        joined((latch,6),(sup,1),(sup33,1),(nand,6))
+        joined((latch,6),(sup,1),(sup33,1),(nand,6),(arm,6),(started,6),(nf,6))
         joined((cyc,3),(r(16),1))
         joined((win,3),(r(17),1))
         joined((ldo,1),(sup,3),(sup33,3),(sup33,5),(sup33,6),
@@ -181,6 +187,24 @@ def main():
         check(components[r(16)].findtext("value")=="600k" and components[r(17)].findtext("value")=="320k","timer set resistors")
         check(components[latch].findtext("value")=="SN74LVC1G74DCUR","exact fault latch")
         check(components[sup33].findtext("value")=="TPS3808G33DBVR","exact control rail supervisor")
+        joined((edge,4),(arm,1))
+        joined((rp,5),(edge,3))
+        joined((cyc,6),(started,1),(done,6))
+        joined((started,5),(nf,1))
+        joined((logic,4),(ns,2))
+        joined((ns,4),(nf,3))
+        joined((rp,2),(ni,2))
+        joined((ni,4),(done,1))
+        joined((done,5),(rp,3))
+        joined((done,3),(final,6))
+        joined((ldo,1),(arm,2),(arm,7),(arm,8),(started,2),(started,7),(started,8),
+               (done,2),(done,7),(done,8),(edge,5),(edge,6),(ns,5),(nf,5),(merge,5),(armed,5),(ni,5),(final,5),
+               *((c(p),1) for p in range(38,48)))
+        joined((ram,4),(arm,4),(started,4),(done,4),(edge,1),(edge,2),(ns,3),(nf,2),
+               (merge,1),(merge,2),(armed,1),(armed,2),(ni,3),(final,1),(final,2),
+               *((c(p),2) for p in range(38,48)))
+        for ref in (arm,started,done):
+            check(components[ref].findtext("value")=="SN74LVC1G74DCUR","exact interlock latch")
         v18 = joined((rp, 54), (ram, 8), (ldo, 5), (r(3), 2),
                      (c(6), 1), (c(19), 1), (c(20), 1))
         tile_sources.append(v18)
@@ -209,8 +233,7 @@ def main():
         check("QMI_ENABLE" not in text and "BUS_OE_N" not in text and "_ARM" not in text,
               "obsolete enable/gate nets removed")
         nc = {tuple(map(float, child(n, "at")[1:3])) for n in children(root, "no_connect")}
-        check({(60.96,40.64),(96.52,107.95)} <= nc,
-              "GP1 and dedicated ROM CS0 explicitly unconnected")
+        check((96.52,107.95) in nc,"dedicated ROM CS0 explicitly unconnected")
         for placed in children(root, "symbol"):
             project = child(child(placed, "instances"), "project")
             path = child(project, "path")

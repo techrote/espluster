@@ -55,3 +55,9 @@ tile,signal,purpose,domain,source_node,status
 1,TX_FAULT,005B timing and fault containment,3V3,U11.41,schematic node only; PCB test-pad placement pending
 1,TX_CYCLE,005B timing and fault containment,3V3,U11.42,schematic node only; PCB test-pad placement pending
 1,TX_WINDOW,005B timing and fault containment,3V3,U11.43,schematic node only; PCB test-pad placement pending
+0,TX_DONE,completion latch witness,3V3,U1.3,schematic node only; PCB test-pad placement pending
+0,FIXTURE_ARMED,independent fresh fixture edge witness,3V3,U101.5,schematic node only; PCB test-pad placement pending
+0,SESSION_STARTED,session start latch witness,3V3,U103.5,schematic node only; PCB test-pad placement pending
+1,TX_DONE,completion latch witness,3V3,U11.3,schematic node only; PCB test-pad placement pending
+1,FIXTURE_ARMED,independent fresh fixture edge witness,3V3,U111.5,schematic node only; PCB test-pad placement pending
+1,SESSION_STARTED,session start latch witness,3V3,U113.5,schematic node only; PCB test-pad placement pending

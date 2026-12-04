@@ -1,6 +1,6 @@
 gpio,net,direction,role,status
 GP0,CS1_SELECT,out,005B independent window interface,candidate HOLD
-GP1,UNASSIGNED,,reserved NC,hold
+GP1,TX_DONE,in,005B completion latch observation,candidate HOLD
 GP2,QMI_REQUEST,out,ISO005 control or digital sense,candidate HOLD
 GP3,FIXTURE_PERMIT,in,ISO005 control or digital sense,candidate HOLD
 GP4,W0_SCK,out,worker0 clock,assigned
