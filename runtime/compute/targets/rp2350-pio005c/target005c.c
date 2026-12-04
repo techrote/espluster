@@ -28,7 +28,8 @@ static bool transaction(b005c_target *t,int kind,const uint32_t *tx,unsigned ntx
     sm_config_set_sideset_pins(&c,CLK);sm_config_set_out_pins(&c,DQ,4);sm_config_set_set_pins(&c,DQ,4);sm_config_set_in_pins(&c,kind==0?DQ+1:DQ);
     sm_config_set_out_shift(&c,false,kind!=1,32);sm_config_set_in_shift(&c,false,kind!=2,32);
     sm_config_set_fifo_join(&c,kind==2?PIO_FIFO_JOIN_TX:PIO_FIFO_JOIN_NONE);
-    uint32_t max_pio=4u*t->requested_hz;uint32_t div=(t->sys_hz+max_pio-1u)/max_pio;if(!div)div=1;
+    uint32_t max_pio=4u*t->requested_hz;uint32_t div=kind==0?1u:(t->sys_hz+max_pio-1u)/max_pio;if(!div)div=1;
+    /* 6 PIO cycles/serial bit: 20–25MHz ID at 120–150MHz system clock. */
     sm_config_set_clkdiv(&c,(float)div);
     sio_idle();pio_sm_init(p,(uint)sm,off,&c);pio_sm_set_pins_with_mask(p,(uint)sm,UINT32_C(1)<<CE,MASK);
     pio_sm_set_consecutive_pindirs(p,(uint)sm,CLK,2,true);pio_sm_set_consecutive_pindirs(p,(uint)sm,DQ,4,false);
@@ -49,7 +50,8 @@ static bool transaction(b005c_target *t,int kind,const uint32_t *tx,unsigned ntx
     if(pio_sm_get_rx_fifo_level(p,(uint)sm)!=nrx)ok=false;
     if(ok)for(unsigned i=0;i<nrx;i++)rx[i]=pio_sm_get(p,(uint)sm);
     pio_interrupt_clear(p,0);pio_sm_clear_fifos(p,(uint)sm);pio_remove_program(p,prog,off);pio_sm_unclaim(p,(uint)sm);sleep_us(1);
-    if(!ok)t->terminal=true;return ok;
+    if(!ok)t->terminal=true;
+    return ok;
 }
 static bool identify(void *ctx,uint8_t id[8]){
     b005c_target *t=ctx;if(!t||!t->cold_session||t->attempted||t->terminal)return false;
