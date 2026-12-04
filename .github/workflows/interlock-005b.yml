@@ -1,0 +1,68 @@
+name: ISO005B independent timing and opt-in builds (HOLD)
+on:
+  pull_request:
+    branches: [development/resident-compute-002]
+  push:
+    branches: [hardware/native-qmi-reset-and-transaction-interlock-005b]
+permissions:
+  contents: read
+concurrency:
+  group: interlock005b-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  opt-in:
+    if: github.head_ref == 'hardware/native-qmi-reset-and-transaction-interlock-005b' || github.ref_name == 'hardware/native-qmi-reset-and-transaction-interlock-005b'
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {directory: rp2350-qmi, target: espl_qmi, opt: CM_QMI_EXPERIMENTAL}
+          - {directory: rp2350-machine, target: espl_compute_machine, opt: CM_MACHINE_EXPERIMENTAL}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - run: sudo apt-get update && sudo apt-get install -y gcc-arm-none-eabi libnewlib-arm-none-eabi libstdc++-arm-none-eabi-newlib ninja-build
+      - run: |
+          git clone https://github.com/raspberrypi/pico-sdk.git "$RUNNER_TEMP/pico-sdk"
+          git -C "$RUNNER_TEMP/pico-sdk" checkout a1438dff1d38bd9c65dbd693f0e5db4b9ae91779
+      - name: Build true opt-in candidate, no activation
+        env:
+          PICO_SDK_PATH: ${{ runner.temp }}/pico-sdk
+        run: |
+          cmake -S runtime/compute/targets/${{ matrix.directory }} -B build -G Ninja -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350-arm-s -DPICO_NO_PICOTOOL=1 -DCM_SOURCE_SHA="$(git rev-parse HEAD)" -D${{ matrix.opt }}=ON -DCM_QMI_ISO005B_ENABLE=ON
+          cmake --build build --parallel 4
+          grep '^CM_QMI_ISO005B_ENABLE:BOOL=ON$' build/CMakeCache.txt
+          mkdir evidence
+          arm-none-eabi-objdump -d build/${{ matrix.target }}.elf > evidence/disassembly.txt
+          python3 runtime/compute/tools/check_target.py build/${{ matrix.target }}.elf --output evidence/resources.json
+          cp build/${{ matrix.target }}.elf evidence/
+          git rev-parse HEAD > evidence/source.txt
+          git rev-parse 'HEAD^{tree}' >> evidence/source.txt
+          printf '%s\n' 'BUILD ONLY; DO NOT LOAD OR ARM; ELECTRICAL HOLD' > evidence/DISPOSITION.txt
+          (cd evidence && sha256sum * > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: iso005b-opt-in-${{ matrix.target }}-HOLD
+          path: evidence/
+  timing-and-placement:
+    if: github.head_ref == 'hardware/native-qmi-reset-and-transaction-interlock-005b' || github.ref_name == 'hardware/native-qmi-reset-and-transaction-interlock-005b'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - run: |
+          sudo add-apt-repository --yes ppa:kicad/kicad-9.0-releases
+          sudo apt-get update
+          sudo apt-get install --yes kicad kicad-footprints
+      - name: Conditional timing and adversarial event model
+        run: python3 hardware/rp2350/dual-cordwood/tools/check_interlock005b.py --output evidence/timing-model.json
+      - name: Native retained PCB placement study (NOT FAB)
+        run: /usr/bin/python3 hardware/rp2350/dual-cordwood/tools/study_interlock005b_placement.py --out evidence/placement
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: iso005b-timing-placement-HOLD
+          path: evidence/

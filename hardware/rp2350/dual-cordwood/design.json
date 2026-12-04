@@ -1,11 +1,13 @@
 {
   "schema": 1,
-  "revision": "Rev-A",
-  "default_population": "A-MEM",
+  "revision": "Rev-A-ISO005B",
+  "default_population": "A-SAFE",
   "sources": {
-    "rp2350": "Raspberry Pi RP2350 DS-4 2026-11-20 + official Minimal KiCAD/design guide",
-    "psram": "AP Memory APS6404L-SQN Rev4 2024-01-05",
-    "manufacturing": "JLCPCB capabilities checked 2026-11-30"
+    "rp2350": "Raspberry Pi RP2350 DS-4 2026-11-20 + official Minimal KiCAD/design guide; full current DS-4 not independently retrieved; exact reset/pad guarantees HOLD",
+    "psram": "AP Memory APS6404L-SQN Rev4.0 2024-01-05 authenticated ordering table, SQN-SN standard grade 8us CE; incoming identity still required",
+    "manufacturing": "JLCPCB capabilities checked 2026-11-30",
+    "isolation": "TI TMUX1511, SN74LVC1G97, TPS3808 manufacturer datasheets; see ISO005 report for conditions and revision gaps",
+    "interlock": "ADI LTC6993 Rev F; TI LVC1G74/04/10/97 and TPS3808; full operating/ramp/cutoff guarantees HOLD"
   },
   "board": {
     "layers": 4,
@@ -18,7 +20,7 @@
     "via_drill_mm": 0.3,
     "via_diameter_mm": 0.6,
     "edge_copper_mm": 0.3,
-    "status": "layout requirements only; no PCB layout or fabrication release"
+    "status": "retained direct-QMI PCB donor only; current schematic not routed"
   },
   "tiles": [
     {
@@ -49,7 +51,83 @@
         "QMI_DQ2",
         "QMI_DQ3"
       ],
-      "test_status": "measurement nodes defined; separate PCB test pads not implemented"
+      "test_status": "measurement nodes defined; separate PCB test pads not implemented",
+      "isolation": {
+        "switches": [
+          "U4",
+          "U5"
+        ],
+        "logic": [
+          "U6",
+          "U8",
+          "U9"
+        ],
+        "supervisor": "U7",
+        "fixture": "J601",
+        "gpio": {
+          "request": 2,
+          "fixture": 3,
+          "pg": 24,
+          "gate": 25
+        }
+      },
+      "interlock": {
+        "gpio": {
+          "cs1": 0,
+          "ticket": 26,
+          "fault": 27,
+          "cycle": 28,
+          "window": 29,
+          "done": 1
+        },
+        "added": [
+          "U51",
+          "U52",
+          "U53",
+          "U54",
+          "U55",
+          "U56",
+          "U57",
+          "U58",
+          "U59",
+          "R14",
+          "R15",
+          "R16",
+          "R17",
+          "R18",
+          "C29",
+          "C30",
+          "C31",
+          "C32",
+          "C33",
+          "C34",
+          "C35",
+          "C36",
+          "C37",
+          "U101",
+          "U102",
+          "U103",
+          "U104",
+          "U105",
+          "U106",
+          "U107",
+          "U108",
+          "U109",
+          "U110",
+          "C38",
+          "C39",
+          "C40",
+          "C41",
+          "C42",
+          "C43",
+          "C44",
+          "C45",
+          "C46",
+          "C47",
+          "C48",
+          "R19"
+        ]
+      }
     },
     {
       "id": 1,
@@ -79,7 +157,83 @@
         "QMI_DQ2",
         "QMI_DQ3"
       ],
-      "test_status": "measurement nodes defined; separate PCB test pads not implemented"
+      "test_status": "measurement nodes defined; separate PCB test pads not implemented",
+      "isolation": {
+        "switches": [
+          "U14",
+          "U15"
+        ],
+        "logic": [
+          "U16",
+          "U18",
+          "U19"
+        ],
+        "supervisor": "U17",
+        "fixture": "J602",
+        "gpio": {
+          "request": 2,
+          "fixture": 3,
+          "pg": 24,
+          "gate": 25
+        }
+      },
+      "interlock": {
+        "gpio": {
+          "cs1": 0,
+          "ticket": 26,
+          "fault": 27,
+          "cycle": 28,
+          "window": 29,
+          "done": 1
+        },
+        "added": [
+          "U61",
+          "U62",
+          "U63",
+          "U64",
+          "U65",
+          "U66",
+          "U67",
+          "U68",
+          "U69",
+          "R114",
+          "R115",
+          "R116",
+          "R117",
+          "R118",
+          "C129",
+          "C130",
+          "C131",
+          "C132",
+          "C133",
+          "C134",
+          "C135",
+          "C136",
+          "C137",
+          "U111",
+          "U112",
+          "U113",
+          "U114",
+          "U115",
+          "U116",
+          "U117",
+          "U118",
+          "U119",
+          "U120",
+          "C138",
+          "C139",
+          "C140",
+          "C141",
+          "C142",
+          "C143",
+          "C144",
+          "C145",
+          "C146",
+          "C147",
+          "C148",
+          "R119"
+        ]
+      }
     }
   ],
   "nets": {
@@ -88,15 +242,12 @@
     "1V1_Tx": "RP core buck VREG_LX -> 3.3uH -> DVDD; 4.7uF local/remote decoupling",
     "1V8_QSPI_Tx": "local V1V8: always-enabled AP2112K-1.8 output directly supplies RP QSPI_IOVDD and APS6404L VDD; no source links or power-gated source",
     "QMI_Tx": [
-      "RP QSPI_SS -> PSRAM CE#",
-      "RP QSPI_SCLK -> PSRAM CLK",
-      "RP QSPI_SD0 -> PSRAM SIO0",
-      "RP QSPI_SD1 -> PSRAM SIO1",
-      "RP QSPI_SD2 -> PSRAM SIO2",
-      "RP QSPI_SD3 -> PSRAM SIO3"
+      "GP0 inverted CS1 -> local 1V8 inverter -> Q_CS; dedicated QSPI_SS NC",
+      "CLK/D0..3 and translated select through switches"
     ],
     "FABRIC_Tx": "Two independent 8-signal worker ports on Bank0 GPIO. R401..R419 are 0R candidate source-series footprints (22-47R tuning requires physical evidence). R601..R622 provide candidate 47k idle bias: worker CS high, REQ/READY/STOP/DONE low, peer CLK/READY low. Common admitted 3V3 I/O domain; no power-off isolation.",
-    "SWD_Tx": "independent J301/J302: 1=3V3 reference, 2=SWCLK, 3=SWDIO, 4=RUN, 5=GND"
+    "SWD_Tx": "independent J301/J302: 1=3V3 reference, 2=SWCLK, 3=SWDIO, 4=RUN, 5=GND",
+    "ISO_Tx": "SESSION_OK AND FAULT_N AND FIXTURE_ARMED AND TX_CYCLE AND TX_WINDOW AND TX_DONE_N; first TX_CYCLE starts session loss latch; fixture token clocked by permit edge, translated memory-side CE completion token cleared by cycle end"
   },
   "population": {
     "A-SAFE": {
@@ -105,7 +256,8 @@
       "STATIC18": "POP",
       "PG18": "ABSENT",
       "STATIC_LINK": "ABSENT",
-      "PG_LINK": "ABSENT"
+      "PG_LINK": "ABSENT",
+      "ISOLATION": "POP"
     },
     "A-MEM": {
       "implemented": true,
@@ -113,7 +265,8 @@
       "STATIC18": "POP",
       "PG18": "ABSENT",
       "STATIC_LINK": "ABSENT",
-      "PG_LINK": "ABSENT"
+      "PG_LINK": "ABSENT",
+      "ISOLATION": "POP"
     },
     "A-PG": {
       "implemented": false,
@@ -122,22 +275,32 @@
       "STATIC18": "UNIMPLEMENTED",
       "PG18": "UNIMPLEMENTED",
       "STATIC_LINK": "UNIMPLEMENTED",
-      "PG_LINK": "UNIMPLEMENTED"
+      "PG_LINK": "UNIMPLEMENTED",
+      "ISOLATION": "UNIMPLEMENTED"
     }
   },
   "constraints": [
-    "A-MEM is the default source population; A-SAFE omits only the two PSRAM parts",
     "A-PG is an unimplemented future variant with no switched LDO or rail-select footprints in this source",
-    "Dedicated native CS0/CLK/SD0..3 connect directly to the local PSRAM; no inherited bus switch or NAND",
     "QSPI_IOVDD and PSRAM VDD are the same continuously powered nominal 1.8V rail",
     "CE# pullup is local 1.8V; CLK and DQ startup pulldowns are retained pending measured qualification",
-    "GP0/1/2/3/24..29 are reserved and explicitly unconnected",
     "No OTP, no boot flash; SRAM/SWD diagnostics remain unarmed until explicit command",
     "Each tile has independent SWD/RUN access and memory ownership",
     "PSRAM decoupling is 1uF plus 100nF; placement and rail behaviour require later physical verification",
     "No PCB, routing, manufacturing or electrical qualification is implied by source/netlist checks",
-    "Four worker header pin maps, fixed peer wiring, 22 idle-bias resistors and all123 engineering BOM references are checked against native KiCad XML; connector footprints and final passive MPNs remain open"
+    "Diagnostic connector pin 9 is a 3V3 reference; omit the power wire for independently powered ESP32 workers. No hot plug or driving into unpowered devices; external hardware isolation not provided.",
+    "Generic vertical 2.54 mm 1-row THT pin headers assigned; mechanical clearance and assembly method require PCB specialist confirmation.",
+    "A-SAFE default; A-MEM-ISO005B populated candidate remains HOLD; A-PG unimplemented",
+    "No uncontrolled warm reset or debugger halt with memory enabled; external fixture must revoke permit first; asynchronous fault closure unproven",
+    "Memory-side CE 1k pull-up, CLK 2.2k pull-down, DQ 10k pull-downs; no shared direct QMI nets",
+    "005B replaces continuous session gating; nominal 12.08us cycle/6.32us window; no electrical admission",
+    "Only exact standard grade APS6404L-SQN-SN; extended grade prohibited"
   ],
   "status": "DRAFT_HOLD_SOURCE_ONLY_NO_PCB_OR_HARDWARE_QUALIFICATION",
-  "source_variant": "A-MEM direct native CS0 with static 1.8V QSPI_IOVDD/PSRAM"
+  "source_variant": "A-MEM-ISO005B CS1-select, bounded transaction windows, no CS0 memory connection",
+  "electrical_closure_003": {
+    "baseline": "a10f71d661c7e0d7a5c7518700438345ec3dd106",
+    "connector_power_policy": "REFERENCE_ONLY_NO_WORKER_POWER",
+    "memory_admission": "SUPERSEDED_BY_ISO005_CANDIDATE_HOLD",
+    "assembly": "generic diagnostic THT header footprints; owner-install unless assembly service confirmed"
+  }
 }

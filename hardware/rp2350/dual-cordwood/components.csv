@@ -2,4 +2,5 @@ class,mpn,lcsc,package,role,qualification
 MCU,RP2350A,C42411118,QFN-60-EP-7x7,dual memory processor,exact silicon stepping at order/incoming
 PSRAM,APS6404L-SQN-SN,C5360304,SOP-8-150mil,8MiB 1.8V QMI memory,AP Memory rev4 electrical contract
 CORE_L,AOTA-B201610S3R3-101-T,C42411119,2016,RP2350 core buck inductor,footprint/orientation sample review
-QSPI_LDO,AP2112K-1.8,,SOT-25,1.8V source candidate,always enabled in A-SAFE/A-MEM; A-PG unimplemented
+QSPI_LDO,AP2112K-1.8TRG1,C176944,SOT-25,1.8V source candidate,always enabled in A-SAFE/A-MEM; A-PG unimplemented
+XTAL,ABM8-272-T3,C20625731,SMD3225-4P,12MHz reference oscillator,10pF load 50R max ESR catalogue identity; incoming and layout check

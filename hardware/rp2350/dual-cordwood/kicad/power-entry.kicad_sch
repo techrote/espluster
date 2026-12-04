@@ -31,7 +31,7 @@
 (symbol (lib_id "DualCordwood:POWER_IN_1x02") (at 63.5 76.2 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid 73000000-0000-4000-8000-000000000100)
 (property "Reference" "J501" (at 63.5 71.12 0) (effects (font (size 1.27 1.27))))
 (property "Value" "3V3_POWER_IN" (at 63.5 81.28 0) (effects (font (size 1.27 1.27))))
-(property "Footprint" "" (at 63.5 76.2 0) (effects (font (size 1.27 1.27)) hide))
+(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical" (at 63.5 76.2 0) (effects (font (size 1.27 1.27)) hide))
 (property "Datasheet" "~" (at 63.5 76.2 0) (effects (font (size 1.27 1.27)) hide))
 (pin "1" (uuid 73000000-0000-4000-8000-000000000101))
 (pin "2" (uuid 73000000-0000-4000-8000-000000000102))

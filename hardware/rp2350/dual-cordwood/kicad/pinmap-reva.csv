@@ -1,8 +1,8 @@
 gpio,net,direction,role,status
-GP0,UNASSIGNED,,reserved NC,hold
-GP1,UNASSIGNED,,reserved NC,hold
-GP2,UNASSIGNED,,reserved NC,hold
-GP3,UNASSIGNED,,reserved NC,hold
+GP0,CS1_SELECT,out,005B independent window interface,candidate HOLD
+GP1,TX_DONE,in,005B completion latch observation,candidate HOLD
+GP2,QMI_REQUEST,out,ISO005 control or digital sense,candidate HOLD
+GP3,FIXTURE_PERMIT,in,ISO005 control or digital sense,candidate HOLD
 GP4,W0_SCK,out,worker0 clock,assigned
 GP5,W0_CS_N,out,worker0 select,assigned
 GP6,W0_MOSI,out,worker0 host-to-worker,assigned
@@ -23,9 +23,9 @@ GP20,PEER_TX,out,inter-tile data,assigned
 GP21,PEER_RX,in,inter-tile data,assigned
 GP22,PEER_CLK,T0-out-T1-in,inter-tile fixed-owner clock,assigned
 GP23,PEER_READY,T0-in-T1-out,inter-tile credit,assigned
-GP24,UNASSIGNED,,reserved NC; no UART header,hold
-GP25,UNASSIGNED,,reserved NC; no UART header,hold
-GP26,UNASSIGNED,,reserved/ADC-capable,hold
-GP27,UNASSIGNED,,reserved/ADC-capable,hold
-GP28,UNASSIGNED,,reserved/ADC-capable,hold
-GP29,UNASSIGNED,,reserved/ADC-capable,hold
+GP24,PG_OK,in,ISO005 control or digital sense,candidate HOLD
+GP25,ISO_EN,in,ISO005 control or digital sense,candidate HOLD
+GP26,TX_TICKET,out,005B independent window interface,candidate HOLD
+GP27,TX_FAULT,in,005B independent window interface,candidate HOLD
+GP28,TX_CYCLE,in,005B independent window interface,candidate HOLD
+GP29,TX_WINDOW,in,005B independent window interface,candidate HOLD
