@@ -1,9 +1,9 @@
 name: Dual RP2350 compute machine
 on:
   push:
-    branches: [research/dual-rp2350-compute-renaissance-001, development/resident-compute-002]
+    branches: [research/dual-rp2350-compute-renaissance-001, development/resident-compute-002, qualification/first-article-qualification-003, integration/first-article-manufacturing-convergence-004]
   pull_request:
-    branches: [main]
+    branches: [main, development/resident-compute-002]
   workflow_dispatch:
 permissions:
   contents: read
@@ -122,10 +122,71 @@ jobs:
           name: compute-esp32s3-${{ matrix.workload }}-build-only
           path: package/
 
+  first_article_host:
+    name: First article host negative fixtures
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2025]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -B -m unittest discover -s qualification/first_article -p "test_*.py" -v
+      - run: python -B qualification/first_article/interface_audit.py --repo . --output interface-audit.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: first-article-interface-${{ runner.os }}
+          path: interface-audit.json
+          if-no-files-found: error
+  first_article_cad:
+    name: First article independent native CAD
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Install native KiCad 9
+        run: |
+          sudo add-apt-repository --yes ppa:kicad/kicad-9.0-releases
+          sudo apt-get update
+          sudo apt-get install --yes kicad
+      - name: Regenerate exact source reports for both populations
+        run: |
+          set -euo pipefail
+          for pop in A-SAFE A-MEM; do
+            rc=0
+            /usr/bin/python3 -B qualification/first_article/preflight.py --repo . --population "$pop" --output "$RUNNER_TEMP/first-article-cad/$pop" || rc=$?
+            test "$rc" = 2
+            /usr/bin/python3 - "$RUNNER_TEMP/first-article-cad/$pop/qualification.json" <<'PY'
+          import json,sys
+          r=json.load(open(sys.argv[1]))
+          c=r["checks"]
+          assert c["source"]["status"]==c["population"]["status"]==c["native_schematic"]["status"]=="PASS",r
+          assert c["native_pcb"]["status"] in ("PASS","HOLD"),r
+          if c["native_pcb"]["status"]=="PASS":
+              assert c["native_exports"]["status"]=="PASS",r
+          else:
+              assert c["native_exports"]["status"]=="NOT_RUN",r
+          assert c["F8"]["status"]=="HOLD" and c["P0-P7"]["status"]=="NOT_RUN",r
+          assert r["fabrication_authorized"] is False
+          PY
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: first-article-cad
+          path: ${{ runner.temp }}/first-article-cad
+          if-no-files-found: error
+
   owner_package:
     name: Windows resident compute owner archive
-    if: github.ref == 'refs/heads/development/resident-compute-002' || github.head_ref == 'development/resident-compute-002'
-    needs: [host, rp2350, esp32s3]
+    if: github.ref == 'refs/heads/development/resident-compute-002' || github.head_ref == 'development/resident-compute-002' || github.ref == 'refs/heads/qualification/first-article-qualification-003' || github.head_ref == 'qualification/first-article-qualification-003' || github.ref == 'refs/heads/integration/first-article-manufacturing-convergence-004' || github.head_ref == 'integration/first-article-manufacturing-convergence-004' || github.ref == 'refs/heads/hardware/native-qmi-isolation-closure-005' || github.head_ref == 'hardware/native-qmi-isolation-closure-005'
+    needs: [host, rp2350, esp32s3, first_article_host, first_article_cad]
     runs-on: windows-2025
     steps:
       - uses: actions/checkout@v4
@@ -149,4 +210,16 @@ jobs:
             owner-delivery/ESPLUSTER-Resident-Compute-002.zip
             owner-delivery/ESPLUSTER-Resident-Compute-002.zip.sha256
             owner-delivery/extracted-qualification.json
+          if-no-files-found: error
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: first-article-cad
+          path: first-article-cad
+      - name: Extend and independently extract first-article owner package
+        run: python -B qualification/first_article/package_owner.py --repo . --resident owner-delivery/ESPLUSTER-Resident-Compute-002.zip --cad first-article-cad --output first-article-delivery
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ESPLUSTER-First-Article-ISO005
+          path: first-article-delivery/
           if-no-files-found: error

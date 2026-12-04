@@ -117,15 +117,41 @@ def main():
         def c(n):
             return "C" + str(prefix + n)
 
-        qmi = [(60, 1, r(3)), (56, 6, r(4)), (57, 5, r(5)),
-               (59, 2, r(6)), (58, 3, r(7)), (55, 7, r(8))]
+        swd, swc, req, sup, rail, logic = ("U" + str(i + tile * 10) for i in (4, 5, 6, 7, 8, 9))
+        fixture = "J" + str(601 + tile)
+        qmi = [(60, 1, r(3), swc, 2, 3), (56, 6, r(4), swc, 5, 6),
+               (57, 5, r(5), swd, 2, 3), (59, 2, r(6), swd, 5, 6),
+               (58, 3, r(7), swd, 9, 8), (55, 7, r(8), swd, 12, 11)]
         indexes = []
-        for rp_pin, ram_pin, pull in qmi:
-            ix = joined((rp, rp_pin), (ram, ram_pin), (pull, 1))
-            check(nets[ix][1] == {(rp, str(rp_pin)), (ram, str(ram_pin)), (pull, "1")},
-                  "QMI net includes unexpected components: " + nets[ix][0])
-            indexes.append(ix)
-        check(len(set(indexes)) == 6, "six independent QMI signals")
+        for rp_pin, ram_pin, pull, switch, source, drain in qmi:
+            src = joined((rp, rp_pin), (switch, source))
+            dst = joined((ram, ram_pin), (pull, 1), (switch, drain))
+            check(nets[src][1] == {(rp, str(rp_pin)), (switch, str(source))}, "exact processor net")
+            check(nets[dst][1] == {(ram, str(ram_pin)), (pull, "1"), (switch, str(drain))}, "exact memory net")
+            indexes.extend([src, dst])
+        check(len(set(indexes)) == 12, "six independent isolated QMI paths")
+        for ref in (swd, swc):
+            check(components[ref].findtext("value") == "TMUX1511PWR", "exact switch")
+            joined((ref, 14), (ram, 8))
+            joined((ref, 7), (ram, 4))
+        joined((logic, 4), (rp, 37), (r(11), 1),
+               *((swd, p) for p in (1, 4, 10, 13)), (swc, 1), (swc, 4))
+        joined((rp, 4), (r(9), 1), (req, 3))
+        joined((rp, 5), (r(10), 1), (fixture, 1), (req, 6))
+        joined((rp, 36), (sup, 1), (r(13), 1), (rail, 3))
+        joined((req, 4), (logic, 3))
+        joined((rail, 4), (logic, 6))
+        joined((rp, 26), (rail, 6), (sup, 3))
+        joined((ram, 8), (sup, 5), (c(23), 1), (c(24), 1))
+        joined((ldo, 1), (sup, 6), (logic, 5), (req, 5), (rail, 5), (r(13), 2), (c(25), 1), (c(26), 1), (c(27), 1), (c(28), 1))
+        joined((ram, 4), (sup, 2), (fixture, 2),
+               *((gate, p) for gate in (req, rail, logic) for p in (1, 2)),
+               *((swc, p) for p in (8, 9, 10, 11, 12, 13)),
+               *((r(p), 2) for p in (9, 10, 11)),
+               *((c(p), 2) for p in (23, 24, 25, 26, 27, 28)))
+        for gate in (req, rail, logic):
+            check(components[gate].findtext("value") == "SN74LVC1G97DBVR", "exact gate")
+        check(components[sup].findtext("value") == "TPS3808G18DBVR", "exact supervisor")
         v18 = joined((rp, 54), (ram, 8), (ldo, 5), (r(3), 2),
                      (c(6), 1), (c(19), 1), (c(20), 1))
         tile_sources.append(v18)
@@ -154,10 +180,10 @@ def main():
         check("QMI_ENABLE" not in text and "BUS_OE_N" not in text and "_ARM" not in text,
               "obsolete enable/gate nets removed")
         nc = {tuple(map(float, child(n, "at")[1:3])) for n in children(root, "no_connect")}
-        check({(60.96, 38.1), (60.96, 40.64), (60.96, 43.18), (60.96, 45.72),
-               (96.52, 46.99), (96.52, 49.53), (96.52, 57.15), (96.52, 59.69),
+        check({(60.96, 38.1), (60.96, 40.64), 
+                (96.52, 57.15), (96.52, 59.69),
                (96.52, 62.23), (96.52, 64.77)} <= nc,
-              "GP0/1/2/3/24..29 explicitly unconnected")
+              "GP0/1/26..29 explicitly unconnected")
         for placed in children(root, "symbol"):
             project = child(child(placed, "instances"), "project")
             path = child(project, "path")
@@ -176,7 +202,7 @@ def main():
         if n and n[0] == "uuid":
             all_uuids.append(n[1])
     check(len(all_uuids) == len(set(all_uuids)), "unique tile/debug object UUIDs")
-    print("PASS native A-MEM: 2 independent RP/PSRAM domains, 12 direct QMI signals, static rails, SWD/RUN, source references and reserved GPIO")
+    print("PASS native A-MEM: 2 independent RP/PSRAM domains, 12 isolated QMI paths, static rails, SWD/RUN, source references and reserved GPIO")
     print("Source/netlist evidence only; run unsuppressed ERC and later PCB/physical qualification separately.")
 
 

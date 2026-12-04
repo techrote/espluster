@@ -21,3 +21,7 @@ The workflow `rp2350-dual-cordwood.yml` runs on both the original hardware branc
 There is no `.kicad_pcb` in this programme, hence no routed copper, PCB DRC, actual length report, Gerbers, drills or CPL. Connector footprints and exact passive sourcing remain unfinished. Testpoint requirements have not become accessible PCB pads. The switched A-PG population is explicitly unimplemented.
 
 ERC verifies a symbolic electrical graph. It cannot establish ROM startup behaviour, supply sequencing, PSRAM compatibility/stability, timing, SI, power, thermal behaviour or S3 interoperability. The SRAM/SWD images remain unarmed by default, and physical P0–P7 qualification is still required.
+
+## ELECTRICAL-CLOSURE-003 delta
+
+Eight diagnostic connector footprints have been assigned and eight DQ pull-downs changed to 10k; these edits require fresh native ERC and native XML comparison. The historical KiCad 9.0.2 pass above applies to the preceding revision only. See ../ELECTRICAL-CLOSURE-003.md. No current pass is claimed before the exact-head workflow finishes.

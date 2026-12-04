@@ -4,6 +4,8 @@ on:
     branches:
       - hardware/rp2350-dual-cordwood-001
       - research/dual-rp2350-compute-renaissance-001
+      - hardware/electrical-closure-003
+      - integration/first-article-manufacturing-convergence-004
   workflow_dispatch:
 concurrency:
   group: rp2350-dual-cordwood-${{ github.ref_name }}
@@ -28,6 +30,8 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - name: Install KiCad 9
         run: |
           sudo add-apt-repository --yes ppa:kicad/kicad-9.0-releases
@@ -53,6 +57,16 @@ jobs:
         run: |
           python3 tools/check_amem_netlist.py kicad/dual-cordwood.xml
           python3 tools/check_fabric_netlist.py kicad/dual-cordwood.xml
+      - name: Compare native graph against electrical closure baseline
+        if: github.ref_name == 'hardware/electrical-closure-003' || github.ref_name == 'integration/first-article-manufacturing-convergence-004'
+        run: |
+          baseline=a10f71d661c7e0d7a5c7518700438345ec3dd106
+          git worktree add --detach /tmp/espluster-electrical-base "$baseline"
+          base=/tmp/espluster-electrical-base/hardware/rp2350/dual-cordwood/kicad
+          (cd "$base" && kicad-cli sch export netlist --format kicadxml -o /tmp/dual-baseline.xml dual-cordwood.kicad_sch)
+          cp /tmp/dual-baseline.xml hardware/rp2350/dual-cordwood/kicad/dual-baseline.xml
+          cd hardware/rp2350/dual-cordwood
+          python3 tools/check_electrical_closure.py kicad/dual-baseline.xml kicad/dual-cordwood.xml | tee kicad/electrical-closure-check.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -64,6 +78,8 @@ jobs:
             hardware/rp2350/dual-cordwood/kicad/kicad-version.txt
             hardware/rp2350/dual-cordwood/kicad/source-commit.txt
             hardware/rp2350/dual-cordwood/kicad/source-sha256.txt
+            hardware/rp2350/dual-cordwood/kicad/dual-baseline.xml
+            hardware/rp2350/dual-cordwood/kicad/electrical-closure-check.txt
       - name: Enforce ERC exit status
         working-directory: hardware/rp2350/dual-cordwood/kicad
         run: |

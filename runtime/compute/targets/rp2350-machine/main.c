@@ -43,6 +43,7 @@ static uint8_t cached[2][FR_SLOT];static uint16_t clients[2];
 static uint32_t client_epochs[2],port_states[2],worker_mask,state,snapshot,last_command;
 static bool pending[2],initialized;static uint64_t kernel_us,last_report;
 static void report(uint32_t result){
+ cm_qmi_report_iso(&qmi);
  cm_machine_mailbox.snapshot_begin=++snapshot;__dmb();
  cm_machine_mailbox.result=result;cm_machine_mailbox.state=state;
  cm_machine_mailbox.experimental=CM_MACHINE_EXPERIMENTAL;cm_machine_mailbox.completed_sequence=last_command;
@@ -66,7 +67,12 @@ static void stop_machine(uint32_t next_state){
  for(unsigned p=0;p<2;p++)if(drivers[p].opened){
   cm_pio_link_quarantine(&drivers[p],CM_LINK_CANCEL_UNCERTAIN);if(port_states[p]==1)port_states[p]=3;
  }
- if(memory.io.stop)cm_psram_stop(&memory);else cm_qmi_safe_idle(&qmi);
+ if(memory.io.stop){
+  if(next_state==MACHINE_FAILED&&memory.state!=CM_PSRAM_IDLE&&memory.state!=CM_PSRAM_STOPPED)cm_psram_quarantine(&memory);
+  else if(memory.state!=CM_PSRAM_QUARANTINED)cm_psram_stop(&memory);
+  else cm_qmi_safe_idle(&qmi);
+ }else cm_qmi_safe_idle(&qmi);
+ bank.capacity=0;
  state=next_state;
 }
 #if CM_MACHINE_EXPERIMENTAL
@@ -138,6 +144,7 @@ int main(void){
  if(!cm_psram_make_profile(clock_get_hz(clk_sys),5000000,&profile)||!cm_psram_init(&memory,&io,&profile))state=MACHINE_FAILED;
  report(0);
  for(;;){
+  if(state==MACHINE_RUNNING&&(memory.state==CM_PSRAM_QUARANTINED||(qmi.mapped&&!cm_qmi_poll(&qmi)))){stop_machine(MACHINE_FAILED);bank.capacity=0;report(1);}
   if(cm_machine_mailbox.abort_requested&&state==MACHINE_RUNNING){stop_machine(MACHINE_STOPPED);report(0);}
   uint32_t sequence=cm_machine_mailbox.command_sequence;
   if(sequence&&sequence!=last_command){
