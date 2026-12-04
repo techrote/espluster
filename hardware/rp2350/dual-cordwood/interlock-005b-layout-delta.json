@@ -164,8 +164,8 @@
     {
       "tile": 0,
       "ref": "R16",
-      "mpn": "TBD 0.1% 25ppm",
-      "value": "600k",
+      "mpn": "RT0603BRD07604KL",
+      "value": "604k",
       "footprint": "Resistor_SMD:R_0603_1608Metric",
       "pins": {
         "1": "CYCLE_SET",
@@ -175,8 +175,8 @@
     {
       "tile": 0,
       "ref": "R17",
-      "mpn": "TBD 0.1% 25ppm",
-      "value": "320k",
+      "mpn": "RT0603BRD07316KL",
+      "value": "316k",
       "footprint": "Resistor_SMD:R_0603_1608Metric",
       "pins": {
         "1": "WINDOW_SET",
@@ -453,8 +453,8 @@
     {
       "tile": 1,
       "ref": "R116",
-      "mpn": "TBD 0.1% 25ppm",
-      "value": "600k",
+      "mpn": "RT0603BRD07604KL",
+      "value": "604k",
       "footprint": "Resistor_SMD:R_0603_1608Metric",
       "pins": {
         "1": "CYCLE_SET",
@@ -464,8 +464,8 @@
     {
       "tile": 1,
       "ref": "R117",
-      "mpn": "TBD 0.1% 25ppm",
-      "value": "320k",
+      "mpn": "RT0603BRD07316KL",
+      "value": "316k",
       "footprint": "Resistor_SMD:R_0603_1608Metric",
       "pins": {
         "1": "WINDOW_SET",

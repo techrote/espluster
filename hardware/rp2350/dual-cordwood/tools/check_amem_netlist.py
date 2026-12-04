@@ -184,7 +184,7 @@ def main():
                *((r(p),2) for p in range(14,19)),*((c(p),2) for p in range(29,38)))
         for ref in (cyc,win):
             check(components[ref].findtext("value")=="LTC6993IS6-1#TRPBF","nonretriggerable exact timer")
-        check(components[r(16)].findtext("value")=="600k" and components[r(17)].findtext("value")=="320k","timer set resistors")
+        check(components[r(16)].findtext("value")=="604k" and components[r(17)].findtext("value")=="316k","timer set resistors")
         check(components[latch].findtext("value")=="SN74LVC1G74DCUR","exact fault latch")
         check(components[sup33].findtext("value")=="TPS3808G33DBVR","exact control rail supervisor")
         joined((edge,4),(arm,1))
@@ -230,7 +230,7 @@ def main():
         roots = parse(text)
         check(len(roots) == 1 and roots[0][0] == "kicad_sch", "one tile root; no ignored trailing forms")
         root = roots[0]
-        check("QMI_ENABLE" not in text and "BUS_OE_N" not in text and "_ARM" not in text,
+        check("QMI_ENABLE" not in text and "BUS_OE_N" not in text and '"QMI_ARM"' not in text,
               "obsolete enable/gate nets removed")
         nc = {tuple(map(float, child(n, "at")[1:3])) for n in children(root, "no_connect")}
         check((96.52,107.95) in nc,"dedicated ROM CS0 explicitly unconnected")

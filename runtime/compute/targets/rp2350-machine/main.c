@@ -73,6 +73,7 @@ static void stop_machine(uint32_t next_state){
   else cm_qmi_safe_idle(&qmi);
  }else cm_qmi_safe_idle(&qmi);
  bank.capacity=0;
+ memset(cached,0,sizeof cached);memset(pending,0,sizeof pending);
  state=next_state;
 }
 #if CM_MACHINE_EXPERIMENTAL
@@ -119,12 +120,18 @@ static bool receive(unsigned p,const uint8_t *rx,uint64_t now){
  if(f.type==FR_IDLE)return !f.seq&&!f.ack&&!f.job&&!f.credit&&!f.len;
  return cm_service_exchange(&service,clients[p],rx,cached[p],now);
 }
+static bool memory_healthy(void){
+ if(memory.state==CM_PSRAM_QUARANTINED||(qmi.mapped&&!cm_qmi_poll(&qmi))){stop_machine(MACHINE_FAILED);report(1);return false;}
+ return true;
+}
 static void poll_port(unsigned p,uint64_t now){
- if(!(worker_mask&(1u<<p))||port_states[p]!=1)return;
+ if(state!=MACHINE_RUNNING||!(worker_mask&(1u<<p))||port_states[p]!=1||!memory_healthy())return;
  cm_pio_link_poll(&drivers[p],now);if(links[p].quarantined){port_fault(p,CM_LINK_QUARANTINED);return;}
  if(pending[p]){
   const uint8_t *rx;cm_link_status result=cm_link_result(&links[p],tickets[p],&rx);if(result==CM_LINK_BUSY)return;
-  if(result!=CM_LINK_OK||!rx||!receive(p,rx,time_us_64())){port_fault(p,CM_LINK_IO_ERROR);return;}
+  bool ok=result==CM_LINK_OK&&rx&&receive(p,rx,time_us_64());
+  if(!memory_healthy())return;
+  if(!ok){port_fault(p,CM_LINK_IO_ERROR);return;}
   if(cm_link_recycle(&links[p],tickets[p])!=CM_LINK_OK){port_fault(p,CM_LINK_IO_ERROR);return;}
   pending[p]=false;
   /* DONE precedes final READY-low; inspect only after ownership returns. */
@@ -134,6 +141,7 @@ static void poll_port(unsigned p,uint64_t now){
  }
  uint8_t *tx,*rx;
  if(cm_link_claim(&links[p],&tickets[p],&tx,&rx)!=CM_LINK_OK){port_fault(p,CM_LINK_IO_ERROR);return;}
+ if(!memory_healthy())return;
  memcpy(tx,cached[p],FR_SLOT);now=time_us_64();
  if(cm_link_submit(&links[p],tickets[p],now,now+5000000u)!=CM_LINK_OK){port_fault(p,CM_LINK_IO_ERROR);return;}
  pending[p]=true;
@@ -144,7 +152,7 @@ int main(void){
  if(!cm_psram_make_profile(clock_get_hz(clk_sys),B05_MAPPED_HZ,&profile)||!cm_psram_init(&memory,&io,&profile))state=MACHINE_FAILED;
  report(0);
  for(;;){
-  if(state==MACHINE_RUNNING&&(memory.state==CM_PSRAM_QUARANTINED||(qmi.mapped&&!cm_qmi_poll(&qmi)))){stop_machine(MACHINE_FAILED);bank.capacity=0;report(1);}
+  if(state==MACHINE_RUNNING)(void)memory_healthy();
   if(cm_machine_mailbox.abort_requested&&state==MACHINE_RUNNING){stop_machine(MACHINE_STOPPED);report(0);}
   uint32_t sequence=cm_machine_mailbox.command_sequence;
   if(sequence&&sequence!=last_command){
@@ -162,7 +170,7 @@ int main(void){
   }
   if(state==MACHINE_RUNNING){
    for(unsigned p=0;p<2;p++)poll_port(p,time_us_64());
-   uint64_t before=time_us_64();(void)cm_service_step(&service,before);kernel_us+=time_us_64()-before;
+   if(state==MACHINE_RUNNING){uint64_t before=time_us_64();(void)cm_service_step(&service,before);kernel_us+=time_us_64()-before;(void)memory_healthy();}
   }
   uint64_t now=time_us_64();if(now-last_report>=100000u){last_report=now;report(cm_machine_mailbox.result);}
   tight_loop_contents();

@@ -1,6 +1,7 @@
 #include "rp2350_qmi.h"
 #include "pico/stdlib.h"
 #include "hardware/clocks.h"
+#include "hardware/flash.h"
 #include "hardware/gpio.h"
 #include "hardware/sync.h"
 #include "hardware/structs/qmi.h"
@@ -159,6 +160,7 @@ static bool probe(void *ctx,const cm_psram_profile *p,uint8_t id[8]){
     uint32_t div=(p->sys_hz+29999999u)/30000000u;
     uint32_t csr=QMI_DIRECT_CSR_EN_BITS|(div<<QMI_DIRECT_CSR_CLKDIV_LSB);
     cm_qmi_safe_idle(t);
+    if(flash_devinfo_get_cs_size(1)!=FLASH_DEVINFO_SIZE_NONE)goto bad;
     if(!b05_begin(&t->iso,CM_QMI_ISO005B_ENABLE&&p->requested_hz==B05_MAPPED_HZ,
          inputs(t),time_us_32()))goto bad;
     while(t->iso.state==B05_DWELL){if(!b05_dwell(&t->iso,inputs(t),time_us_32()))goto bad;}

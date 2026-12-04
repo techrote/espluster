@@ -288,7 +288,7 @@
     "A-SAFE default; A-MEM-ISO005B populated candidate remains HOLD; A-PG unimplemented",
     "No uncontrolled warm reset or debugger halt with memory enabled; external fixture must revoke permit first; asynchronous fault closure unproven",
     "Memory-side CE 1k pull-up, CLK 2.2k pull-down, DQ 10k pull-downs; no shared direct QMI nets",
-    "005B replaces continuous session gating; nominal 12us cycle/6.4us window; no electrical admission",
+    "005B replaces continuous session gating; nominal 12.08us cycle/6.32us window; no electrical admission",
     "Only exact standard grade APS6404L-SQN-SN; extended grade prohibited"
   ],
   "status": "DRAFT_HOLD_SOURCE_ONLY_NO_PCB_OR_HARDWARE_QUALIFICATION",
