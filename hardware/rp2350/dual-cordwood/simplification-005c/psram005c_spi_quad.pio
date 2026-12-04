@@ -1,0 +1,55 @@
+; 005C-B2 pilot: remain in power-on SPI mode, use 1-4-4 EB/38.
+; Source: APS6404L-3SQR Rev 2.7, table 9.5 and figures 8,10.
+; 4 PIO cycles/SCK, two-cycle high and low; 150MHz/2/4 = 18.75MHz.
+; CLK=GP24, CE_n=GP25, DQ0..3=GP26..29; left shift.
+; One transfer per SM launch. No FIFO producer/consumer active during CE low.
+; TX joined for write: preload 4 words + sentinel. Read: unjoined, empty RX.
+; Exact GPIO mux, OE, PIO clock, FIFO and reset guarantees are NOT qualified.
+.program psram005c_spi_write12
+.side_set 2
+.wrap_target
+    pull block        side 2
+    set pindirs, 1    side 2
+    set x, 7          side 2
+wcmd:
+    out pins, 1       side 0 [1]
+    jmp x-- wcmd      side 1 [1]
+    set pindirs, 15   side 0
+    set x, 29         side 0
+wquad:
+    out pins, 4       side 0 [1]
+    jmp x-- wquad     side 1 [1]
+    nop               side 0 [3]
+    irq 0             side 2
+wend:
+    jmp wend          side 2
+.wrap
+
+.program psram005c_spi_read16
+.side_set 2
+.wrap_target
+    pull block        side 2
+    set pindirs, 1    side 2
+    set x, 7          side 2
+rcmd:
+    out pins, 1       side 0 [1]
+    jmp x-- rcmd      side 1 [1]
+    set pindirs, 15   side 0
+    set x, 5          side 0
+raddr:
+    out pins, 4       side 0 [1]
+    jmp x-- raddr     side 1 [1]
+    set pindirs, 0    side 0 [1]
+    set x, 4          side 1 [1]
+rdummy:
+    nop               side 0 [1]
+    jmp x-- rdummy    side 1 [1]
+    set x, 31         side 0 [1]
+rdata:
+    in pins, 4        side 1 [1]
+    jmp x-- rdata     side 0 [1]
+    nop               side 0 [3]
+    irq 0             side 2
+rend:
+    jmp rend          side 2
+.wrap
