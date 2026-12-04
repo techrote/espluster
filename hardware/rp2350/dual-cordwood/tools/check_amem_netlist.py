@@ -130,7 +130,7 @@ def main():
             src = joined((driver, driver_pin), (switch, source))
             dst = joined((ram, ram_pin), (pull, 1), (switch, drain))
             check(nets[src][1] == {(driver, str(driver_pin)), (switch, str(source))}, "exact processor net")
-            check(nets[dst][1] == {(ram, str(ram_pin)), (pull, "1"), (switch, str(drain))}, "exact memory net")
+            check(nets[dst][1] == ({(ram, str(ram_pin)), (pull, "1"), (switch, str(drain))} | ({(ni,"3")} if ram_pin==1 else set())), "exact memory net")
             indexes.extend([src, dst])
         check(len(set(indexes)) == 12, "six independent isolated QMI paths")
         for ref in (swd, swc):
@@ -161,7 +161,7 @@ def main():
         joined((gate2,4),(final,3))
         joined((arm,5),(armed,6))
         joined((win,6),(gate2,6),(rp,43))
-        joined((cyc,6),(win,1),(rp,42))
+        joined((cyc,6),(win,1),(rp,42),(gate2,1))
         joined((rp,40),(cyc,1),(r(15),1))
         joined((rp,2),(inv,2),(nand,1),(r(14),1))
         joined((final,4),(ng,2))
@@ -179,7 +179,7 @@ def main():
                *((c(p),1) for p in range(30,38)))
         joined((ram,8),(inv,5),(c(29),1))
         joined((ram,4),(inv,3),(cyc,2),(cyc,4),(win,2),(win,4),
-               (sess,1),(sess,2),(gate2,1),(gate2,2),(ng,3),(nand,2),
+               (sess,1),(sess,2),(gate2,2),(ng,3),(nand,2),
                (latch,1),(latch,2),(latch,4),(sup33,2),
                *((r(p),2) for p in range(14,19)),*((c(p),2) for p in range(29,38)))
         for ref in (cyc,win):
@@ -193,15 +193,18 @@ def main():
         joined((started,5),(nf,1))
         joined((logic,4),(ns,2))
         joined((ns,4),(nf,3))
-        joined((rp,2),(ni,2))
-        joined((ni,4),(done,1))
+        joined((ram,1),(ni,3))
+        joined((ram,8),(ni,1),(ni,5),(c(48),1))
+        joined((ni,4),(done,1),(r(19),1))
+        check(components[ni].findtext("value")=="SN74AXC1T45DBVR","memory CE witness")
+        check(components[gate2].findtext("value")=="SN74LVC1G11DBVR","cycle/window three-input gate")
         joined((done,5),(rp,3))
         joined((done,3),(final,6))
         joined((ldo,1),(arm,2),(arm,7),(arm,8),(started,2),(started,7),(started,8),
-               (done,2),(done,7),(done,8),(edge,5),(edge,6),(ns,5),(nf,5),(merge,5),(armed,5),(ni,5),(final,5),
+               (done,2),(done,7),(done,8),(edge,5),(edge,6),(ns,5),(nf,5),(merge,5),(armed,5),(ni,6),(final,5),
                *((c(p),1) for p in range(38,48)))
         joined((ram,4),(arm,4),(started,4),(done,4),(edge,1),(edge,2),(ns,3),(nf,2),
-               (merge,1),(merge,2),(armed,1),(armed,2),(ni,3),(final,1),(final,2),
+               (merge,1),(merge,2),(armed,1),(armed,2),(ni,2),(final,1),(final,2),(r(19),2),(c(48),2),
                *((c(p),2) for p in range(38,48)))
         for ref in (arm,started,done):
             check(components[ref].findtext("value")=="SN74LVC1G74DCUR","exact interlock latch")

@@ -61,3 +61,5 @@ tile,signal,purpose,domain,source_node,status
 1,TX_DONE,completion latch witness,3V3,U11.3,schematic node only; PCB test-pad placement pending
 1,FIXTURE_ARMED,independent fresh fixture edge witness,3V3,U111.5,schematic node only; PCB test-pad placement pending
 1,SESSION_STARTED,session start latch witness,3V3,U113.5,schematic node only; PCB test-pad placement pending
+0,MEM_CE_HIGH,translated memory-side CE witness not analogue threshold,3V3,U108.4,schematic node only; PCB test-pad placement pending
+1,MEM_CE_HIGH,translated memory-side CE witness not analogue threshold,3V3,U118.4,schematic node only; PCB test-pad placement pending

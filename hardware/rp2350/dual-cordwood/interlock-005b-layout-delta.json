@@ -66,11 +66,11 @@
     {
       "tile": 0,
       "ref": "U55",
-      "mpn": "SN74LVC1G97DBVR",
-      "value": "SN74LVC1G97DBVR",
+      "mpn": "SN74LVC1G11DBVR",
+      "value": "SN74LVC1G11DBVR",
       "footprint": "Package_TO_SOT_SMD:SOT-23-6",
       "pins": {
-        "1": "GND",
+        "1": "TX_CYCLE",
         "2": "GND",
         "3": "ARMED_SESSION",
         "4": "SESSION_WINDOW",
@@ -355,11 +355,11 @@
     {
       "tile": 1,
       "ref": "U65",
-      "mpn": "SN74LVC1G97DBVR",
-      "value": "SN74LVC1G97DBVR",
+      "mpn": "SN74LVC1G11DBVR",
+      "value": "SN74LVC1G11DBVR",
       "footprint": "Package_TO_SOT_SMD:SOT-23-6",
       "pins": {
-        "1": "GND",
+        "1": "TX_CYCLE",
         "2": "GND",
         "3": "ARMED_SESSION",
         "4": "SESSION_WINDOW",
@@ -693,15 +693,16 @@
     {
       "tile": 0,
       "ref": "U108",
-      "mpn": "SN74LVC1G04DBVR",
-      "value": "SN74LVC1G04DBVR",
-      "footprint": "Package_TO_SOT_SMD:SOT-23-5",
+      "mpn": "SN74AXC1T45DBVR",
+      "value": "SN74AXC1T45DBVR",
+      "footprint": "Package_TO_SOT_SMD:SOT-23-6",
       "pins": {
-        "1": null,
-        "2": "CS1_SELECT",
-        "3": "GND",
-        "4": "NOT_SELECT",
-        "5": "V3V3"
+        "1": "V1V8",
+        "2": "GND",
+        "3": "M_CS",
+        "4": "MEM_CE_HIGH",
+        "5": "V1V8",
+        "6": "V3V3"
       }
     },
     {
@@ -711,7 +712,7 @@
       "value": "SN74LVC1G74DCUR",
       "footprint": "Package_SO:VSSOP-8_2.3x2mm_P0.5mm",
       "pins": {
-        "1": "NOT_SELECT",
+        "1": "MEM_CE_HIGH",
         "2": "V3V3",
         "3": "TX_DONE_N",
         "4": "GND",
@@ -957,15 +958,16 @@
     {
       "tile": 1,
       "ref": "U118",
-      "mpn": "SN74LVC1G04DBVR",
-      "value": "SN74LVC1G04DBVR",
-      "footprint": "Package_TO_SOT_SMD:SOT-23-5",
+      "mpn": "SN74AXC1T45DBVR",
+      "value": "SN74AXC1T45DBVR",
+      "footprint": "Package_TO_SOT_SMD:SOT-23-6",
       "pins": {
-        "1": null,
-        "2": "CS1_SELECT",
-        "3": "GND",
-        "4": "NOT_SELECT",
-        "5": "V3V3"
+        "1": "V1V8",
+        "2": "GND",
+        "3": "M_CS",
+        "4": "MEM_CE_HIGH",
+        "5": "V1V8",
+        "6": "V3V3"
       }
     },
     {
@@ -975,7 +977,7 @@
       "value": "SN74LVC1G74DCUR",
       "footprint": "Package_SO:VSSOP-8_2.3x2mm_P0.5mm",
       "pins": {
-        "1": "NOT_SELECT",
+        "1": "MEM_CE_HIGH",
         "2": "V3V3",
         "3": "TX_DONE_N",
         "4": "GND",
@@ -1107,6 +1109,50 @@
       "footprint": "Capacitor_SMD:C_0603_1608Metric",
       "pins": {
         "1": "V3V3",
+        "2": "GND"
+      }
+    },
+    {
+      "tile": 0,
+      "ref": "C48",
+      "mpn": "GRM188R71H104KA93D",
+      "value": "100nF",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "pins": {
+        "1": "V1V8",
+        "2": "GND"
+      }
+    },
+    {
+      "tile": 0,
+      "ref": "R19",
+      "mpn": "RC0603FR-0710KL",
+      "value": "10k",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "pins": {
+        "1": "MEM_CE_HIGH",
+        "2": "GND"
+      }
+    },
+    {
+      "tile": 1,
+      "ref": "C148",
+      "mpn": "GRM188R71H104KA93D",
+      "value": "100nF",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "pins": {
+        "1": "V1V8",
+        "2": "GND"
+      }
+    },
+    {
+      "tile": 1,
+      "ref": "R119",
+      "mpn": "RC0603FR-0710KL",
+      "value": "10k",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "pins": {
+        "1": "MEM_CE_HIGH",
         "2": "GND"
       }
     }

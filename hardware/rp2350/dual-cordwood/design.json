@@ -123,7 +123,9 @@
           "C44",
           "C45",
           "C46",
-          "C47"
+          "C47",
+          "C48",
+          "R19"
         ]
       }
     },
@@ -227,7 +229,9 @@
           "C144",
           "C145",
           "C146",
-          "C147"
+          "C147",
+          "C148",
+          "R119"
         ]
       }
     }
@@ -243,7 +247,7 @@
     ],
     "FABRIC_Tx": "Two independent 8-signal worker ports on Bank0 GPIO. R401..R419 are 0R candidate source-series footprints (22-47R tuning requires physical evidence). R601..R622 provide candidate 47k idle bias: worker CS high, REQ/READY/STOP/DONE low, peer CLK/READY low. Common admitted 3V3 I/O domain; no power-off isolation.",
     "SWD_Tx": "independent J301/J302: 1=3V3 reference, 2=SWCLK, 3=SWDIO, 4=RUN, 5=GND",
-    "ISO_Tx": "SESSION_OK AND FAULT_N AND FIXTURE_ARMED AND TX_WINDOW AND TX_DONE_N; first TX_CYCLE starts session loss latch; fixture token clocked by permit edge, completion token cleared by cycle end"
+    "ISO_Tx": "SESSION_OK AND FAULT_N AND FIXTURE_ARMED AND TX_CYCLE AND TX_WINDOW AND TX_DONE_N; first TX_CYCLE starts session loss latch; fixture token clocked by permit edge, translated memory-side CE completion token cleared by cycle end"
   },
   "population": {
     "A-SAFE": {
