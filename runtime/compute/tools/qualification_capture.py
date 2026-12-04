@@ -23,6 +23,7 @@ MAX_MEMORY = 8 * 1024 * 1024
 EXPECTED_CRC = 0x7A55DD55
 FIR_OUTPUT_CRCS = [0x51E766E9] + [0xE134FE8A]*7
 FIR_STATE_CRC = 0x5F23EC37
+WORLD_OUTPUT_CRCS = [0x7C92D0F5, 0xA045B652]
 STAGES = {
     "P0": ("Power, reset, isolation and SWD", (
         "population_and_rail_policy", "rails_within_recorded_limits",
@@ -447,7 +448,7 @@ class Validator:
             self.check(after.get("physical_admission") is False, where,
                        "firmware result must not claim physical admission")
             mode = image.get("workload", "CRC")
-            self.check(mode in ("CRC", "FIR_Q15") and
+            self.check(mode in ("CRC", "FIR_Q15", "CA_WORLD") and
                        after.get("workload", "CRC") == mode and
                        identity.get("workload", "CRC") == mode,
                        where, "configured workload identity mismatch")
@@ -458,6 +459,8 @@ class Validator:
             elif mode == "FIR_Q15":
                 self.check(image.get("fir_jobs", 8) == 8 and after.get("fir_jobs_requested") == 8,
                            where, "fixed FIR job count mismatch")
+            elif mode == "CA_WORLD":
+                self.check(image.get("world_jobs", 2) == 2, where, "fixed resident world job count mismatch")
             if not fault:
                 self.check(after.get("workload_ok") is True and after.get("reason") == "complete",
                            where, "workload did not complete successfully")
@@ -475,6 +478,13 @@ class Validator:
                                where, "FIR history/retirement witness failed")
                     self.check(after.get("kernel_macs") == 1966080 and after.get("kernel_read_bytes") == 63552 and
                                after.get("kernel_write_bytes") == 78848, where, "FIR kernel counters mismatch")
+                elif mode == "CA_WORLD":
+                    self.check(after.get("jobs_completed") == 2 and after.get("observations_verified") == 2 and
+                               after.get("output_crcs") == WORLD_OUTPUT_CRCS and after.get("final_verified") is True and
+                               after.get("allocations_completed") == 3 and after.get("frees_completed") == 3,
+                               where, "resident world output, retained state or retirement witness failed")
+                    self.check(after.get("kernel_read_bytes") == 196608 and after.get("kernel_write_bytes") == 65536,
+                               where, "resident world kernel counters mismatch")
                 elapsed, waiting = after.get("elapsed_us"), after.get("dma_wait_us")
                 self.check(integer(elapsed, 1, (1 << 64)-1) and
                            integer(waiting, 0, (1 << 64)-1) and waiting <= elapsed and
@@ -564,14 +574,18 @@ class Validator:
                                 if c.get("id") in related and c.get("tile") == machine.get("tile") and
                                 c.get("epoch_session") == machine.get("epoch_session") and
                                 c.get("after", {}).get("workload") == "FIR_Q15")
-                if fir_count:
+                world_count = sum(1 for c in by_kind("s3")
+                                  if c.get("id") in related and c.get("tile") == machine.get("tile") and
+                                  c.get("epoch_session") == machine.get("epoch_session") and
+                                  c.get("after", {}).get("workload") == "CA_WORLD")
+                if fir_count or world_count:
                     before, after = machine.get("before", {}), machine.get("after", {})
-                    for counter, minimum in (("job_submitted", 8*fir_count),
-                                             ("job_completed", 8*fir_count),
+                    for counter, minimum in (("job_submitted", 8*fir_count+2*world_count),
+                                             ("job_completed", 8*fir_count+2*world_count),
                                              ("kernel_steps", 128*fir_count)):
                         a, b = before.get(counter), after.get(counter)
                         self.check(integer(a) and integer(b) and b-a >= minimum, stage,
-                                   "supporting machine lacks FIR "+counter+" exposure")
+                                   "supporting machine lacks resident "+counter+" exposure")
         if stage == "P5":
             plan = data.get("plan", {})
             rows = by_kind("s3")
@@ -746,12 +760,12 @@ def import_s3(log, tile, image_id, capture_id, epoch_session=""):
     if ident.get("source") != result.get("source"):
         raise ValueError("identity/result source mismatch")
     mode = ident.get("workload", "CRC")
-    if mode not in ("CRC", "FIR_Q15") or result.get("workload", "CRC") != mode or armed.get("workload", "CRC") != mode:
+    if mode not in ("CRC", "FIR_Q15", "CA_WORLD") or result.get("workload", "CRC") != mode or armed.get("workload", "CRC") != mode:
         raise ValueError("identity/arm/result workload mismatch")
     if mode == "CRC":
         if ident.get("crc_repeats_requested") != result.get("crc_repeats_requested"):
             raise ValueError("identity/result requested repetition mismatch")
-    elif ident.get("fir_jobs_requested") != 8 or result.get("fir_jobs_requested") != 8:
+    elif mode == "FIR_Q15" and (ident.get("fir_jobs_requested") != 8 or result.get("fir_jobs_requested") != 8):
         raise ValueError("identity/result fixed FIR count mismatch")
     item = capture_template("s3", tile, image_id, capture_id)
     item.update({"identity": armed, "after": result, "epoch_session": epoch_session,
@@ -831,7 +845,7 @@ def main(argv=None):
     artifact.add_argument("--source-sha", required=True)
     artifact.add_argument("--experimental", type=int, choices=(0, 1), default=0)
     artifact.add_argument("--crc-repeats", type=int, default=8)
-    artifact.add_argument("--workload", choices=("CRC", "FIR_Q15"), default="CRC")
+    artifact.add_argument("--workload", choices=("CRC", "FIR_Q15", "CA_WORLD"), default="CRC")
     artifact.add_argument("--output")
     evidence = sub.add_parser("evidence", help="hash an existing evidence file")
     evidence.add_argument("file")
@@ -865,8 +879,10 @@ def main(argv=None):
                 item["workload"] = args.workload
                 if args.workload == "CRC":
                     item["crc_repeats"] = args.crc_repeats
-                else:
+                elif args.workload == "FIR_Q15":
                     item["fir_jobs"] = 8
+                else:
+                    item["world_jobs"] = 2
             write_json(item, args.output)
         elif args.command == "evidence":
             write_json(file_record(args.file), args.output)
