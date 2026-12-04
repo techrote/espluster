@@ -15,10 +15,11 @@ include(${PICO_SDK_PATH}/external/pico_sdk_import.cmake)
 project(espl_qmi_diagnostic C CXX ASM)
 pico_sdk_init()
 option(CM_QMI_EXPERIMENTAL "Enable explicitly armed, unqualified A-MEM QMI diagnostic" OFF)
+option(CM_QMI_ISO005_ENABLE "Compile hardware enable path for separately admitted ISO005 fixture only" OFF)
 add_executable(espl_qmi main.c rp2350_qmi.c ../../memory/psram_guard.c)
 target_include_directories(espl_qmi PRIVATE ../../memory ../../../fabric/include)
 target_link_libraries(espl_qmi pico_stdlib hardware_clocks hardware_sync)
-target_compile_definitions(espl_qmi PRIVATE CM_QMI_EXPERIMENTAL=$<BOOL:${CM_QMI_EXPERIMENTAL}>
+target_compile_definitions(espl_qmi PRIVATE CM_QMI_ISO005_ENABLE=$<BOOL:${CM_QMI_ISO005_ENABLE}> CM_QMI_EXPERIMENTAL=$<BOOL:${CM_QMI_EXPERIMENTAL}>
   PICO_RUNTIME_NO_INIT_PSRAM=1 PICO_AUTO_DETECT_PSRAM=0 PICO_AUTO_DETECT_PSRAM_CS=0)
 target_compile_options(espl_qmi PRIVATE -Wall -Wextra -Werror)
 pico_set_binary_type(espl_qmi no_flash)

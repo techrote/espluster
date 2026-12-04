@@ -322,7 +322,7 @@ def qualify(repo,out,pop,package=None,kicad="kicad-cli"):
     elif package:
         mark("release_package","NOT_RUN","native source/PCB/export evidence unavailable")
     else: mark("release_package","HOLD","no release package supplied")
-    policy_path=hw/"first-article-admission-004.json"
+    policy_path=hw/"first-article-admission-005.json"
     if src_ok and policy_path.is_file():
         policy=read_json(policy_path)
         require(policy["fabrication_authorized"] is False and policy["physical_qualification"]=="NOT_RUN","unsafe admission policy")

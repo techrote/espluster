@@ -31,8 +31,13 @@ def audit(repo):
         require(m,"peer pin assignment missing "+field)
         gpio=int(m[1]);row=pinmap["GP"+str(gpio)]
         require(row["net"]==signal and row["direction"]==direction and resources["peer"][resource]==gpio,"peer pin mismatch "+signal)
-    for n in (0,1,2,3,24,25,26,27,28,29):
+    for n in (0,1,26,27,28,29):
         require(pinmap["GP"+str(n)]["net"]=="UNASSIGNED","reserved pin reassigned")
+    iso=(cm/"targets/rp2350-qmi/rp2350_qmi.h").read_text()
+    for n,net,direction,key in ((2,"QMI_REQUEST","out","REQUEST"),(3,"FIXTURE_PERMIT","in","FIXTURE"),(24,"PG_OK","in","PG"),(25,"ISO_EN","in","GATE")):
+        require(pinmap["GP"+str(n)]["net"]==net and pinmap["GP"+str(n)]["direction"]==direction,"ISO005 GPIO ledger mismatch")
+        require(re.search(r"#define ISO005_GPIO_"+key+r"\s+"+str(n)+r"u\b",iso),"ISO005 firmware pin mismatch")
+        require(resources["psram"]["isolation_gpio"][key.lower()]==n,"ISO005 resource mismatch")
     require(resources["management"]["uart"] is None and resources["management"]["tx"] is None and resources["management"]["rx"] is None,
             "reserved UART conflicts with electrical source")
     for token in ("d->pio=pio0","d->pio=pio1","pio_claim_unused_sm(d->pio,false)","d->dma_tx=dma_claim_unused_channel(false)",

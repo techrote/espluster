@@ -8,6 +8,7 @@ static cm_psram memory;
 static cm_qmi_target target;
 static uint32_t snapshot;
 static void report(uint32_t result,uint32_t completed){
+    cm_qmi_report_iso(&target);
     qmi_mailbox.snapshot_begin=++snapshot;__dmb();
     qmi_mailbox.result=result;qmi_mailbox.state=(uint32_t)memory.state;
     qmi_mailbox.experimental=CM_QMI_EXPERIMENTAL;qmi_mailbox.completed_seq=completed;
@@ -30,6 +31,7 @@ int main(void){
     if(!initialized){qmi_mailbox.result=3;for(;;)tight_loop_contents();}
     uint32_t last=0;report(0,last);
     for(;;){
+        if(target.mapped&&!cm_qmi_poll(&target)){cm_psram_quarantine(&memory);report(2,last);}
         if(qmi_mailbox.abort_requested&&memory.state!=CM_PSRAM_STOPPED&&memory.state!=CM_PSRAM_QUARANTINED){
             cm_psram_stop(&memory);report(2,last);
         }

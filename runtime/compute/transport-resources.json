@@ -89,11 +89,17 @@
     "uart": null,
     "tx": null,
     "rx": null,
-    "access": "independent SRAM/SWD mailboxes; GP24/25 reserved NC in Rev-A electrical source"
+    "access": "independent SRAM/SWD mailboxes; ISO005 GPIO allocation excludes worker and peer"
   },
   "psram": {
     "transport_dma_direct_psram": false,
-    "staging": "internal SRAM only"
+    "staging": "internal SRAM only",
+    "isolation_gpio": {
+      "request": 2,
+      "fixture": 3,
+      "pg": 24,
+      "gate": 25
+    }
   },
   "hardware_evidence": {
     "physical": false,

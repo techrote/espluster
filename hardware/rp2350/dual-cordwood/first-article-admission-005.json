@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "revision": "Rev-A-ISO005",
+  "common_baseline": "a10f71d661c7e0d7a5c7518700438345ec3dd106",
+  "donors": {
+    "electrical": {
+      "pr": 19,
+      "head": "48139f7fc9ba931917be89d7069c6559fb495d7a"
+    },
+    "qualification": {
+      "pr": 20,
+      "head": "6db0b579505a7c78f7a572291f87c8195d4065fc"
+    },
+    "pcb": {
+      "pr": 21,
+      "head": "8d4377729ed1a68c752cacc77c6f566e62b857e7"
+    }
+  },
+  "fabrication_authorized": false,
+  "physical_qualification": "NOT_RUN",
+  "populations": {
+    "A-SAFE": {
+      "implemented": true,
+      "disposition": "Diagnostic population with isolation parts fitted; PSRAM DNP; manufacturing HOLD",
+      "psram": "DNP",
+      "static_qspi_1v8": true
+    },
+    "A-MEM": {
+      "implemented": true,
+      "disposition": "BLOCKED_ISO005_RESET_RAMP_COMPONENT_TIMING_AND_NATIVE_QUALIFICATION; no populated manufacturing release",
+      "psram": "POP",
+      "static_qspi_1v8": true
+    },
+    "A-PG": {
+      "implemented": false,
+      "disposition": "UNIMPLEMENTED"
+    }
+  },
+  "startup": {
+    "datasheet": "APS6404L-SQN Rev4.0 2024-01-05 §§8,16.7",
+    "ce_max_standard_us": 8,
+    "ce_max_extended_us": 3,
+    "ce_min_high_ns": 18,
+    "rail_wait_us": 150,
+    "required_idle": [
+      "CE# tracks VDD within 200mV",
+      "CLK low",
+      "DQ0..3 low"
+    ],
+    "rom_probe": "03h 24-bit address ~1MHz; isolation candidate prevents direct path when switches truly disabled",
+    "required_remediation": "Qualify ISO005 switch, gate and supervisor electrical limits, cold and warm reset races, independent fixture and CE timing; no automatic admission"
+  },
+  "pcb": {
+    "status": "IMMUTABLE_DIRECT_QMI_PCB_DONOR_RETAINED; CURRENT_ISO005_NOT_ROUTED",
+    "board_mm": [
+      104,
+      72
+    ],
+    "layers": 4
+  },
+  "assembly": {
+    "connectors": "manual THT candidate only; never silently include in SMT CPL",
+    "jlc_stock": "NOT_VERIFIED",
+    "gerbers": "NOT_AUTHORIZED",
+    "order": "NOT_AUTHORIZED"
+  }
+}
