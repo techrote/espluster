@@ -1,4 +1,4 @@
 variant,implemented,RP0,PSRAM0,STATIC18_0,SWITCH18_0,RP1,PSRAM1,STATIC18_1,SWITCH18_1,purpose,release
 A-SAFE,yes,POP,DNP,POP,ABSENT,POP,DNP,POP,ABSENT,RP/debug/fabric with isolation fitted; PSRAM DNP,DRAFT HOLD
-A-MEM,yes,POP,POP,POP,ABSENT,POP,POP,POP,ABSENT,ISO005 isolation populated candidate; internal reset and electrical margins unresolved,DRAFT HOLD
+A-MEM,yes,POP,POP,POP,ABSENT,POP,POP,POP,ABSENT,ISO005B isolation populated candidate; interlock implementation candidate; physical bounds unresolved,DRAFT HOLD
 A-PG,no,UNIMPLEMENTED,UNIMPLEMENTED,UNIMPLEMENTED,UNIMPLEMENTED,UNIMPLEMENTED,UNIMPLEMENTED,UNIMPLEMENTED,UNIMPLEMENTED,future switched-domain study,no schematic or BOM implementation

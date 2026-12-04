@@ -1,5 +1,5 @@
 gpio,net,direction,role,status
-GP0,UNASSIGNED,,reserved NC,hold
+GP0,CS1_SELECT,out,005B independent window interface,candidate HOLD
 GP1,UNASSIGNED,,reserved NC,hold
 GP2,QMI_REQUEST,out,ISO005 control or digital sense,candidate HOLD
 GP3,FIXTURE_PERMIT,in,ISO005 control or digital sense,candidate HOLD
@@ -25,7 +25,7 @@ GP22,PEER_CLK,T0-out-T1-in,inter-tile fixed-owner clock,assigned
 GP23,PEER_READY,T0-in-T1-out,inter-tile credit,assigned
 GP24,PG_OK,in,ISO005 control or digital sense,candidate HOLD
 GP25,ISO_EN,in,ISO005 control or digital sense,candidate HOLD
-GP26,UNASSIGNED,,reserved/ADC-capable,hold
-GP27,UNASSIGNED,,reserved/ADC-capable,hold
-GP28,UNASSIGNED,,reserved/ADC-capable,hold
-GP29,UNASSIGNED,,reserved/ADC-capable,hold
+GP26,TX_TICKET,out,005B independent window interface,candidate HOLD
+GP27,TX_FAULT,in,005B independent window interface,candidate HOLD
+GP28,TX_CYCLE,in,005B independent window interface,candidate HOLD
+GP29,TX_WINDOW,in,005B independent window interface,candidate HOLD

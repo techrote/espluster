@@ -6,7 +6,7 @@ tile,signal,purpose,domain,source_node,status
 0,RUN,debug/reset,3V3,U1.26,schematic node only; PCB test-pad placement pending
 0,SWCLK,debug/reset,3V3,U1.24,schematic node only; PCB test-pad placement pending
 0,SWD,debug/reset,3V3,U1.25,schematic node only; PCB test-pad placement pending
-0,QMI_CS,memory integrity measurement,1V8,U1.60,schematic node only; PCB test-pad placement pending
+0,QMI_CS,memory integrity measurement,1V8,U51.4,schematic node only; PCB test-pad placement pending
 0,QMI_CLK,memory integrity measurement,1V8,U1.56,schematic node only; PCB test-pad placement pending
 0,QMI_DQ0,memory integrity measurement,1V8,U1.57,schematic node only; PCB test-pad placement pending
 0,QMI_DQ1,memory integrity measurement,1V8,U1.59,schematic node only; PCB test-pad placement pending
@@ -19,7 +19,7 @@ tile,signal,purpose,domain,source_node,status
 1,RUN,debug/reset,3V3,U11.26,schematic node only; PCB test-pad placement pending
 1,SWCLK,debug/reset,3V3,U11.24,schematic node only; PCB test-pad placement pending
 1,SWD,debug/reset,3V3,U11.25,schematic node only; PCB test-pad placement pending
-1,QMI_CS,memory integrity measurement,1V8,U11.60,schematic node only; PCB test-pad placement pending
+1,QMI_CS,memory integrity measurement,1V8,U61.4,schematic node only; PCB test-pad placement pending
 1,QMI_CLK,memory integrity measurement,1V8,U11.56,schematic node only; PCB test-pad placement pending
 1,QMI_DQ0,memory integrity measurement,1V8,U11.57,schematic node only; PCB test-pad placement pending
 1,QMI_DQ1,memory integrity measurement,1V8,U11.59,schematic node only; PCB test-pad placement pending
@@ -45,3 +45,13 @@ tile,signal,purpose,domain,source_node,status
 1,ISO_FIXTURE,control waveform and independent reset capture,3V3,U11.5,schematic node only; PCB test-pad placement pending
 1,ISO_PG,control waveform and independent reset capture,3V3,U11.36,schematic node only; PCB test-pad placement pending
 1,ISO_GATE,control waveform and independent reset capture,3V3,U11.37,schematic node only; PCB test-pad placement pending
+0,CS1_SELECT,005B timing and fault containment,3V3,U1.2,schematic node only; PCB test-pad placement pending
+0,TX_TICKET,005B timing and fault containment,3V3,U1.40,schematic node only; PCB test-pad placement pending
+0,TX_FAULT,005B timing and fault containment,3V3,U1.41,schematic node only; PCB test-pad placement pending
+0,TX_CYCLE,005B timing and fault containment,3V3,U1.42,schematic node only; PCB test-pad placement pending
+0,TX_WINDOW,005B timing and fault containment,3V3,U1.43,schematic node only; PCB test-pad placement pending
+1,CS1_SELECT,005B timing and fault containment,3V3,U11.2,schematic node only; PCB test-pad placement pending
+1,TX_TICKET,005B timing and fault containment,3V3,U11.40,schematic node only; PCB test-pad placement pending
+1,TX_FAULT,005B timing and fault containment,3V3,U11.41,schematic node only; PCB test-pad placement pending
+1,TX_CYCLE,005B timing and fault containment,3V3,U11.42,schematic node only; PCB test-pad placement pending
+1,TX_WINDOW,005B timing and fault containment,3V3,U11.43,schematic node only; PCB test-pad placement pending

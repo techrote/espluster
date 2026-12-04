@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": "Rev-A-ISO005",
+  "revision": "Rev-A-ISO005B",
   "default_population": "A-SAFE",
   "sources": {
     "rp2350": "Raspberry Pi RP2350 DS-4 2026-11-20 + official Minimal KiCAD/design guide; full current DS-4 not independently retrieved; exact reset/pad guarantees HOLD",
@@ -69,6 +69,40 @@
           "pg": 24,
           "gate": 25
         }
+      },
+      "interlock": {
+        "gpio": {
+          "cs1": 0,
+          "ticket": 26,
+          "fault": 27,
+          "cycle": 28,
+          "window": 29
+        },
+        "added": [
+          "U51",
+          "U52",
+          "U53",
+          "U54",
+          "U55",
+          "U56",
+          "U57",
+          "U58",
+          "U59",
+          "R14",
+          "R15",
+          "R16",
+          "R17",
+          "R18",
+          "C29",
+          "C30",
+          "C31",
+          "C32",
+          "C33",
+          "C34",
+          "C35",
+          "C36",
+          "C37"
+        ]
       }
     },
     {
@@ -118,6 +152,40 @@
           "pg": 24,
           "gate": 25
         }
+      },
+      "interlock": {
+        "gpio": {
+          "cs1": 0,
+          "ticket": 26,
+          "fault": 27,
+          "cycle": 28,
+          "window": 29
+        },
+        "added": [
+          "U61",
+          "U62",
+          "U63",
+          "U64",
+          "U65",
+          "U66",
+          "U67",
+          "U68",
+          "U69",
+          "R114",
+          "R115",
+          "R116",
+          "R117",
+          "R118",
+          "C129",
+          "C130",
+          "C131",
+          "C132",
+          "C133",
+          "C134",
+          "C135",
+          "C136",
+          "C137"
+        ]
       }
     }
   ],
@@ -127,11 +195,12 @@
     "1V1_Tx": "RP core buck VREG_LX -> 3.3uH -> DVDD; 4.7uF local/remote decoupling",
     "1V8_QSPI_Tx": "local V1V8: always-enabled AP2112K-1.8 output directly supplies RP QSPI_IOVDD and APS6404L VDD; no source links or power-gated source",
     "QMI_Tx": [
-      "Q_CS/CLK/D0..3 -> per-tile TMUX1511 -> M_CS/CLK/D0..3"
+      "GP0 inverted CS1 -> local 1V8 inverter -> Q_CS; dedicated QSPI_SS NC",
+      "CLK/D0..3 and translated select through switches"
     ],
     "FABRIC_Tx": "Two independent 8-signal worker ports on Bank0 GPIO. R401..R419 are 0R candidate source-series footprints (22-47R tuning requires physical evidence). R601..R622 provide candidate 47k idle bias: worker CS high, REQ/READY/STOP/DONE low, peer CLK/READY low. Common admitted 3V3 I/O domain; no power-off isolation.",
     "SWD_Tx": "independent J301/J302: 1=3V3 reference, 2=SWCLK, 3=SWDIO, 4=RUN, 5=GND",
-    "ISO_Tx": "GP2 request AND independent fixture permit AND supervisor PG_OK AND RUN; GP3 fixture sense, GP24 PG sense, GP25 gate sense; no physical release"
+    "ISO_Tx": "SESSION_OK AND FAULT_N AND TX_WINDOW; nonretriggerable cycle->window; fault latch on CS1_SELECT AND NOT_ISO_EN while PG valid"
   },
   "population": {
     "A-SAFE": {
@@ -175,10 +244,12 @@
     "Generic vertical 2.54 mm 1-row THT pin headers assigned; mechanical clearance and assembly method require PCB specialist confirmation.",
     "A-SAFE default; A-MEM-ISO005 populated candidate remains HOLD; A-PG unimplemented",
     "No uncontrolled warm reset or debugger halt with memory enabled; external fixture must revoke permit first; asynchronous fault closure unproven",
-    "Memory-side CE 1k pull-up, CLK 2.2k pull-down, DQ 10k pull-downs; no shared direct QMI nets"
+    "Memory-side CE 1k pull-up, CLK 2.2k pull-down, DQ 10k pull-downs; no shared direct QMI nets",
+    "005B replaces continuous session gating; nominal 12us cycle/6.4us window; no electrical admission",
+    "Only exact standard grade APS6404L-SQN-SN; extended grade prohibited"
   ],
   "status": "DRAFT_HOLD_SOURCE_ONLY_NO_PCB_OR_HARDWARE_QUALIFICATION",
-  "source_variant": "A-MEM-ISO005: six-signal switched native QMI with continuous local 1.8V",
+  "source_variant": "A-MEM-ISO005B CS1-select, bounded transaction windows, no CS0 memory connection",
   "electrical_closure_003": {
     "baseline": "a10f71d661c7e0d7a5c7518700438345ec3dd106",
     "connector_power_policy": "REFERENCE_ONLY_NO_WORKER_POWER",

@@ -86,8 +86,8 @@ def main():
           "exactly two distinct RP2350A components")
     check({r for r, c in components.items() if c.findtext("value", "").startswith("APS6404L")} == {"U2", "U12"},
           "exactly two distinct APS6404L components")
-    check(not any("3245" in c.findtext("value", "") or "1G10" in c.findtext("value", "")
-                  for c in component_list), "inherited switch/NAND must be absent")
+    check(not any("3245" in c.findtext("value", "")
+                  for c in component_list), "inherited octal switch must be absent")
     nets = []
     by_pin = {}
     for n in tree.find("nets"):
@@ -119,14 +119,16 @@ def main():
 
         swd, swc, req, sup, rail, logic = ("U" + str(i + tile * 10) for i in (4, 5, 6, 7, 8, 9))
         fixture = "J" + str(601 + tile)
+        inv, cyc, win, sess, gate2, ng, nand, latch, sup33 = ("U"+str(51+tile*10+i) for i in range(9))
         qmi = [(60, 1, r(3), swc, 2, 3), (56, 6, r(4), swc, 5, 6),
                (57, 5, r(5), swd, 2, 3), (59, 2, r(6), swd, 5, 6),
                (58, 3, r(7), swd, 9, 8), (55, 7, r(8), swd, 12, 11)]
         indexes = []
         for rp_pin, ram_pin, pull, switch, source, drain in qmi:
-            src = joined((rp, rp_pin), (switch, source))
+            driver, driver_pin = (inv,4) if rp_pin==60 else (rp,rp_pin)
+            src = joined((driver, driver_pin), (switch, source))
             dst = joined((ram, ram_pin), (pull, 1), (switch, drain))
-            check(nets[src][1] == {(rp, str(rp_pin)), (switch, str(source))}, "exact processor net")
+            check(nets[src][1] == {(driver, str(driver_pin)), (switch, str(source))}, "exact processor net")
             check(nets[dst][1] == {(ram, str(ram_pin)), (pull, "1"), (switch, str(drain))}, "exact memory net")
             indexes.extend([src, dst])
         check(len(set(indexes)) == 12, "six independent isolated QMI paths")
@@ -134,14 +136,14 @@ def main():
             check(components[ref].findtext("value") == "TMUX1511PWR", "exact switch")
             joined((ref, 14), (ram, 8))
             joined((ref, 7), (ram, 4))
-        joined((logic, 4), (rp, 37), (r(11), 1),
+        joined((gate2, 4), (rp, 37), (r(11), 1),
                *((swd, p) for p in (1, 4, 10, 13)), (swc, 1), (swc, 4))
         joined((rp, 4), (r(9), 1), (req, 3))
         joined((rp, 5), (r(10), 1), (fixture, 1), (req, 6))
         joined((rp, 36), (sup, 1), (r(13), 1), (rail, 3))
         joined((req, 4), (logic, 3))
         joined((rail, 4), (logic, 6))
-        joined((rp, 26), (rail, 6), (sup, 3))
+        joined((rp, 26), (rail, 6))
         joined((ram, 8), (sup, 5), (c(23), 1), (c(24), 1))
         joined((ldo, 1), (sup, 6), (logic, 5), (req, 5), (rail, 5), (r(13), 2), (c(25), 1), (c(26), 1), (c(27), 1), (c(28), 1))
         joined((ram, 4), (sup, 2), (fixture, 2),
@@ -152,6 +154,33 @@ def main():
         for gate in (req, rail, logic):
             check(components[gate].findtext("value") == "SN74LVC1G97DBVR", "exact gate")
         check(components[sup].findtext("value") == "TPS3808G18DBVR", "exact supervisor")
+        joined((logic,4),(sess,3))
+        joined((sess,4),(gate2,3))
+        joined((win,6),(gate2,6),(rp,43))
+        joined((cyc,6),(win,1),(rp,42))
+        joined((rp,40),(cyc,1),(r(15),1))
+        joined((rp,2),(inv,2),(nand,1),(r(14),1))
+        joined((gate2,4),(ng,2))
+        joined((ng,4),(nand,3))
+        joined((nand,4),(latch,7))
+        joined((latch,3),(sess,6),(r(18),1))
+        joined((latch,5),(rp,41))
+        joined((latch,6),(sup,1),(sup33,1),(nand,6))
+        joined((cyc,3),(r(16),1))
+        joined((win,3),(r(17),1))
+        joined((ldo,1),(sup,3),(sup33,3),(sup33,5),(sup33,6),
+               (cyc,5),(win,5),(sess,5),(gate2,5),(ng,5),(nand,5),(latch,8),
+               *((c(p),1) for p in range(30,38)))
+        joined((ram,8),(inv,5),(c(29),1))
+        joined((ram,4),(inv,3),(cyc,2),(cyc,4),(win,2),(win,4),
+               (sess,1),(sess,2),(gate2,1),(gate2,2),(ng,3),(nand,2),
+               (latch,1),(latch,2),(latch,4),(sup33,2),
+               *((r(p),2) for p in range(14,19)),*((c(p),2) for p in range(29,38)))
+        for ref in (cyc,win):
+            check(components[ref].findtext("value")=="LTC6993IS6-1#TRPBF","nonretriggerable exact timer")
+        check(components[r(16)].findtext("value")=="600k" and components[r(17)].findtext("value")=="320k","timer set resistors")
+        check(components[latch].findtext("value")=="SN74LVC1G74DCUR","exact fault latch")
+        check(components[sup33].findtext("value")=="TPS3808G33DBVR","exact control rail supervisor")
         v18 = joined((rp, 54), (ram, 8), (ldo, 5), (r(3), 2),
                      (c(6), 1), (c(19), 1), (c(20), 1))
         tile_sources.append(v18)
@@ -180,10 +209,8 @@ def main():
         check("QMI_ENABLE" not in text and "BUS_OE_N" not in text and "_ARM" not in text,
               "obsolete enable/gate nets removed")
         nc = {tuple(map(float, child(n, "at")[1:3])) for n in children(root, "no_connect")}
-        check({(60.96, 38.1), (60.96, 40.64), 
-                (96.52, 57.15), (96.52, 59.69),
-               (96.52, 62.23), (96.52, 64.77)} <= nc,
-              "GP0/1/26..29 explicitly unconnected")
+        check({(60.96,40.64),(96.52,107.95)} <= nc,
+              "GP1 and dedicated ROM CS0 explicitly unconnected")
         for placed in children(root, "symbol"):
             project = child(child(placed, "instances"), "project")
             path = child(project, "path")

@@ -36,4 +36,4 @@ for tile in ("0", "1"):
         "3V3", "GND", "1V1", "1V8_QSPI", "RUN", "SWCLK", "SWD",
         "QMI_CS", "QMI_CLK", "QMI_DQ0", "QMI_DQ1", "QMI_DQ2", "QMI_DQ3"}
     assert all(x["source_node"] and "pending" in x["status"] for x in rows)
-print("PASS ISO005 candidate metadata, actual tile/debug BOM refs and measurement requirements; no release qualification")
+print("PASS ISO005B candidate metadata, actual tile/debug BOM refs and measurement requirements; no release qualification")
