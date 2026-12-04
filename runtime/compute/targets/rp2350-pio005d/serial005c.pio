@@ -1,0 +1,16 @@
+; 005D SPI-only cold-start command/ID specimen, 4 SM cycles/bit. X is preloaded with clocks-1.
+; TX words + sentinel are preloaded; RX is empty. No FIFO host I/O while CE low.
+.program psram005c_serial
+.side_set 2
+.wrap_target
+    pull block        side 2
+    set pindirs, 1    side 2
+sbit:
+    out pins, 1       side 0 [1]
+    in pins, 1        side 1
+    jmp x-- sbit      side 1
+    nop               side 0 [3]
+    irq 0             side 2
+send:
+    jmp send          side 2
+.wrap
