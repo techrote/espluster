@@ -1,0 +1,132 @@
+{
+  "status": "PROVISIONAL_UNMEASURED_HOLD",
+  "variant": "separate-clock",
+  "source": "https://8dcc.github.io/hardware/esp32-cyd-psram.html",
+  "u4": [
+    {
+      "n": 1,
+      "label": "FLASH_CS",
+      "net": null,
+      "gpio": 11
+    },
+    {
+      "n": 2,
+      "label": "D1",
+      "net": "D1",
+      "gpio": 7
+    },
+    {
+      "n": 3,
+      "label": "D2",
+      "net": "D2",
+      "gpio": 10
+    },
+    {
+      "n": 4,
+      "label": "GND",
+      "net": "GND"
+    },
+    {
+      "n": 5,
+      "label": "D0",
+      "net": "D0",
+      "gpio": 8
+    },
+    {
+      "n": 6,
+      "label": "FLASH_CLK",
+      "net": null,
+      "gpio": 6
+    },
+    {
+      "n": 7,
+      "label": "D3",
+      "net": "D3",
+      "gpio": 9
+    },
+    {
+      "n": 8,
+      "label": "VDD",
+      "net": "VDD33"
+    }
+  ],
+  "aux": [
+    {
+      "n": 1,
+      "net": "CE_N",
+      "gpio": 16
+    },
+    {
+      "n": 2,
+      "net": "CLK_IN",
+      "gpio": 17
+    }
+  ],
+  "psram": [
+    "CE_N",
+    "D1",
+    "D2",
+    "GND",
+    "D0",
+    "CLK_RAM",
+    "D3",
+    "VDD33"
+  ],
+  "rails": {
+    "memtile18": 1.8,
+    "memtile33": 3.3,
+    "interchange": false
+  },
+  "components": [
+    {
+      "ref": "U1",
+      "value": "APS6404L-3SQR-SN",
+      "pins": [
+        "CE_N",
+        "D1",
+        "D2",
+        "GND",
+        "D0",
+        "CLK_RAM",
+        "D3",
+        "VDD33"
+      ]
+    },
+    {
+      "ref": "R1",
+      "value": "10k candidate CE bias",
+      "pins": [
+        "CE_N",
+        "VDD33"
+      ]
+    },
+    {
+      "ref": "R2",
+      "value": "0R candidate clock series",
+      "pins": [
+        "CLK_IN",
+        "CLK_RAM"
+      ]
+    },
+    {
+      "ref": "C1",
+      "value": "100nF candidate",
+      "pins": [
+        "VDD33",
+        "GND"
+      ]
+    },
+    {
+      "ref": "C2",
+      "value": "1uF candidate",
+      "pins": [
+        "VDD33",
+        "GND"
+      ]
+    }
+  ],
+  "release": false,
+  "physical": false,
+  "erc": "NOT_RUN",
+  "drc": "NOT_RUN"
+}

@@ -1,0 +1,212 @@
+name: Multi-host memory fabric research
+on:
+  push:
+    branches: [research/multi-host-memory-fabric-001]
+  pull_request:
+    branches: [development/resident-compute-002]
+    paths:
+      - 'research/multi-host-memory-fabric-001/**'
+      - '.github/workflows/multi-host-memory-fabric.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: memfabric-${{ github.event.pull_request.head.sha || github.sha }}
+  cancel-in-progress: false
+jobs:
+  model:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2025]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Reproduce committed analytical evidence exactly
+        working-directory: research/multi-host-memory-fabric-001
+        run: node -e "const a=require('./model.cjs').runModel(); const b=require('./model-evidence.json'); if(JSON.stringify(a)!==JSON.stringify(b)) throw Error('model mismatch'); console.log(a.status, a.assertions, a.transitionCases)"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: model-${{ matrix.os }}
+          path: |
+            research/multi-host-memory-fabric-001/model.cjs
+            research/multi-host-memory-fabric-001/model-evidence.json
+            research/multi-host-memory-fabric-001/README.md
+  bridge:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: ubuntu-24.04, cc: gcc, sanitize: 'OFF'}
+          - {os: ubuntu-24.04, cc: clang, sanitize: 'ON'}
+          - {os: windows-2025, cc: msvc, sanitize: 'OFF'}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Configure Linux
+        if: runner.os == 'Linux'
+        env:
+          CC: ${{ matrix.cc }}
+        run: cmake -S research/multi-host-memory-fabric-001/bridge -B build-bridge -DCMAKE_BUILD_TYPE=Debug -DCM_SANITIZE=${{ matrix.sanitize }}
+      - name: Configure Windows
+        if: runner.os == 'Windows'
+        run: cmake -S research/multi-host-memory-fabric-001/bridge -B build-bridge -DCM_SANITIZE=OFF
+      - run: cmake --build build-bridge --config Debug --parallel 4
+      - run: ctest --test-dir build-bridge -C Debug --output-on-failure -V
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bridge-${{ matrix.cc }}-log
+          path: build-bridge/Testing/Temporary/LastTest.log
+  esp32:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [stock, psram40]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Compile only, pinned IDF (no flashing)
+        run: |
+          docker run --rm -v "$PWD:/work" -w /work/research/multi-host-memory-fabric-001/firmware/cyd-memory -e PROFILE="${{ matrix.profile }}" espressif/idf:v5.4.2 bash -c '
+            set -euo pipefail
+            test "$(git -C "$IDF_PATH" rev-parse HEAD)" = f5c3654a1c2d2a01f7f67def7a0dc48e691f63c0
+            defaults=sdkconfig.defaults
+            if test "$PROFILE" = psram40; then defaults="$defaults;sdkconfig.psram40"; fi
+            idf.py -DSDKCONFIG_DEFAULTS="$defaults" set-target esp32
+            if test "$PROFILE" = psram40; then
+              grep -Fx CONFIG_SPIRAM=y sdkconfig
+              grep -Fx CONFIG_SPIRAM_SPEED_40M=y sdkconfig
+              grep -Fx CONFIG_D0WD_PSRAM_CS_IO=16 sdkconfig
+              grep -Fx CONFIG_D0WD_PSRAM_CLK_IO=17 sdkconfig
+              grep -Fx CONFIG_SPIRAM_USE_CAPS_ALLOC=y sdkconfig
+              grep -Fx CONFIG_SPIRAM_IGNORE_NOTFOUND=y sdkconfig
+            else
+              grep -Fx "# CONFIG_SPIRAM is not set" sdkconfig
+            fi
+            idf.py -DSDKCONFIG_DEFAULTS="$defaults" build
+            idf.py size | tee build/size.txt
+          '
+      - name: Source bind build evidence
+        run: |
+          B=research/multi-host-memory-fabric-001/firmware/cyd-memory
+          mkdir -p package
+          cp "$B"/sdkconfig "$B"/build/espl_cyd_memory.elf "$B"/build/espl_cyd_memory.bin "$B"/build/size.txt package/
+          git rev-parse HEAD > package/source.txt
+          printf '%s\n' 'DRAFT/HOLD. BUILD ONLY. DO NOT FLASH OR CONNECT UNQUALIFIED HARDWARE.' > package/DISPOSITION.txt
+          (cd package && sha256sum * > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cyd-${{ matrix.profile }}-build-only
+          path: package/
+  rp2350:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - run: sudo apt-get update && sudo apt-get install -y gcc-arm-none-eabi libnewlib-arm-none-eabi libstdc++-arm-none-eabi-newlib ninja-build
+      - run: |
+          git clone https://github.com/raspberrypi/pico-sdk.git "$RUNNER_TEMP/pico-sdk"
+          git -C "$RUNNER_TEMP/pico-sdk" checkout a1438dff1d38bd9c65dbd693f0e5db4b9ae91779
+          test "$(git -C "$RUNNER_TEMP/pico-sdk" rev-parse HEAD)" = a1438dff1d38bd9c65dbd693f0e5db4b9ae91779
+      - name: Passive fixture build only
+        env:
+          PICO_SDK_PATH: ${{ runner.temp }}/pico-sdk
+        run: |
+          cmake -S research/multi-host-memory-fabric-001/firmware/rp2350-spi-fixture -B build-rp -G Ninja -DPICO_BOARD=pico2 -DPICO_PLATFORM=rp2350-arm-s -DPICO_NO_PICOTOOL=1
+          cmake --build build-rp --parallel 4
+          mkdir -p package
+          cp build-rp/espl_memfabric_capture.elf build-rp/espl_memfabric_capture.bin package/
+          git rev-parse HEAD > package/source.txt
+          printf '%s\n' 'DRAFT/HOLD. BUILD ONLY. PASSIVE ISOLATED FIXTURE. NO PHYSICAL ACCEPTANCE.' > package/DISPOSITION.txt
+          (cd package && sha256sum * > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rp2350-capture-build-only
+          path: package/
+  cad:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - run: |
+          sudo add-apt-repository --yes ppa:kicad/kicad-9.0-releases
+          sudo apt-get update
+          sudo apt-get install --yes kicad kicad-footprints
+      - name: Parse and report only; unrouted prototype is expected to have violations
+        run: |
+          cd research/multi-host-memory-fabric-001/hardware
+          mkdir -p evidence
+          kicad-cli version | tee evidence/kicad-version.txt
+          kicad-cli sch export netlist --format kicadxml -o evidence/candidate.xml CYD-U4-MEM.kicad_sch
+          python3 - <<'PY'
+          import json, xml.etree.ElementTree as ET
+          from pathlib import Path
+          d=json.loads(Path("connection-contract.json").read_text())
+          expected={}
+          for pin in d["u4"]:
+              if pin["net"] is not None:
+                  expected[("J1",str(pin["n"]))]=pin["net"]
+          for pin in d["aux"]:
+              expected[("J2",str(pin["n"]))]=pin["net"]
+          for comp in d["components"]:
+              for i, net in enumerate(comp["pins"],1):
+                  expected[(comp["ref"],str(i))]=net
+          observed={}
+          nc=set()
+          for net in ET.parse("evidence/candidate.xml").findall(".//nets/net"):
+              nodes=net.findall("node")
+              name=net.attrib["name"]
+              for node in nodes:
+                  key=(node.attrib["ref"],node.attrib["pin"])
+                  if name.startswith("unconnected-"):
+                      assert len(nodes)==1
+                      nc.add(key)
+                  else:
+                      assert key not in observed
+                      observed[key]=name.lstrip("/")
+          assert observed==expected,(observed,expected)
+          assert nc=={("J1","1"),("J1","6")},nc
+          Path("evidence/schematic-pin-graph.json").write_text(json.dumps({"status":"PASS_LOGICAL_CONNECTIVITY_ONLY","connected_pins":len(observed),"disconnected_pins":sorted(nc),"physical":False},indent=2))
+          PY
+          kicad-cli sch erc -o evidence/erc.rpt CYD-U4-MEM.kicad_sch
+          kicad-cli pcb drc -o evidence/drc.rpt CYD-U4-MEM.kicad_pcb
+          /usr/bin/python3 - <<'PY'
+          import json, pcbnew
+          from pathlib import Path
+          d=json.loads(Path("connection-contract.json").read_text())
+          expected={}
+          for p in d["u4"]:
+              if p["net"] is not None:
+                  expected[("J1",str(p["n"]))]=p["net"]
+          for p in d["aux"]:
+              expected[("J2",str(p["n"]))]=p["net"]
+          for c in d["components"]:
+              for i,net in enumerate(c["pins"],1):
+                  expected[(c["ref"],str(i))]=net
+          board=pcbnew.LoadBoard("CYD-U4-MEM.kicad_pcb")
+          observed={}
+          for f in board.GetFootprints():
+              for p in f.Pads():
+                  key=(f.GetReference(),p.GetNumber())
+                  assert key not in observed
+                  observed[key]=p.GetNetname().lstrip("/")
+          assert observed==expected,(observed,expected)
+          assert not list(board.GetTracks()),"This checkpoint must remain an unrouted candidate"
+          Path("evidence/pcb-pad-graph.json").write_text(json.dumps({"status":"PASS_PAD_NET_ASSIGNMENTS_ONLY","pads":len(observed),"routes":0,"physical":False},indent=2))
+          PY
+          git rev-parse HEAD > evidence/source.txt
+          printf '%s\n' 'DRAFT/HOLD. CAD PARSE/REPORT ONLY; NOT ERC/DRC PASS OR RELEASE.' > evidence/DISPOSITION.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: provisional-cad-reports
+          path: research/multi-host-memory-fabric-001/hardware/evidence/

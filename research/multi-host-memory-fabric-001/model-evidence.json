@@ -1,0 +1,360 @@
+{
+  "status": "ANALYTICAL_AND_ABSTRACT_MODEL_ONLY",
+  "physical": false,
+  "transitionCases": 5376,
+  "assertions": 13031,
+  "pio": [
+    {
+      "hostMHz": 0.1,
+      "assumedPioMHz": 150,
+      "cyclesPerClock": 1500,
+      "idealFourInstructionLoopFits": true,
+      "idealSixInstructionLoopFits": true,
+      "illustrativeSixDummyClocksNs": 60000,
+      "idealQuadPayloadMBps": 0.05
+    },
+    {
+      "hostMHz": 1,
+      "assumedPioMHz": 150,
+      "cyclesPerClock": 150,
+      "idealFourInstructionLoopFits": true,
+      "idealSixInstructionLoopFits": true,
+      "illustrativeSixDummyClocksNs": 6000,
+      "idealQuadPayloadMBps": 0.5
+    },
+    {
+      "hostMHz": 4,
+      "assumedPioMHz": 150,
+      "cyclesPerClock": 37.5,
+      "idealFourInstructionLoopFits": true,
+      "idealSixInstructionLoopFits": true,
+      "illustrativeSixDummyClocksNs": 1500,
+      "idealQuadPayloadMBps": 2
+    },
+    {
+      "hostMHz": 10,
+      "assumedPioMHz": 150,
+      "cyclesPerClock": 15,
+      "idealFourInstructionLoopFits": true,
+      "idealSixInstructionLoopFits": true,
+      "illustrativeSixDummyClocksNs": 600,
+      "idealQuadPayloadMBps": 5
+    },
+    {
+      "hostMHz": 20,
+      "assumedPioMHz": 150,
+      "cyclesPerClock": 7.5,
+      "idealFourInstructionLoopFits": true,
+      "idealSixInstructionLoopFits": true,
+      "illustrativeSixDummyClocksNs": 300,
+      "idealQuadPayloadMBps": 10
+    },
+    {
+      "hostMHz": 40,
+      "assumedPioMHz": 150,
+      "cyclesPerClock": 3.75,
+      "idealFourInstructionLoopFits": false,
+      "idealSixInstructionLoopFits": false,
+      "illustrativeSixDummyClocksNs": 150,
+      "idealQuadPayloadMBps": 20
+    },
+    {
+      "hostMHz": 80,
+      "assumedPioMHz": 150,
+      "cyclesPerClock": 1.875,
+      "idealFourInstructionLoopFits": false,
+      "idealSixInstructionLoopFits": false,
+      "illustrativeSixDummyClocksNs": 75,
+      "idealQuadPayloadMBps": 40
+    }
+  ],
+  "fabric": [
+    {
+      "mhz": 1,
+      "slotGapUs": 0,
+      "slotUs": 8192,
+      "optimisticPayloadBytesPerSecond": 117187.5,
+      "handoverUs": 100,
+      "breakEvenOneWayBytes": 11.71875,
+      "breakEvenTwoWayEachBytes": 5.859375
+    },
+    {
+      "mhz": 1,
+      "slotGapUs": 0,
+      "slotUs": 8192,
+      "optimisticPayloadBytesPerSecond": 117187.5,
+      "handoverUs": 1000,
+      "breakEvenOneWayBytes": 117.1875,
+      "breakEvenTwoWayEachBytes": 58.59375
+    },
+    {
+      "mhz": 1,
+      "slotGapUs": 0,
+      "slotUs": 8192,
+      "optimisticPayloadBytesPerSecond": 117187.5,
+      "handoverUs": 10000,
+      "breakEvenOneWayBytes": 1171.875,
+      "breakEvenTwoWayEachBytes": 585.9375
+    },
+    {
+      "mhz": 1,
+      "slotGapUs": 100,
+      "slotUs": 8292,
+      "optimisticPayloadBytesPerSecond": 115774.24023154848,
+      "handoverUs": 100,
+      "breakEvenOneWayBytes": 11.577424023154848,
+      "breakEvenTwoWayEachBytes": 5.788712011577424
+    },
+    {
+      "mhz": 1,
+      "slotGapUs": 100,
+      "slotUs": 8292,
+      "optimisticPayloadBytesPerSecond": 115774.24023154848,
+      "handoverUs": 1000,
+      "breakEvenOneWayBytes": 115.77424023154848,
+      "breakEvenTwoWayEachBytes": 57.88712011577424
+    },
+    {
+      "mhz": 1,
+      "slotGapUs": 100,
+      "slotUs": 8292,
+      "optimisticPayloadBytesPerSecond": 115774.24023154848,
+      "handoverUs": 10000,
+      "breakEvenOneWayBytes": 1157.7424023154847,
+      "breakEvenTwoWayEachBytes": 578.8712011577423
+    },
+    {
+      "mhz": 1,
+      "slotGapUs": 500,
+      "slotUs": 8692,
+      "optimisticPayloadBytesPerSecond": 110446.38748274275,
+      "handoverUs": 100,
+      "breakEvenOneWayBytes": 11.044638748274274,
+      "breakEvenTwoWayEachBytes": 5.522319374137137
+    },
+    {
+      "mhz": 1,
+      "slotGapUs": 500,
+      "slotUs": 8692,
+      "optimisticPayloadBytesPerSecond": 110446.38748274275,
+      "handoverUs": 1000,
+      "breakEvenOneWayBytes": 110.44638748274275,
+      "breakEvenTwoWayEachBytes": 55.223193741371375
+    },
+    {
+      "mhz": 1,
+      "slotGapUs": 500,
+      "slotUs": 8692,
+      "optimisticPayloadBytesPerSecond": 110446.38748274275,
+      "handoverUs": 10000,
+      "breakEvenOneWayBytes": 1104.4638748274274,
+      "breakEvenTwoWayEachBytes": 552.2319374137137
+    },
+    {
+      "mhz": 4,
+      "slotGapUs": 0,
+      "slotUs": 2048,
+      "optimisticPayloadBytesPerSecond": 468750,
+      "handoverUs": 100,
+      "breakEvenOneWayBytes": 46.875,
+      "breakEvenTwoWayEachBytes": 23.4375
+    },
+    {
+      "mhz": 4,
+      "slotGapUs": 0,
+      "slotUs": 2048,
+      "optimisticPayloadBytesPerSecond": 468750,
+      "handoverUs": 1000,
+      "breakEvenOneWayBytes": 468.75,
+      "breakEvenTwoWayEachBytes": 234.375
+    },
+    {
+      "mhz": 4,
+      "slotGapUs": 0,
+      "slotUs": 2048,
+      "optimisticPayloadBytesPerSecond": 468750,
+      "handoverUs": 10000,
+      "breakEvenOneWayBytes": 4687.5,
+      "breakEvenTwoWayEachBytes": 2343.75
+    },
+    {
+      "mhz": 4,
+      "slotGapUs": 100,
+      "slotUs": 2148,
+      "optimisticPayloadBytesPerSecond": 446927.374301676,
+      "handoverUs": 100,
+      "breakEvenOneWayBytes": 44.692737430167604,
+      "breakEvenTwoWayEachBytes": 22.346368715083802
+    },
+    {
+      "mhz": 4,
+      "slotGapUs": 100,
+      "slotUs": 2148,
+      "optimisticPayloadBytesPerSecond": 446927.374301676,
+      "handoverUs": 1000,
+      "breakEvenOneWayBytes": 446.92737430167597,
+      "breakEvenTwoWayEachBytes": 223.46368715083798
+    },
+    {
+      "mhz": 4,
+      "slotGapUs": 100,
+      "slotUs": 2148,
+      "optimisticPayloadBytesPerSecond": 446927.374301676,
+      "handoverUs": 10000,
+      "breakEvenOneWayBytes": 4469.27374301676,
+      "breakEvenTwoWayEachBytes": 2234.63687150838
+    },
+    {
+      "mhz": 4,
+      "slotGapUs": 500,
+      "slotUs": 2548,
+      "optimisticPayloadBytesPerSecond": 376766.09105180536,
+      "handoverUs": 100,
+      "breakEvenOneWayBytes": 37.67660910518054,
+      "breakEvenTwoWayEachBytes": 18.83830455259027
+    },
+    {
+      "mhz": 4,
+      "slotGapUs": 500,
+      "slotUs": 2548,
+      "optimisticPayloadBytesPerSecond": 376766.09105180536,
+      "handoverUs": 1000,
+      "breakEvenOneWayBytes": 376.7660910518054,
+      "breakEvenTwoWayEachBytes": 188.3830455259027
+    },
+    {
+      "mhz": 4,
+      "slotGapUs": 500,
+      "slotUs": 2548,
+      "optimisticPayloadBytesPerSecond": 376766.09105180536,
+      "handoverUs": 10000,
+      "breakEvenOneWayBytes": 3767.6609105180537,
+      "breakEvenTwoWayEachBytes": 1883.8304552590268
+    },
+    {
+      "mhz": 10,
+      "slotGapUs": 0,
+      "slotUs": 819.2,
+      "optimisticPayloadBytesPerSecond": 1171875,
+      "handoverUs": 100,
+      "breakEvenOneWayBytes": 117.1875,
+      "breakEvenTwoWayEachBytes": 58.59375
+    },
+    {
+      "mhz": 10,
+      "slotGapUs": 0,
+      "slotUs": 819.2,
+      "optimisticPayloadBytesPerSecond": 1171875,
+      "handoverUs": 1000,
+      "breakEvenOneWayBytes": 1171.875,
+      "breakEvenTwoWayEachBytes": 585.9375
+    },
+    {
+      "mhz": 10,
+      "slotGapUs": 0,
+      "slotUs": 819.2,
+      "optimisticPayloadBytesPerSecond": 1171875,
+      "handoverUs": 10000,
+      "breakEvenOneWayBytes": 11718.75,
+      "breakEvenTwoWayEachBytes": 5859.375
+    },
+    {
+      "mhz": 10,
+      "slotGapUs": 100,
+      "slotUs": 919.2,
+      "optimisticPayloadBytesPerSecond": 1044386.4229765013,
+      "handoverUs": 100,
+      "breakEvenOneWayBytes": 104.43864229765013,
+      "breakEvenTwoWayEachBytes": 52.21932114882507
+    },
+    {
+      "mhz": 10,
+      "slotGapUs": 100,
+      "slotUs": 919.2,
+      "optimisticPayloadBytesPerSecond": 1044386.4229765013,
+      "handoverUs": 1000,
+      "breakEvenOneWayBytes": 1044.3864229765013,
+      "breakEvenTwoWayEachBytes": 522.1932114882507
+    },
+    {
+      "mhz": 10,
+      "slotGapUs": 100,
+      "slotUs": 919.2,
+      "optimisticPayloadBytesPerSecond": 1044386.4229765013,
+      "handoverUs": 10000,
+      "breakEvenOneWayBytes": 10443.864229765013,
+      "breakEvenTwoWayEachBytes": 5221.9321148825065
+    },
+    {
+      "mhz": 10,
+      "slotGapUs": 500,
+      "slotUs": 1319.2,
+      "optimisticPayloadBytesPerSecond": 727713.7659187386,
+      "handoverUs": 100,
+      "breakEvenOneWayBytes": 72.77137659187386,
+      "breakEvenTwoWayEachBytes": 36.38568829593693
+    },
+    {
+      "mhz": 10,
+      "slotGapUs": 500,
+      "slotUs": 1319.2,
+      "optimisticPayloadBytesPerSecond": 727713.7659187386,
+      "handoverUs": 1000,
+      "breakEvenOneWayBytes": 727.7137659187387,
+      "breakEvenTwoWayEachBytes": 363.85688295936933
+    },
+    {
+      "mhz": 10,
+      "slotGapUs": 500,
+      "slotUs": 1319.2,
+      "optimisticPayloadBytesPerSecond": 727713.7659187386,
+      "handoverUs": 10000,
+      "breakEvenOneWayBytes": 7277.137659187386,
+      "breakEvenTwoWayEachBytes": 3638.568829593693
+    }
+  ],
+  "workloads": [
+    {
+      "name": "stereo PCM 256 frames s16",
+      "bytes": 1024,
+      "deadlineUs": 5333.333333333333,
+      "oneWaySlots": 2,
+      "copyRoundTripFloorUsAt10MHz": 3276.8,
+      "residentObservationSlots": 1
+    },
+    {
+      "name": "FFT256 complex float32",
+      "bytes": 2048,
+      "oneWaySlots": 3,
+      "copyRoundTripFloorUsAt10MHz": 4915.200000000001,
+      "residentObservationSlots": 1
+    },
+    {
+      "name": "RGB565 320x240 framebuffer",
+      "bytes": 153600,
+      "oneWaySlots": 160,
+      "copyRoundTripFloorUsAt10MHz": 262144,
+      "residentObservationSlots": 1
+    },
+    {
+      "name": "512x512 byte grid",
+      "bytes": 262144,
+      "oneWaySlots": 274,
+      "copyRoundTripFloorUsAt10MHz": 448921.60000000003,
+      "residentObservationSlots": 1
+    },
+    {
+      "name": "1024x1024 byte grid",
+      "bytes": 1048576,
+      "oneWaySlots": 1093,
+      "copyRoundTripFloorUsAt10MHz": 1790771.2000000002,
+      "residentObservationSlots": 1
+    }
+  ],
+  "limitations": [
+    "ideal symbolic fault revocation, not electrical cutoff",
+    "no actual clocks, no DMA, no cache timing",
+    "payload floor excludes handshakes beyond assumed gap, protocol control and scheduling",
+    "resident observation one-slot is illustrative; workload-specific protocol overhead omitted"
+  ]
+}

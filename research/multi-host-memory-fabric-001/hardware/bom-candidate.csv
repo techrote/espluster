@@ -1,0 +1,8 @@
+Reference,Quantity,Value,Part,Population,Status
+U1,1,64Mbit 3.3V PSRAM,APS6404L-3SQR-SN,bench_only,exact_sourcing_and_grade_unverified
+R1,1,10k 0603,TBD,bench_only,bias_provisional
+R2,1,0R 0603,TBD,bench_only,SI_tuning_provisional
+C1,1,100nF 0603,TBD,bench_only,effective_C_unverified
+C2,1,1uF 0603,TBD,bench_only,effective_C_unverified
+J1,1,6 contact wire pads,custom provisional,bench_only,no_flash_CS_or_CLK_contact
+J2,1,2 wire pads,custom provisional,bench_only,independent_CE_and_CLK
