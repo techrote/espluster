@@ -1,0 +1,161 @@
+{
+  "schema": 1,
+  "baseline": "a10f71d661c7e0d7a5c7518700438345ec3dd106",
+  "scope": "footprint, component value and annotation corrections; no wires, pin assignments, net names or population changes",
+  "nets_added": [],
+  "nets_removed": [],
+  "pin_changes": [],
+  "changes": [
+    {
+      "reference": "J101",
+      "footprint_before": "",
+      "footprint_after": "Connector_PinHeader_2.54mm:PinHeader_1x10_P2.54mm_Vertical",
+      "classification": "mandatory for PCB netlist handoff; proposed generic THT implementation",
+      "pin_changes": [],
+      "routing": "confirm header geometry and clearance against PCB sibling; pin ordering unchanged"
+    },
+    {
+      "reference": "J102",
+      "footprint_before": "",
+      "footprint_after": "Connector_PinHeader_2.54mm:PinHeader_1x10_P2.54mm_Vertical",
+      "classification": "mandatory for PCB netlist handoff; proposed generic THT implementation",
+      "pin_changes": [],
+      "routing": "confirm header geometry and clearance against PCB sibling; pin ordering unchanged"
+    },
+    {
+      "reference": "J201",
+      "footprint_before": "",
+      "footprint_after": "Connector_PinHeader_2.54mm:PinHeader_1x10_P2.54mm_Vertical",
+      "classification": "mandatory for PCB netlist handoff; proposed generic THT implementation",
+      "pin_changes": [],
+      "routing": "confirm header geometry and clearance against PCB sibling; pin ordering unchanged"
+    },
+    {
+      "reference": "J202",
+      "footprint_before": "",
+      "footprint_after": "Connector_PinHeader_2.54mm:PinHeader_1x10_P2.54mm_Vertical",
+      "classification": "mandatory for PCB netlist handoff; proposed generic THT implementation",
+      "pin_changes": [],
+      "routing": "confirm header geometry and clearance against PCB sibling; pin ordering unchanged"
+    },
+    {
+      "reference": "J301",
+      "footprint_before": "",
+      "footprint_after": "Connector_PinHeader_2.54mm:PinHeader_1x05_P2.54mm_Vertical",
+      "classification": "mandatory for PCB netlist handoff; proposed generic THT implementation",
+      "pin_changes": [],
+      "routing": "confirm header geometry and clearance against PCB sibling; pin ordering unchanged"
+    },
+    {
+      "reference": "J302",
+      "footprint_before": "",
+      "footprint_after": "Connector_PinHeader_2.54mm:PinHeader_1x05_P2.54mm_Vertical",
+      "classification": "mandatory for PCB netlist handoff; proposed generic THT implementation",
+      "pin_changes": [],
+      "routing": "confirm header geometry and clearance against PCB sibling; pin ordering unchanged"
+    },
+    {
+      "reference": "J401",
+      "footprint_before": "",
+      "footprint_after": "Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical",
+      "classification": "mandatory for PCB netlist handoff; proposed generic THT implementation",
+      "pin_changes": [],
+      "routing": "confirm header geometry and clearance against PCB sibling; pin ordering unchanged"
+    },
+    {
+      "reference": "J501",
+      "footprint_before": "",
+      "footprint_after": "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical",
+      "classification": "mandatory for PCB netlist handoff; proposed generic THT implementation",
+      "pin_changes": [],
+      "routing": "confirm header geometry and clearance against PCB sibling; pin ordering unchanged"
+    },
+    {
+      "reference": "R5",
+      "value_before": "2.2k",
+      "value_after": "10k",
+      "classification": "mandatory for candidate DQ DC loading margin; startup verification pending",
+      "routing": "no copper or pad change; update value and BOM",
+      "pin_changes": []
+    },
+    {
+      "reference": "R6",
+      "value_before": "2.2k",
+      "value_after": "10k",
+      "classification": "mandatory for candidate DQ DC loading margin; startup verification pending",
+      "routing": "no copper or pad change; update value and BOM",
+      "pin_changes": []
+    },
+    {
+      "reference": "R7",
+      "value_before": "2.2k",
+      "value_after": "10k",
+      "classification": "mandatory for candidate DQ DC loading margin; startup verification pending",
+      "routing": "no copper or pad change; update value and BOM",
+      "pin_changes": []
+    },
+    {
+      "reference": "R8",
+      "value_before": "2.2k",
+      "value_after": "10k",
+      "classification": "mandatory for candidate DQ DC loading margin; startup verification pending",
+      "routing": "no copper or pad change; update value and BOM",
+      "pin_changes": []
+    },
+    {
+      "reference": "R105",
+      "value_before": "2.2k",
+      "value_after": "10k",
+      "classification": "mandatory for candidate DQ DC loading margin; startup verification pending",
+      "routing": "no copper or pad change; update value and BOM",
+      "pin_changes": []
+    },
+    {
+      "reference": "R106",
+      "value_before": "2.2k",
+      "value_after": "10k",
+      "classification": "mandatory for candidate DQ DC loading margin; startup verification pending",
+      "routing": "no copper or pad change; update value and BOM",
+      "pin_changes": []
+    },
+    {
+      "reference": "R107",
+      "value_before": "2.2k",
+      "value_after": "10k",
+      "classification": "mandatory for candidate DQ DC loading margin; startup verification pending",
+      "routing": "no copper or pad change; update value and BOM",
+      "pin_changes": []
+    },
+    {
+      "reference": "R108",
+      "value_before": "2.2k",
+      "value_after": "10k",
+      "classification": "mandatory for candidate DQ DC loading margin; startup verification pending",
+      "routing": "no copper or pad change; update value and BOM",
+      "pin_changes": []
+    }
+  ],
+  "component_catalogue_candidates": [
+    "U3",
+    "U13",
+    "Y1",
+    "Y11",
+    "C1",
+    "C2",
+    "C101",
+    "C102",
+    "C3-C7",
+    "C9",
+    "C103-C107",
+    "C109",
+    "C8",
+    "C10-C18",
+    "C21-C22",
+    "C108",
+    "C110-C118",
+    "C121-C122",
+    "C19",
+    "C119"
+  ],
+  "pcb_impact": "8 generic THT connector assignments; review placement and hole geometry, no QMI reroute required from this commit; independent ROM isolation change may require rerouting but is not implemented; eight existing DQ resistor values changed, same footprints"
+}
