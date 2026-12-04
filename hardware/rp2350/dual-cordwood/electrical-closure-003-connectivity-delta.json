@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "baseline": "a10f71d661c7e0d7a5c7518700438345ec3dd106",
-  "scope": "footprint and annotation corrections; no wires, pin assignments, net names, electrical values or population changes",
+  "scope": "footprint, component value and annotation corrections; no wires, pin assignments, net names or population changes",
   "nets_added": [],
   "nets_removed": [],
   "pin_changes": [],
@@ -69,6 +69,70 @@
       "classification": "mandatory for PCB netlist handoff; proposed generic THT implementation",
       "pin_changes": [],
       "routing": "confirm header geometry and clearance against PCB sibling; pin ordering unchanged"
+    },
+    {
+      "reference": "R5",
+      "value_before": "2.2k",
+      "value_after": "10k",
+      "classification": "mandatory for candidate DQ DC loading margin; startup verification pending",
+      "routing": "no copper or pad change; update value and BOM",
+      "pin_changes": []
+    },
+    {
+      "reference": "R6",
+      "value_before": "2.2k",
+      "value_after": "10k",
+      "classification": "mandatory for candidate DQ DC loading margin; startup verification pending",
+      "routing": "no copper or pad change; update value and BOM",
+      "pin_changes": []
+    },
+    {
+      "reference": "R7",
+      "value_before": "2.2k",
+      "value_after": "10k",
+      "classification": "mandatory for candidate DQ DC loading margin; startup verification pending",
+      "routing": "no copper or pad change; update value and BOM",
+      "pin_changes": []
+    },
+    {
+      "reference": "R8",
+      "value_before": "2.2k",
+      "value_after": "10k",
+      "classification": "mandatory for candidate DQ DC loading margin; startup verification pending",
+      "routing": "no copper or pad change; update value and BOM",
+      "pin_changes": []
+    },
+    {
+      "reference": "R105",
+      "value_before": "2.2k",
+      "value_after": "10k",
+      "classification": "mandatory for candidate DQ DC loading margin; startup verification pending",
+      "routing": "no copper or pad change; update value and BOM",
+      "pin_changes": []
+    },
+    {
+      "reference": "R106",
+      "value_before": "2.2k",
+      "value_after": "10k",
+      "classification": "mandatory for candidate DQ DC loading margin; startup verification pending",
+      "routing": "no copper or pad change; update value and BOM",
+      "pin_changes": []
+    },
+    {
+      "reference": "R107",
+      "value_before": "2.2k",
+      "value_after": "10k",
+      "classification": "mandatory for candidate DQ DC loading margin; startup verification pending",
+      "routing": "no copper or pad change; update value and BOM",
+      "pin_changes": []
+    },
+    {
+      "reference": "R108",
+      "value_before": "2.2k",
+      "value_after": "10k",
+      "classification": "mandatory for candidate DQ DC loading margin; startup verification pending",
+      "routing": "no copper or pad change; update value and BOM",
+      "pin_changes": []
     }
   ],
   "component_catalogue_candidates": [
@@ -93,5 +157,5 @@
     "C19",
     "C119"
   ],
-  "pcb_impact": "8 generic THT connector assignments; review placement and hole geometry, no QMI reroute required from this commit; independent ROM isolation change may require rerouting but is not implemented"
+  "pcb_impact": "8 generic THT connector assignments; review placement and hole geometry, no QMI reroute required from this commit; independent ROM isolation change may require rerouting but is not implemented; eight existing DQ resistor values changed, same footprints"
 }

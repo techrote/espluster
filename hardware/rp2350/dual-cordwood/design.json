@@ -139,7 +139,8 @@
     "Four worker header pin maps, fixed peer wiring, 22 idle-bias resistors and all123 engineering BOM references are checked against native KiCad XML; connector footprints and final passive MPNs remain open",
     "Diagnostic connector pin 9 is a 3V3 reference; omit the power wire for independently powered ESP32 workers. No hot plug or driving into unpowered devices; external hardware isolation not provided.",
     "Generic vertical 2.54 mm 1-row THT pin headers assigned; mechanical clearance and assembly method require PCB specialist confirmation.",
-    "A-MEM remains experimental and cannot be released on an unconditional normal boot claim: ROM CS0 flash reads may violate PSRAM CE timing; capture and corrective isolation decision required."
+    "A-MEM remains experimental and cannot be released on an unconditional normal boot claim: ROM CS0 flash reads may violate PSRAM CE timing; capture and corrective isolation decision required.",
+    "QMI DQ pull-downs R5–R8/R105–R108 are 10k 1%; clock R4/R104 remains 2.2k. Internal reset pull-ups on SD2/SD3 and ROM drive remain measured startup gates."
   ],
   "status": "DRAFT_HOLD_SOURCE_ONLY_NO_PCB_OR_HARDWARE_QUALIFICATION",
   "source_variant": "A-MEM direct native CS0 with static 1.8V QSPI_IOVDD/PSRAM",

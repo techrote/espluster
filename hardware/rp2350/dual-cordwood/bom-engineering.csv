@@ -8,7 +8,8 @@ R2 R102,2,,1k,Resistor_SMD:R_0603_1608Metric,,A-SAFE A-MEM,crystal series,ENGINE
 Y1 Y11,2,ABM8-272-T3,ABM8-272-T3 12MHz,Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm,C20625731,A-SAFE A-MEM,crystal,NO without review,catalogue identity candidate; order-time availability and electrical checks remain HOLD
 C1 C2 C101 C102,4,GRM1885C1H150JA01D,15pF,Capacitor_SMD:C_0603_1608Metric,C71651,A-SAFE A-MEM,crystal load,ENGINEERING,catalogue identity candidate; order-time availability and electrical checks remain HOLD
 R3 R103,2,,1k,Resistor_SMD:R_0603_1608Metric,,A-SAFE A-MEM,CE pullup to local 1V8,ENGINEERING,tile schematic only; DRAFT HOLD
-R4 R5 R6 R7 R8 R104 R105 R106 R107 R108,10,,2.2k,Resistor_SMD:R_0603_1608Metric,,A-SAFE A-MEM,QMI startup pulldown,ENGINEERING,tile schematic only; DRAFT HOLD
+R4 R104,2,,2.2k,Resistor_SMD:R_0603_1608Metric,,A-SAFE A-MEM,QMI CLK startup pulldown,ENGINEERING,exact sourcing open; DRAFT HOLD
+R5 R6 R7 R8 R105 R106 R107 R108,8,RC0603FR-0710KL,10k,Resistor_SMD:R_0603_1608Metric,C98220,A-SAFE A-MEM,QMI DQ startup pulldown,NO without review,1% 100mW; startup waveform and assembly availability remain HOLD
 R12 R112,2,,10k,Resistor_SMD:R_0603_1608Metric,,A-SAFE A-MEM,RUN pullup,ENGINEERING,tile schematic only; DRAFT HOLD
 C3 C4 C5 C6 C7 C9 C103 C104 C105 C106 C107 C109,12,GRM188Z71A475KE15D,4.7uF,Capacitor_SMD:C_0603_1608Metric,C913474,A-SAFE A-MEM,rail decoupling,ENGINEERING,catalogue candidate; effective capacitance under DC bias and regulator requirements unresolved; HOLD
 C8 C10 C11 C12 C13 C14 C15 C16 C17 C18 C21 C22 C108 C110 C111 C112 C113 C114 C115 C116 C117 C118 C121 C122,24,GRM188R71H104KA93D,100nF,Capacitor_SMD:C_0603_1608Metric,C77055,A-SAFE A-MEM,rail decoupling,ENGINEERING,catalogue identity candidate; order-time availability and electrical checks remain HOLD
