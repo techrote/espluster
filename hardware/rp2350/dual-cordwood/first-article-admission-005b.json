@@ -23,13 +23,15 @@
       "implemented": true,
       "disposition": "Diagnostic population with isolation parts fitted; PSRAM DNP; manufacturing HOLD",
       "psram": "DNP",
-      "static_qspi_1v8": true
+      "static_qspi_1v8": true,
+      "fitted_references": 244
     },
     "A-MEM": {
       "implemented": true,
       "disposition": "HOLD_005B_INTERNAL_RESET_RACE_WINDOW_BOUND_AND_RAMP_UNVERIFIED",
       "psram": "POP",
-      "static_qspi_1v8": true
+      "static_qspi_1v8": true,
+      "fitted_references": 246
     },
     "A-PG": {
       "implemented": false,
@@ -47,8 +49,8 @@
       "CLK low",
       "DQ0..3 low"
     ],
-    "rom_probe": "03h 24-bit address ~1MHz; isolation candidate prevents direct path when switches truly disabled",
-    "required_remediation": "Independent CS1 and bounded window implemented; require cutoff/normal duration inequalities, reset ordering, supply transients and physical layout before admission",
+    "rom_probe": "CS0 physically NC; CS1 only on inverted GP0. ROM CS1 size NONE checked before opt-in; internal reset/clock exposure while selected remains unresolved",
+    "required_remediation": "Resolve manufacturer-bounded full cutoff, controller/guard/load and reset ordering, rail validity/partial power; retain unresolved counterexamples. No physical activation.",
     "diagnostic_build_enable_default": false,
     "firmware_dwell_us": 1000,
     "nominal_mapped_candidate_hz": 15000000,
@@ -58,10 +60,14 @@
       "Internal reset race and independent fixture fail-safe authority",
       "Hard bound on CE assertion under stalls and debugger halt; grade-specific direct and mapped transaction limits",
       "Physical evidence and routing parasitics"
-    ]
+    ],
+    "guard_nominal_us": {
+      "cycle": 12.08,
+      "window": 6.32
+    }
   },
   "pcb": {
-    "status": "IMMUTABLE_DIRECT_QMI_PCB_DONOR_RETAINED; CURRENT_ISO005_NOT_ROUTED",
+    "status": "IMMUTABLE_DIRECT_QMI_PCB_DONOR_RETAINED; CURRENT_ISO005B_NOT_ROUTED",
     "board_mm": [
       104,
       72
@@ -73,5 +79,7 @@
     "jlc_stock": "NOT_VERIFIED",
     "gerbers": "NOT_AUTHORIZED",
     "order": "NOT_AUTHORIZED"
-  }
+  },
+  "electrical_disposition": "ELECTRICAL_HOLD",
+  "catalogue": "interlock-005b-timing-catalogue.json"
 }

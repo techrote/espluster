@@ -1,5 +1,5 @@
 {
-  "status": "DRAFT_HOLD",
+  "status": "ELECTRICAL_HOLD",
   "base": "5ec3c29708e69d7c1ebf49811fea69a2c19c99d2",
   "retained_pcb": "8d4377729ed1a68c752cacc77c6f566e62b857e7",
   "retained_blob": "c6397f6cad6f425cc5119f231a79a9f7b772e4a5",
@@ -1400,8 +1400,23 @@
         "pin": 3,
         "before": "M1_RUN",
         "after": "V3V3"
+      },
+      {
+        "tile": 0,
+        "ref": "U1",
+        "pin": 3,
+        "before": null,
+        "after": "TX_DONE"
+      },
+      {
+        "tile": 1,
+        "ref": "U11",
+        "pin": 3,
+        "before": null,
+        "after": "TX_DONE"
       }
     ]
   },
-  "notes": "Move PSRAM select from CS0 to GP0 via local inverter; route timer control separately from QMI; retain original PCB immutable. 005B added local circuitry not placed or routed. Fresh fixture edge latch; SESSION_STARTED loss of permission sticky fault; completion latch cleared at cycle end, gates off on first select release. No guaranteed sub-propagation glitch containment."
+  "notes": "Move PSRAM select from CS0 to GP0 via local inverter; route timer control separately from QMI; retain original PCB immutable. 005B added local circuitry not placed or routed. Fresh fixture edge latch; SESSION_STARTED loss of permission sticky fault; completion latch cleared at cycle end, gates off on first select release. No guaranteed sub-propagation glitch containment.; U55/U65 require both cycle and window; U108/U118 translate actual memory-side CE as digital witness; C48/C148 and R19/R119 added; normal timing and analog cutoff not admitted.",
+  "placement_study": "tools/study_interlock005b_placement.py"
 }
