@@ -185,7 +185,7 @@ jobs:
 
   owner_package:
     name: Windows resident compute owner archive
-    if: github.ref == 'refs/heads/development/resident-compute-002' || github.head_ref == 'development/resident-compute-002' || github.ref == 'refs/heads/qualification/first-article-qualification-003' || github.head_ref == 'qualification/first-article-qualification-003' || github.ref == 'refs/heads/integration/first-article-manufacturing-convergence-004' || github.head_ref == 'integration/first-article-manufacturing-convergence-004'
+    if: github.ref == 'refs/heads/development/resident-compute-002' || github.head_ref == 'development/resident-compute-002' || github.ref == 'refs/heads/qualification/first-article-qualification-003' || github.head_ref == 'qualification/first-article-qualification-003' || github.ref == 'refs/heads/integration/first-article-manufacturing-convergence-004' || github.head_ref == 'integration/first-article-manufacturing-convergence-004' || github.ref == 'refs/heads/hardware/native-qmi-isolation-closure-005' || github.head_ref == 'hardware/native-qmi-isolation-closure-005'
     needs: [host, rp2350, esp32s3, first_article_host, first_article_cad]
     runs-on: windows-2025
     steps:
@@ -220,6 +220,6 @@ jobs:
         run: python -B qualification/first_article/package_owner.py --repo . --resident owner-delivery/ESPLUSTER-Resident-Compute-002.zip --cad first-article-cad --output first-article-delivery
       - uses: actions/upload-artifact@v4
         with:
-          name: ESPLUSTER-First-Article-Qualification-003
+          name: ESPLUSTER-First-Article-ISO005
           path: first-article-delivery/
           if-no-files-found: error
