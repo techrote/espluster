@@ -11,8 +11,8 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: memfabric-${{ github.ref }}
-  cancel-in-progress: true
+  group: memfabric-${{ github.event.pull_request.head.sha || github.sha }}
+  cancel-in-progress: false
 jobs:
   model:
     strategy:
@@ -137,15 +137,72 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
-      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends kicad
+      - run: |
+          sudo add-apt-repository --yes ppa:kicad/kicad-9.0-releases
+          sudo apt-get update
+          sudo apt-get install --yes kicad kicad-footprints
       - name: Parse and report only; unrouted prototype is expected to have violations
         run: |
           cd research/multi-host-memory-fabric-001/hardware
           mkdir -p evidence
           kicad-cli version | tee evidence/kicad-version.txt
           kicad-cli sch export netlist --format kicadxml -o evidence/candidate.xml CYD-U4-MEM.kicad_sch
+          python3 - <<'PY'
+          import json, xml.etree.ElementTree as ET
+          from pathlib import Path
+          d=json.loads(Path("connection-contract.json").read_text())
+          expected={}
+          for pin in d["u4"]:
+              if pin["net"] is not None:
+                  expected[("J1",str(pin["n"]))]=pin["net"]
+          for pin in d["aux"]:
+              expected[("J2",str(pin["n"]))]=pin["net"]
+          for comp in d["components"]:
+              for i, net in enumerate(comp["pins"],1):
+                  expected[(comp["ref"],str(i))]=net
+          observed={}
+          nc=set()
+          for net in ET.parse("evidence/candidate.xml").findall(".//nets/net"):
+              nodes=net.findall("node")
+              name=net.attrib["name"]
+              for node in nodes:
+                  key=(node.attrib["ref"],node.attrib["pin"])
+                  if name.startswith("unconnected-"):
+                      assert len(nodes)==1
+                      nc.add(key)
+                  else:
+                      assert key not in observed
+                      observed[key]=name.lstrip("/")
+          assert observed==expected,(observed,expected)
+          assert nc=={("J1","1"),("J1","6")},nc
+          Path("evidence/schematic-pin-graph.json").write_text(json.dumps({"status":"PASS_LOGICAL_CONNECTIVITY_ONLY","connected_pins":len(observed),"disconnected_pins":sorted(nc),"physical":False},indent=2))
+          PY
           kicad-cli sch erc -o evidence/erc.rpt CYD-U4-MEM.kicad_sch
           kicad-cli pcb drc -o evidence/drc.rpt CYD-U4-MEM.kicad_pcb
+          /usr/bin/python3 - <<'PY'
+          import json, pcbnew
+          from pathlib import Path
+          d=json.loads(Path("connection-contract.json").read_text())
+          expected={}
+          for p in d["u4"]:
+              if p["net"] is not None:
+                  expected[("J1",str(p["n"]))]=p["net"]
+          for p in d["aux"]:
+              expected[("J2",str(p["n"]))]=p["net"]
+          for c in d["components"]:
+              for i,net in enumerate(c["pins"],1):
+                  expected[(c["ref"],str(i))]=net
+          board=pcbnew.LoadBoard("CYD-U4-MEM.kicad_pcb")
+          observed={}
+          for f in board.GetFootprints():
+              for p in f.Pads():
+                  key=(f.GetReference(),p.GetNumber())
+                  assert key not in observed
+                  observed[key]=p.GetNetname().lstrip("/")
+          assert observed==expected,(observed,expected)
+          assert not list(board.GetTracks()),"This checkpoint must remain an unrouted candidate"
+          Path("evidence/pcb-pad-graph.json").write_text(json.dumps({"status":"PASS_PAD_NET_ASSIGNMENTS_ONLY","pads":len(observed),"routes":0,"physical":False},indent=2))
+          PY
           git rev-parse HEAD > evidence/source.txt
           printf '%s\n' 'DRAFT/HOLD. CAD PARSE/REPORT ONLY; NOT ERC/DRC PASS OR RELEASE.' > evidence/DISPOSITION.txt
       - uses: actions/upload-artifact@v4
