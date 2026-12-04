@@ -16,9 +16,9 @@ import struct
 import sys
 import zlib
 
-SCHEMA = "espluster-first-article-v2-iso005"
+SCHEMA = "espluster-first-article-v3-iso005b"
 PROGRAMME = "2x2350Aw2xPSRAM-CORDWOOD"
-FREQUENCIES = (5_000_000,)
+FREQUENCIES = (15_000_000,)
 MAX_MEMORY = 8 * 1024 * 1024
 EXPECTED_CRC = 0x7A55DD55
 FIR_OUTPUT_CRCS = [0x51E766E9] + [0xE134FE8A]*7
@@ -34,9 +34,9 @@ STAGES = {
         "independent_reset", "safe_build_refuses_arm",
         "warm_reset_isolation_race", "debugger_loss_and_safe_recovery")),
     "P2": ("Each PSRAM independently", (
-        "iso005_a_mem_population", "continuous_1v8_observed",
+        "iso005b_standard_grade_population", "continuous_1v8_observed",
         "exact_grade_and_ce_limit", "isolation_enable_and_initialization_dwell",
-        "scope_both_sides_clock_select_deselect", "stalled_select_fault_containment",
+        "scope_both_sides_clock_select_deselect", "stalled_select_fault_containment", "nonretriggerable_window_and_cycle", "fault_latch_and_fresh_epoch", "cs1_inversion_and_cs0_isolation",
         "each_tile_verified_prefix", "manual_frequency_admission",
         "psram_fault_quarantine")),
     "P3": ("Peer link", (
@@ -526,7 +526,7 @@ class Validator:
                         needed = set(FREQUENCIES[:FREQUENCIES.index(hz)])
                         self.check(needed <= seen, stage, "higher frequency lacks earlier admitted clean steps")
                         seen.add(hz)
-                self.check(FREQUENCIES[0] in seen, stage, f"tile {tile} lacks clean 5 MHz initial record")
+                self.check(FREQUENCIES[0] in seen, stage, f"tile {tile} lacks clean 15 MHz initial record")
         if stage == "P3":
             peers = {c.get("after", {}).get("role"): c for c in by_kind("transport")
                      if c.get("after", {}).get("role") in (2, 3)}

@@ -31,7 +31,7 @@ typedef struct {
 /* Write arguments and command, then command_sequence LAST. */
 volatile machine_mailbox cm_machine_mailbox={
  .magic=UINT32_C(0x434d4d31),.version=1,.worker_mask=1,.requested_hz=100000,
- .psram_requested_hz=5000000,.verify_bytes=4096,.verify_seed=0x2350a,
+ .psram_requested_hz=B05_MAPPED_HZ,.verify_bytes=4096,.verify_seed=0x2350a,
  .experimental=CM_MACHINE_EXPERIMENTAL,.source=CM_SOURCE_SHA
 };
 static fr_bank bank;static cm_service service;static cm_psram memory;static cm_qmi_target qmi;
@@ -141,7 +141,7 @@ static void poll_port(unsigned p,uint64_t now){
 int main(void){
  qmi.abort_requested=&cm_machine_mailbox.abort_requested;cm_qmi_safe_idle(&qmi);
  cm_psram_profile profile;cm_psram_io io=cm_qmi_io(&qmi);
- if(!cm_psram_make_profile(clock_get_hz(clk_sys),5000000,&profile)||!cm_psram_init(&memory,&io,&profile))state=MACHINE_FAILED;
+ if(!cm_psram_make_profile(clock_get_hz(clk_sys),B05_MAPPED_HZ,&profile)||!cm_psram_init(&memory,&io,&profile))state=MACHINE_FAILED;
  report(0);
  for(;;){
   if(state==MACHINE_RUNNING&&(memory.state==CM_PSRAM_QUARANTINED||(qmi.mapped&&!cm_qmi_poll(&qmi)))){stop_machine(MACHINE_FAILED);bank.capacity=0;report(1);}

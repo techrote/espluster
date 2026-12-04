@@ -177,8 +177,8 @@ class QualificationRecords(unittest.TestCase):
             for field in Q.WIDE_COUNTERS["qmi"]:
                 snap[field+"_low"] = snap[field+"_high"] = 0
             snap.update(snapshot_begin=2, snapshot_end=2, experimental=1)
-        c["after"].update(state=3, result=0, requested_hz=5000000,
-                          nominal_hz=5000000, test_bytes=4096, verified_bytes=4096,
+        c["after"].update(state=3, result=0, requested_hz=15000000,
+                          nominal_hz=15000000, test_bytes=4096, verified_bytes=4096,
                           read_bytes_low=8704, write_bytes_low=8192,
                           transactions_low=200, id=[0x00405D00, 0])
         return c

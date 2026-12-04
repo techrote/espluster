@@ -3,7 +3,7 @@
 #include <stdint.h>
 enum cm_qmi_command { CM_QMI_STATUS=1,CM_QMI_ARM=2,CM_QMI_PROBE=3,
                       CM_QMI_VERIFY=4,CM_QMI_STOP=5 };
-#define CM_QMI_A_MEM_KEY UINT32_C(0x49534f35) /* ISO005 only; old direct population key rejected */
+#define CM_QMI_A_MEM_KEY UINT32_C(0x49303542) /* ISO005B standard-grade only; legacy keys rejected */
 typedef struct {
     /* Write arguments/command then command_seq LAST. */
     uint32_t command_seq,command,arm_key,population_key,requested_hz,test_bytes,seed,abort_requested;

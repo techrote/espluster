@@ -99,6 +99,13 @@
       "fixture": 3,
       "pg": 24,
       "gate": 25
+    },
+    "interlock_gpio": {
+      "cs1": 0,
+      "ticket": 26,
+      "fault": 27,
+      "cycle": 28,
+      "window": 29
     }
   },
   "hardware_evidence": {

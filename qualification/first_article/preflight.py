@@ -233,7 +233,7 @@ def package_check(root, identity, pop, hw, native_dir, fitted):
     require(REQUIRED<=set(p.name for p in root.iterdir()),"missing release outputs")
     hashes=checksums(root)
     m=read_json(root/"source-manifest.json")
-    require(m.get("schema")==1 and m.get("population")==pop and m.get("revision")=="Rev-A-ISO005","release revision/population mismatch")
+    require(m.get("schema")==1 and m.get("population")==pop and m.get("revision")=="Rev-A-ISO005B","release revision/population mismatch")
     for k in ("source_commit","source_tree","hardware_files"): require(m.get(k)==identity[k],"release identity mismatch "+k)
     require(m.get("kicad_version")==read_json(native_dir/"erc.json")["kicad_version"],"release KiCad version mismatch")
     require(m.get("files")=={k:v for k,v in hashes.items() if k!="source-manifest.json"},"source manifest output inventory mismatch")
@@ -256,7 +256,7 @@ def package_check(root, identity, pop, hw, native_dir, fitted):
 
 def qualify(repo,out,pop,package=None,kicad="kicad-cli"):
     out.mkdir(parents=True,exist_ok=False)
-    report={"schema":1,"revision":"Rev-A-ISO005","population":pop,"disposition":"DRAFT_HOLD",
+    report={"schema":1,"revision":"Rev-A-ISO005B","population":pop,"disposition":"DRAFT_HOLD",
             "fabrication_authorized":False,"physical_acceptance":False,"checks":{}}
     def gate(name, fn):
         try:
@@ -322,7 +322,7 @@ def qualify(repo,out,pop,package=None,kicad="kicad-cli"):
     elif package:
         mark("release_package","NOT_RUN","native source/PCB/export evidence unavailable")
     else: mark("release_package","HOLD","no release package supplied")
-    policy_path=hw/"first-article-admission-005.json"
+    policy_path=hw/"first-article-admission-005b.json"
     if src_ok and policy_path.is_file():
         policy=read_json(policy_path)
         require(policy["fabrication_authorized"] is False and policy["physical_qualification"]=="NOT_RUN","unsafe admission policy")

@@ -3,7 +3,7 @@
 #include "pico/stdlib.h"
 #include "hardware/clocks.h"
 #include "hardware/sync.h"
-volatile cm_qmi_mailbox qmi_mailbox={.requested_hz=5000000,.test_bytes=4096,.seed=0x2350a};
+volatile cm_qmi_mailbox qmi_mailbox={.requested_hz=B05_MAPPED_HZ,.test_bytes=4096,.seed=0x2350a};
 static cm_psram memory;
 static cm_qmi_target target;
 static uint32_t snapshot;
@@ -27,7 +27,7 @@ int main(void){
     target.abort_requested=&qmi_mailbox.abort_requested;
     cm_qmi_safe_idle(&target);
     cm_psram_profile profile;cm_psram_io io=cm_qmi_io(&target);
-    bool initialized=cm_psram_make_profile(clock_get_hz(clk_sys),5000000,&profile)&&cm_psram_init(&memory,&io,&profile);
+    bool initialized=cm_psram_make_profile(clock_get_hz(clk_sys),B05_MAPPED_HZ,&profile)&&cm_psram_init(&memory,&io,&profile);
     if(!initialized){qmi_mailbox.result=3;for(;;)tight_loop_contents();}
     uint32_t last=0;report(0,last);
     for(;;){

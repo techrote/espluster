@@ -19,7 +19,10 @@ option(CM_MACHINE_EXPERIMENTAL "Compile explicitly armed custom-board I/O candid
 set(CM_SOURCE_SHA "unverified-local-build" CACHE STRING "Exact application source revision")
 set(CM_ROOT ${CMAKE_CURRENT_LIST_DIR}/../..)
 set(FR_ROOT ${CM_ROOT}/../fabric)
-option(CM_QMI_ISO005_ENABLE "Compile hardware enable path for separately admitted ISO005 fixture only" OFF)
+option(CM_QMI_ISO005B_ENABLE "Compile hardware enable path for separately admitted ISO005B fixture only" OFF)
+if(CM_QMI_ISO005_ENABLE OR (CM_QMI_ISO005B_ENABLE AND NOT CM_MACHINE_EXPERIMENTAL))
+ message(FATAL_ERROR "legacy opt-in or non-experimental ISO005B enable refused")
+endif()
 add_executable(espl_compute_machine main.c
  ${CM_ROOT}/src/service.c ${CM_ROOT}/src/transport.c ${CM_ROOT}/pico/cm_pio_link.c
  ${CM_ROOT}/memory/psram_guard.c ../rp2350-qmi/rp2350_qmi.c
@@ -29,7 +32,7 @@ target_include_directories(espl_compute_machine PRIVATE ${CM_ROOT}/include ${CM_
  ${CM_ROOT}/memory ${CM_ROOT}/pico ${FR_ROOT}/include ../rp2350-qmi)
 target_link_libraries(espl_compute_machine pico_stdlib hardware_pio hardware_dma hardware_gpio hardware_clocks hardware_sync m)
 target_compile_options(espl_compute_machine PRIVATE -Wall -Wextra -Werror -fstack-usage)
-target_compile_definitions(espl_compute_machine PRIVATE CM_QMI_ISO005_ENABLE=$<BOOL:${CM_QMI_ISO005_ENABLE}> CM_MACHINE_EXPERIMENTAL=$<BOOL:${CM_MACHINE_EXPERIMENTAL}>
+target_compile_definitions(espl_compute_machine PRIVATE CM_QMI_ISO005B_ENABLE=$<BOOL:${CM_QMI_ISO005B_ENABLE}> CM_MACHINE_EXPERIMENTAL=$<BOOL:${CM_MACHINE_EXPERIMENTAL}>
  CM_QMI_EXPERIMENTAL=$<BOOL:${CM_MACHINE_EXPERIMENTAL}>
  CM_SOURCE_SHA="${CM_SOURCE_SHA}" PICO_RUNTIME_NO_INIT_PSRAM=1 PICO_AUTO_DETECT_PSRAM=0 PICO_AUTO_DETECT_PSRAM_CS=0)
 pico_generate_pio_header(espl_compute_machine ${CM_ROOT}/pico/cm_spi_slot.pio)

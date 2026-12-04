@@ -44,13 +44,13 @@ def new_session(root, manifest,qc,pop,operator,board,kind):
     record["session"].update({"id":uuid.uuid4().hex,"operator":operator,"started_utc":datetime.datetime.now(datetime.timezone.utc).isoformat(),
                               "population_ref":pop,"board_serials":[board+"/M0",board+"/M1"]})
     meta={"schema":1,"kind":kind,"physical_admission":False,"source":manifest["source"],"tree":manifest["tree"],
-          "revision":"Rev-A-ISO005","population":pop,"board":board,"debugger":"","M0_endpoint":"","M1_endpoint":"",
+          "revision":"Rev-A-ISO005B","population":pop,"board":board,"debugger":"","M0_endpoint":"","M1_endpoint":"",
           "serial_endpoints":{},"status":"DRAFT_HOLD"}
     atomic(root/"session.json",meta);atomic(root/"record.json",record)
 def session(root, manifest,qc):
     meta=read_json(root/"session.json");rec=read_json(root/"record.json")
     require(meta["source"]==manifest["source"]==rec["source_sha"] and meta["tree"]==manifest["tree"],"session source mismatch")
-    require(meta["revision"]=="Rev-A-ISO005" and meta["population"] in ("A-SAFE","A-MEM")
+    require(meta["revision"]=="Rev-A-ISO005B" and meta["population"] in ("A-SAFE","A-MEM")
             and rec["session"]["population_ref"]==meta["population"],"session board/population mismatch")
     require(rec["session"]["board_serials"]==[meta["board"]+"/M0",meta["board"]+"/M1"],"session tile identity mismatch")
     require(meta["kind"] in ("OFFLINE_DEMO","OWNER_OBSERVATION") and meta["physical_admission"] is False,"unrecognized evidence category")
@@ -89,15 +89,15 @@ def qmi_snapshot(path):
     d["id"]=[d.pop("id0"),d.pop("id1")]
     return d
 def isolation_snapshot(path):
-    """Read the separate ISO005 diagnostic ABI. Not an electrical observation."""
-    fields="begin magic version state reason request fixture pg gate dwell_us requests build_enable end".split()
-    b=path.read_bytes()
-    require(len(b)==52,"incorrect ISO005 diagnostic dump length")
-    d=dict(zip(fields,struct.unpack("<13I",b)))
-    require(d["magic"]==0x49534f35 and d["version"]==1,"ISO005 diagnostic identity mismatch")
-    require(d["begin"]==d["end"] and d["begin"]!=0 and not d["begin"]%2,"incoherent ISO005 snapshot")
-    require(d["state"]<=6 and d["reason"]<=7,"invalid ISO005 diagnostic enum")
-    require(all(d[k] in (0,1) for k in ("request","fixture","pg","gate","build_enable")),"invalid ISO005 boolean")
+    """Separate 005B diagnostic object; no analogue or physical claim."""
+    fields="begin magic version state reason request fixture pg gate dwell_us requests build_enable fault cycle window selected completed grade_ce_ns profile_hz end".split()
+    b=path.read_bytes();require(len(b)==80,"incorrect ISO005B diagnostic dump length")
+    d=dict(zip(fields,struct.unpack("<20I",b)))
+    require(d["magic"]==0x49303542 and d["version"]==2,"ISO005B identity mismatch")
+    require(d["begin"]==d["end"] and d["begin"]!=0 and not d["begin"]%2,"incoherent 005B snapshot")
+    require(d["state"]<=6 and d["reason"]<=7,"invalid diagnostic enum")
+    require(all(d[k] in (0,1) for k in ("request","fixture","pg","gate","build_enable","fault","cycle","window","selected")),"invalid digital observation")
+    require(d["grade_ce_ns"]==8000 and d["profile_hz"]==15000000 and d["completed"]<=d["requests"],"invalid standard-grade profile or ticket counts")
     return d
 def mailbox_snapshot(kind,path,source,repeat=None):
     """Decode externally captured idle SRAM bytes; never connect to a probe."""
