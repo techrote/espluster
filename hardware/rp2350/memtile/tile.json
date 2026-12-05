@@ -1,0 +1,1953 @@
+{
+  "revision": "MT-A0-F0-ISOLATED",
+  "status": "Draft/HOLD",
+  "ports": [
+    "V3V3",
+    "GND",
+    "RUN",
+    "SWCLK",
+    "SWDIO",
+    "ARM",
+    "UART_TX",
+    "UART_RX",
+    "GP4",
+    "GP5",
+    "GP6",
+    "GP7",
+    "GP8",
+    "GP9",
+    "GP10",
+    "GP11",
+    "GP12",
+    "GP13",
+    "GP14",
+    "GP15",
+    "GP16",
+    "GP17",
+    "GP18",
+    "GP19",
+    "GP20",
+    "GP21",
+    "GP22",
+    "GP23",
+    "GP24",
+    "GP25",
+    "GP26",
+    "GP27",
+    "GP28",
+    "GP29"
+  ],
+  "components": [
+    {
+      "ref": "U1",
+      "symbol": "RP2350A",
+      "value": "RP2350A A4 candidate",
+      "fp": "Package_DFN_QFN:QFN-60-1EP_7x7mm_P0.4mm_EP3.4x3.4mm",
+      "lcsc": "C42411118",
+      "pins": [
+        {
+          "n": 1,
+          "name": "IOVDD",
+          "net": "V3V3",
+          "type": "W"
+        },
+        {
+          "n": 2,
+          "name": "GPIO0",
+          "net": "UART_TX",
+          "type": "B"
+        },
+        {
+          "n": 3,
+          "name": "GPIO1",
+          "net": "UART_RX",
+          "type": "B"
+        },
+        {
+          "n": 4,
+          "name": "GPIO2",
+          "net": "QMI_ENABLE",
+          "type": "B"
+        },
+        {
+          "n": 5,
+          "name": "GPIO3",
+          "net": "ARM",
+          "type": "B"
+        },
+        {
+          "n": 6,
+          "name": "DVDD",
+          "net": "V1V1",
+          "type": "W"
+        },
+        {
+          "n": 7,
+          "name": "GPIO4",
+          "net": "GP4",
+          "type": "B"
+        },
+        {
+          "n": 8,
+          "name": "GPIO5",
+          "net": "GP5",
+          "type": "B"
+        },
+        {
+          "n": 9,
+          "name": "GPIO6",
+          "net": "GP6",
+          "type": "B"
+        },
+        {
+          "n": 10,
+          "name": "GPIO7",
+          "net": "GP7",
+          "type": "B"
+        },
+        {
+          "n": 11,
+          "name": "IOVDD",
+          "net": "V3V3",
+          "type": "W"
+        },
+        {
+          "n": 12,
+          "name": "GPIO8",
+          "net": "GP8",
+          "type": "B"
+        },
+        {
+          "n": 13,
+          "name": "GPIO9",
+          "net": "GP9",
+          "type": "B"
+        },
+        {
+          "n": 14,
+          "name": "GPIO10",
+          "net": "GP10",
+          "type": "B"
+        },
+        {
+          "n": 15,
+          "name": "GPIO11",
+          "net": "GP11",
+          "type": "B"
+        },
+        {
+          "n": 16,
+          "name": "GPIO12",
+          "net": "GP12",
+          "type": "B"
+        },
+        {
+          "n": 17,
+          "name": "GPIO13",
+          "net": "GP13",
+          "type": "B"
+        },
+        {
+          "n": 18,
+          "name": "GPIO14",
+          "net": "GP14",
+          "type": "B"
+        },
+        {
+          "n": 19,
+          "name": "GPIO15",
+          "net": "GP15",
+          "type": "B"
+        },
+        {
+          "n": 20,
+          "name": "IOVDD",
+          "net": "V3V3",
+          "type": "W"
+        },
+        {
+          "n": 21,
+          "name": "XIN",
+          "net": "XIN",
+          "type": "I"
+        },
+        {
+          "n": 22,
+          "name": "XOUT",
+          "net": "XOUT",
+          "type": "O"
+        },
+        {
+          "n": 23,
+          "name": "DVDD",
+          "net": "V1V1",
+          "type": "W"
+        },
+        {
+          "n": 24,
+          "name": "SWCLK",
+          "net": "SWCLK",
+          "type": "I"
+        },
+        {
+          "n": 25,
+          "name": "SWDIO",
+          "net": "SWDIO",
+          "type": "B"
+        },
+        {
+          "n": 26,
+          "name": "RUN",
+          "net": "RUN",
+          "type": "I"
+        },
+        {
+          "n": 27,
+          "name": "GPIO16",
+          "net": "GP16",
+          "type": "B"
+        },
+        {
+          "n": 28,
+          "name": "GPIO17",
+          "net": "GP17",
+          "type": "B"
+        },
+        {
+          "n": 29,
+          "name": "GPIO18",
+          "net": "GP18",
+          "type": "B"
+        },
+        {
+          "n": 30,
+          "name": "IOVDD",
+          "net": "V3V3",
+          "type": "W"
+        },
+        {
+          "n": 31,
+          "name": "GPIO19",
+          "net": "GP19",
+          "type": "B"
+        },
+        {
+          "n": 32,
+          "name": "GPIO20",
+          "net": "GP20",
+          "type": "B"
+        },
+        {
+          "n": 33,
+          "name": "GPIO21",
+          "net": "GP21",
+          "type": "B"
+        },
+        {
+          "n": 34,
+          "name": "GPIO22",
+          "net": "GP22",
+          "type": "B"
+        },
+        {
+          "n": 35,
+          "name": "GPIO23",
+          "net": "GP23",
+          "type": "B"
+        },
+        {
+          "n": 36,
+          "name": "GPIO24",
+          "net": "GP24",
+          "type": "B"
+        },
+        {
+          "n": 37,
+          "name": "GPIO25",
+          "net": "GP25",
+          "type": "B"
+        },
+        {
+          "n": 38,
+          "name": "IOVDD",
+          "net": "V3V3",
+          "type": "W"
+        },
+        {
+          "n": 39,
+          "name": "DVDD",
+          "net": "V1V1",
+          "type": "W"
+        },
+        {
+          "n": 40,
+          "name": "GPIO26",
+          "net": "GP26",
+          "type": "B"
+        },
+        {
+          "n": 41,
+          "name": "GPIO27",
+          "net": "GP27",
+          "type": "B"
+        },
+        {
+          "n": 42,
+          "name": "GPIO28",
+          "net": "GP28",
+          "type": "B"
+        },
+        {
+          "n": 43,
+          "name": "GPIO29",
+          "net": "GP29",
+          "type": "B"
+        },
+        {
+          "n": 44,
+          "name": "ADC_AVDD",
+          "net": "V3V3",
+          "type": "W"
+        },
+        {
+          "n": 45,
+          "name": "IOVDD",
+          "net": "V3V3",
+          "type": "W"
+        },
+        {
+          "n": 46,
+          "name": "VREG_AVDD",
+          "net": "VREG_A",
+          "type": "W"
+        },
+        {
+          "n": 47,
+          "name": "VREG_PGND",
+          "net": "GND",
+          "type": "W"
+        },
+        {
+          "n": 48,
+          "name": "VREG_LX",
+          "net": "LX",
+          "type": "O"
+        },
+        {
+          "n": 49,
+          "name": "VREG_VIN",
+          "net": "V3V3",
+          "type": "W"
+        },
+        {
+          "n": 50,
+          "name": "VREG_FB",
+          "net": "V1V1",
+          "type": "W"
+        },
+        {
+          "n": 51,
+          "name": "USB_DM",
+          "net": null,
+          "type": "I"
+        },
+        {
+          "n": 52,
+          "name": "USB_DP",
+          "net": null,
+          "type": "I"
+        },
+        {
+          "n": 53,
+          "name": "USB_OTP_VDD",
+          "net": "V3V3",
+          "type": "W"
+        },
+        {
+          "n": 54,
+          "name": "QSPI_IOVDD",
+          "net": "V1V8",
+          "type": "W"
+        },
+        {
+          "n": 55,
+          "name": "QSPI_SD3",
+          "net": "Q_D3",
+          "type": "B"
+        },
+        {
+          "n": 56,
+          "name": "QSPI_SCLK",
+          "net": "Q_CLK",
+          "type": "O"
+        },
+        {
+          "n": 57,
+          "name": "QSPI_SD0",
+          "net": "Q_D0",
+          "type": "B"
+        },
+        {
+          "n": 58,
+          "name": "QSPI_SD2",
+          "net": "Q_D2",
+          "type": "B"
+        },
+        {
+          "n": 59,
+          "name": "QSPI_SD1",
+          "net": "Q_D1",
+          "type": "B"
+        },
+        {
+          "n": 60,
+          "name": "QSPI_SS",
+          "net": "Q_CS",
+          "type": "O"
+        },
+        {
+          "n": 61,
+          "name": "EP_GND",
+          "net": "GND",
+          "type": "W"
+        }
+      ],
+      "x": 3100,
+      "y": 2900,
+      "section": "tile",
+      "note": "A4 stepping and land pattern HOLD"
+    },
+    {
+      "ref": "U2",
+      "symbol": "APS6404L",
+      "value": "APS6404L-SQN-SN",
+      "fp": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+      "lcsc": "C5360304",
+      "pins": [
+        {
+          "n": 1,
+          "name": "CE_n",
+          "net": "M_CS",
+          "type": "I"
+        },
+        {
+          "n": 2,
+          "name": "SIO1",
+          "net": "M_D1",
+          "type": "B"
+        },
+        {
+          "n": 3,
+          "name": "SIO2",
+          "net": "M_D2",
+          "type": "B"
+        },
+        {
+          "n": 4,
+          "name": "VSS",
+          "net": "GND",
+          "type": "W"
+        },
+        {
+          "n": 5,
+          "name": "SIO0",
+          "net": "M_D0",
+          "type": "B"
+        },
+        {
+          "n": 6,
+          "name": "SCLK",
+          "net": "M_CLK",
+          "type": "I"
+        },
+        {
+          "n": 7,
+          "name": "SIO3",
+          "net": "M_D3",
+          "type": "B"
+        },
+        {
+          "n": 8,
+          "name": "VDD",
+          "net": "V1V8",
+          "type": "W"
+        }
+      ],
+      "x": 11000,
+      "y": 2200,
+      "section": "tile",
+      "note": ""
+    },
+    {
+      "ref": "U3",
+      "symbol": "CBTLV3245A",
+      "value": "SN74CBTLV3245APWR",
+      "fp": "Package_SO:TSSOP-20_4.4x6.5mm_P0.65mm",
+      "lcsc": "C7156",
+      "pins": [
+        {
+          "n": 1,
+          "name": "NC",
+          "net": null,
+          "type": "N"
+        },
+        {
+          "n": 2,
+          "name": "A1",
+          "net": "Q_CS",
+          "type": "P"
+        },
+        {
+          "n": 3,
+          "name": "A2",
+          "net": "Q_D1",
+          "type": "P"
+        },
+        {
+          "n": 4,
+          "name": "A3",
+          "net": "Q_D2",
+          "type": "P"
+        },
+        {
+          "n": 5,
+          "name": "A4",
+          "net": "Q_D0",
+          "type": "P"
+        },
+        {
+          "n": 6,
+          "name": "A5",
+          "net": "Q_CLK",
+          "type": "P"
+        },
+        {
+          "n": 7,
+          "name": "A6",
+          "net": "Q_D3",
+          "type": "P"
+        },
+        {
+          "n": 8,
+          "name": "A7",
+          "net": null,
+          "type": "P"
+        },
+        {
+          "n": 9,
+          "name": "A8",
+          "net": null,
+          "type": "P"
+        },
+        {
+          "n": 10,
+          "name": "GND",
+          "net": "GND",
+          "type": "W"
+        },
+        {
+          "n": 11,
+          "name": "B8",
+          "net": null,
+          "type": "P"
+        },
+        {
+          "n": 12,
+          "name": "B7",
+          "net": null,
+          "type": "P"
+        },
+        {
+          "n": 13,
+          "name": "B6",
+          "net": "M_D3",
+          "type": "P"
+        },
+        {
+          "n": 14,
+          "name": "B5",
+          "net": "M_CLK",
+          "type": "P"
+        },
+        {
+          "n": 15,
+          "name": "B4",
+          "net": "M_D0",
+          "type": "P"
+        },
+        {
+          "n": 16,
+          "name": "B3",
+          "net": "M_D2",
+          "type": "P"
+        },
+        {
+          "n": 17,
+          "name": "B2",
+          "net": "M_D1",
+          "type": "P"
+        },
+        {
+          "n": 18,
+          "name": "B1",
+          "net": "M_CS",
+          "type": "P"
+        },
+        {
+          "n": 19,
+          "name": "OE_n",
+          "net": "BUS_OE_N",
+          "type": "I"
+        },
+        {
+          "n": 20,
+          "name": "VCC",
+          "net": "V3V3",
+          "type": "W"
+        }
+      ],
+      "x": 7600,
+      "y": 2200,
+      "section": "tile",
+      "note": "Passive switch; not a level translator"
+    },
+    {
+      "ref": "U4",
+      "symbol": "LVC1G10",
+      "value": "SN74LVC1G10DBVR",
+      "fp": "Package_TO_SOT_SMD:SOT-23-6",
+      "lcsc": "C403721",
+      "pins": [
+        {
+          "n": 1,
+          "name": "A",
+          "net": "RUN",
+          "type": "I"
+        },
+        {
+          "n": 2,
+          "name": "GND",
+          "net": "GND",
+          "type": "W"
+        },
+        {
+          "n": 3,
+          "name": "B",
+          "net": "ARM",
+          "type": "I"
+        },
+        {
+          "n": 4,
+          "name": "Y",
+          "net": "BUS_OE_N",
+          "type": "O"
+        },
+        {
+          "n": 5,
+          "name": "VCC",
+          "net": "V3V3",
+          "type": "W"
+        },
+        {
+          "n": 6,
+          "name": "C",
+          "net": "QMI_ENABLE",
+          "type": "I"
+        }
+      ],
+      "x": 7600,
+      "y": 3900,
+      "section": "tile",
+      "note": ""
+    },
+    {
+      "ref": "U5",
+      "symbol": "AP2112K",
+      "value": "AP2112K-1.8TRG1",
+      "fp": "Package_TO_SOT_SMD:SOT-23-5",
+      "lcsc": "C176944",
+      "pins": [
+        {
+          "n": 1,
+          "name": "VIN",
+          "net": "V3V3",
+          "type": "W"
+        },
+        {
+          "n": 2,
+          "name": "GND",
+          "net": "GND",
+          "type": "W"
+        },
+        {
+          "n": 3,
+          "name": "EN",
+          "net": "V3V3",
+          "type": "I"
+        },
+        {
+          "n": 4,
+          "name": "NC",
+          "net": null,
+          "type": "N"
+        },
+        {
+          "n": 5,
+          "name": "VOUT",
+          "net": "V1V8",
+          "type": "w"
+        }
+      ],
+      "x": 3100,
+      "y": 5650,
+      "section": "tile",
+      "note": "Manufacturer pinout/rail tolerance/thermal HOLD"
+    },
+    {
+      "ref": "L1",
+      "symbol": "L",
+      "value": "AOTA-B201610S3R3-101-T",
+      "fp": "MemTileFootprints:L_AOTA_B201610S_2016",
+      "lcsc": "C42411119",
+      "pins": [
+        {
+          "n": 1,
+          "name": "1",
+          "net": "LX",
+          "type": "P"
+        },
+        {
+          "n": 2,
+          "name": "2",
+          "net": "V1V1",
+          "type": "P"
+        }
+      ],
+      "x": 3100,
+      "y": 6500,
+      "section": "tile",
+      "note": "3.3uH shielded reference MPN; family land geometry from Abracon 2025-07-23 p3; exact 101-T dot/pad1 orientation and sample verification HOLD"
+    },
+    {
+      "ref": "R1",
+      "symbol": "R",
+      "value": "33R",
+      "fp": "Resistor_SMD:R_0603_1608Metric",
+      "lcsc": "TBD",
+      "pins": [
+        {
+          "n": 1,
+          "name": "1",
+          "net": "V3V3",
+          "type": "P"
+        },
+        {
+          "n": 2,
+          "name": "2",
+          "net": "VREG_A",
+          "type": "P"
+        }
+      ],
+      "x": 3100,
+      "y": 7250,
+      "section": "tile",
+      "note": ""
+    },
+    {
+      "ref": "R2",
+      "symbol": "R",
+      "value": "1k",
+      "fp": "Resistor_SMD:R_0603_1608Metric",
+      "lcsc": "TBD",
+      "pins": [
+        {
+          "n": 1,
+          "name": "1",
+          "net": "XOUT",
+          "type": "P"
+        },
+        {
+          "n": 2,
+          "name": "2",
+          "net": "XTAL_OUT",
+          "type": "P"
+        }
+      ],
+      "x": 3100,
+      "y": 8000,
+      "section": "tile",
+      "note": ""
+    },
+    {
+      "ref": "Y1",
+      "symbol": "XTAL",
+      "value": "ABM8-272-T3 12MHz",
+      "fp": "Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm",
+      "lcsc": "TBD",
+      "pins": [
+        {
+          "n": 1,
+          "name": "X1",
+          "net": "XIN",
+          "type": "P"
+        },
+        {
+          "n": 2,
+          "name": "GND",
+          "net": "GND",
+          "type": "P"
+        },
+        {
+          "n": 3,
+          "name": "X2",
+          "net": "XTAL_OUT",
+          "type": "P"
+        },
+        {
+          "n": 4,
+          "name": "GND",
+          "net": "GND",
+          "type": "P"
+        }
+      ],
+      "x": 3100,
+      "y": 8750,
+      "section": "tile",
+      "note": "Verify manufacturer CL and land pattern"
+    },
+    {
+      "ref": "C1",
+      "symbol": "C",
+      "value": "15pF",
+      "fp": "Capacitor_SMD:C_0603_1608Metric",
+      "lcsc": "TBD",
+      "pins": [
+        {
+          "n": 1,
+          "name": "1",
+          "net": "XIN",
+          "type": "P"
+        },
+        {
+          "n": 2,
+          "name": "2",
+          "net": "GND",
+          "type": "P"
+        }
+      ],
+      "x": 5700,
+      "y": 8000,
+      "section": "tile",
+      "note": ""
+    },
+    {
+      "ref": "C2",
+      "symbol": "C",
+      "value": "15pF",
+      "fp": "Capacitor_SMD:C_0603_1608Metric",
+      "lcsc": "TBD",
+      "pins": [
+        {
+          "n": 1,
+          "name": "1",
+          "net": "XTAL_OUT",
+          "type": "P"
+        },
+        {
+          "n": 2,
+          "name": "2",
+          "net": "GND",
+          "type": "P"
+        }
+      ],
+      "x": 5700,
+      "y": 8750,
+      "section": "tile",
+      "note": ""
+    },
+    {
+      "ref": "R3",
+      "symbol": "R",
+      "value": "1k",
+      "fp": "Resistor_SMD:R_0603_1608Metric",
+      "lcsc": "TBD",
+      "pins": [
+        {
+          "n": 1,
+          "name": "1",
+          "net": "M_CS",
+          "type": "P"
+        },
+        {
+          "n": 2,
+          "name": "2",
+          "net": "V1V8",
+          "type": "P"
+        }
+      ],
+      "x": 11000,
+      "y": 3800,
+      "section": "tile",
+      "note": ""
+    },
+    {
+      "ref": "R4",
+      "symbol": "R",
+      "value": "2.2k",
+      "fp": "Resistor_SMD:R_0603_1608Metric",
+      "lcsc": "TBD",
+      "pins": [
+        {
+          "n": 1,
+          "name": "1",
+          "net": "M_CLK",
+          "type": "P"
+        },
+        {
+          "n": 2,
+          "name": "2",
+          "net": "GND",
+          "type": "P"
+        }
+      ],
+      "x": 11000,
+      "y": 4500,
+      "section": "tile",
+      "note": ""
+    },
+    {
+      "ref": "R5",
+      "symbol": "R",
+      "value": "2.2k",
+      "fp": "Resistor_SMD:R_0603_1608Metric",
+      "lcsc": "TBD",
+      "pins": [
+        {
+          "n": 1,
+          "name": "1",
+          "net": "M_D0",
+          "type": "P"
+        },
+        {
+          "n": 2,
+          "name": "2",
+          "net": "GND",
+          "type": "P"
+        }
+      ],
+      "x": 11000,
+      "y": 5200,
+      "section": "tile",
+      "note": ""
+    },
+    {
+      "ref": "R6",
+      "symbol": "R",
+      "value": "2.2k",
+      "fp": "Resistor_SMD:R_0603_1608Metric",
+      "lcsc": "TBD",
+      "pins": [
+        {
+          "n": 1,
+          "name": "1",
+          "net": "M_D1",
+          "type": "P"
+        },
+        {
+          "n": 2,
+          "name": "2",
+          "net": "GND",
+          "type": "P"
+        }
+      ],
+      "x": 11000,
+      "y": 5900,
+      "section": "tile",
+      "note": ""
+    },
+    {
+      "ref": "R7",
+      "symbol": "R",
+      "value": "2.2k",
+      "fp": "Resistor_SMD:R_0603_1608Metric",
+      "lcsc": "TBD",
+      "pins": [
+        {
+          "n": 1,
+          "name": "1",
+          "net": "M_D2",
+          "type": "P"
+        },
+        {
+          "n": 2,
+          "name": "2",
+          "net": "GND",
+          "type": "P"
+        }
+      ],
+      "x": 11000,
+      "y": 6600,
+      "section": "tile",
+      "note": ""
+    },
+    {
+      "ref": "R8",
+      "symbol": "R",
+      "value": "2.2k",
+      "fp": "Resistor_SMD:R_0603_1608Metric",
+      "lcsc": "TBD",
+      "pins": [
+        {
+          "n": 1,
+          "name": "1",
+          "net": "M_D3",
+          "type": "P"
+        },
+        {
+          "n": 2,
+          "name": "2",
+          "net": "GND",
+          "type": "P"
+        }
+      ],
+      "x": 11000,
+      "y": 7300,
+      "section": "tile",
+      "note": ""
+    },
+    {
+      "ref": "R9",
+      "symbol": "R",
+      "value": "2.2k",
+      "fp": "Resistor_SMD:R_0603_1608Metric",
+      "lcsc": "TBD",
+      "pins": [
+        {
+          "n": 1,
+          "name": "1",
+          "net": "QMI_ENABLE",
+          "type": "P"
+        },
+        {
+          "n": 2,
+          "name": "2",
+          "net": "GND",
+          "type": "P"
+        }
+      ],
+      "x": 7600,
+      "y": 4700,
+      "section": "tile",
+      "note": ""
+    },
+    {
+      "ref": "R10",
+      "symbol": "R",
+      "value": "2.2k",
+      "fp": "Resistor_SMD:R_0603_1608Metric",
+      "lcsc": "TBD",
+      "pins": [
+        {
+          "n": 1,
+          "name": "1",
+          "net": "ARM",
+          "type": "P"
+        },
+        {
+          "n": 2,
+          "name": "2",
+          "net": "GND",
+          "type": "P"
+        }
+      ],
+      "x": 7600,
+      "y": 5400,
+      "section": "tile",
+      "note": ""
+    },
+    {
+      "ref": "R11",
+      "symbol": "R",
+      "value": "4.7k",
+      "fp": "Resistor_SMD:R_0603_1608Metric",
+      "lcsc": "TBD",
+      "pins": [
+        {
+          "n": 1,
+          "name": "1",
+          "net": "BUS_OE_N",
+          "type": "P"
+        },
+        {
+          "n": 2,
+          "name": "2",
+          "net": "V3V3",
+          "type": "P"
+        }
+      ],
+      "x": 7600,
+      "y": 6100,
+      "section": "tile",
+      "note": ""
+    },
+    {
+      "ref": "R12",
+      "symbol": "R",
+      "value": "10k",
+      "fp": "Resistor_SMD:R_0603_1608Metric",
+      "lcsc": "TBD",
+      "pins": [
+        {
+          "n": 1,
+          "name": "1",
+          "net": "RUN",
+          "type": "P"
+        },
+        {
+          "n": 2,
+          "name": "2",
+          "net": "V3V3",
+          "type": "P"
+        }
+      ],
+      "x": 7600,
+      "y": 6800,
+      "section": "tile",
+      "note": ""
+    },
+    {
+      "ref": "R13",
+      "symbol": "R",
+      "value": "10k",
+      "fp": "Resistor_SMD:R_0603_1608Metric",
+      "lcsc": "TBD",
+      "pins": [
+        {
+          "n": 1,
+          "name": "1",
+          "net": "Q_CS",
+          "type": "P"
+        },
+        {
+          "n": 2,
+          "name": "2",
+          "net": "V1V8",
+          "type": "P"
+        }
+      ],
+      "x": 7600,
+      "y": 7500,
+      "section": "tile",
+      "note": ""
+    },
+    {
+      "ref": "C3",
+      "symbol": "C",
+      "value": "4.7uF",
+      "fp": "Capacitor_SMD:C_0603_1608Metric",
+      "lcsc": "TBD",
+      "pins": [
+        {
+          "n": 1,
+          "name": "1",
+          "net": "V3V3",
+          "type": "P"
+        },
+        {
+          "n": 2,
+          "name": "2",
+          "net": "GND",
+          "type": "P"
+        }
+      ],
+      "x": 13300,
+      "y": 1100,
+      "section": "tile",
+      "note": "VREG input"
+    },
+    {
+      "ref": "C4",
+      "symbol": "C",
+      "value": "4.7uF",
+      "fp": "Capacitor_SMD:C_0603_1608Metric",
+      "lcsc": "TBD",
+      "pins": [
+        {
+          "n": 1,
+          "name": "1",
+          "net": "V1V1",
+          "type": "P"
+        },
+        {
+          "n": 2,
+          "name": "2",
+          "net": "GND",
+          "type": "P"
+        }
+      ],
+      "x": 13300,
+      "y": 1920,
+      "section": "tile",
+      "note": "core buck output"
+    },
+    {
+      "ref": "C5",
+      "symbol": "C",
+      "value": "4.7uF",
+      "fp": "Capacitor_SMD:C_0603_1608Metric",
+      "lcsc": "TBD",
+      "pins": [
+        {
+          "n": 1,
+          "name": "1",
+          "net": "VREG_A",
+          "type": "P"
+        },
+        {
+          "n": 2,
+          "name": "2",
+          "net": "GND",
+          "type": "P"
+        }
+      ],
+      "x": 13300,
+      "y": 2740,
+      "section": "tile",
+      "note": "analog filter"
+    },
+    {
+      "ref": "C6",
+      "symbol": "C",
+      "value": "4.7uF",
+      "fp": "Capacitor_SMD:C_0603_1608Metric",
+      "lcsc": "TBD",
+      "pins": [
+        {
+          "n": 1,
+          "name": "1",
+          "net": "V1V8",
+          "type": "P"
+        },
+        {
+          "n": 2,
+          "name": "2",
+          "net": "GND",
+          "type": "P"
+        }
+      ],
+      "x": 13300,
+      "y": 3560,
+      "section": "tile",
+      "note": "LDO output"
+    },
+    {
+      "ref": "C7",
+      "symbol": "C",
+      "value": "4.7uF",
+      "fp": "Capacitor_SMD:C_0603_1608Metric",
+      "lcsc": "TBD",
+      "pins": [
+        {
+          "n": 1,
+          "name": "1",
+          "net": "V3V3",
+          "type": "P"
+        },
+        {
+          "n": 2,
+          "name": "2",
+          "net": "GND",
+          "type": "P"
+        }
+      ],
+      "x": 13300,
+      "y": 4380,
+      "section": "tile",
+      "note": "LDO input"
+    },
+    {
+      "ref": "C8",
+      "symbol": "C",
+      "value": "100nF",
+      "fp": "Capacitor_SMD:C_0603_1608Metric",
+      "lcsc": "TBD",
+      "pins": [
+        {
+          "n": 1,
+          "name": "1",
+          "net": "V1V1",
+          "type": "P"
+        },
+        {
+          "n": 2,
+          "name": "2",
+          "net": "GND",
+          "type": "P"
+        }
+      ],
+      "x": 13300,
+      "y": 5200,
+      "section": "tile",
+      "note": "DVDD pad 6"
+    },
+    {
+      "ref": "C9",
+      "symbol": "C",
+      "value": "4.7uF",
+      "fp": "Capacitor_SMD:C_0603_1608Metric",
+      "lcsc": "TBD",
+      "pins": [
+        {
+          "n": 1,
+          "name": "1",
+          "net": "V1V1",
+          "type": "P"
+        },
+        {
+          "n": 2,
+          "name": "2",
+          "net": "GND",
+          "type": "P"
+        }
+      ],
+      "x": 13300,
+      "y": 6020,
+      "section": "tile",
+      "note": "Remote core decoupling DVDD pad23 per RP2350 section 6.1.3/6.3.8; effective capacitance and exact MPN HOLD"
+    },
+    {
+      "ref": "C10",
+      "symbol": "C",
+      "value": "100nF",
+      "fp": "Capacitor_SMD:C_0603_1608Metric",
+      "lcsc": "TBD",
+      "pins": [
+        {
+          "n": 1,
+          "name": "1",
+          "net": "V1V1",
+          "type": "P"
+        },
+        {
+          "n": 2,
+          "name": "2",
+          "net": "GND",
+          "type": "P"
+        }
+      ],
+      "x": 13300,
+      "y": 6840,
+      "section": "tile",
+      "note": "DVDD pad 39"
+    },
+    {
+      "ref": "C11",
+      "symbol": "C",
+      "value": "100nF",
+      "fp": "Capacitor_SMD:C_0603_1608Metric",
+      "lcsc": "TBD",
+      "pins": [
+        {
+          "n": 1,
+          "name": "1",
+          "net": "V3V3",
+          "type": "P"
+        },
+        {
+          "n": 2,
+          "name": "2",
+          "net": "GND",
+          "type": "P"
+        }
+      ],
+      "x": 13300,
+      "y": 7660,
+      "section": "tile",
+      "note": "U1 pad 1"
+    },
+    {
+      "ref": "C12",
+      "symbol": "C",
+      "value": "100nF",
+      "fp": "Capacitor_SMD:C_0603_1608Metric",
+      "lcsc": "TBD",
+      "pins": [
+        {
+          "n": 1,
+          "name": "1",
+          "net": "V3V3",
+          "type": "P"
+        },
+        {
+          "n": 2,
+          "name": "2",
+          "net": "GND",
+          "type": "P"
+        }
+      ],
+      "x": 13300,
+      "y": 8480,
+      "section": "tile",
+      "note": "U1 pad 11"
+    },
+    {
+      "ref": "C13",
+      "symbol": "C",
+      "value": "100nF",
+      "fp": "Capacitor_SMD:C_0603_1608Metric",
+      "lcsc": "TBD",
+      "pins": [
+        {
+          "n": 1,
+          "name": "1",
+          "net": "V3V3",
+          "type": "P"
+        },
+        {
+          "n": 2,
+          "name": "2",
+          "net": "GND",
+          "type": "P"
+        }
+      ],
+      "x": 15350,
+      "y": 1100,
+      "section": "tile",
+      "note": "U1 pad 20"
+    },
+    {
+      "ref": "C14",
+      "symbol": "C",
+      "value": "100nF",
+      "fp": "Capacitor_SMD:C_0603_1608Metric",
+      "lcsc": "TBD",
+      "pins": [
+        {
+          "n": 1,
+          "name": "1",
+          "net": "V3V3",
+          "type": "P"
+        },
+        {
+          "n": 2,
+          "name": "2",
+          "net": "GND",
+          "type": "P"
+        }
+      ],
+      "x": 15350,
+      "y": 1920,
+      "section": "tile",
+      "note": "U1 pad 30"
+    },
+    {
+      "ref": "C15",
+      "symbol": "C",
+      "value": "100nF",
+      "fp": "Capacitor_SMD:C_0603_1608Metric",
+      "lcsc": "TBD",
+      "pins": [
+        {
+          "n": 1,
+          "name": "1",
+          "net": "V3V3",
+          "type": "P"
+        },
+        {
+          "n": 2,
+          "name": "2",
+          "net": "GND",
+          "type": "P"
+        }
+      ],
+      "x": 15350,
+      "y": 2740,
+      "section": "tile",
+      "note": "U1 pad 38"
+    },
+    {
+      "ref": "C16",
+      "symbol": "C",
+      "value": "100nF",
+      "fp": "Capacitor_SMD:C_0603_1608Metric",
+      "lcsc": "TBD",
+      "pins": [
+        {
+          "n": 1,
+          "name": "1",
+          "net": "V3V3",
+          "type": "P"
+        },
+        {
+          "n": 2,
+          "name": "2",
+          "net": "GND",
+          "type": "P"
+        }
+      ],
+      "x": 15350,
+      "y": 3560,
+      "section": "tile",
+      "note": "U1 pad 45"
+    },
+    {
+      "ref": "C17",
+      "symbol": "C",
+      "value": "100nF",
+      "fp": "Capacitor_SMD:C_0603_1608Metric",
+      "lcsc": "TBD",
+      "pins": [
+        {
+          "n": 1,
+          "name": "1",
+          "net": "V3V3",
+          "type": "P"
+        },
+        {
+          "n": 2,
+          "name": "2",
+          "net": "GND",
+          "type": "P"
+        }
+      ],
+      "x": 15350,
+      "y": 4380,
+      "section": "tile",
+      "note": "U1 pad 44"
+    },
+    {
+      "ref": "C18",
+      "symbol": "C",
+      "value": "100nF",
+      "fp": "Capacitor_SMD:C_0603_1608Metric",
+      "lcsc": "TBD",
+      "pins": [
+        {
+          "n": 1,
+          "name": "1",
+          "net": "V3V3",
+          "type": "P"
+        },
+        {
+          "n": 2,
+          "name": "2",
+          "net": "GND",
+          "type": "P"
+        }
+      ],
+      "x": 15350,
+      "y": 5200,
+      "section": "tile",
+      "note": "U1 pad 53"
+    },
+    {
+      "ref": "C19",
+      "symbol": "C",
+      "value": "100nF",
+      "fp": "Capacitor_SMD:C_0603_1608Metric",
+      "lcsc": "TBD",
+      "pins": [
+        {
+          "n": 1,
+          "name": "1",
+          "net": "V1V8",
+          "type": "P"
+        },
+        {
+          "n": 2,
+          "name": "2",
+          "net": "GND",
+          "type": "P"
+        }
+      ],
+      "x": 15350,
+      "y": 6020,
+      "section": "tile",
+      "note": "QSPI_IOVDD pad54"
+    },
+    {
+      "ref": "C20",
+      "symbol": "C",
+      "value": "1uF",
+      "fp": "MemTileFootprints:C_HandFit_0603-0805-1206",
+      "lcsc": "TBD",
+      "pins": [
+        {
+          "n": 1,
+          "name": "1",
+          "net": "V1V8",
+          "type": "P"
+        },
+        {
+          "n": 2,
+          "name": "2",
+          "net": "GND",
+          "type": "P"
+        }
+      ],
+      "x": 15350,
+      "y": 6840,
+      "section": "tile",
+      "note": "Hand-fit before U2 use; nominal low-ESR 1uF ceramic on the 1.8 V rail"
+    },
+    {
+      "ref": "C21",
+      "symbol": "C",
+      "value": "100nF",
+      "fp": "Capacitor_SMD:C_0603_1608Metric",
+      "lcsc": "TBD",
+      "pins": [
+        {
+          "n": 1,
+          "name": "1",
+          "net": "V3V3",
+          "type": "P"
+        },
+        {
+          "n": 2,
+          "name": "2",
+          "net": "GND",
+          "type": "P"
+        }
+      ],
+      "x": 15350,
+      "y": 7660,
+      "section": "tile",
+      "note": "U3 local"
+    },
+    {
+      "ref": "C22",
+      "symbol": "C",
+      "value": "100nF",
+      "fp": "Capacitor_SMD:C_0603_1608Metric",
+      "lcsc": "TBD",
+      "pins": [
+        {
+          "n": 1,
+          "name": "1",
+          "net": "V3V3",
+          "type": "P"
+        },
+        {
+          "n": 2,
+          "name": "2",
+          "net": "GND",
+          "type": "P"
+        }
+      ],
+      "x": 15350,
+      "y": 8480,
+      "section": "tile",
+      "note": "U4 local"
+    },
+    {
+      "ref": "J1",
+      "symbol": "HDRJ1",
+      "value": "J1 7 pin",
+      "fp": "Connector_PinHeader_2.54mm:PinHeader_1x07_P2.54mm_Vertical",
+      "lcsc": "TBD",
+      "pins": [
+        {
+          "n": 1,
+          "name": "P1",
+          "net": "V3V3",
+          "type": "P"
+        },
+        {
+          "n": 2,
+          "name": "P2",
+          "net": "GND",
+          "type": "P"
+        },
+        {
+          "n": 3,
+          "name": "P3",
+          "net": "RUN",
+          "type": "P"
+        },
+        {
+          "n": 4,
+          "name": "P4",
+          "net": "SWCLK",
+          "type": "P"
+        },
+        {
+          "n": 5,
+          "name": "P5",
+          "net": "SWDIO",
+          "type": "P"
+        },
+        {
+          "n": 6,
+          "name": "P6",
+          "net": "UART_TX",
+          "type": "P"
+        },
+        {
+          "n": 7,
+          "name": "P7",
+          "net": "UART_RX",
+          "type": "P"
+        }
+      ],
+      "x": 3100,
+      "y": 2800,
+      "section": "root",
+      "note": "Bench only; no direct S3 attachment without parent protection"
+    },
+    {
+      "ref": "J2",
+      "symbol": "HDRJ2",
+      "value": "J2 2 pin",
+      "fp": "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical",
+      "lcsc": "TBD",
+      "pins": [
+        {
+          "n": 1,
+          "name": "P1",
+          "net": "V3V3",
+          "type": "P"
+        },
+        {
+          "n": 2,
+          "name": "P2",
+          "net": "ARM",
+          "type": "P"
+        }
+      ],
+      "x": 3100,
+      "y": 4300,
+      "section": "root",
+      "note": "Bench only; no direct S3 attachment without parent protection"
+    },
+    {
+      "ref": "J3",
+      "symbol": "HDRJ3",
+      "value": "J3 13 pin",
+      "fp": "Connector_PinHeader_2.54mm:PinHeader_1x13_P2.54mm_Vertical",
+      "lcsc": "TBD",
+      "pins": [
+        {
+          "n": 1,
+          "name": "P1",
+          "net": "GP4",
+          "type": "P"
+        },
+        {
+          "n": 2,
+          "name": "P2",
+          "net": "GP5",
+          "type": "P"
+        },
+        {
+          "n": 3,
+          "name": "P3",
+          "net": "GP6",
+          "type": "P"
+        },
+        {
+          "n": 4,
+          "name": "P4",
+          "net": "GP7",
+          "type": "P"
+        },
+        {
+          "n": 5,
+          "name": "P5",
+          "net": "GP8",
+          "type": "P"
+        },
+        {
+          "n": 6,
+          "name": "P6",
+          "net": "GP9",
+          "type": "P"
+        },
+        {
+          "n": 7,
+          "name": "P7",
+          "net": "GP10",
+          "type": "P"
+        },
+        {
+          "n": 8,
+          "name": "P8",
+          "net": "GP11",
+          "type": "P"
+        },
+        {
+          "n": 9,
+          "name": "P9",
+          "net": "GP12",
+          "type": "P"
+        },
+        {
+          "n": 10,
+          "name": "P10",
+          "net": "GP13",
+          "type": "P"
+        },
+        {
+          "n": 11,
+          "name": "P11",
+          "net": "GP14",
+          "type": "P"
+        },
+        {
+          "n": 12,
+          "name": "P12",
+          "net": "GP15",
+          "type": "P"
+        },
+        {
+          "n": 13,
+          "name": "P13",
+          "net": "GP16",
+          "type": "P"
+        }
+      ],
+      "x": 3100,
+      "y": 6300,
+      "section": "root",
+      "note": "Bench only; no direct S3 attachment without parent protection"
+    },
+    {
+      "ref": "J4",
+      "symbol": "HDRJ4",
+      "value": "J4 13 pin",
+      "fp": "Connector_PinHeader_2.54mm:PinHeader_1x13_P2.54mm_Vertical",
+      "lcsc": "TBD",
+      "pins": [
+        {
+          "n": 1,
+          "name": "P1",
+          "net": "GP17",
+          "type": "P"
+        },
+        {
+          "n": 2,
+          "name": "P2",
+          "net": "GP18",
+          "type": "P"
+        },
+        {
+          "n": 3,
+          "name": "P3",
+          "net": "GP19",
+          "type": "P"
+        },
+        {
+          "n": 4,
+          "name": "P4",
+          "net": "GP20",
+          "type": "P"
+        },
+        {
+          "n": 5,
+          "name": "P5",
+          "net": "GP21",
+          "type": "P"
+        },
+        {
+          "n": 6,
+          "name": "P6",
+          "net": "GP22",
+          "type": "P"
+        },
+        {
+          "n": 7,
+          "name": "P7",
+          "net": "GP23",
+          "type": "P"
+        },
+        {
+          "n": 8,
+          "name": "P8",
+          "net": "GP24",
+          "type": "P"
+        },
+        {
+          "n": 9,
+          "name": "P9",
+          "net": "GP25",
+          "type": "P"
+        },
+        {
+          "n": 10,
+          "name": "P10",
+          "net": "GP26",
+          "type": "P"
+        },
+        {
+          "n": 11,
+          "name": "P11",
+          "net": "GP27",
+          "type": "P"
+        },
+        {
+          "n": 12,
+          "name": "P12",
+          "net": "GP28",
+          "type": "P"
+        },
+        {
+          "n": 13,
+          "name": "P13",
+          "net": "GP29",
+          "type": "P"
+        }
+      ],
+      "x": 3100,
+      "y": 8500,
+      "section": "root",
+      "note": "Bench only; no direct S3 attachment without parent protection"
+    }
+  ],
+  "gpio": {
+    "UART_TX": 0,
+    "UART_RX": 1,
+    "QMI_ENABLE": 2,
+    "ARM_SENSE": 3,
+    "CLIENT_SPI0_RX": 4,
+    "CLIENT_SPI0_CSN": 5,
+    "CLIENT_SPI0_SCK": 6,
+    "CLIENT_SPI0_TX": 7,
+    "CLIENT_READY": 8,
+    "PEER_PIO_START": 9,
+    "PEER_PIO_END": 15,
+    "MGMT_SDA": 16,
+    "MGMT_SCL": 17,
+    "SYNC": 18
+  },
+  "layout": "unrouted; no fabrication output",
+  "power_declarations": [
+    {
+      "net": "V3V3",
+      "section": "root",
+      "x": 5000,
+      "y": 1000,
+      "source": "external regulated 3.3 V at J1; not internal source"
+    },
+    {
+      "net": "GND",
+      "section": "root",
+      "x": 6900,
+      "y": 1000,
+      "source": "external return at J1"
+    },
+    {
+      "net": "V1V1",
+      "section": "tile",
+      "x": 5900,
+      "y": 6600,
+      "source": "U1 VREG LX through L1; generated core rail"
+    },
+    {
+      "net": "VREG_A",
+      "section": "tile",
+      "x": 5900,
+      "y": 7300,
+      "source": "V3V3 through R1 33R RC filter"
+    }
+  ]
+}

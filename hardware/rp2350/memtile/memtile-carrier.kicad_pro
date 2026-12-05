@@ -1,0 +1,31 @@
+{
+  "meta": {
+    "filename": "memtile-carrier.kicad_pro",
+    "version": 1
+  },
+  "schematic": {
+    "meta": {
+      "version": 1
+    }
+  },
+  "erc": {
+    "meta": {
+      "version": 0
+    }
+  },
+  "board": {
+    "design_settings": {
+      "meta": {
+        "version": 2
+      },
+      "rules": {
+        "min_track_width": 0.15,
+        "min_clearance": 0.15,
+        "min_copper_edge_clearance": 0.3,
+        "min_through_hole_diameter": 0.3,
+        "min_via_diameter": 0.65,
+        "min_via_annular_width": 0.15
+      }
+    }
+  }
+}

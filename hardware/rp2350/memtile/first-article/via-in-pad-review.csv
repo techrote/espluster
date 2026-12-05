@@ -1,0 +1,12 @@
+Pad,X_mm_KiCad_top,Y_mm_KiCad_top_down,X_mm_CAM_absolute,Y_mm_CAM_absolute,Drill_mm,Required_process
+U1.61,60.400,65.400,60.400,-65.400,0.300,fill-and-copper-cap; confirm before quotation
+U1.61,60.400,66.600,60.400,-66.600,0.300,fill-and-copper-cap; confirm before quotation
+U1.61,61.600,65.400,61.600,-65.400,0.300,fill-and-copper-cap; confirm before quotation
+U1.61,61.600,66.600,61.600,-66.600,0.300,fill-and-copper-cap; confirm before quotation
+U2.4,62.905,46.475,62.905,-46.475,0.300,fill-and-copper-cap; confirm before quotation
+U4.2,50.862,55.500,50.862,-55.500,0.300,fill-and-copper-cap; confirm before quotation
+U4.5,53.138,55.500,53.138,-55.500,0.300,fill-and-copper-cap; confirm before quotation
+R9.2,49.725,57.800,49.725,-57.800,0.300,fill-and-copper-cap; confirm before quotation
+R10.2,46.700,61.075,46.700,-61.075,0.300,fill-and-copper-cap; confirm before quotation
+C9.2,61.500,77.225,61.500,-77.225,0.300,fill-and-copper-cap; confirm before quotation
+C14.2,65.800,77.325,65.800,-77.325,0.300,fill-and-copper-cap; confirm before quotation
