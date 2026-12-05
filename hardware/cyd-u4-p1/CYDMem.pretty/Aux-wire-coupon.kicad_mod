@@ -1,0 +1,6 @@
+(footprint "Aux-wire-coupon" (version 20241229) (generator pcbnew) (layer "F.Cu") (attr smd exclude_from_pos_files exclude_from_bom)
+ (property "Reference" "REF**" (at 0 -1) (layer "F.Fab") hide (effects (font (size 0.7 0.7) (thickness 0.1))))
+ (property "Value" "Aux-wire-coupon" (at 0 0) (layer "F.Fab") hide (effects (font (size 0.7 0.7) (thickness 0.1))))
+ (pad "1" smd roundrect (at 0 0) (size 1.2 0.85) (layers "F.Cu" "F.Mask") (roundrect_rratio 0.15))
+ (pad "2" smd roundrect (at 14 3.285) (size 1.2 0.85) (layers "F.Cu" "F.Mask") (roundrect_rratio 0.15))
+)

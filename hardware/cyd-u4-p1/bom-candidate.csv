@@ -1,0 +1,6 @@
+Comment,Designator,Footprint,Manufacturer,Manufacturer Part Number,JLCPCB Part #,Assembly status
+100nF X7R 16V,C1,C_0603_1608Metric,Murata,GRM188R71C104KA01D,,candidate
+1uF X7R 10V,C2,C_0603_1608Metric,Murata,GRM188R71A105KA61D,,candidate
+10k 1%,R1,R_0603_1608Metric,Yageo,RC0603FR-0710KL,,candidate
+0R clock link,R2,R_0603_1608Metric,Yageo,RC0603JR-070RL,,candidate
+64Mbit 3.3V PSRAM,U1,SOIC-8_3.9x4.9mm_P1.27mm,AP Memory,APS6404L-3SQR-SN,C5333729,catalogue only; assembly allocation not checked
