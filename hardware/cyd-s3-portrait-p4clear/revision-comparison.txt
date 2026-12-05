@@ -1,0 +1,3 @@
+PASS: 126 native edge segments unchanged, including all seven cutouts and every chamfer.
+PASS: 567 non-CN1 copper primitives unchanged; all non-JC pad positions, sizes, drills and assignments unchanged.
+Only the raw CN1-to-JC routes and JC pad centers changed. CN1 contact finger untouched.

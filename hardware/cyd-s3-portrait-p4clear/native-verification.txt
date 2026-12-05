@@ -1,0 +1,18 @@
+PASS: mirrored outer Edge.Cuts; 7 milled windows; 5654.97 mm² open relative to the square envelope (56.5%).
+PASS: two four-position 1.25 mm CYD contact fingers; three explicitly unconnected terminals.
+PASS: one S3 each side, mirrored mounting patterns centered on y=50 mm.
+PASS: four isolated raw CN1 breakouts; AUX 5 V and AUX ground separate from the cluster by default; ground-only link.
+PASS: 26 independently netted breakouts: 12 on A and 14 on B, including separate local 3.3 V taps.
+PASS: 4 mm bevel set-backs at all 16 corners of the four unused windows.
+3 ordinary through vias, if any, at 0.30 mm drill; no filled/capped requirement.
+5V_IN : min track 1.1 mm, total routed length 112.9 mm
+CYD_5V : min track 0.8 mm, total routed length 13.4 mm
+A_5V : min track 1.05 mm, total routed length 50.9 mm
+B_5V : min track 1.05 mm, total routed length 60.7 mm
+GND : min track 0.55 mm, total routed length 390.9 mm
+AUX_5V : min track 1.4 mm, total routed length 12.1 mm
+AUX_GND : min track 0.8 mm, total routed length 37.7 mm
+PASS: exact 100x100 mm board-edge centerline, 1.6 mm / two layers, four CYD mounts, two 18-pad SuperMini bays.
+PASS: one 5 V source with three open branch links; common GND; no 3V3 tie, two crossed UART pairs each breakable.
+PASS: KiCad native geometry and continuity. HOLD: physical fit, VIN/P3 continuity, supply and USB-backfeed verification.
+PASS: all four JC plated pads outside CYD and S3 A envelopes; copper-to-envelope gaps 0.675 mm and 0.975 mm.
