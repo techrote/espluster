@@ -109,6 +109,28 @@ def main():
     assert expect[("C20","1")] == ram_rail
     islands(board, ram_rail, [loc[("U2","8")], loc[("C20","1")]])
 
+    # The hand-fit bypass must retain solderable lands without ever getting
+    # an automated placement or paste opening. Verify actual board geometry.
+    bypass = footprints["C20"]
+    assert bypass.GetAttributes() & k.FP_EXCLUDE_FROM_POS_FILES
+    assert bypass.GetAttributes() & k.FP_SMD
+    lands = {p.GetNumber(): p for p in bypass.Pads()}
+    assert set(lands) == {"1", "2"}
+    for pad in lands.values():
+        assert pad.IsOnLayer(k.F_Cu) and pad.IsOnLayer(k.F_Mask)
+        assert not pad.IsOnLayer(k.F_Paste)
+        assert pad.GetShape() == k.PAD_SHAPE_RECT
+        assert gid(pad.GetSize()) == (1525, 1600)
+        assert pad.GetOrientationDegrees() % 180 == 0
+    assert lands["1"].GetPosition().x - lands["2"].GetPosition().x == k.FromMM(2.175)
+    assert lands["1"].GetPosition().y == lands["2"].GetPosition().y
+    # Short direct local power leg, despite accepting longer capacitor bodies.
+    assert lands["1"].GetPosition().y == k.FromMM(41.525)
+    assert abs(loc[("C20","1")][0] - loc[("U2","8")][0]) <= 2100
+    for via in (t for t in board.GetTracks() if isinstance(t, k.PCB_VIA)):
+        for pad in lands.values():
+            assert not pad.HitTest(via.GetPosition(), via.GetDrillValue() // 2)
+
     debug = (("U1","24","J1","4"), ("U1","25","J1","5"),
              ("U1","26","J1","3"), ("U1","2","J1","6"),
              ("U1","3","J1","7"), ("U4","4","U3","19"))
@@ -129,6 +151,7 @@ def main():
         "qmi_bias_branches": 7,
         "swd_run_uart_oe_paths": len(debug),
         "local_ram_bypass_power_leg": "CONNECTED",
+        "local_ram_bypass_hand_fit": "0603/0805/1206; no paste or automated placement",
         "native_layout_violations_excluding_opens": 0,
         "schematic_parity_issues": 0,
         "unconnected_items": len(outstanding),

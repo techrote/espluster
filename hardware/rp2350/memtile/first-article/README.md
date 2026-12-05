@@ -8,7 +8,7 @@ Open [the KiCad project](../memtile-carrier.kicad_pro) in KiCad 10. The
 [previous checkpoint](https://github.com/techrote/espluster/commit/846107ae0e409e12c5a2e3c5a1c57784a1dad3be)
 had 120 open items. The new revision routes the remaining power, oscillator,
 reset and isolation control, GPIO and debug connections. It preserves the
-memory-bus copper, the seven bias branches and the U2 local 1 µF bypass.
+memory-bus copper and the seven bias branches. C20 is the local 1 µF U2 bypass.
 In1 carries ground (no signal tracks); In2 carries the 3.3 V plane with
 controlled routing detours for RUN and ten GPIO nets. As-built loop impedance,
 return current around antipads and supply excursions are not established.
@@ -23,8 +23,10 @@ Native KiCad 10.0.8, with zones refilled:
   confirms the 12 memory segments, seven bias branches and six debug/control
   paths in the actual copper. DRC is necessary, not analog validation.
 - [Candidate assembly ledger](assembly-parts-candidate.csv) covers all 46
-  footprints. First-stage BOM/CPL contains 41 top-side parts; U2 is DNP and
-  four through-hole headers are separately hand-fit.
+  footprints. First-stage BOM/CPL contains 40 top-side parts. U2 is DNP; C20 and
+  four through-hole headers are hand-fit. C20 accepts one 0603, 0805 or 1206
+  low-ESR 1 µF ceramic. Choose a part with adequate effective capacitance
+  at 1.8 V. Fit C20 before fitting and operating U2.
 
 Replay with `bash first-article/replay.sh /absolute/new-evidence-directory`.
 That reads the committed KiCad PCB; it does not silently substitute a board.

@@ -7,9 +7,13 @@
   holes, 191 total and no NPTH. Eleven specific [via-in-pad locations](via-in-pad-review.csv)
   require fill and copper cap. Identify them in CAM with the assembler;
   do not substitute solder-mask tenting. These are not header pin holes.
-- The review BOM/CPL fits 41 top-side parts, **leaves U2 absent**, and
-  reserves J1–J4 for hand fit. The first-stage paste Gerber omits all eight
-  U2 apertures while copper and mask retain the optional landing pattern.
+- The review BOM/CPL fits 40 top-side parts, **leaves U2 absent**, and
+  reserves J1–J4 and C20 for hand fit. C20 has two open copper/mask lands
+  (1.525 × 1.60 mm, 0.65 mm gap), no paste apertures, and sits beside U2
+  pin 8. Use one centered 0603, 0805 or 1206 low-ESR nominal 1 µF ceramic,
+  checked for DC bias at 1.8 V. Fit C20 before powering a populated U2; do
+  not treat the bypass as optional when U2 is fitted. The first-stage paste
+  Gerber also omits all eight U2 apertures; its pads remain accessible.
   Confirm the actual stencil preview matches the DNP population. Do not
   fit the ARM shunt.
 - Review all rotations in the actual assembly viewer, especially U1 exposed

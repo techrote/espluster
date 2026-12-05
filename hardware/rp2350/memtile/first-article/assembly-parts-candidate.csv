@@ -38,7 +38,7 @@ C16,100nF,C_0603_1608Metric,Murata,GRM188R71C104KA01D,C45000,SMT,X7R; verify eff
 C17,100nF,C_0603_1608Metric,Murata,GRM188R71C104KA01D,C45000,SMT,X7R; verify effective capacitance
 C18,100nF,C_0603_1608Metric,Murata,GRM188R71C104KA01D,C45000,SMT,X7R; verify effective capacitance
 C19,100nF,C_0603_1608Metric,Murata,GRM188R71C104KA01D,C45000,SMT,X7R; verify effective capacitance
-C20,1uF,C_0603_1608Metric,Murata,GRM188R71A105KA61D,C97888,SMT,X7R; verify effective capacitance
+C20,1uF,C_HandFit_0603-0805-1206,Owner stock,,,hand-fit,Ceramic; leave empty only while U2 is absent
 C21,100nF,C_0603_1608Metric,Murata,GRM188R71C104KA01D,C45000,SMT,X7R; verify effective capacitance
 C22,100nF,C_0603_1608Metric,Murata,GRM188R71C104KA01D,C45000,SMT,X7R; verify effective capacitance
 J1,J1 7 pin,PinHeader_1x07_P2.54mm_Vertical,Samtec,TSW-107-07-G-S,,hand-fit,2.54 mm single-row; hand-fit separately

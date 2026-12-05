@@ -1569,7 +1569,7 @@
       "ref": "C20",
       "symbol": "C",
       "value": "1uF",
-      "fp": "Capacitor_SMD:C_0603_1608Metric",
+      "fp": "MemTileFootprints:C_HandFit_0603-0805-1206",
       "lcsc": "TBD",
       "pins": [
         {
@@ -1588,7 +1588,7 @@
       "x": 15350,
       "y": 6840,
       "section": "tile",
-      "note": "U2 local 1uF per AP Memory; verify effective capacitance under DC bias"
+      "note": "Hand-fit before U2 use; nominal low-ESR 1uF ceramic on the 1.8 V rail"
     },
     {
       "ref": "C21",

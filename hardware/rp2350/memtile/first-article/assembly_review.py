@@ -32,10 +32,10 @@ def main():
     bom = {r["Designator"]: r for r in rows}
     if len(rows) != len(bom) or len(rows) != 46:
         raise SystemExit("REFUSED: duplicate or missing BOM references.")
-    headers = {ref for ref,row in bom.items() if row["Population"] == "hand-fit"}
-    if headers != {"J1","J2","J3","J4"}:
+    hand_fit = {ref for ref,row in bom.items() if row["Population"] == "hand-fit"}
+    if hand_fit != {"J1","J2","J3","J4","C20"}:
         raise SystemExit("REFUSED: incorrect hand population.")
-    smt = set(bom)-headers
+    smt = set(bom)-hand_fit
     positions = read_rows(args.position)
     cpl = {r["Ref"]: r for r in positions}
     if len(cpl) != len(positions) or smt != set(cpl):
@@ -57,8 +57,8 @@ def main():
                [(r,cpl[r]["PosX"]+"mm",cpl[r]["PosY"]+"mm","Top",cpl[r]["Rot"]) for r in order])
     write_rows(p/"HAND-FIT-AND-DEFERRED.csv",
                ["Designator","Manufacturer Part Number","Disposition"],
-               [(r,bom[r]["MPN"],bom[r]["Population"]) for r in sorted(headers|{"U2"})])
-    print("PASS: reusable 46-reference BOM, 42 native top SMT positions, 41 first-stage placements, four hand-fit headers and U2 DNP.")
+               [(r,bom[r]["MPN"],bom[r]["Population"]) for r in sorted(hand_fit|{"U2"})])
+    print("PASS: reusable 46-reference BOM, 41 eligible top SMT positions, 40 first-stage placements, C20 and four headers hand-fit, U2 DNP.")
     print("REVIEW ONLY: verify quote allocation, physical rotations, filled/capped vias and electrical release independently.")
 
 

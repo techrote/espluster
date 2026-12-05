@@ -38,7 +38,7 @@ C16,100nF,Capacitor_SMD:C_0603_1608Metric,TBD,UNVERIFIED,U1 pad 45
 C17,100nF,Capacitor_SMD:C_0603_1608Metric,TBD,UNVERIFIED,U1 pad 44
 C18,100nF,Capacitor_SMD:C_0603_1608Metric,TBD,UNVERIFIED,U1 pad 53
 C19,100nF,Capacitor_SMD:C_0603_1608Metric,TBD,UNVERIFIED,QSPI_IOVDD pad54
-C20,1uF,Capacitor_SMD:C_0603_1608Metric,TBD,UNVERIFIED,U2 local 1uF per AP Memory; verify effective capacitance under DC bias
+C20,1uF,MemTileFootprints:C_HandFit_0603-0805-1206,TBD,UNVERIFIED,Hand-fit before U2 use; nominal low-ESR 1uF ceramic on the 1.8 V rail
 C21,100nF,Capacitor_SMD:C_0603_1608Metric,TBD,UNVERIFIED,U3 local
 C22,100nF,Capacitor_SMD:C_0603_1608Metric,TBD,UNVERIFIED,U4 local
 J1,J1 7 pin,Connector_PinHeader_2.54mm:PinHeader_1x07_P2.54mm_Vertical,TBD,UNVERIFIED,Bench only; no direct S3 attachment without parent protection
