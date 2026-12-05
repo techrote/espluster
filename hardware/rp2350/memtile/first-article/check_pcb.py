@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Gate the physical routing checkpoint without implying full-board closure."""
+"""Independently verify routed net witnesses alongside whole-board native DRC."""
 import argparse
 from collections import defaultdict
 import json
@@ -20,9 +20,9 @@ def covers(a, b, p):
             (b[0]-a[0])*(p[1]-a[1]) == (b[1]-a[1])*(p[0]-a[0]))
 
 
-def islands(board, name, terminals):
+def islands(board, name, terminals, plated=()):
     segs, vias = [], set()
-    candidates = {k.F_Cu: set(terminals), k.B_Cu: set()}
+    candidates = {k.F_Cu: set(terminals), k.B_Cu: set(plated), k.In2_Cu: set(plated)}
     for t in board.GetTracks():
         if str(t.GetNetname()) != name:
             continue
@@ -45,8 +45,9 @@ def islands(board, name, terminals):
         for p in candidates[layer]:
             if covers(a, b, p):
                 edge((layer, a), (layer, p))
-    for p in vias:
+    for p in vias | set(plated):
         edge((k.F_Cu, p), (k.B_Cu, p))
+        edge((k.F_Cu, p), (k.In2_Cu, p))
 
     src, *dst = [(k.F_Cu, p) for p in terminals]
     reached, todo = {src}, [src]
@@ -67,6 +68,9 @@ def main():
     board = k.LoadBoard(str(args.board))
     assert board.GetCopperLayerCount() == 4
     assert any(z.GetLayer() == k.In1_Cu and str(z.GetNetname()).strip("/") == "GND" for z in board.Zones())
+    assert any(z.GetLayer() == k.In2_Cu and str(z.GetNetname()).strip("/") == "V3V3" for z in board.Zones())
+    assert all(t.GetLayer()!=k.In1_Cu for t in board.GetTracks() if not isinstance(t,k.PCB_VIA))
+
     doc = ET.parse(args.netlist)
     expect = {(node.get("ref"), node.get("pin")): net.get("name")
               for net in doc.findall("nets/net") for node in net.findall("node")}
@@ -111,16 +115,14 @@ def main():
     for a, p, b, q in debug:
         start, end = (a,p), (b,q)
         assert expect[start] == expect[end]
-        islands(board, expect[start], [loc[start], loc[end]])
+        islands(board, expect[start], [loc[start], loc[end]], [loc[end]] if b=="J1" else [])
 
     native = json.loads(args.drc.read_text())
     assert not native["violations"] and not native["schematic_parity"], "Unexpected native CAD findings"
     outstanding = native["unconnected_items"]
-    assert not any(any("/Q_" in row["description"] or "/M_" in row["description"]
-                       for row in issue["items"]) for issue in outstanding), "Unconnected QMI copper"
-    assert outstanding, "Unexpected full routing: independently requalify before changing HOLD"
+    assert not outstanding, f"Native DRC reports {len(outstanding)} open items"
     print(json.dumps({
-        "disposition": "PARTIAL ROUTING HOLD; DO NOT FABRICATE OR POWER",
+        "disposition": "NATIVE CAD PASS; PCBA ORDER AND POWER HOLD",
         "board_footprints": len(footprints),
         "matched_native_pads": len(actual),
         "routed_qmi_groups": 12,

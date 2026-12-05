@@ -19,7 +19,7 @@ cd "$here/.."
 kicad-cli sch export netlist --format kicadxml -o "$out/a0.xml" memtile-carrier.kicad_sch
 python3 tests/test_netlist_export.py "$out/a0.xml"
 kicad-cli sch erc --severity-all --exit-code-violations -o "$out/a0.erc" memtile-carrier.kicad_sch
-kicad-cli pcb drc --schematic-parity --refill-zones --format json -o "$out/a0-drc.json" memtile-carrier.kicad_pcb
+kicad-cli pcb drc --schematic-parity --refill-zones --exit-code-violations --format json -o "$out/a0-drc.json" memtile-carrier.kicad_pcb
 "${KICAD_PYTHON:-/usr/bin/python3}" "$here/check_pcb.py" "$out/a0.xml" memtile-carrier.kicad_pcb "$out/a0-drc.json" | tee "$out/a0-layout.json"
 cd f0-pg
 kicad-cli sch export netlist --format kicadxml -o "$out/f0-pg.xml" memtile-carrier.kicad_sch

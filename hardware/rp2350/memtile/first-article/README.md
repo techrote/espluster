@@ -1,62 +1,68 @@
-# MT-A0 isolated tile, first four-layer PCB checkpoint
+# MT-A0 isolated tile: routed first article
 
-**Partial routing / HOLD. Do not fabricate, energize, load firmware or arm.**
-This is PR #10's single-RP2350A, single-PSRAM, six-line isolated F0 design.
-It is not the separate direct-bus F0-PG design. The original QMI bank is not
-left intentionally unpowered during normal operation in this topology.
+**Native CAD closed; order and power HOLD.** This is the 43 × 58 mm,
+four-layer, standalone single-RP2350A and single-PSRAM F0 board on PR #10.
+It is not the switched-rail F0-PG circuit and is not the separate CYD U4 add-on.
 
-Open [the KiCad project](../memtile-carrier.kicad_pro) in KiCad 10. The editable
-PCB contains all 46 placements on a 43 × 58 mm engineering outline, with two
-inner layers. In1 is the ground reference; In2 is reserved pending power review.
-There are no fabrication or assembly exports. The width and clearance rules are
-provisional engineering constraints, not an approved manufacturer's stackup.
+Open [the KiCad project](../memtile-carrier.kicad_pro) in KiCad 10. The
+[previous checkpoint](https://github.com/techrote/espluster/commit/846107ae0e409e12c5a2e3c5a1c57784a1dad3be)
+had 120 open items. The new revision routes the remaining power, oscillator,
+reset and isolation control, GPIO and debug connections. It preserves the
+memory-bus copper, the seven bias branches and the U2 local 1 µF bypass.
+In1 carries ground (no signal tracks); In2 carries the 3.3 V plane with
+controlled routing detours for RUN and ten GPIO nets. As-built loop impedance,
+return current around antipads and supply excursions are not established.
 
-## What was implemented and verified
+## Design verification
 
-- Input and output switch channels are permuted in matching pairs to fit the
-  physical CPU pin order; CS, D1, D2, D0, CLK, and D3 remain isolated from
-  the other side until switch enable. No RP2350 or APS6404L pin changes.
-  `tile.json`, the native hierarchy and the physical pin ledger agree.
-- Routed and independently traced all 12 QMI net segments end to end, including
-  all seven signal-side bias branches. CPU-to-switch routes are 5.30–5.83 mm.
-  Switch-to-memory routes are 5.39–17.32 mm. The generator's length report is
-  in [route-witness.json](route-witness.json); it is geometric, not a timing
-  model. Review long bias stubs and the asymmetry with return-current and
-  waveform evidence when freezing the board.
-- Routed J1 SWCLK, SWDIO, RUN, TX and RX to U1 and the U4 NAND output
-  to the U3 switch enable. This does not mean the entire reset/interlock
-  network is wired or proven safe.
-- C20 is now the memory vendor's 1 µF nominal local bypass rather than
-  100 nF; its power leg is routed to U2.8. It still needs its ground return,
-  a qualified capacitor, and connection to the upstream 1.8 V rail.
-- Native KiCad 10.0.8: both schematics pass ERC (zero findings); the isolated
-  board has zero other DRC findings and zero schematic parity findings, **but
-  has 120 unconnected items**. The verifier evaluates this as an incomplete
-  checkpoint and explicitly refuses a manufacturing interpretation.
+Native KiCad 10.0.8, with zones refilled:
 
-Replay using `bash first-article/replay.sh /absolute/new-evidence-directory`
-from the MemTile directory. It tests the committed PCB, checks all 211 native
-physical pad-net bindings, traces the above routes using a separate connectivity
-walk, and checks native ERC, netlist, and DRC. It is a Cad-only check.
-Regeneration of engineering copper is optional with KiCad's Python bindings:
-`/usr/bin/python3 first-article/layout.py exported-native.xml candidate.kicad_pcb --route lengths.json`.
-The output path should be separate from the committed board. Do not treat the
-grid router as layout signoff or infer approval from its length estimates.
+- Both A0 and F0-PG schematics: zero ERC findings. The PCBA here is A0 only.
+- A0: zero PCB rule findings, zero opens and zero schematic/PCB parity issues.
+- The independent checker compares all 211 native pad-net bindings and
+  confirms the 12 memory segments, seven bias branches and six debug/control
+  paths in the actual copper. DRC is necessary, not analog validation.
+- [Candidate assembly ledger](assembly-parts-candidate.csv) covers all 46
+  footprints. First-stage BOM/CPL contains 41 top-side parts; U2 is DNP and
+  four through-hole headers are separately hand-fit.
 
-## Next gate before ordering or powering
+Replay with `bash first-article/replay.sh /absolute/new-evidence-directory`.
+That reads the committed KiCad PCB; it does not silently substitute a board.
+Use `bash first-article/export_review.sh /absolute/new-review-directory`
+to regenerate native Gerber/drill, BOM and placement-review data. The export
+fails closed on a CAD error, open item, parity discrepancy, or BOM/CPL mismatch.
+No files are submitted to any service.
 
-1. Finish the protection and power paths first: ARM/RUN/QMI_ENABLE, pulldowns
-   and OE pull-up; then the core buck regulator loop, local bypass returns,
-   V3V3/V1V8 distribution and ground stitching. Review the exact
-   QFN pad, exposed-pad paste/drill geometry and vendor-reference regulator loop.
-2. Complete low-speed GPIO fanout and analog/crystal layout. Repeat parity and
-   DRC with **zero opens**, review planes and return paths, verify the full
-   land-pattern and sourcing ledger (including RP2350 A4).
-3. Independent electrical review must still address partial rail failure,
-   cold/warm reset, CE timing and ESD/backfeeding on the external interfaces.
-   First bench stage, if separately authorized, is isolated and unarmed.
-   Use [ELECTRICAL.md](../ELECTRICAL.md) as the safety-gate record; this
-   checkpoint did not execute any physical validation.
+[closure-witness.json](closure-witness.json) records routing actions, not a
+simulation. To regenerate an independent candidate from the prior PR commit,
+materialize its exact PCB locally and run `close_layout.py old.kicad_pcb
+candidate.kicad_pcb route-witness.json` using the KiCad 10 native Python module,
+NumPy and a C++17 compiler. If this differs from checked-in copper, treat it
+as a new design requiring review. The earlier `layout.py` and
+`route-witness.json` describe the original corridor seed and are historical.
 
-**F0-PG branch stays on electrical HOLD.** The full datasheet check is in
-[the separate domain review](../f0-pg/DOMAIN-QUALIFICATION.md).
+## Required before order approval
+
+1. **Assembler:** validate standard four-layer stack and review the 0.15 mm
+   engineering copper tracks, 0.20 mm default clearance, drilled 0.30 mm
+   vias, QFN land and paste geometry, exact tape orientation and pin-1 rotation.
+   Confirm **filled and copper-capped via-in-pad**, not tenting, at the U1 EP
+   and the local via-in-pad positions in [the fabrication note](FABRICATION-REVIEW.md). Confirm
+   enclosure/fixture is suitable for the 43 × 58 mm bench geometry; no mating
+   setup is implied.
+2. **Sourcing:** confirm an RP2350A A4 lot, exact inductor orientation, oscillator
+   part, and the current parts allocation, attrition and total cost via
+   assembler review. Catalogue IDs are not guaranteed stock or a quotation.
+   No memory substitute, especially a 3.3 V part, is allowed.
+3. **Electrical review:** verify the vendor reference buck loop and core
+   distribution, the crystal load/loop and effective bypass capacitance,
+   the finite analog power/reset envelope and independent fixture. DRC does
+   not validate these. The first carried population leaves U2 DNP and ARM
+   absent; do not fit RAM or energize/attach/flash until the applicable
+   [electrical gates](../ELECTRICAL.md) are reviewed and authorized.
+   Warm reset while coupled, brownout, rail failure and CE timing remain
+   unproven. F0-PG remains a different electrical HOLD.
+
+References: [Raspberry Pi RP2350 hardware design](https://pip-assets.raspberrypi.com/categories/1214-rp2350/documents/RP-008280-DS-2-hardware-design-with-rp2350.pdf),
+[AP Memory exact 1.8 V device listing](https://jlcpcb.com/partdetail/APMemory-APS6404L_SQNSN/C5360304),
+[JLCPCB fabrication capabilities](https://jlcpcb.com/capabilities/pcb-capabilities/).

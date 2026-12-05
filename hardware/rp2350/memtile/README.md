@@ -33,9 +33,10 @@ No waived error or unverified footprint becomes PASS. F1/F2 are alternatives, no
 
 See [F0-PG / MT-B0](f0-pg/README.md), the separate direct-QMI, common switched-rail candidate. Preserve MT-A0 isolated F0 for comparison. F0-PG has priority for electrical investigation but neither candidate is approved for manufacture. Do not run MT-A0 firmware on MT-B0; enable semantics differ.
 
-## Isolated first-article layout in progress
+## Routed isolated first article
 
-See [first-article/README.md](first-article/README.md) for the native PCB and
-verified routing checkpoint. This is still a partial **DO NOT FABRICATE**
-design, not the switched-rail F0-PG circuit. The legacy .sch files remain
-historical; use the native .kicad_sch project.
+See [first-article/README.md](first-article/README.md) for the four-layer PCB,
+native layout checks, first-stage BOM/CPL and the pre-order gates. The board
+clears native layout and connectivity checks, but is still on order and
+power HOLD. F0-PG is a separate, electrically held schematic. The legacy .sch
+files remain historical; use the native .kicad_sch project.

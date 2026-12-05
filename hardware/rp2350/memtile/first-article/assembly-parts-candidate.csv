@@ -1,0 +1,47 @@
+Designator,Value,Footprint,Manufacturer,MPN,Catalogue ID,Population,Evidence
+U1,RP2350A A4 candidate,QFN-60-1EP_7x7mm_P0.4mm_EP3.4x3.4mm,Raspberry Pi,RP2350A,C42411118,SMT,Require A4 lot confirmation; don't infer from listing
+U2,APS6404L-SQN-SN,SOIC-8_3.9x4.9mm_P1.27mm,AP Memory,APS6404L-SQN-SN,C5360304,DNP-in-first-stage,Exact 1.8 V standard-grade suffix only; not 3SQR or SQNX
+U3,SN74CBTLV3245APWR,TSSOP-20_4.4x6.5mm_P0.65mm,Texas Instruments,SN74CBTLV3245APWR,C7156,SMT,PW TSSOP-20; passive switch
+U4,SN74LVC1G10DBVR,SOT-23-6,Texas Instruments,SN74LVC1G10DBVR,C403721,SMT,DBV SOT-23-6
+U5,AP2112K-1.8TRG1,SOT-23-5,Diodes Incorporated,AP2112K-1.8TRG1,C176944,SMT,SOT25; 1.8 V fixed
+L1,AOTA-B201610S3R3-101-T,L_AOTA_B201610S_2016,Abracon,AOTA-B201610S3R3-101-T,C42411119,SMT,3.3 uH exact reference; check dot and tape orientation
+R1,33R,R_0603_1608Metric,Yageo,RC0603FR-0733RL,C108661,SMT,1%
+R2,1k,R_0603_1608Metric,Yageo,RC0603FR-071KL,C22548,SMT,1%
+Y1,ABM8-272-T3 12MHz,Crystal_SMD_3225-4Pin_3.2x2.5mm,Abracon,ABM8-272-T3,C20625731,SMT,12 MHz exact RP2350 reference clock crystal
+C1,15pF,C_0603_1608Metric,Murata,GRM1885C1H150JA01D,C71651,SMT,C0G; verify total crystal load at layout
+C2,15pF,C_0603_1608Metric,Murata,GRM1885C1H150JA01D,C71651,SMT,C0G; verify total crystal load at layout
+R3,1k,R_0603_1608Metric,Yageo,RC0603FR-071KL,C22548,SMT,1%
+R4,2.2k,R_0603_1608Metric,Yageo,RC0603FR-072K2L,C114662,SMT,1%
+R5,2.2k,R_0603_1608Metric,Yageo,RC0603FR-072K2L,C114662,SMT,1%
+R6,2.2k,R_0603_1608Metric,Yageo,RC0603FR-072K2L,C114662,SMT,1%
+R7,2.2k,R_0603_1608Metric,Yageo,RC0603FR-072K2L,C114662,SMT,1%
+R8,2.2k,R_0603_1608Metric,Yageo,RC0603FR-072K2L,C114662,SMT,1%
+R9,2.2k,R_0603_1608Metric,Yageo,RC0603FR-072K2L,C114662,SMT,1%
+R10,2.2k,R_0603_1608Metric,Yageo,RC0603FR-072K2L,C114662,SMT,1%
+R11,4.7k,R_0603_1608Metric,Yageo,RC0603FR-074K7L,C99782,SMT,1%
+R12,10k,R_0603_1608Metric,Yageo,RC0603FR-0710KL,C98220,SMT,1%
+R13,10k,R_0603_1608Metric,Yageo,RC0603FR-0710KL,C98220,SMT,1%
+C3,4.7uF,C_0603_1608Metric,Murata,GRM188R61A475KE15D,C71633,SMT,X5R; verify regulator stability and DC-bias curve
+C4,4.7uF,C_0603_1608Metric,Murata,GRM188R61A475KE15D,C71633,SMT,X5R; verify regulator stability and DC-bias curve
+C5,4.7uF,C_0603_1608Metric,Murata,GRM188R61A475KE15D,C71633,SMT,X5R; verify regulator stability and DC-bias curve
+C6,4.7uF,C_0603_1608Metric,Murata,GRM188R61A475KE15D,C71633,SMT,X5R; verify regulator stability and DC-bias curve
+C7,4.7uF,C_0603_1608Metric,Murata,GRM188R61A475KE15D,C71633,SMT,X5R; verify regulator stability and DC-bias curve
+C8,100nF,C_0603_1608Metric,Murata,GRM188R71C104KA01D,C45000,SMT,X7R; verify effective capacitance
+C9,4.7uF,C_0603_1608Metric,Murata,GRM188R61A475KE15D,C71633,SMT,X5R; verify regulator stability and DC-bias curve
+C10,100nF,C_0603_1608Metric,Murata,GRM188R71C104KA01D,C45000,SMT,X7R; verify effective capacitance
+C11,100nF,C_0603_1608Metric,Murata,GRM188R71C104KA01D,C45000,SMT,X7R; verify effective capacitance
+C12,100nF,C_0603_1608Metric,Murata,GRM188R71C104KA01D,C45000,SMT,X7R; verify effective capacitance
+C13,100nF,C_0603_1608Metric,Murata,GRM188R71C104KA01D,C45000,SMT,X7R; verify effective capacitance
+C14,100nF,C_0603_1608Metric,Murata,GRM188R71C104KA01D,C45000,SMT,X7R; verify effective capacitance
+C15,100nF,C_0603_1608Metric,Murata,GRM188R71C104KA01D,C45000,SMT,X7R; verify effective capacitance
+C16,100nF,C_0603_1608Metric,Murata,GRM188R71C104KA01D,C45000,SMT,X7R; verify effective capacitance
+C17,100nF,C_0603_1608Metric,Murata,GRM188R71C104KA01D,C45000,SMT,X7R; verify effective capacitance
+C18,100nF,C_0603_1608Metric,Murata,GRM188R71C104KA01D,C45000,SMT,X7R; verify effective capacitance
+C19,100nF,C_0603_1608Metric,Murata,GRM188R71C104KA01D,C45000,SMT,X7R; verify effective capacitance
+C20,1uF,C_0603_1608Metric,Murata,GRM188R71A105KA61D,C97888,SMT,X7R; verify effective capacitance
+C21,100nF,C_0603_1608Metric,Murata,GRM188R71C104KA01D,C45000,SMT,X7R; verify effective capacitance
+C22,100nF,C_0603_1608Metric,Murata,GRM188R71C104KA01D,C45000,SMT,X7R; verify effective capacitance
+J1,J1 7 pin,PinHeader_1x07_P2.54mm_Vertical,Samtec,TSW-107-07-G-S,,hand-fit,2.54 mm single-row; hand-fit separately
+J2,J2 2 pin,PinHeader_1x02_P2.54mm_Vertical,Samtec,TSW-102-07-G-S,,hand-fit,2.54 mm single-row; hand-fit separately
+J3,J3 13 pin,PinHeader_1x13_P2.54mm_Vertical,Samtec,TSW-113-07-G-S,,hand-fit,2.54 mm single-row; hand-fit separately
+J4,J4 13 pin,PinHeader_1x13_P2.54mm_Vertical,Samtec,TSW-113-07-G-S,,hand-fit,2.54 mm single-row; hand-fit separately
