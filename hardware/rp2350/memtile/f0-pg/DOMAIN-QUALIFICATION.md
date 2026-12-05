@@ -52,3 +52,23 @@ Run `python3 qualification/check_capture.py meta.json trace.csv` to check the **
 ## DevBase dependency
 
 Do not import the F0-PG circuit into AUX DevBase #5 while any PG-R1/2/3/5/6/ADMIT gate is HOLD or FAIL. Continue only mechanical architecture/interface/host simulation planning that does not commit to an unqualified memory tile. F0-PG retains priority for investigation, not default manufacture. Explicitly preserve fallback design and evidence; no silent topology substitution.
+
+## DS-4 primary-source refresh for PR #10
+
+The full Raspberry Pi DS-4 release-9 PDF was retrieved and hashed:
+`b048edd5bed92643912697e04c70f3e482c9b7db88375863d21faf1cae09c537`.
+
+- Section 6.1.2 (p. 400) specifies a nominal QSPI IO supply of 1.8–3.3 V
+  and tells firmware to set the 1.8 V receiver thresholds appropriately.
+- Section 6.1.8 (p. 401) permits supply sequencing, with the VREG supply
+  restriction; that does not specify a normal CPU/SWD/ROM operating mode
+  with the QSPI bank intentionally held off.
+- Section 14.9.5 Table 1688 (p. 1340) gives 1.62–3.63 V for RP2350
+  QSPI_IOVDD under the stated conditions. 0 V is outside that operating range.
+- The RP2350A pin table confirms QSPI pins 55–60 and the reset-pull
+  directions. In particular SD2 and SD3 start pulled high, while the
+  PSRAM requires its DQ pins low through its startup interval.
+
+**F0-PG remains electrical HOLD**, including the RAM-DNP rail fixture.
+No manufacturer contact was made, and no power/reset claim has been upgraded.
+The independently routed sibling is the isolated F0 topology, not a PG layout.

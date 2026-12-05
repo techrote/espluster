@@ -28,7 +28,7 @@ class Tile(unittest.TestCase):
         self.assertEqual(net('U1',47),'GND')
         self.assertEqual(net('U5',5),'V1V8')
     def test_native_qmi(self):
-        for i,(a,b,s) in enumerate(zip((60,56,57,59,58,55),(1,6,5,2,3,7),('CS','CLK','D0','D1','D2','D3'))):
+        for i,(a,b,s) in enumerate(zip((60,59,58,57,56,55),(1,2,3,5,6,7),('CS','D1','D2','D0','CLK','D3'))):
             self.assertEqual(net('U1',a),'Q_'+s)
             self.assertEqual(net('U2',b),'M_'+s)
             self.assertEqual(net('U3',2+i),'Q_'+s)

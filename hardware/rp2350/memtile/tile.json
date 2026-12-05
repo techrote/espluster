@@ -500,25 +500,25 @@
         {
           "n": 3,
           "name": "A2",
-          "net": "Q_CLK",
+          "net": "Q_D1",
           "type": "P"
         },
         {
           "n": 4,
           "name": "A3",
-          "net": "Q_D0",
+          "net": "Q_D2",
           "type": "P"
         },
         {
           "n": 5,
           "name": "A4",
-          "net": "Q_D1",
+          "net": "Q_D0",
           "type": "P"
         },
         {
           "n": 6,
           "name": "A5",
-          "net": "Q_D2",
+          "net": "Q_CLK",
           "type": "P"
         },
         {
@@ -566,25 +566,25 @@
         {
           "n": 14,
           "name": "B5",
-          "net": "M_D2",
+          "net": "M_CLK",
           "type": "P"
         },
         {
           "n": 15,
           "name": "B4",
-          "net": "M_D1",
+          "net": "M_D0",
           "type": "P"
         },
         {
           "n": 16,
           "name": "B3",
-          "net": "M_D0",
+          "net": "M_D2",
           "type": "P"
         },
         {
           "n": 17,
           "name": "B2",
-          "net": "M_CLK",
+          "net": "M_D1",
           "type": "P"
         },
         {
@@ -1568,7 +1568,7 @@
     {
       "ref": "C20",
       "symbol": "C",
-      "value": "100nF",
+      "value": "1uF",
       "fp": "Capacitor_SMD:C_0603_1608Metric",
       "lcsc": "TBD",
       "pins": [
@@ -1588,7 +1588,7 @@
       "x": 15350,
       "y": 6840,
       "section": "tile",
-      "note": "U2 local"
+      "note": "U2 local 1uF per AP Memory; verify effective capacitance under DC bias"
     },
     {
       "ref": "C21",
