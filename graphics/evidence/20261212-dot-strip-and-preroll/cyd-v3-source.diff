@@ -1,0 +1,96 @@
+--- margin-v2-main.c
++++ graphics/targets/cyd-playback/main/main.c
+@@ -445,8 +445,9 @@
+ 
+ static bool gd_raw_crc_once = false;
+ enum { GD_VERIFY_STRIPS = (GFX_NATIVE_HEIGHT + 7) / 8, GD_VERIFY_FRAMES = 64 };
+-static bool gd_strip_crc = false, gd_fast_palette = false;
++static bool gd_strip_crc = false, gd_fast_palette = false, gd_index_crc_strip = false;
+ static uint32_t gd_expected_strip_crc[GD_VERIFY_FRAMES][GD_VERIFY_STRIPS];
++static uint32_t gd_expected_index_strip_crc[GD_VERIFY_FRAMES][GD_VERIFY_STRIPS];
+ static uint16_t gd_wire_palette[256];
+ static void expand_palette16(const gd_pixel_view *v, gd_rect r, uint8_t *buffer) {
+     uint16_t *out = (uint16_t *)buffer;
+@@ -484,7 +485,16 @@
+                 expand_region(&view, (gd_rect){0, y, GFX_NATIVE_WIDTH, 1}, row);
+                 crc = esp_rom_crc32_le(crc, row, sizeof(row));
+                 if ((y + 1u) % app.config.strip_rows == 0 || y + 1u == GFX_NATIVE_HEIGHT) {
+-                    gd_expected_strip_crc[i][y / app.config.strip_rows] = crc; crc = 0;
++                    const unsigned slot = y / app.config.strip_rows;
++                    gd_expected_strip_crc[i][slot] = crc; crc = 0;
++                    if (gd_index_crc_strip) {
++                        const unsigned y0 = slot * app.config.strip_rows;
++                        const size_t bytes = (size_t)(y + 1u - y0) * view.stride;
++                        if (view.format != GFX_INDEX8 || view.stride != GFX_NATIVE_WIDTH ||
++                            (size_t)(y + 1u) * view.stride > view.bytes) return false;
++                        gd_expected_index_strip_crc[i][slot] =
++                            esp_rom_crc32_le(0, view.data + y0 * view.stride, bytes);
++                    }
+                 }
+             }
+         }
+@@ -501,7 +511,7 @@
+          "\"requested_spi_hz\":%" PRIu32 ",\"driver_spi_khz\":%d,\"electrical_clock_measured\":false,"
+          "\"strip_rows\":%u,\"buffers\":%u,\"blocking_reference\":%s,\"update_mode\":%u,"
+          "\"address_mode\":%u,\"frame_stream_physical_hold\":%s,"
+-         "\"storage\":%u,\"format\":%u,\"codec\":%u,\"instrument\":%s,\"verify_each_frame\":%s,\"strip_crc_before_dma\":%s,\"fast_palette\":%s,"
++         "\"storage\":%u,\"format\":%u,\"codec\":%u,\"instrument\":%s,\"verify_each_frame\":%s,\"strip_crc_before_dma\":%s,\"fast_palette\":%s,\"index_crc_before_dma\":%s,"
+          "\"optical_verified\":false,\"core\":%d,\"startup_us\":%" PRIu64 ",\"log_drop_count\":%" PRIu32 "}",
+          GFX_SOURCE_SHA, esp_get_idf_version(), GFX_DISPLAY_PROFILE, app.run_id, c->id, c->manifest_sha256,
+          app.config.fps, app.config.duration_s, app.config.requested_hz, app.driver_khz,
+@@ -510,7 +520,7 @@
+          app.config.address_mode == GD_ADDRESS_FRAME_STREAM ? "true" : "false",
+          app.config.storage, c->pixel_format, c->codec,
+          app.config.instrument ? "true" : "false", app.config.verify_each_frame ? "true" : "false",
+-         gd_strip_crc ? "true" : "false", gd_fast_palette ? "true" : "false", xPortGetCoreID(), app.startup_us, app.log_drop_count);
++         gd_strip_crc ? "true" : "false", gd_fast_palette ? "true" : "false", gd_index_crc_strip ? "true" : "false", xPortGetCoreID(), app.startup_us, app.log_drop_count);
+     emit("{\"type\":\"gfx_timing_origin\",\"run_id\":%" PRIu32 ",\"epoch_us\":%" PRIu64 ","
+          "\"uart_baud_requested\":%u,\"deadline_semantics\":\"final_dma_retirement\",\"optical_verified\":false}",
+          app.run_id, app.epoch_us, GD_UART_BAUD);
+@@ -541,6 +551,9 @@
+     if (app.config.address_mode == GD_ADDRESS_FRAME_STREAM && app.config.update_mode != GD_UPDATE_FULL) {
+         emit("{\"type\":\"gfx_refused\",\"reason\":\"frame_stream_requires_full_updates\"}"); return false;
+     }
++    if (gd_index_crc_strip && (!gd_strip_crc || clip()->pixel_format != GFX_INDEX8)) {
++        emit("{\"type\":\"gfx_refused\",\"reason\":\"index_strip_requires_index8_and_wire_crc\"}"); return false;
++    }
+     if (gd_strip_crc && (!app.config.verify_each_frame ||
+         app.config.update_mode != GD_UPDATE_FULL || app.config.strip_rows < 8 ||
+         clip()->frame_count == 0 || clip()->frame_count > GD_VERIFY_FRAMES)) {
+@@ -591,7 +604,7 @@
+     if (!frame_view(index, app.decode_slot, &app.current_view)) {
+         fault("frame_decode_or_integrity", (int)index); return false;
+     }
+-    if (app.config.verify_each_frame) {
++    if (app.config.verify_each_frame && !gd_index_crc_strip) {
+         bool correct;
+         if (gd_strip_crc) {
+             const uint64_t started = now_us();
+@@ -661,6 +674,18 @@
+              gd_expected_strip_crc[app.frame_index % clip()->frame_count][index];
+         app.verify_us += now_us() - started;
+         if (!correct) { (void)gd_cancel(&app.pool, lease); fault("before_dma_strip_crc", (int)index); return false; }
++        if (gd_index_crc_strip) {
++            const uint64_t check_start = now_us();
++            const size_t stride = app.current_view.stride;
++            const size_t src_bytes = (size_t)r.h * stride;
++            const size_t offset = (size_t)r.y * stride;
++            const bool decoded_ok = app.current_view.format == GFX_INDEX8 && stride == GFX_NATIVE_WIDTH &&
++                 offset + src_bytes <= app.current_view.bytes &&
++                 esp_rom_crc32_le(0, app.current_view.data + offset, (uint32_t)src_bytes) ==
++                 gd_expected_index_strip_crc[app.frame_index % clip()->frame_count][index];
++            app.verify_us += now_us() - check_start;
++            if (!decoded_ok) { (void)gd_cancel(&app.pool, lease); fault("before_dma_index_crc", (int)index); return false; }
++        }
+     }
+     if (gd_publish(&app.pool, lease, bytes) != GD_OK) { fault("strip_publish", 0); return false; }
+     gd_window_plan address;
+@@ -832,6 +857,7 @@
+              (n <= 40000000 || GFX_ALLOW_EXPERIMENTAL_80MHZ)) { app.config.requested_hz = n; app.panel_ready = false; }
+     else if (!strcmp(line, "instrument") && numeric && n <= 1) app.config.instrument = n != 0;
+     else if (!strcmp(line, "verify") && numeric && n <= 1) app.config.verify_each_frame = n != 0;
++    else if (!strcmp(line, "indexstrip") && numeric && n <= 1) gd_index_crc_strip = n != 0;
+     else if (!strcmp(line, "fastpal") && numeric && n <= 1) gd_fast_palette = n != 0;
+     else if (!strcmp(line, "stripcrc") && numeric && n <= 1) gd_strip_crc = n != 0;
+     else if (!strcmp(line, "rawcrc") && numeric && n <= 1) gd_raw_crc_once = n != 0;
+

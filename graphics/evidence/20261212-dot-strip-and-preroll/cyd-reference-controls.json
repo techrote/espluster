@@ -1,0 +1,37 @@
+{
+  "test_scope": "host reference arithmetic; no claimed physical injection or panel atomicity",
+  "header_sha256": "cc3a0ab32a2fe8211bbf2084620945f97cce36b088e55e12c24ca7bbfcaff5d4",
+  "verified": [
+    {
+      "rows": 8,
+      "exact_strip_pairs": 600,
+      "rejected_single_bit_mutations": 1200
+    },
+    {
+      "rows": 16,
+      "exact_strip_pairs": 300,
+      "rejected_single_bit_mutations": 600
+    },
+    {
+      "rows": 32,
+      "exact_strip_pairs": 160,
+      "rejected_single_bit_mutations": 320
+    },
+    {
+      "rows": 60,
+      "exact_strip_pairs": 80,
+      "rejected_single_bit_mutations": 160
+    },
+    {
+      "rows": 120,
+      "exact_strip_pairs": 40,
+      "rejected_single_bit_mutations": 80
+    },
+    {
+      "rows": 240,
+      "exact_strip_pairs": 20,
+      "rejected_single_bit_mutations": 40
+    }
+  ]
+}
+
