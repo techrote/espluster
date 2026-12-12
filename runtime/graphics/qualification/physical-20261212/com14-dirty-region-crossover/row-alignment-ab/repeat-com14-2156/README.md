@@ -1,0 +1,5 @@
+# COM14 power-on restart repeat
+
+COM14 was taken out of the loader by normal reset only; no firmware rewrite. The exact alignment firmware from the [prior physical run](../README.md) (source tag `b2acea7d4816f27052c1d9bce96a4de884d02a9e`) was verified by the running benchmark. Clock order deliberately reversed to 40 MHz then 80 MHz. 20 cases, 732 completed transfers, **zero mismatches across 1,536,000 final LCD-memory samples**. This demonstrates a same-board repeat, not cross-unit replication. At 80 MHz the compact 1% path repeated **22.2091** completed transfers/s compared to **20.6064** for its full control; at 40 MHz, **22.1211** versus **15.6158**. All 80 MHz dispersed aligned bounds and blocking witnesses were exact; their throughput remained below full refresh. Not optical FPS.
+
+COM13 remained in normal boot despite a manual attempt and automatic reset; no COM13 write or datapoint. [Archive](evidence.zip) SHA-256 `6b1b6017e08fe8544b631d4ae6a0302aedaab1f53bcc5f9a7c3e2337a78c73ed` (12,107 bytes), [results](results.csv), [summary](summary.json). No new code, production default, or schedule was changed.
