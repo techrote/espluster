@@ -1,0 +1,2401 @@
+{
+  "schema": "espluster.graphics.evaluation-candidate.v1",
+  "disposition": "Experimental / Draft / HOLD",
+  "firmware_source_commit": "61a714ed597226d3be3168f315a396ae38f89e7b",
+  "firmware_source_tree": "61d5893784bd41600562214ed6b52b3017e09bf4",
+  "base_resident_compute_commit": "a10f71d661c7e0d7a5c7518700438345ec3dd106",
+  "pull_request": "https://github.com/techrote/espluster/pull/30",
+  "physical_measurements": false,
+  "physical_admission": false,
+  "report_and_package_source": "Separately recorded by SOURCE-MAP.json in the produced evaluator; later delivery-only changes do not replace this firmware source",
+  "workflow_run_id": 48998974980,
+  "workflow_url": "https://github.com/techrote/espluster/actions/runs/48998974980",
+  "workflow_conclusion": "success",
+  "jobs_passed": 20,
+  "firmware_profiles": [
+    {
+      "profile": "cyd40",
+      "target": "esp32",
+      "intended_hardware_condition": "Identified classic ESP32 CYD with ILI9341_2 panel; donor pin map verified, partition compatibility checked locally",
+      "sdk_version": "5.5.1",
+      "sdk_commit": "fcae32885b0296b32044cb99ecbdc50d98dddb83",
+      "memory_mode": "none",
+      "psram_requested_mhz": 0,
+      "flash_requested_mhz": 40,
+      "lcd_requested_hz": 40000000,
+      "clock_experimental": false,
+      "vector_experimental": false,
+      "compiler": "xtensa-esp-elf-gcc (crosstool-NG esp-14.2.0_20241119) 14.2.0",
+      "receipt": "cyd40/receipt.json",
+      "application": "cyd40/espluster_cyd_graphics_playback.bin",
+      "application_bytes": 1210592,
+      "application_sha256": "fc9b634a85d82c0e403ca8439f5ff2ee577de986ef5d5e820cae7e53ba33ce42",
+      "sdkconfig_sha256": "aa82f4bfe9b35274dab8d1d773140a486f58d16ebeff6fcd29b7c9d24dedb043",
+      "physical_measurements": false
+    },
+    {
+      "profile": "cyd40-cinematic20",
+      "target": "esp32",
+      "intended_hardware_condition": "Identified classic ESP32 CYD with ILI9341_2 panel; donor pin map verified, partition compatibility checked locally",
+      "sdk_version": "5.5.1",
+      "sdk_commit": "fcae32885b0296b32044cb99ecbdc50d98dddb83",
+      "memory_mode": "none",
+      "psram_requested_mhz": 0,
+      "flash_requested_mhz": 40,
+      "lcd_requested_hz": 40000000,
+      "clock_experimental": false,
+      "vector_experimental": false,
+      "compiler": "xtensa-esp-elf-gcc (crosstool-NG esp-14.2.0_20241119) 14.2.0",
+      "receipt": "cyd40-cinematic20/receipt.json",
+      "application": "cyd40-cinematic20/espluster_cyd_graphics_playback.bin",
+      "application_bytes": 987184,
+      "application_sha256": "bfdcfaacd5eca2c4af48f5135cfa39ebd3a9321307bee8ce903ce659fba88cf7",
+      "sdkconfig_sha256": "aa82f4bfe9b35274dab8d1d773140a486f58d16ebeff6fcd29b7c9d24dedb043",
+      "physical_measurements": false
+    },
+    {
+      "profile": "cyd80",
+      "target": "esp32",
+      "intended_hardware_condition": "Identified classic ESP32 CYD with ILI9341_2 panel; donor pin map verified, partition compatibility checked locally",
+      "sdk_version": "5.5.1",
+      "sdk_commit": "fcae32885b0296b32044cb99ecbdc50d98dddb83",
+      "memory_mode": "none",
+      "psram_requested_mhz": 0,
+      "flash_requested_mhz": 40,
+      "lcd_requested_hz": 80000000,
+      "clock_experimental": true,
+      "vector_experimental": false,
+      "compiler": "xtensa-esp-elf-gcc (crosstool-NG esp-14.2.0_20241119) 14.2.0",
+      "receipt": "cyd80/receipt.json",
+      "application": "cyd80/espluster_cyd_graphics_playback.bin",
+      "application_bytes": 1210592,
+      "application_sha256": "d738454023b14c36a450a3136fce013751094f9ce70b28ea4bf2f42c29d58972",
+      "sdkconfig_sha256": "aa82f4bfe9b35274dab8d1d773140a486f58d16ebeff6fcd29b7c9d24dedb043",
+      "physical_measurements": false
+    },
+    {
+      "profile": "cyd80-cinematic20",
+      "target": "esp32",
+      "intended_hardware_condition": "Identified classic ESP32 CYD with ILI9341_2 panel; donor pin map verified, partition compatibility checked locally",
+      "sdk_version": "5.5.1",
+      "sdk_commit": "fcae32885b0296b32044cb99ecbdc50d98dddb83",
+      "memory_mode": "none",
+      "psram_requested_mhz": 0,
+      "flash_requested_mhz": 40,
+      "lcd_requested_hz": 80000000,
+      "clock_experimental": true,
+      "vector_experimental": false,
+      "compiler": "xtensa-esp-elf-gcc (crosstool-NG esp-14.2.0_20241119) 14.2.0",
+      "receipt": "cyd80-cinematic20/receipt.json",
+      "application": "cyd80-cinematic20/espluster_cyd_graphics_playback.bin",
+      "application_bytes": 987184,
+      "application_sha256": "37b06c6b48baa6dea0298186d5cfee1338549dc235d621ad9fd71ea2051878c4",
+      "sdkconfig_sha256": "aa82f4bfe9b35274dab8d1d773140a486f58d16ebeff6fcd29b7c9d24dedb043",
+      "physical_measurements": false
+    },
+    {
+      "profile": "s3-accelerator",
+      "target": "esp32s3",
+      "intended_hardware_condition": "Individually identified stock S3, compatible 4MiB quad flash and UART0 connector; no PSRAM assumed",
+      "sdk_version": "5.5.1",
+      "sdk_commit": "fcae32885b0296b32044cb99ecbdc50d98dddb83",
+      "memory_mode": "none",
+      "psram_requested_mhz": 0,
+      "flash_requested_mhz": 40,
+      "lcd_requested_hz": 0,
+      "clock_experimental": false,
+      "vector_experimental": false,
+      "compiler": "xtensa-esp-elf-gcc (crosstool-NG esp-14.2.0_20241119) 14.2.0",
+      "receipt": "s3-accelerator/receipt.json",
+      "application": "s3-accelerator/espluster_s3_graphics_accelerator.bin",
+      "application_bytes": 239376,
+      "application_sha256": "012fb4b41c7aa024e108e7ba0db630268631dcc6d6a7f92a7e610c4f2691dc0b",
+      "sdkconfig_sha256": "80212bd9af9f0daeb9222e7de23571d88c49a2d3e0e4764de8baa47511fd88ee",
+      "physical_measurements": false
+    },
+    {
+      "profile": "s3-accelerator-pie",
+      "target": "esp32s3",
+      "intended_hardware_condition": "Individually identified stock S3, compatible 4MiB quad flash and UART0 connector; no PSRAM assumed; optional PIE vector instructions, task context only, board execution unqualified",
+      "sdk_version": "5.5.1",
+      "sdk_commit": "fcae32885b0296b32044cb99ecbdc50d98dddb83",
+      "memory_mode": "none",
+      "psram_requested_mhz": 0,
+      "flash_requested_mhz": 40,
+      "lcd_requested_hz": 0,
+      "clock_experimental": false,
+      "vector_experimental": true,
+      "compiler": "xtensa-esp-elf-gcc (crosstool-NG esp-14.2.0_20241119) 14.2.0",
+      "receipt": "s3-accelerator-pie/receipt.json",
+      "application": "s3-accelerator-pie/espluster_s3_graphics_accelerator.bin",
+      "application_bytes": 239536,
+      "application_sha256": "6b437c59298147076f787db0c48274d9d7ef4706032d376ff7b98e148855374d",
+      "sdkconfig_sha256": "bd14f665d61f6a755f774dc1f88ba17baefacb6dde16959571ac6ff9eddb12ee",
+      "physical_measurements": false
+    },
+    {
+      "profile": "s3-accelerator-quad40",
+      "target": "esp32s3",
+      "intended_hardware_condition": "Individually identified FH4R2/RH2 quad-PSRAM S3 with verified UART0 connector; 1MiB resident bank",
+      "sdk_version": "5.5.1",
+      "sdk_commit": "fcae32885b0296b32044cb99ecbdc50d98dddb83",
+      "memory_mode": "quad",
+      "psram_requested_mhz": 40,
+      "flash_requested_mhz": 40,
+      "lcd_requested_hz": 0,
+      "clock_experimental": false,
+      "vector_experimental": false,
+      "compiler": "xtensa-esp-elf-gcc (crosstool-NG esp-14.2.0_20241119) 14.2.0",
+      "receipt": "s3-accelerator-quad40/receipt.json",
+      "application": "s3-accelerator-quad40/espluster_s3_graphics_accelerator.bin",
+      "application_bytes": 243200,
+      "application_sha256": "af1f9d8fbfdcb185728196c9816428b08d1aaf61e45d3c6ca3b9013b2157596c",
+      "sdkconfig_sha256": "b2e8cf5dd30efb9b7fe65adbd45ab705cf15c288089c638078a501630252635a",
+      "physical_measurements": false
+    },
+    {
+      "profile": "s3-internal-control",
+      "target": "esp32s3",
+      "intended_hardware_condition": "Any individually identified stock ESP32-S3 with compatible quad flash; no PSRAM presumed",
+      "sdk_version": "5.5.1",
+      "sdk_commit": "fcae32885b0296b32044cb99ecbdc50d98dddb83",
+      "memory_mode": "none",
+      "psram_requested_mhz": 0,
+      "flash_requested_mhz": 40,
+      "lcd_requested_hz": 0,
+      "clock_experimental": false,
+      "vector_experimental": false,
+      "compiler": "xtensa-esp-elf-gcc (crosstool-NG esp-14.2.0_20241119) 14.2.0",
+      "receipt": "s3-internal-control/receipt.json",
+      "application": "s3-internal-control/espl_graphics_s3_memory.bin",
+      "application_bytes": 221152,
+      "application_sha256": "951dc8f43468bf6a98234502a266ccd4b3062cf4da34638af1dd46b7f941b113",
+      "sdkconfig_sha256": "06bbb53c3f7e341a2cad122835710f113c506253755eb6331c7ffb41ea4df561",
+      "physical_measurements": false
+    },
+    {
+      "profile": "s3-octal120-experimental",
+      "target": "esp32s3",
+      "intended_hardware_condition": "F4R8 with verified 120MHz/HPM-capable flash and octal PSRAM, finite thermal/integrity campaign and recovery image",
+      "sdk_version": "5.5.1",
+      "sdk_commit": "fcae32885b0296b32044cb99ecbdc50d98dddb83",
+      "memory_mode": "octal",
+      "psram_requested_mhz": 120,
+      "flash_requested_mhz": 120,
+      "lcd_requested_hz": 0,
+      "clock_experimental": true,
+      "vector_experimental": false,
+      "compiler": "xtensa-esp-elf-gcc (crosstool-NG esp-14.2.0_20241119) 14.2.0",
+      "receipt": "s3-octal120-experimental/receipt.json",
+      "application": "s3-octal120-experimental/espl_graphics_s3_memory.bin",
+      "application_bytes": 230976,
+      "application_sha256": "a1ff8d685e79459b551f4c133d68ae59d303dca500712353bf0b63233df2687e",
+      "sdkconfig_sha256": "eac990eeaf11f41bbca921de7772855c54adec8643ec9bdc4f991bd83e0a49f8",
+      "physical_measurements": false
+    },
+    {
+      "profile": "s3-octal40",
+      "target": "esp32s3",
+      "intended_hardware_condition": "Exact F4R8 board identified, matching voltage and octal PSRAM arrangement",
+      "sdk_version": "5.5.1",
+      "sdk_commit": "fcae32885b0296b32044cb99ecbdc50d98dddb83",
+      "memory_mode": "octal",
+      "psram_requested_mhz": 40,
+      "flash_requested_mhz": 40,
+      "lcd_requested_hz": 0,
+      "clock_experimental": false,
+      "vector_experimental": false,
+      "compiler": "xtensa-esp-elf-gcc (crosstool-NG esp-14.2.0_20241119) 14.2.0",
+      "receipt": "s3-octal40/receipt.json",
+      "application": "s3-octal40/espl_graphics_s3_memory.bin",
+      "application_bytes": 224944,
+      "application_sha256": "82034713c2619c4809347266921e0b6bb543223ee632d495c270fd63d37a05f3",
+      "sdkconfig_sha256": "a517c4835ee0b7858d523b9ddec49c9c337cc26f7739689604bad6604ba9ac8d",
+      "physical_measurements": false
+    },
+    {
+      "profile": "s3-octal80",
+      "target": "esp32s3",
+      "intended_hardware_condition": "Exact F4R8 board identified with flash and PSRAM rated for requested clocks",
+      "sdk_version": "5.5.1",
+      "sdk_commit": "fcae32885b0296b32044cb99ecbdc50d98dddb83",
+      "memory_mode": "octal",
+      "psram_requested_mhz": 80,
+      "flash_requested_mhz": 80,
+      "lcd_requested_hz": 0,
+      "clock_experimental": false,
+      "vector_experimental": false,
+      "compiler": "xtensa-esp-elf-gcc (crosstool-NG esp-14.2.0_20241119) 14.2.0",
+      "receipt": "s3-octal80/receipt.json",
+      "application": "s3-octal80/espl_graphics_s3_memory.bin",
+      "application_bytes": 227568,
+      "application_sha256": "daa0e66a924cee95f7db6b591dd4ba4e6e89e7274121ca6e8e4ff8aa7dda08b1",
+      "sdkconfig_sha256": "f296263f7f869b1e3107874b353b2659239d80adb36c5bea568f1d03c977bfdd",
+      "physical_measurements": false
+    },
+    {
+      "profile": "s3-quad120-conditional",
+      "target": "esp32s3",
+      "intended_hardware_condition": "Explicit individually admitted F4R4 board; supported SDK pairing is not board stability evidence",
+      "sdk_version": "5.5.1",
+      "sdk_commit": "fcae32885b0296b32044cb99ecbdc50d98dddb83",
+      "memory_mode": "quad",
+      "psram_requested_mhz": 120,
+      "flash_requested_mhz": 40,
+      "lcd_requested_hz": 0,
+      "clock_experimental": true,
+      "vector_experimental": false,
+      "compiler": "xtensa-esp-elf-gcc (crosstool-NG esp-14.2.0_20241119) 14.2.0",
+      "receipt": "s3-quad120-conditional/receipt.json",
+      "application": "s3-quad120-conditional/espl_graphics_s3_memory.bin",
+      "application_bytes": 227632,
+      "application_sha256": "42479a30a74b840ee467243660bbe5ad43b9a90968ce0b4f02291ca32605f4e2",
+      "sdkconfig_sha256": "bf7558913620d178629cd715cb9a84843b5f49669b0508652e1e89885c0892cb",
+      "physical_measurements": false
+    },
+    {
+      "profile": "s3-quad40",
+      "target": "esp32s3",
+      "intended_hardware_condition": "Exact F4R4 board identified; FH4R2 Matrix and RH2/R2 GEEK candidates",
+      "sdk_version": "5.5.1",
+      "sdk_commit": "fcae32885b0296b32044cb99ecbdc50d98dddb83",
+      "memory_mode": "quad",
+      "psram_requested_mhz": 40,
+      "flash_requested_mhz": 40,
+      "lcd_requested_hz": 0,
+      "clock_experimental": false,
+      "vector_experimental": false,
+      "compiler": "xtensa-esp-elf-gcc (crosstool-NG esp-14.2.0_20241119) 14.2.0",
+      "receipt": "s3-quad40/receipt.json",
+      "application": "s3-quad40/espl_graphics_s3_memory.bin",
+      "application_bytes": 225008,
+      "application_sha256": "54d227c979af9e05781abf938018df25528bb856a1b4c1be403480e926871e6b",
+      "sdkconfig_sha256": "a4427daab86116fb338f8a1ff3b5862b7ebbb434cc9a0e9b4eb6999199f53014",
+      "physical_measurements": false
+    },
+    {
+      "profile": "s3-quad80",
+      "target": "esp32s3",
+      "intended_hardware_condition": "Exact F4R4 board identified with flash and PSRAM rated for requested clocks",
+      "sdk_version": "5.5.1",
+      "sdk_commit": "fcae32885b0296b32044cb99ecbdc50d98dddb83",
+      "memory_mode": "quad",
+      "psram_requested_mhz": 80,
+      "flash_requested_mhz": 80,
+      "lcd_requested_hz": 0,
+      "clock_experimental": false,
+      "vector_experimental": false,
+      "compiler": "xtensa-esp-elf-gcc (crosstool-NG esp-14.2.0_20241119) 14.2.0",
+      "receipt": "s3-quad80/receipt.json",
+      "application": "s3-quad80/espl_graphics_s3_memory.bin",
+      "application_bytes": 225008,
+      "application_sha256": "78a756be242d347db96f13ea34a27af7164d363d947ab04b36093085373a88ca",
+      "sdkconfig_sha256": "b8df4de3c425e9b48423c755da539ef8f2d1105a43ea459cbc4ad5ac0e184785",
+      "physical_measurements": false
+    },
+    {
+      "profile": "s3-stream-quad40",
+      "target": "esp32s3",
+      "intended_hardware_condition": "Exact F4R4 board identified; FH4R2 Matrix and RH2/R2 GEEK candidates",
+      "sdk_version": "5.5.1",
+      "sdk_commit": "fcae32885b0296b32044cb99ecbdc50d98dddb83",
+      "memory_mode": "quad",
+      "psram_requested_mhz": 40,
+      "flash_requested_mhz": 40,
+      "lcd_requested_hz": 0,
+      "clock_experimental": false,
+      "vector_experimental": false,
+      "compiler": "xtensa-esp-elf-gcc (crosstool-NG esp-14.2.0_20241119) 14.2.0",
+      "receipt": "s3-stream-quad40/receipt.json",
+      "application": "s3-stream-quad40/espl_graphics_s3_memory.bin",
+      "application_bytes": 215968,
+      "application_sha256": "14a0f77ad6a40efab4b1f74666232230b593bd73dba05f922a8ef0982d6a2e96",
+      "sdkconfig_sha256": "a4427daab86116fb338f8a1ff3b5862b7ebbb434cc9a0e9b4eb6999199f53014",
+      "physical_measurements": false
+    },
+    {
+      "profile": "esp8266-sram",
+      "receipt": "esp8266/esp8266-sram/receipt.json",
+      "intended_hardware_condition": "conditional-esp12e-4m-80cpu-40flash",
+      "sdk": "Arduino-ESP8266-3.1.2",
+      "packages": {
+        "espressif8266": {
+          "name": "espressif8266",
+          "title": "Espressif 8266",
+          "description": "ESP8266 is a cost-effective and highly integrated Wi-Fi MCU with built-in TCP/IP networking software for IoT applications. ESP8266 integrates an enhanced version of Tensilica\u2019s L106 Diamond series 32-bit processor and on-chip SRAM.",
+          "homepage": "https://espressif.com/",
+          "license": "Apache-2.0",
+          "keywords": [
+            "dev-platform",
+            "Wi-Fi",
+            "Xtensa",
+            "106Micro"
+          ],
+          "engines": {
+            "platformio": "^6"
+          },
+          "repository": {
+            "type": "git",
+            "url": "https://github.com/platformio/platform-espressif8266.git"
+          },
+          "version": "4.2.1",
+          "frameworks": {
+            "arduino": {
+              "package": "framework-arduinoespressif8266",
+              "script": "builder/frameworks/arduino.py"
+            },
+            "esp8266-rtos-sdk": {
+              "package": "framework-esp8266-rtos-sdk",
+              "script": "builder/frameworks/esp8266-rtos-sdk.py",
+              "description": "ESP8266 SDK based on FreeRTOS, a truly free professional grade RTOS for microcontrollers",
+              "homepage": "https://github.com/espressif/ESP8266_RTOS_SDK",
+              "title": "ESP8266 RTOS SDK"
+            },
+            "esp8266-nonos-sdk": {
+              "package": "framework-esp8266-nonos-sdk",
+              "script": "builder/frameworks/esp8266-nonos-sdk.py",
+              "description": "The non-OS SDK provides a set of application programming interfaces (APIs) for core ESP8266 functionalities such as data reception/transmission over Wi-Fi, TCP/IP stack functions, hardware interface functions and basic system management functions",
+              "homepage": "https://github.com/espressif/ESP8266_NONOS_SDK",
+              "title": "ESP8266 Non-OS SDK"
+            }
+          },
+          "packages": {
+            "toolchain-xtensa": {
+              "type": "toolchain",
+              "owner": "platformio",
+              "version": "~2.100300.220621",
+              "optionalVersions": [
+                "~1.40802.0"
+              ]
+            },
+            "framework-arduinoespressif8266": {
+              "type": "framework",
+              "optional": true,
+              "owner": "platformio",
+              "version": "~3.30102.0"
+            },
+            "framework-esp8266-rtos-sdk": {
+              "type": "framework",
+              "optional": true,
+              "owner": "platformio",
+              "version": ">=1.5.0-beta"
+            },
+            "framework-esp8266-nonos-sdk": {
+              "type": "framework",
+              "optional": true,
+              "owner": "platformio",
+              "version": ">=2.1.0"
+            },
+            "tool-esptool": {
+              "type": "uploader",
+              "owner": "platformio",
+              "version": "<2"
+            },
+            "tool-esptoolpy": {
+              "type": "uploader",
+              "owner": "platformio",
+              "version": "~1.30000.0"
+            },
+            "tool-mkspiffs": {
+              "type": "uploader",
+              "optional": true,
+              "owner": "platformio",
+              "version": "~1.200.0"
+            },
+            "tool-mklittlefs": {
+              "type": "uploader",
+              "optional": true,
+              "owner": "platformio",
+              "version": "~1.203.0"
+            }
+          }
+        },
+        "framework-arduinoespressif8266": {
+          "name": "framework-arduinoespressif8266",
+          "version": "3.30102.0",
+          "description": "Arduino Wiring-based Framework for Espressif ESP8266 microcontrollers",
+          "keywords": [
+            "framework",
+            "arduino",
+            "espressif",
+            "esp8266"
+          ],
+          "license": "LGPL-2.1-or-later",
+          "repository": {
+            "type": "git",
+            "url": "https://github.com/esp8266/Arduino"
+          }
+        },
+        "toolchain-xtensa": {
+          "name": "toolchain-xtensa",
+          "version": "2.100300.220621",
+          "description": "GCC Toolchain for Xtensa processor",
+          "keywords": [
+            "build tools",
+            "compiler",
+            "assembler",
+            "linker",
+            "preprocessor",
+            "esp8266"
+          ],
+          "license": "GPL-2.0-or-later",
+          "repository": {
+            "type": "git",
+            "url": "https://github.com/earlephilhower/esp-quick-toolchain"
+          },
+          "system": [
+            "linux_x86_64"
+          ]
+        }
+      },
+      "memory_mode": "sram_bank",
+      "cpu_requested_mhz": 80,
+      "flash_requested_mhz": 40,
+      "resources": {
+        "application_bytes": 276471,
+        "application_limit_bytes": 1044464,
+        "ram_bytes": 65176,
+        "ram_limit_bytes": 81920,
+        "fits": true
+      },
+      "physical_measurements": false
+    },
+    {
+      "profile": "esp8266-flash",
+      "receipt": "esp8266/esp8266-flash/receipt.json",
+      "intended_hardware_condition": "conditional-esp12e-4m-80cpu-40flash",
+      "sdk": "Arduino-ESP8266-3.1.2",
+      "packages": {
+        "espressif8266": {
+          "name": "espressif8266",
+          "title": "Espressif 8266",
+          "description": "ESP8266 is a cost-effective and highly integrated Wi-Fi MCU with built-in TCP/IP networking software for IoT applications. ESP8266 integrates an enhanced version of Tensilica\u2019s L106 Diamond series 32-bit processor and on-chip SRAM.",
+          "homepage": "https://espressif.com/",
+          "license": "Apache-2.0",
+          "keywords": [
+            "dev-platform",
+            "Wi-Fi",
+            "Xtensa",
+            "106Micro"
+          ],
+          "engines": {
+            "platformio": "^6"
+          },
+          "repository": {
+            "type": "git",
+            "url": "https://github.com/platformio/platform-espressif8266.git"
+          },
+          "version": "4.2.1",
+          "frameworks": {
+            "arduino": {
+              "package": "framework-arduinoespressif8266",
+              "script": "builder/frameworks/arduino.py"
+            },
+            "esp8266-rtos-sdk": {
+              "package": "framework-esp8266-rtos-sdk",
+              "script": "builder/frameworks/esp8266-rtos-sdk.py",
+              "description": "ESP8266 SDK based on FreeRTOS, a truly free professional grade RTOS for microcontrollers",
+              "homepage": "https://github.com/espressif/ESP8266_RTOS_SDK",
+              "title": "ESP8266 RTOS SDK"
+            },
+            "esp8266-nonos-sdk": {
+              "package": "framework-esp8266-nonos-sdk",
+              "script": "builder/frameworks/esp8266-nonos-sdk.py",
+              "description": "The non-OS SDK provides a set of application programming interfaces (APIs) for core ESP8266 functionalities such as data reception/transmission over Wi-Fi, TCP/IP stack functions, hardware interface functions and basic system management functions",
+              "homepage": "https://github.com/espressif/ESP8266_NONOS_SDK",
+              "title": "ESP8266 Non-OS SDK"
+            }
+          },
+          "packages": {
+            "toolchain-xtensa": {
+              "type": "toolchain",
+              "owner": "platformio",
+              "version": "~2.100300.220621",
+              "optionalVersions": [
+                "~1.40802.0"
+              ]
+            },
+            "framework-arduinoespressif8266": {
+              "type": "framework",
+              "optional": true,
+              "owner": "platformio",
+              "version": "~3.30102.0"
+            },
+            "framework-esp8266-rtos-sdk": {
+              "type": "framework",
+              "optional": true,
+              "owner": "platformio",
+              "version": ">=1.5.0-beta"
+            },
+            "framework-esp8266-nonos-sdk": {
+              "type": "framework",
+              "optional": true,
+              "owner": "platformio",
+              "version": ">=2.1.0"
+            },
+            "tool-esptool": {
+              "type": "uploader",
+              "owner": "platformio",
+              "version": "<2"
+            },
+            "tool-esptoolpy": {
+              "type": "uploader",
+              "owner": "platformio",
+              "version": "~1.30000.0"
+            },
+            "tool-mkspiffs": {
+              "type": "uploader",
+              "optional": true,
+              "owner": "platformio",
+              "version": "~1.200.0"
+            },
+            "tool-mklittlefs": {
+              "type": "uploader",
+              "optional": true,
+              "owner": "platformio",
+              "version": "~1.203.0"
+            }
+          }
+        },
+        "framework-arduinoespressif8266": {
+          "name": "framework-arduinoespressif8266",
+          "version": "3.30102.0",
+          "description": "Arduino Wiring-based Framework for Espressif ESP8266 microcontrollers",
+          "keywords": [
+            "framework",
+            "arduino",
+            "espressif",
+            "esp8266"
+          ],
+          "license": "LGPL-2.1-or-later",
+          "repository": {
+            "type": "git",
+            "url": "https://github.com/esp8266/Arduino"
+          }
+        },
+        "toolchain-xtensa": {
+          "name": "toolchain-xtensa",
+          "version": "2.100300.220621",
+          "description": "GCC Toolchain for Xtensa processor",
+          "keywords": [
+            "build tools",
+            "compiler",
+            "assembler",
+            "linker",
+            "preprocessor",
+            "esp8266"
+          ],
+          "license": "GPL-2.0-or-later",
+          "repository": {
+            "type": "git",
+            "url": "https://github.com/earlephilhower/esp-quick-toolchain"
+          },
+          "system": [
+            "linux_x86_64"
+          ]
+        }
+      },
+      "memory_mode": "immutable_flash",
+      "cpu_requested_mhz": 80,
+      "flash_requested_mhz": 40,
+      "resources": {
+        "application_bytes": 890195,
+        "application_limit_bytes": 1044464,
+        "ram_bytes": 57172,
+        "ram_limit_bytes": 81920,
+        "fits": true
+      },
+      "physical_measurements": false
+    },
+    {
+      "profile": "rp2350-sram-reference",
+      "intended_hardware_condition": "Identified stock Raspberry Pi Pico 2; separately admitted SRAM/SWD loading only",
+      "sdk": "Pico SDK 2.2.0",
+      "sdk_commit": "a1438dff1d38bd9c65dbd693f0e5db4b9ae91779",
+      "compiler": "GNU Arm 13.2.1 (hosted job log)",
+      "platform": "rp2350-arm-s",
+      "memory_mode": "no_flash; internal SRAM; PSRAM initialization disabled",
+      "cpu_requested_hz": 150000000,
+      "clock_basis": "Pinned SDK RP2350 default; no application override; not a measured frequency",
+      "stdio_usb": false,
+      "stdio_uart": false,
+      "text_bytes": 42168,
+      "data_bytes": 2312,
+      "bss_bytes": 122544,
+      "application": "rp2350/espl_graphics_rp2350_reference.bin",
+      "application_sha256": "91ce8a02a26d6b399dcb5436394e8f2a67a1bf39723346425b2d7825166beadf",
+      "auxiliary_outputs_not_uploaded_by_CI": [
+        {
+          "path": "espl_graphics_rp2350_reference.dis",
+          "sha256": "7a8503cbd14fb3d3e06ae9d18d345f5d4fa9d0e25818360a5091d7fe3831f7e3"
+        },
+        {
+          "path": "espl_graphics_rp2350_reference.hex",
+          "sha256": "d86c1f870c82c5da8a1d69483462aa7d900eedb9f2b80fb5f4968963cace2b0a"
+        }
+      ],
+      "physical_measurements": false
+    }
+  ],
+  "host_qualification": [
+    {
+      "compiler": "gcc",
+      "passed": 38,
+      "failed": 0,
+      "receipt": "host-gcc/host-package/receipt.json",
+      "receipt_sha256": "fc57c3343a65bb88531bff388a84d77d11e3623bb3f9ad15eb3f76494e8dabdd"
+    },
+    {
+      "compiler": "clang",
+      "passed": 38,
+      "failed": 0,
+      "receipt": "host-clang/host-package/receipt.json",
+      "receipt_sha256": "38d2deba5389e3f503b63a1a3a9ec23e67eace878666ecbb3d51a82fdf03eb29"
+    },
+    {
+      "compiler": "msvc",
+      "passed": 37,
+      "failed": 0,
+      "receipt": "host-msvc/host-package/receipt.json",
+      "receipt_sha256": "133b64b1884ccadfb3ea9b93b6b0ccf2489f443541d174133e68c9b7b1fc0322"
+    }
+  ],
+  "downloads": [
+    {
+      "profile": "cyd40",
+      "artifact_id": 16627745001,
+      "archive_sha256": "9bcef66ea9fd5e3700d8fc14dd67b1e495a18597f8568d00dd3c5016821ab789",
+      "archive_bytes": 2073342
+    },
+    {
+      "profile": "cyd40-cinematic20",
+      "artifact_id": 16626758449,
+      "archive_sha256": "913fef620987a27fb16c18219e795b899250b0e7fd84fc3814635654038789f8",
+      "archive_bytes": 3296536
+    },
+    {
+      "profile": "cyd80",
+      "artifact_id": 16627490405,
+      "archive_sha256": "bf1d95f65c4b716493c3bf5eab74b7b4d3318c1d91fd1cafef6ff57414201ee3",
+      "archive_bytes": 2073335
+    },
+    {
+      "profile": "cyd80-cinematic20",
+      "artifact_id": 16626354895,
+      "archive_sha256": "42cce74ecb42a8ff754c2d7e906a5aaa7cf7ad43d4c8103db163672f3201c99c",
+      "archive_bytes": 3296488
+    },
+    {
+      "profile": "esp8266",
+      "artifact_id": 16626294419,
+      "archive_sha256": "31a648f5b482dd681761389b6d163d9869ee652324679a608dd8b498c372eb10",
+      "archive_bytes": 3360667
+    },
+    {
+      "profile": "host-clang",
+      "artifact_id": 16626384485,
+      "archive_sha256": "9a42a879247223fa993e303ed8da88779220f688e7e7690504321e7b36b391e6",
+      "archive_bytes": 1396914
+    },
+    {
+      "profile": "host-gcc",
+      "artifact_id": 16627217560,
+      "archive_sha256": "bb2408ca35eb65c5f882cc409e2513bd5d0c3a8e3a2879073f0982d6a5a23ab1",
+      "archive_bytes": 112537
+    },
+    {
+      "profile": "host-msvc",
+      "artifact_id": 16627197772,
+      "archive_sha256": "b9070d0d101f3fc945e373a5518f3dfa8b88036a139148e728d7bd849dda5734",
+      "archive_bytes": 6757494
+    },
+    {
+      "profile": "rp2350",
+      "artifact_id": 16627207736,
+      "archive_sha256": "83364deee4edab152fcd6ab9fccbebc9314c181b6a6e33446c86540d445cce8f",
+      "archive_bytes": 312563
+    },
+    {
+      "profile": "s3-accelerator",
+      "artifact_id": 16627566272,
+      "archive_sha256": "3f35ca5e041a80a950acc86ec6ae9a54af5a297bfa5a1334ab5458ec77191689",
+      "archive_bytes": 1781187
+    },
+    {
+      "profile": "s3-accelerator-pie",
+      "artifact_id": 16627671014,
+      "archive_sha256": "6e1fb2c1fd3307266120dffaee923bf57b062feb60cc28464a51d251989fdee1",
+      "archive_bytes": 1782492
+    },
+    {
+      "profile": "s3-accelerator-quad40",
+      "artifact_id": 16627486893,
+      "archive_sha256": "9a6ecae093551cd410ccf5acc9ba4fd725814b96868813f1aa2487fdeeca3072",
+      "archive_bytes": 1820930
+    },
+    {
+      "profile": "s3-internal-control",
+      "artifact_id": 16627481972,
+      "archive_sha256": "9a0a3e53f5ff5f5deeace6cd9923dc56f07db05cc49651b5a5ee70fe2f064919",
+      "archive_bytes": 1638543
+    },
+    {
+      "profile": "s3-octal120-experimental",
+      "artifact_id": 16627831352,
+      "archive_sha256": "b2edbcc82cefc7e2d0ec5ed91443a0d821be461ca10d2a112bc26d9853c33bbc",
+      "archive_bytes": 1703710
+    },
+    {
+      "profile": "s3-octal40",
+      "artifact_id": 16626974828,
+      "archive_sha256": "ff4875653acb5cd815b645092a2a7e96971dc61929b16c36b5a878830ec20c2d",
+      "archive_bytes": 1669099
+    },
+    {
+      "profile": "s3-octal80",
+      "artifact_id": 16627253239,
+      "archive_sha256": "3134dacbbf936b0c3e6df6b8a26b075d09a05adcea12b979cf629d8b0d893f50",
+      "archive_bytes": 1684693
+    },
+    {
+      "profile": "s3-quad120-conditional",
+      "artifact_id": 16626978815,
+      "archive_sha256": "5b8e0ca415abb7fb604384a45fda84c6e0d83036961b58a7d2abf70121a7df24",
+      "archive_bytes": 1695654
+    },
+    {
+      "profile": "s3-quad40",
+      "artifact_id": 16627109759,
+      "archive_sha256": "1fe2bc0ee8d380077e9166f47c29c517dae30ae54720a66fe16643ba4d7b848c",
+      "archive_bytes": 1678873
+    },
+    {
+      "profile": "s3-quad80",
+      "artifact_id": 16627592232,
+      "archive_sha256": "3d46e16c393e55223f35bcbf0570388502780ff1064918114622e860095a18b9",
+      "archive_bytes": 1678858
+    },
+    {
+      "profile": "s3-stream-quad40",
+      "artifact_id": 16627397473,
+      "archive_sha256": "b1dcb2381fcf55172bf562280dc8b164a6138a8cd7523bd530729383648ed6eb",
+      "archive_bytes": 1612970
+    }
+  ],
+  "artifact_files": [
+    {
+      "path": "cyd40/DISPOSITION.txt",
+      "bytes": 250,
+      "sha256": "07d18efae94072c2cd4c6b2258cfbc1e76047597a055ea49aa018d35a45f8c79"
+    },
+    {
+      "path": "cyd40/DOWNLOAD-RECEIPT.json",
+      "bytes": 424,
+      "sha256": "df6ad3d76b060aadcacd43233b7d28c9a516c37be71e51c9ad2c6ab149b5483f"
+    },
+    {
+      "path": "cyd40/SHA256SUMS",
+      "bytes": 888,
+      "sha256": "d56055f999806e31468c6650484b05b1e77daea135f5f07b23bf74c9f3ad131a"
+    },
+    {
+      "path": "cyd40/bootloader/bootloader.bin",
+      "bytes": 18208,
+      "sha256": "c24f1e86d8c238e40383fc0e7ea15282184dd66e7ca66245e79b057a82d0cae7"
+    },
+    {
+      "path": "cyd40/build.log",
+      "bytes": 126587,
+      "sha256": "f9346411834657f5651f8ce30b19a10d42433f5d61e489549390adc255ba843a"
+    },
+    {
+      "path": "cyd40/espluster_cyd_graphics_playback.bin",
+      "bytes": 1210592,
+      "sha256": "fc9b634a85d82c0e403ca8439f5ff2ee577de986ef5d5e820cae7e53ba33ce42"
+    },
+    {
+      "path": "cyd40/espluster_cyd_graphics_playback.elf",
+      "bytes": 4406296,
+      "sha256": "9fa952d8334d1dabb2b1216995377ef7539fe86755d4e7cf48105ed453e00c64"
+    },
+    {
+      "path": "cyd40/espluster_cyd_graphics_playback.map",
+      "bytes": 2156214,
+      "sha256": "60db3cf1530c37915803c28e45f21b130ebc93562b55e2a544f4cdfe4f372821"
+    },
+    {
+      "path": "cyd40/partition_table/partition-table.bin",
+      "bytes": 3072,
+      "sha256": "64b0450eb90ab040cf6ba74f734a47dad4a5b792df61eb6633565eaad7480a8c"
+    },
+    {
+      "path": "cyd40/receipt.json",
+      "bytes": 2602,
+      "sha256": "7f03311a1b0222e025f9dd7d8aabcd03278b5339c2eaa255689934273a017b23"
+    },
+    {
+      "path": "cyd40/sdkconfig",
+      "bytes": 66097,
+      "sha256": "aa82f4bfe9b35274dab8d1d773140a486f58d16ebeff6fcd29b7c9d24dedb043"
+    },
+    {
+      "path": "cyd40/size.txt",
+      "bytes": 4051,
+      "sha256": "fffc297e550ca1e651aabbfa195d3049e77ea6dcedb8323df5c142e4fe30a43c"
+    },
+    {
+      "path": "cyd40-cinematic20/DISPOSITION.txt",
+      "bytes": 250,
+      "sha256": "07d18efae94072c2cd4c6b2258cfbc1e76047597a055ea49aa018d35a45f8c79"
+    },
+    {
+      "path": "cyd40-cinematic20/DOWNLOAD-RECEIPT.json",
+      "bytes": 449,
+      "sha256": "1297bac0cba0a73522669d93302efdd299c7aa91f7ca53142a6df04e8efee265"
+    },
+    {
+      "path": "cyd40-cinematic20/SHA256SUMS",
+      "bytes": 1059,
+      "sha256": "4129bc5c10cc0143c179ab5e5b1fd89cf8f608ab21131792ca2704ef61c1a08a"
+    },
+    {
+      "path": "cyd40-cinematic20/authentic_clip.h",
+      "bytes": 4834803,
+      "sha256": "c62ca738e8b3b46d4b491926faa77a8f55c7dd875c09a0a11616e8cbc51ad4f2"
+    },
+    {
+      "path": "cyd40-cinematic20/authentic_clip.h.json",
+      "bytes": 34618,
+      "sha256": "f5a274890cadd7568607f79afc36303c236e2cb3d10e60728f9759eb32d8640f"
+    },
+    {
+      "path": "cyd40-cinematic20/bootloader/bootloader.bin",
+      "bytes": 18208,
+      "sha256": "fe7764fdaaedda6f1b941034f499c6ed31d006c88c9a94733c62010256fa7d3f"
+    },
+    {
+      "path": "cyd40-cinematic20/build.log",
+      "bytes": 126869,
+      "sha256": "3ccf2eeb0271b9c98ddb6e6b32a653db3536667f1b611de6b44f979b95337c16"
+    },
+    {
+      "path": "cyd40-cinematic20/espluster_cyd_graphics_playback.bin",
+      "bytes": 987184,
+      "sha256": "bfdcfaacd5eca2c4af48f5135cfa39ebd3a9321307bee8ce903ce659fba88cf7"
+    },
+    {
+      "path": "cyd40-cinematic20/espluster_cyd_graphics_playback.elf",
+      "bytes": 4177800,
+      "sha256": "602e62ba9a61d4eb4a1d3f43bad2cbf29071b3e5d4a7f4e892366f3d3e962e4d"
+    },
+    {
+      "path": "cyd40-cinematic20/espluster_cyd_graphics_playback.map",
+      "bytes": 2152556,
+      "sha256": "8b103a71e8a6c1b2b92849f364405bc24a1727fa438a6addd1141da1926c6cc2"
+    },
+    {
+      "path": "cyd40-cinematic20/partition_table/partition-table.bin",
+      "bytes": 3072,
+      "sha256": "64b0450eb90ab040cf6ba74f734a47dad4a5b792df61eb6633565eaad7480a8c"
+    },
+    {
+      "path": "cyd40-cinematic20/receipt.json",
+      "bytes": 3252,
+      "sha256": "dcccdfdde98a63ab484c93c24163763814ad716582affb01187fbce863f95fb8"
+    },
+    {
+      "path": "cyd40-cinematic20/sdkconfig",
+      "bytes": 66097,
+      "sha256": "aa82f4bfe9b35274dab8d1d773140a486f58d16ebeff6fcd29b7c9d24dedb043"
+    },
+    {
+      "path": "cyd40-cinematic20/size.txt",
+      "bytes": 4158,
+      "sha256": "dac0fbf4c78481bf4e43fa28c4e96fd897a5b6759586273461919aaa2b20dce3"
+    },
+    {
+      "path": "cyd80/DISPOSITION.txt",
+      "bytes": 312,
+      "sha256": "25c2b4986dc0015f0f5a2448d5d3f1851fed5b236ad1aa9d53dfc20b002d2e28"
+    },
+    {
+      "path": "cyd80/DOWNLOAD-RECEIPT.json",
+      "bytes": 424,
+      "sha256": "8455947a259df0be50d6824e5f56cc8a50b07ef479e91f862407cc48e3d41050"
+    },
+    {
+      "path": "cyd80/SHA256SUMS",
+      "bytes": 888,
+      "sha256": "b2a931ff11f0f16549399a2067dcd46fc4121e16ae18328eab458d7ebfb82b70"
+    },
+    {
+      "path": "cyd80/bootloader/bootloader.bin",
+      "bytes": 18208,
+      "sha256": "5b0bbccb04d7328c6af9b13925d982093c667ea491584aefeb6b58124cf98bba"
+    },
+    {
+      "path": "cyd80/build.log",
+      "bytes": 126586,
+      "sha256": "9af43d7a1455ba7273528bcdd7b4eb56a1a2ff01438c5aa40f389dfa51c5f6fc"
+    },
+    {
+      "path": "cyd80/espluster_cyd_graphics_playback.bin",
+      "bytes": 1210592,
+      "sha256": "d738454023b14c36a450a3136fce013751094f9ce70b28ea4bf2f42c29d58972"
+    },
+    {
+      "path": "cyd80/espluster_cyd_graphics_playback.elf",
+      "bytes": 4406264,
+      "sha256": "590a8a1c4428d11f0e921c7686f1976caf9d1ba31dc4695847f9b4064e77b43b"
+    },
+    {
+      "path": "cyd80/espluster_cyd_graphics_playback.map",
+      "bytes": 2156214,
+      "sha256": "f58060a7e4be58baacbdc7feb4deb6fcb43b7c979bc0ba21a684dafc294e7252"
+    },
+    {
+      "path": "cyd80/partition_table/partition-table.bin",
+      "bytes": 3072,
+      "sha256": "64b0450eb90ab040cf6ba74f734a47dad4a5b792df61eb6633565eaad7480a8c"
+    },
+    {
+      "path": "cyd80/receipt.json",
+      "bytes": 2600,
+      "sha256": "99b7a224c806278da8b0a3d56adc9c8d58ae99e4c659b821ded444745ae093c8"
+    },
+    {
+      "path": "cyd80/sdkconfig",
+      "bytes": 66097,
+      "sha256": "aa82f4bfe9b35274dab8d1d773140a486f58d16ebeff6fcd29b7c9d24dedb043"
+    },
+    {
+      "path": "cyd80/size.txt",
+      "bytes": 4051,
+      "sha256": "fb6e21a76d53db21dfe7aec4f3b67c094b0eff322185a67c080a81cd16387596"
+    },
+    {
+      "path": "cyd80-cinematic20/DISPOSITION.txt",
+      "bytes": 312,
+      "sha256": "25c2b4986dc0015f0f5a2448d5d3f1851fed5b236ad1aa9d53dfc20b002d2e28"
+    },
+    {
+      "path": "cyd80-cinematic20/DOWNLOAD-RECEIPT.json",
+      "bytes": 449,
+      "sha256": "0462971f0f5f1253b7662bf0d6d2597710a041b5fbb9a727af8335b2e6a69d4f"
+    },
+    {
+      "path": "cyd80-cinematic20/SHA256SUMS",
+      "bytes": 1059,
+      "sha256": "083532cce54ba8cd8620ae6ceacd8f2e0ed81ad90a273ab5f52b5e9efe7d3cb0"
+    },
+    {
+      "path": "cyd80-cinematic20/authentic_clip.h",
+      "bytes": 4834803,
+      "sha256": "cc3a0ab32a2fe8211bbf2084620945f97cce36b088e55e12c24ca7bbfcaff5d4"
+    },
+    {
+      "path": "cyd80-cinematic20/authentic_clip.h.json",
+      "bytes": 34619,
+      "sha256": "9c2fa4d395dfc9db91bedf10a212fd4cf417202c87ba03f30eee0638c8eaa794"
+    },
+    {
+      "path": "cyd80-cinematic20/bootloader/bootloader.bin",
+      "bytes": 18208,
+      "sha256": "7ca9055e1fc11849f78d33cd811cd4ae4e5e32fc7d201303adf581011f657cb1"
+    },
+    {
+      "path": "cyd80-cinematic20/build.log",
+      "bytes": 126868,
+      "sha256": "adc5de64afbad39bb8acc8f1227d676f2a8ebd3fc5967a97b27094d50c81f2c0"
+    },
+    {
+      "path": "cyd80-cinematic20/espluster_cyd_graphics_playback.bin",
+      "bytes": 987184,
+      "sha256": "37b06c6b48baa6dea0298186d5cfee1338549dc235d621ad9fd71ea2051878c4"
+    },
+    {
+      "path": "cyd80-cinematic20/espluster_cyd_graphics_playback.elf",
+      "bytes": 4177744,
+      "sha256": "a1b85103b71ddb3ab7754bfdaa2509bdda8e7fc5088321cddf379091078b5c7e"
+    },
+    {
+      "path": "cyd80-cinematic20/espluster_cyd_graphics_playback.map",
+      "bytes": 2152634,
+      "sha256": "a2efcba883fdab171225080b025a0574e094fd5ad482fc894e8d60346750bef1"
+    },
+    {
+      "path": "cyd80-cinematic20/partition_table/partition-table.bin",
+      "bytes": 3072,
+      "sha256": "64b0450eb90ab040cf6ba74f734a47dad4a5b792df61eb6633565eaad7480a8c"
+    },
+    {
+      "path": "cyd80-cinematic20/receipt.json",
+      "bytes": 3250,
+      "sha256": "ed626f4cbce55c1e3944d0fba34b0adfeb291d55a75a35a9e5cc9efdc9d376ea"
+    },
+    {
+      "path": "cyd80-cinematic20/sdkconfig",
+      "bytes": 66097,
+      "sha256": "aa82f4bfe9b35274dab8d1d773140a486f58d16ebeff6fcd29b7c9d24dedb043"
+    },
+    {
+      "path": "cyd80-cinematic20/size.txt",
+      "bytes": 4158,
+      "sha256": "af77713cf6ec5f646eacc7c492c0770c950653836caffa33f58d1f7112aacd99"
+    },
+    {
+      "path": "esp8266/DOWNLOAD-RECEIPT.json",
+      "bytes": 428,
+      "sha256": "59b4bfe1a440fbc5c9817958bf388321bf0a55905f16ddd6a6f829fbb144fc7b"
+    },
+    {
+      "path": "esp8266/esp8266-flash/SHA256SUMS",
+      "bytes": 3129,
+      "sha256": "a7876b328792d7e432a118f1b1094b751aa6ef7c12f8071fbf272de7b4e759d5"
+    },
+    {
+      "path": "esp8266/esp8266-flash/build.log",
+      "bytes": 21529,
+      "sha256": "fb628eedb1acb5d9ced44dcee4366871ea5b6a7882db92dd2c275373d62a6d91"
+    },
+    {
+      "path": "esp8266/esp8266-flash/commands.json",
+      "bytes": 19991,
+      "sha256": "c4fada685c65d9bd2e43b0474539295a34a4dcefe9ae0c93d87d6d78079a0779"
+    },
+    {
+      "path": "esp8266/esp8266-flash/expanded-config.json",
+      "bytes": 3310,
+      "sha256": "44121507c32048fb8fb88c0424331c258398633861e564e8936fb26da3221e3e"
+    },
+    {
+      "path": "esp8266/esp8266-flash/firmware.bin",
+      "bytes": 894352,
+      "sha256": "936ad089113bd571090fbaa81e7ba67044bed8e872f8e4fde06ce11973b587e6"
+    },
+    {
+      "path": "esp8266/esp8266-flash/firmware.elf",
+      "bytes": 1767884,
+      "sha256": "1093af07d2e449bb5f3878eadf6f253d4c2da8b0b8a702ffeb4aa4278f439e7f"
+    },
+    {
+      "path": "esp8266/esp8266-flash/flash-sequence.bin",
+      "bytes": 612762,
+      "sha256": "15cdc35526da7dbe7475a67cbc4e41f7fddbc10a8917da5600f05f65c3880b77"
+    },
+    {
+      "path": "esp8266/esp8266-flash/flash-sequence.json",
+      "bytes": 7792,
+      "sha256": "7015fb95e58b4d52b5428c93edaaf5cae4a1bb92113d0f404d9529a52ec7da31"
+    },
+    {
+      "path": "esp8266/esp8266-flash/generated_flash_sequence.h",
+      "bytes": 3255604,
+      "sha256": "c42759332bf015afaa7ec3162209e37d94f8f2a06583a3a9f314f471ce48e552"
+    },
+    {
+      "path": "esp8266/esp8266-flash/inputs/runtime/fabric/include/fabric.h",
+      "bytes": 10363,
+      "sha256": "8c2ec365833364cf49b0dd4ab0254eb8c8854f78df82b231b8620f8202cf2f44"
+    },
+    {
+      "path": "esp8266/esp8266-flash/inputs/runtime/fabric/src/bank.c",
+      "bytes": 15823,
+      "sha256": "483b347f783f7d031da6c664ad3e59a9aade03bc48d2fcc5b3ea80a2e2e2149e"
+    },
+    {
+      "path": "esp8266/esp8266-flash/inputs/runtime/fabric/src/codec.c",
+      "bytes": 2107,
+      "sha256": "fec3df78df05f4a20ede5c72e02f4c817224afb065ed864ac9664fe0cf7e08b5"
+    },
+    {
+      "path": "esp8266/esp8266-flash/inputs/runtime/graphics/codecs/codec_formats.py",
+      "bytes": 12596,
+      "sha256": "8a9f88ad9e829059747ca0ecc0560dba3d77bae4a70f567166e02d59a16c08f0"
+    },
+    {
+      "path": "esp8266/esp8266-flash/inputs/runtime/graphics/memory/gfx_flash_bank.c",
+      "bytes": 1793,
+      "sha256": "3196a6b537704831a93a168a0443e35ed8832fd2b655c3f4d30922aa83d29b83"
+    },
+    {
+      "path": "esp8266/esp8266-flash/inputs/runtime/graphics/memory/gfx_flash_bank.h",
+      "bytes": 939,
+      "sha256": "429f5b62eddebb5e2555a5304095d4690a81bdbd034554d345804f3666f11504"
+    },
+    {
+      "path": "esp8266/esp8266-flash/inputs/runtime/graphics/targets/esp8266-appliance/build_sources.py",
+      "bytes": 722,
+      "sha256": "36ebfa091a7d786cd80fd5c10dc6e3b58413a68e622b5977221f57eaaecf2ed9"
+    },
+    {
+      "path": "esp8266/esp8266-flash/inputs/runtime/graphics/targets/esp8266-appliance/embed_sequence.py",
+      "bytes": 3908,
+      "sha256": "beef5aeb4392d8edb9bbdf6d66912a9588c1dc3b59ca6417df564ce308b4c656"
+    },
+    {
+      "path": "esp8266/esp8266-flash/inputs/runtime/graphics/targets/esp8266-appliance/platformio.ini",
+      "bytes": 687,
+      "sha256": "544a176decd97e42d4af35d6213fdfc95f29debec5ada465c5b8b7bb256408f6"
+    },
+    {
+      "path": "esp8266/esp8266-flash/inputs/runtime/graphics/targets/esp8266-appliance/src/main.cpp",
+      "bytes": 8753,
+      "sha256": "7f8251583ca019fbb85b816419f6106fb6a9fa6d872ce12204f6829877b546af"
+    },
+    {
+      "path": "esp8266/esp8266-flash/receipt.json",
+      "bytes": 16580,
+      "sha256": "32e2bfeeafa26716a321eab3b292b06237289e448ded4a9a3f32924c50c29dd1"
+    },
+    {
+      "path": "esp8266/esp8266-flash/source.txt",
+      "bytes": 41,
+      "sha256": "ed0b467eb31f8c679d65819d213edb91f1b35411026b1892ff1435df3ee4a071"
+    },
+    {
+      "path": "esp8266/esp8266-flash/toolchain/ARDUINO-LICENSE",
+      "bytes": 26529,
+      "sha256": "a1a33180d02960ab1c5de36cf20b1a2f0fe9888d83826ad263da5db52f1b183b"
+    },
+    {
+      "path": "esp8266/esp8266-flash/toolchain/EBOOT-LICENSE",
+      "bytes": 1434,
+      "sha256": "a67833674dbd61a3353ff4b6f31711bab5cac1f5e610ff5f3fa5d6e3b264dae8"
+    },
+    {
+      "path": "esp8266/esp8266-flash/toolchain/PLATFORMIO-PLATFORM-LICENSE",
+      "bytes": 9343,
+      "sha256": "8e3f23fbc2701d897a1cddca5e72f2636e1711ab3d693c8918aca23468f428d6"
+    },
+    {
+      "path": "esp8266/esp8266-flash/toolchain/core_version.h",
+      "bytes": 315,
+      "sha256": "6769884e6c95e9120effb14b37ab91aa589afe048406c317426581219ece6aa4"
+    },
+    {
+      "path": "esp8266/esp8266-flash/toolchain/eagle.flash.4m1m.ld",
+      "bytes": 932,
+      "sha256": "15b1dd0f3a7b475a55a7da36728a46cc2876bdf9eb8ffeff9609c6bf1b022ecd"
+    },
+    {
+      "path": "esp8266/esp8266-flash/toolchain/eboot.elf",
+      "bytes": 89068,
+      "sha256": "814875af83e57a794c164a799fb9f08e931e687bc0fb99989ab52ae2aa5e7e99"
+    },
+    {
+      "path": "esp8266/esp8266-flash/toolchain/elf2bin.py",
+      "bytes": 8621,
+      "sha256": "3e0bc208e0c783eca57a29829eb9b0d30731163154215d97b6c7d79206f367b4"
+    },
+    {
+      "path": "esp8266/esp8266-flash/toolchain/esp12e.json",
+      "bytes": 767,
+      "sha256": "9f48f37c385ecf641281cf2e473ab979e6119a97ea104dd33ad6c5265bd5d09f"
+    },
+    {
+      "path": "esp8266/esp8266-flash/toolchain/espressif8266.json",
+      "bytes": 2890,
+      "sha256": "5068e101674eb68a3a68ce63cb08c5ea75c595b973921551abda36b1d4f14e53"
+    },
+    {
+      "path": "esp8266/esp8266-flash/toolchain/framework-arduinoespressif8266.json",
+      "bytes": 370,
+      "sha256": "dc2d79d113f705bbe92bc67d74ea7d9fb18f3a7b9965c970fe362eb9576d6ba0"
+    },
+    {
+      "path": "esp8266/esp8266-flash/toolchain/platformio-build.py",
+      "bytes": 13901,
+      "sha256": "3b2fc7e9d704ae8775c8dc3ce87f752a9d31d2cad486c02113e3d71071dd17ed"
+    },
+    {
+      "path": "esp8266/esp8266-flash/toolchain/toolchain-xtensa.json",
+      "bytes": 420,
+      "sha256": "394e67fc77f8d87bc02c49cf2a7df54307c7a1adca0af58b555b3212c36ad24d"
+    },
+    {
+      "path": "esp8266/esp8266-sram/SHA256SUMS",
+      "bytes": 2865,
+      "sha256": "2a164ce1717e9ad89470192df2fba8df1f3ce3f489ff003c22b1de6ddcc92a9c"
+    },
+    {
+      "path": "esp8266/esp8266-sram/build.log",
+      "bytes": 21529,
+      "sha256": "fb628eedb1acb5d9ced44dcee4366871ea5b6a7882db92dd2c275373d62a6d91"
+    },
+    {
+      "path": "esp8266/esp8266-sram/commands.json",
+      "bytes": 19987,
+      "sha256": "36abfa7e3c3c719146d85180355e10bed928f4da2e089f5a91bb7e3d7d442883"
+    },
+    {
+      "path": "esp8266/esp8266-sram/expanded-config.json",
+      "bytes": 3310,
+      "sha256": "44121507c32048fb8fb88c0424331c258398633861e564e8936fb26da3221e3e"
+    },
+    {
+      "path": "esp8266/esp8266-sram/firmware.bin",
+      "bytes": 280624,
+      "sha256": "7865d54fceb2671e268b3bfe05c803af922546f5c9bfdc4024bc747312fc4744"
+    },
+    {
+      "path": "esp8266/esp8266-sram/firmware.elf",
+      "bytes": 1150548,
+      "sha256": "0eb6b7be78515f41243f2307b346710ef43631bf42017cb1130cee27eaeb2b0f"
+    },
+    {
+      "path": "esp8266/esp8266-sram/inputs/runtime/fabric/include/fabric.h",
+      "bytes": 10363,
+      "sha256": "8c2ec365833364cf49b0dd4ab0254eb8c8854f78df82b231b8620f8202cf2f44"
+    },
+    {
+      "path": "esp8266/esp8266-sram/inputs/runtime/fabric/src/bank.c",
+      "bytes": 15823,
+      "sha256": "483b347f783f7d031da6c664ad3e59a9aade03bc48d2fcc5b3ea80a2e2e2149e"
+    },
+    {
+      "path": "esp8266/esp8266-sram/inputs/runtime/fabric/src/codec.c",
+      "bytes": 2107,
+      "sha256": "fec3df78df05f4a20ede5c72e02f4c817224afb065ed864ac9664fe0cf7e08b5"
+    },
+    {
+      "path": "esp8266/esp8266-sram/inputs/runtime/graphics/codecs/codec_formats.py",
+      "bytes": 12596,
+      "sha256": "8a9f88ad9e829059747ca0ecc0560dba3d77bae4a70f567166e02d59a16c08f0"
+    },
+    {
+      "path": "esp8266/esp8266-sram/inputs/runtime/graphics/memory/gfx_flash_bank.c",
+      "bytes": 1793,
+      "sha256": "3196a6b537704831a93a168a0443e35ed8832fd2b655c3f4d30922aa83d29b83"
+    },
+    {
+      "path": "esp8266/esp8266-sram/inputs/runtime/graphics/memory/gfx_flash_bank.h",
+      "bytes": 939,
+      "sha256": "429f5b62eddebb5e2555a5304095d4690a81bdbd034554d345804f3666f11504"
+    },
+    {
+      "path": "esp8266/esp8266-sram/inputs/runtime/graphics/targets/esp8266-appliance/build_sources.py",
+      "bytes": 722,
+      "sha256": "36ebfa091a7d786cd80fd5c10dc6e3b58413a68e622b5977221f57eaaecf2ed9"
+    },
+    {
+      "path": "esp8266/esp8266-sram/inputs/runtime/graphics/targets/esp8266-appliance/embed_sequence.py",
+      "bytes": 3908,
+      "sha256": "beef5aeb4392d8edb9bbdf6d66912a9588c1dc3b59ca6417df564ce308b4c656"
+    },
+    {
+      "path": "esp8266/esp8266-sram/inputs/runtime/graphics/targets/esp8266-appliance/platformio.ini",
+      "bytes": 687,
+      "sha256": "544a176decd97e42d4af35d6213fdfc95f29debec5ada465c5b8b7bb256408f6"
+    },
+    {
+      "path": "esp8266/esp8266-sram/inputs/runtime/graphics/targets/esp8266-appliance/src/main.cpp",
+      "bytes": 8753,
+      "sha256": "7f8251583ca019fbb85b816419f6106fb6a9fa6d872ce12204f6829877b546af"
+    },
+    {
+      "path": "esp8266/esp8266-sram/receipt.json",
+      "bytes": 15782,
+      "sha256": "60b85864e4f28ebcb5cbc44ce749a2841ec15db68c17b45c9a61ad096e192471"
+    },
+    {
+      "path": "esp8266/esp8266-sram/source.txt",
+      "bytes": 41,
+      "sha256": "ed0b467eb31f8c679d65819d213edb91f1b35411026b1892ff1435df3ee4a071"
+    },
+    {
+      "path": "esp8266/esp8266-sram/toolchain/ARDUINO-LICENSE",
+      "bytes": 26529,
+      "sha256": "a1a33180d02960ab1c5de36cf20b1a2f0fe9888d83826ad263da5db52f1b183b"
+    },
+    {
+      "path": "esp8266/esp8266-sram/toolchain/EBOOT-LICENSE",
+      "bytes": 1434,
+      "sha256": "a67833674dbd61a3353ff4b6f31711bab5cac1f5e610ff5f3fa5d6e3b264dae8"
+    },
+    {
+      "path": "esp8266/esp8266-sram/toolchain/PLATFORMIO-PLATFORM-LICENSE",
+      "bytes": 9343,
+      "sha256": "8e3f23fbc2701d897a1cddca5e72f2636e1711ab3d693c8918aca23468f428d6"
+    },
+    {
+      "path": "esp8266/esp8266-sram/toolchain/core_version.h",
+      "bytes": 315,
+      "sha256": "6769884e6c95e9120effb14b37ab91aa589afe048406c317426581219ece6aa4"
+    },
+    {
+      "path": "esp8266/esp8266-sram/toolchain/eagle.flash.4m1m.ld",
+      "bytes": 932,
+      "sha256": "15b1dd0f3a7b475a55a7da36728a46cc2876bdf9eb8ffeff9609c6bf1b022ecd"
+    },
+    {
+      "path": "esp8266/esp8266-sram/toolchain/eboot.elf",
+      "bytes": 89068,
+      "sha256": "814875af83e57a794c164a799fb9f08e931e687bc0fb99989ab52ae2aa5e7e99"
+    },
+    {
+      "path": "esp8266/esp8266-sram/toolchain/elf2bin.py",
+      "bytes": 8621,
+      "sha256": "3e0bc208e0c783eca57a29829eb9b0d30731163154215d97b6c7d79206f367b4"
+    },
+    {
+      "path": "esp8266/esp8266-sram/toolchain/esp12e.json",
+      "bytes": 767,
+      "sha256": "9f48f37c385ecf641281cf2e473ab979e6119a97ea104dd33ad6c5265bd5d09f"
+    },
+    {
+      "path": "esp8266/esp8266-sram/toolchain/espressif8266.json",
+      "bytes": 2890,
+      "sha256": "5068e101674eb68a3a68ce63cb08c5ea75c595b973921551abda36b1d4f14e53"
+    },
+    {
+      "path": "esp8266/esp8266-sram/toolchain/framework-arduinoespressif8266.json",
+      "bytes": 370,
+      "sha256": "dc2d79d113f705bbe92bc67d74ea7d9fb18f3a7b9965c970fe362eb9576d6ba0"
+    },
+    {
+      "path": "esp8266/esp8266-sram/toolchain/platformio-build.py",
+      "bytes": 13901,
+      "sha256": "3b2fc7e9d704ae8775c8dc3ce87f752a9d31d2cad486c02113e3d71071dd17ed"
+    },
+    {
+      "path": "esp8266/esp8266-sram/toolchain/toolchain-xtensa.json",
+      "bytes": 420,
+      "sha256": "394e67fc77f8d87bc02c49cf2a7df54307c7a1adca0af58b555b3212c36ad24d"
+    },
+    {
+      "path": "host-clang/DOWNLOAD-RECEIPT.json",
+      "bytes": 423,
+      "sha256": "52eb87d92ecddbcb98d5f33062cdf07ef295c352e1f5fcd2dd1d0903fd4822ea"
+    },
+    {
+      "path": "host-clang/host/Testing/Temporary/LastTest.log",
+      "bytes": 46122,
+      "sha256": "0bc3147a0b405d1383ad3c3255ae28f48ca00b6f09787c9b8ff27e611a6bada1"
+    },
+    {
+      "path": "host-clang/host/independent-protocol.json",
+      "bytes": 317,
+      "sha256": "999be32cf5d8267b10b2f3f14a2e8c373e3b14060dee6e94152b3c1d3b4c951d"
+    },
+    {
+      "path": "host-clang/host-package/CMakeCache.txt",
+      "bytes": 16489,
+      "sha256": "b5bc469f059eaef659f1663e1ec3ed9344916925a555d8ea396734d289142726"
+    },
+    {
+      "path": "host-clang/host-package/CMakeFiles/3.31.6/CMakeCCompiler.cmake",
+      "bytes": 2800,
+      "sha256": "427b9cd5925c59b0db25c132d5ac8ab0706f143fd8e2475be0d608e9022f62b5"
+    },
+    {
+      "path": "host-clang/host-package/CMakeFiles/3.31.6/CMakeCXXCompiler.cmake",
+      "bytes": 6295,
+      "sha256": "01e443111fc3912e92f78b7eab897c257d468ea292582a550fbff2a1b5c5bd27"
+    },
+    {
+      "path": "host-clang/host-package/Testing/Temporary/LastTest.log",
+      "bytes": 46122,
+      "sha256": "0bc3147a0b405d1383ad3c3255ae28f48ca00b6f09787c9b8ff27e611a6bada1"
+    },
+    {
+      "path": "host-clang/host-package/graphics_kernel_benchmark",
+      "bytes": 1739336,
+      "sha256": "91f3b60014ef6b467eabc9317a2d3619b375254db645af41e8721a87fa1faada"
+    },
+    {
+      "path": "host-clang/host-package/graphics_native_worker",
+      "bytes": 2556360,
+      "sha256": "8194e70c04ffab4db98550ab96c51c4eb66558920fd7e2457d51215688defa89"
+    },
+    {
+      "path": "host-clang/host-package/independent-protocol.json",
+      "bytes": 317,
+      "sha256": "999be32cf5d8267b10b2f3f14a2e8c373e3b14060dee6e94152b3c1d3b4c951d"
+    },
+    {
+      "path": "host-clang/host-package/receipt.json",
+      "bytes": 1677,
+      "sha256": "38d2deba5389e3f503b63a1a3a9ec23e67eace878666ecbb3d51a82fdf03eb29"
+    },
+    {
+      "path": "host-gcc/DOWNLOAD-RECEIPT.json",
+      "bytes": 416,
+      "sha256": "4dce7764bce225c363c349e577b0ead7c67977d5add6bf7018b700acf57759a1"
+    },
+    {
+      "path": "host-gcc/host/Testing/Temporary/LastTest.log",
+      "bytes": 46125,
+      "sha256": "33609a0cd14d32ab62af663e3c9c1598ebd1561d2a48f416f87b640ecdbad6e1"
+    },
+    {
+      "path": "host-gcc/host/independent-protocol.json",
+      "bytes": 317,
+      "sha256": "f924dd8928248d3bace53a1e88eb06b0b4b3633ecc2180d36533abf05ef06ca2"
+    },
+    {
+      "path": "host-gcc/host-package/CMakeCache.txt",
+      "bytes": 16280,
+      "sha256": "1c5e86aee9789388d99668deee8cfbb186a490b1ca533f02483b82ed8b8d1811"
+    },
+    {
+      "path": "host-gcc/host-package/CMakeFiles/3.31.6/CMakeCCompiler.cmake",
+      "bytes": 2780,
+      "sha256": "afdf8409aa8b40557945939a882604711fcb62996026d6923bff6a304790e87b"
+    },
+    {
+      "path": "host-gcc/host-package/CMakeFiles/3.31.6/CMakeCXXCompiler.cmake",
+      "bytes": 6079,
+      "sha256": "aa900fe5bbc8246522edac3e6613853de71408413b7948ac28032ed9c28fa9b1"
+    },
+    {
+      "path": "host-gcc/host-package/Testing/Temporary/LastTest.log",
+      "bytes": 46125,
+      "sha256": "33609a0cd14d32ab62af663e3c9c1598ebd1561d2a48f416f87b640ecdbad6e1"
+    },
+    {
+      "path": "host-gcc/host-package/graphics_kernel_benchmark",
+      "bytes": 42256,
+      "sha256": "9f4de4663a5252747eee79916b5747b93abd0f40003ec7da38830fb5ac5e3b44"
+    },
+    {
+      "path": "host-gcc/host-package/graphics_native_worker",
+      "bytes": 175584,
+      "sha256": "0a674d146dd5c2e33433c7323b1c903db5922c52aa37087effbcc50241760599"
+    },
+    {
+      "path": "host-gcc/host-package/independent-protocol.json",
+      "bytes": 317,
+      "sha256": "f924dd8928248d3bace53a1e88eb06b0b4b3633ecc2180d36533abf05ef06ca2"
+    },
+    {
+      "path": "host-gcc/host-package/receipt.json",
+      "bytes": 1672,
+      "sha256": "fc57c3343a65bb88531bff388a84d77d11e3623bb3f9ad15eb3f76494e8dabdd"
+    },
+    {
+      "path": "host-msvc/DOWNLOAD-RECEIPT.json",
+      "bytes": 422,
+      "sha256": "50a1606e7fe6c9ddb46692d41c4ba61b1f28e218e3cba049a45875e3f47bfbfd"
+    },
+    {
+      "path": "host-msvc/host/Testing/Temporary/LastTest.log",
+      "bytes": 46200,
+      "sha256": "7a97c0c1a96482f3052d3f506e1d5f135210564b81e391f29e4bb5c87cff7861"
+    },
+    {
+      "path": "host-msvc/host/independent-protocol.json",
+      "bytes": 331,
+      "sha256": "f8e9580f8d927d1f70f5472ae1af5f4e768aa47c051a48e8017a17b7e1c4a654"
+    },
+    {
+      "path": "host-msvc/host-package/CMakeCache.txt",
+      "bytes": 16994,
+      "sha256": "dfcc6e822d8e44a982eb94f005ede805745c6b99ccf49e0c2744fe9d275bb675"
+    },
+    {
+      "path": "host-msvc/host-package/CMakeFiles/4.5.0/CMakeCCompiler.cmake",
+      "bytes": 3352,
+      "sha256": "5a1dc27546e2c82211b2225db9eab712f0df5298e1eda10ace2b79256ab03c10"
+    },
+    {
+      "path": "host-msvc/host-package/CMakeFiles/4.5.0/CMakeCXXCompiler.cmake",
+      "bytes": 6588,
+      "sha256": "0b3afc2b0a7ee1659901caa2580973089e0e8e6e42feac7d95fc2c5770966007"
+    },
+    {
+      "path": "host-msvc/host-package/CMakeFiles/4.5.0/CompilerIdC/CompilerIdC.exe",
+      "bytes": 15360,
+      "sha256": "9245200ce092b82b6a9acb3efbc4c9f4937bb631bb4cfe0132de951c4623a447"
+    },
+    {
+      "path": "host-msvc/host-package/CMakeFiles/4.5.0/CompilerIdCXX/CompilerIdCXX.exe",
+      "bytes": 15360,
+      "sha256": "691875f0f96e2f1f878fef3d2bc38f27ef3d7e6faca16ad008237c10fc46619b"
+    },
+    {
+      "path": "host-msvc/host-package/Debug/graphics_codec_tests.exe",
+      "bytes": 777216,
+      "sha256": "a78c7887d3e64e16ec2938ca37f5af1699ebfdbee066613f6f4fb163513e901e"
+    },
+    {
+      "path": "host-msvc/host-package/Debug/graphics_display_tests.exe",
+      "bytes": 829440,
+      "sha256": "1c4d0c33d00bcafb65da672101e2b07d25823a2fe83b72bd9702067eb18492a8"
+    },
+    {
+      "path": "host-msvc/host-package/Debug/graphics_flash_bank_tests.exe",
+      "bytes": 794624,
+      "sha256": "03e30e52107b0cace1482a27cf83af265976ee600bfed3c4415385424ba8b49c"
+    },
+    {
+      "path": "host-msvc/host-package/Debug/graphics_kernel_benchmark.exe",
+      "bytes": 775168,
+      "sha256": "a5477903ad793cd803def368a2058c931626d384d11dc4eed7799695ff399382"
+    },
+    {
+      "path": "host-msvc/host-package/Debug/graphics_kernel_tests.exe",
+      "bytes": 784896,
+      "sha256": "52700c521155062182689a7ab1d69ddc72c8edc8d6422f8db5435ab20f0df06d"
+    },
+    {
+      "path": "host-msvc/host-package/Debug/graphics_memory_console_tests.exe",
+      "bytes": 778752,
+      "sha256": "e21eaec8aac2988cb9b2e8e80b1fb70d48d2a8066933c20a93e3ca881b147bc7"
+    },
+    {
+      "path": "host-msvc/host-package/Debug/graphics_memory_tests.exe",
+      "bytes": 790016,
+      "sha256": "e5506d87cdf2077587313f42613bc32d21221ae999810eac280a3210b564ca2e"
+    },
+    {
+      "path": "host-msvc/host-package/Debug/graphics_native_worker.exe",
+      "bytes": 883712,
+      "sha256": "b2cd6dd5e22479f45aec9c7155e916b85bf0797156ce54e66de7f7952a3e9f70"
+    },
+    {
+      "path": "host-msvc/host-package/Debug/graphics_resident_tests.exe",
+      "bytes": 838144,
+      "sha256": "89655cec97e9c954cc4ff738e06781eca55609c39f1d8bafadcd9c6b20264165"
+    },
+    {
+      "path": "host-msvc/host-package/Debug/graphics_scheduler_tests.exe",
+      "bytes": 806400,
+      "sha256": "eac09d33d4076cd10be7b5e62d3a85c7810201f64a2d70c68166a7061f7bef92"
+    },
+    {
+      "path": "host-msvc/host-package/Debug/graphics_service_tests.exe",
+      "bytes": 902656,
+      "sha256": "0ba8732a408c3db65a18989b696f10a4f3201b05d14627ced536d734f21a2870"
+    },
+    {
+      "path": "host-msvc/host-package/Debug/graphics_temporal_tests.exe",
+      "bytes": 782336,
+      "sha256": "f34109413fa6b3f1ffedb6971df82ec1b0b83a2fe3de2b4f828e284f0d8b7b73"
+    },
+    {
+      "path": "host-msvc/host-package/Testing/Temporary/LastTest.log",
+      "bytes": 46200,
+      "sha256": "7a97c0c1a96482f3052d3f506e1d5f135210564b81e391f29e4bb5c87cff7861"
+    },
+    {
+      "path": "host-msvc/host-package/compute/Debug/compute_client_demo_tests.exe",
+      "bytes": 884736,
+      "sha256": "51ad985e940ad4a1914ed283a140e35ee99fd2dfca83bfdc281e3c040d50cf57"
+    },
+    {
+      "path": "host-msvc/host-package/compute/Debug/compute_fir_client_tests.exe",
+      "bytes": 897536,
+      "sha256": "0d06a8d2bc6c022892e7065d7d92d82e3b0d6d84ef2fac50aa7e2ccea1ad0ab4"
+    },
+    {
+      "path": "host-msvc/host-package/compute/Debug/compute_foundry.exe",
+      "bytes": 818176,
+      "sha256": "8f5b88f70ccb37704d5058900adab16d1e2d7f594ab1320727af84e8d5493da5"
+    },
+    {
+      "path": "host-msvc/host-package/compute/Debug/compute_kernel_tests.exe",
+      "bytes": 878592,
+      "sha256": "7012e21c93b4d3c68ed0a24913d015c37d629df19cb73de6258bb09d5786d50b"
+    },
+    {
+      "path": "host-msvc/host-package/compute/Debug/compute_resident_client_tests.exe",
+      "bytes": 884736,
+      "sha256": "4b26bd42421913deb9ffb7022a49e0fa2e35defdff6c5dde04d50955abd35f55"
+    },
+    {
+      "path": "host-msvc/host-package/compute/Debug/compute_service_tests.exe",
+      "bytes": 959488,
+      "sha256": "0b9ca66a7d25d05d0e91f207bb3805614e2f2a3f5ac197e8523de9228a085f11"
+    },
+    {
+      "path": "host-msvc/host-package/compute/Debug/compute_transport_tests.exe",
+      "bytes": 782848,
+      "sha256": "540092214b0759f3047e7d2f698049be0fb41a244f929d9927fdfc39ee0bdfb3"
+    },
+    {
+      "path": "host-msvc/host-package/compute/Debug/resident_lab.exe",
+      "bytes": 960512,
+      "sha256": "37d3b40ae50e490688c31a0d4454ac7149d1429aae995619d2756cbded64564a"
+    },
+    {
+      "path": "host-msvc/host-package/compute/fabric/Debug/fabric_eval.exe",
+      "bytes": 792064,
+      "sha256": "aaec892b087f8b9eb8862660bac5c818f5a8dd3790af17f706a7bcd10f0d7b57"
+    },
+    {
+      "path": "host-msvc/host-package/compute/fabric/Debug/fabric_tests.exe",
+      "bytes": 875520,
+      "sha256": "7f46ef4e252253417b68b13bbed674a3c2a3a67508c4afaa885ea8da71f8234a"
+    },
+    {
+      "path": "host-msvc/host-package/compute/memory/Debug/compute_dual_bank_tests.exe",
+      "bytes": 810496,
+      "sha256": "92a4b32dd3790360b827a46910188d76c70b8be09e855d9c848000ef252e93bf"
+    },
+    {
+      "path": "host-msvc/host-package/compute/memory/Debug/compute_memory_tests.exe",
+      "bytes": 824832,
+      "sha256": "f1aef8f0f75d617cb99d2246f3ec5f2d204d2984cee43be5868e866c87f6b788"
+    },
+    {
+      "path": "host-msvc/host-package/compute/memory/Debug/compute_service_adversarial.exe",
+      "bytes": 888832,
+      "sha256": "952e09637fc4417166026ca89e1d9bdd0124ad3be9a018c7c9cfd6f14fd8c5eb"
+    },
+    {
+      "path": "host-msvc/host-package/independent-protocol.json",
+      "bytes": 331,
+      "sha256": "f8e9580f8d927d1f70f5472ae1af5f4e768aa47c051a48e8017a17b7e1c4a654"
+    },
+    {
+      "path": "host-msvc/host-package/receipt.json",
+      "bytes": 6244,
+      "sha256": "133b64b1884ccadfb3ea9b93b6b0ccf2489f443541d174133e68c9b7b1fc0322"
+    },
+    {
+      "path": "rp2350/DOWNLOAD-RECEIPT.json",
+      "bytes": 429,
+      "sha256": "3a3fd4d5ab9eef89c580d9c26cb2a520e9ed79a6fe3f29501a0cc40517687a35"
+    },
+    {
+      "path": "rp2350/SHA256SUMS",
+      "bytes": 574,
+      "sha256": "cd85f8826f32040b83733ccec5d547d1b1a3348e00590833c554c98065146b94"
+    },
+    {
+      "path": "rp2350/espl_graphics_rp2350_reference.bin",
+      "bytes": 40384,
+      "sha256": "91ce8a02a26d6b399dcb5436394e8f2a67a1bf39723346425b2d7825166beadf"
+    },
+    {
+      "path": "rp2350/espl_graphics_rp2350_reference.elf",
+      "bytes": 606496,
+      "sha256": "722eebe474a3504e0f2a423b17f019535cf6c42f7d1e4d6167f7193735c68dbf"
+    },
+    {
+      "path": "rp2350/espl_graphics_rp2350_reference.elf.map",
+      "bytes": 418651,
+      "sha256": "4a311e9f6906a18a710a0fad967fb22a0ea0970c6b648b356f4edadee583cca9"
+    },
+    {
+      "path": "rp2350/size.txt",
+      "bytes": 137,
+      "sha256": "603a4c70593c1ebd425e0ce2ef2b5a6995f00cb2535d00863cd972a0841bbf4a"
+    },
+    {
+      "path": "rp2350/source.txt",
+      "bytes": 41,
+      "sha256": "ed0b467eb31f8c679d65819d213edb91f1b35411026b1892ff1435df3ee4a071"
+    },
+    {
+      "path": "s3-accelerator/DISPOSITION.txt",
+      "bytes": 234,
+      "sha256": "28840d9d5e885b82ff3675d7c557919c4fd8abcf79967a2b9cf9c042fb36b147"
+    },
+    {
+      "path": "s3-accelerator/DOWNLOAD-RECEIPT.json",
+      "bytes": 442,
+      "sha256": "98ad1589cc6171aea5d77d83afc7829934d369c06d472db0bc4108571417bb53"
+    },
+    {
+      "path": "s3-accelerator/SHA256SUMS",
+      "bytes": 894,
+      "sha256": "5313e7b42e1b9eb264f6005101952ca294708363a77b1eeba78de58ca85751c2"
+    },
+    {
+      "path": "s3-accelerator/bootloader/bootloader.bin",
+      "bytes": 21056,
+      "sha256": "b459c4b59393da89e8b7cf2d46d50f487365129ff509ccda4f1b059fbb75f7ef"
+    },
+    {
+      "path": "s3-accelerator/build.log",
+      "bytes": 134258,
+      "sha256": "4d33cf22a7347faf3272645485184639c692690658a6c1298a5830feeeaf483c"
+    },
+    {
+      "path": "s3-accelerator/espluster_s3_graphics_accelerator.bin",
+      "bytes": 239376,
+      "sha256": "012fb4b41c7aa024e108e7ba0db630268631dcc6d6a7f92a7e610c4f2691dc0b"
+    },
+    {
+      "path": "s3-accelerator/espluster_s3_graphics_accelerator.elf",
+      "bytes": 3864360,
+      "sha256": "0a6e59f2522e62de1064c945805645b3c4c649e59821dd629530a1b7fea2af3f"
+    },
+    {
+      "path": "s3-accelerator/espluster_s3_graphics_accelerator.map",
+      "bytes": 3032290,
+      "sha256": "04ca819aa068b7233b1c3093ea7f49f78457eb5f73cb429c72e7da2b9255e131"
+    },
+    {
+      "path": "s3-accelerator/partition_table/partition-table.bin",
+      "bytes": 3072,
+      "sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820"
+    },
+    {
+      "path": "s3-accelerator/receipt.json",
+      "bytes": 2593,
+      "sha256": "4c55be100808720a92e45d59d87b2f8119a0613e926a21c81e0719627f541c45"
+    },
+    {
+      "path": "s3-accelerator/sdkconfig",
+      "bytes": 73374,
+      "sha256": "80212bd9af9f0daeb9222e7de23571d88c49a2d3e0e4764de8baa47511fd88ee"
+    },
+    {
+      "path": "s3-accelerator/size.txt",
+      "bytes": 4274,
+      "sha256": "4eb41e8efdc35e46e62689cbd365e3cc56d4c4248366a6dfd1df4237479db3c3"
+    },
+    {
+      "path": "s3-accelerator-pie/DISPOSITION.txt",
+      "bytes": 316,
+      "sha256": "09a2a1126421fc99bdef2ceba8e0f720332886eff1245b478aa34db2575d3b7a"
+    },
+    {
+      "path": "s3-accelerator-pie/DOWNLOAD-RECEIPT.json",
+      "bytes": 450,
+      "sha256": "3854ecaf345f98a45df9b5069cd44c2189a912e99c4c458f765f967040c8fa7d"
+    },
+    {
+      "path": "s3-accelerator-pie/SHA256SUMS",
+      "bytes": 894,
+      "sha256": "bbc8243ba30af1680c89ad9bd00b3168799e9f0087c61babe3047eb7e8d56532"
+    },
+    {
+      "path": "s3-accelerator-pie/bootloader/bootloader.bin",
+      "bytes": 21056,
+      "sha256": "035bccafbaa7749e30af15a7985e8ca759cfb4bd7a2e15d32f423aae6547cbc8"
+    },
+    {
+      "path": "s3-accelerator-pie/build.log",
+      "bytes": 134687,
+      "sha256": "6ab1d95f8cd4a64281605ba52bca730b705aa71bfabbb6a330d619dc98961f73"
+    },
+    {
+      "path": "s3-accelerator-pie/espluster_s3_graphics_accelerator.bin",
+      "bytes": 239536,
+      "sha256": "6b437c59298147076f787db0c48274d9d7ef4706032d376ff7b98e148855374d"
+    },
+    {
+      "path": "s3-accelerator-pie/espluster_s3_graphics_accelerator.elf",
+      "bytes": 3865768,
+      "sha256": "0c85e70a5fe39f07c3dfe61d26a02ac7e5eb827269ced96bbb9bdff7657ad112"
+    },
+    {
+      "path": "s3-accelerator-pie/espluster_s3_graphics_accelerator.map",
+      "bytes": 3034051,
+      "sha256": "37a942421c203408f34ecfe6b439e9f88143ad2f64c66dd9de07fdda0958106d"
+    },
+    {
+      "path": "s3-accelerator-pie/partition_table/partition-table.bin",
+      "bytes": 3072,
+      "sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820"
+    },
+    {
+      "path": "s3-accelerator-pie/receipt.json",
+      "bytes": 2849,
+      "sha256": "0fcd46299eb037583e52c5b9729b385dc05e2252cdaf3b29f18968d3682a26eb"
+    },
+    {
+      "path": "s3-accelerator-pie/sdkconfig",
+      "bytes": 73363,
+      "sha256": "bd14f665d61f6a755f774dc1f88ba17baefacb6dde16959571ac6ff9eddb12ee"
+    },
+    {
+      "path": "s3-accelerator-pie/size.txt",
+      "bytes": 4310,
+      "sha256": "b62203c3fd21b4b40f9bb987e112b735fcde7351c11ea3558eceee587e332274"
+    },
+    {
+      "path": "s3-accelerator-quad40/DISPOSITION.txt",
+      "bytes": 233,
+      "sha256": "20d2366a949fbaa3e6249119598885049568b90326a819457906a0ddf23859b7"
+    },
+    {
+      "path": "s3-accelerator-quad40/DOWNLOAD-RECEIPT.json",
+      "bytes": 456,
+      "sha256": "94c2f8dbf861ea809df23ef4b44d526871cac5b21236b7a1dd3a6611fad8a011"
+    },
+    {
+      "path": "s3-accelerator-quad40/SHA256SUMS",
+      "bytes": 894,
+      "sha256": "de76f00be2240ac21ddc2bf211eeb9f8104766582e7f96bb22d2a76a3a1e8fcc"
+    },
+    {
+      "path": "s3-accelerator-quad40/bootloader/bootloader.bin",
+      "bytes": 21056,
+      "sha256": "2e36ed0f51fc4ad2e62f75146e9acabc20e5dc526315662cec68a490933ec819"
+    },
+    {
+      "path": "s3-accelerator-quad40/build.log",
+      "bytes": 135136,
+      "sha256": "d35b1ff636e9179acd244f43398e0f26ff7661d839ad2d25b1b2b08553f0a18f"
+    },
+    {
+      "path": "s3-accelerator-quad40/espluster_s3_graphics_accelerator.bin",
+      "bytes": 243200,
+      "sha256": "af1f9d8fbfdcb185728196c9816428b08d1aaf61e45d3c6ca3b9013b2157596c"
+    },
+    {
+      "path": "s3-accelerator-quad40/espluster_s3_graphics_accelerator.elf",
+      "bytes": 3993796,
+      "sha256": "94988987685627e049c3d6922910e8bd04584126ad56a0550545a66dbb6b4b72"
+    },
+    {
+      "path": "s3-accelerator-quad40/espluster_s3_graphics_accelerator.map",
+      "bytes": 3117586,
+      "sha256": "b60c2b3c18e32f8e89568239c7d9ef0529544e085e7cd0efb52d16dd0aff0b40"
+    },
+    {
+      "path": "s3-accelerator-quad40/partition_table/partition-table.bin",
+      "bytes": 3072,
+      "sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820"
+    },
+    {
+      "path": "s3-accelerator-quad40/receipt.json",
+      "bytes": 2786,
+      "sha256": "952e3929f7c119982dd679ad37b0f7856dce5b00a29bc0c4f27c11b29217bc3b"
+    },
+    {
+      "path": "s3-accelerator-quad40/sdkconfig",
+      "bytes": 74708,
+      "sha256": "b2e8cf5dd30efb9b7fe65adbd45ab705cf15c288089c638078a501630252635a"
+    },
+    {
+      "path": "s3-accelerator-quad40/size.txt",
+      "bytes": 4337,
+      "sha256": "1f5f9f8625cb966787841dc021e152267378a1df409cc1b69612cac882acc1bf"
+    },
+    {
+      "path": "s3-internal-control/DISPOSITION.txt",
+      "bytes": 224,
+      "sha256": "ff8a82988c69d1a26c3ba02028203bf56edbf61869a9da6c30d954033846268f"
+    },
+    {
+      "path": "s3-internal-control/DOWNLOAD-RECEIPT.json",
+      "bytes": 452,
+      "sha256": "b65d446fc7f41dd0f31e3b381ed65d0ff9333f6847c8ced476c1f3bf8bc1c509"
+    },
+    {
+      "path": "s3-internal-control/SHA256SUMS",
+      "bytes": 955,
+      "sha256": "ab493639ea2553abc8cd888ac12c2f938f4f1bf0c387daaf150e1ef1098934e8"
+    },
+    {
+      "path": "s3-internal-control/bootloader/bootloader.bin",
+      "bytes": 20864,
+      "sha256": "dbb34050b30ebf7bfd71e9a6dba35daab46e2d8feb784762062f485543a20501"
+    },
+    {
+      "path": "s3-internal-control/build.log",
+      "bytes": 134346,
+      "sha256": "7bd235c077472a8c321aee4b953753648f3b9d675047eb067a9e69b9013761e4"
+    },
+    {
+      "path": "s3-internal-control/configuration-check.json",
+      "bytes": 586,
+      "sha256": "f4e8bfc767b4a2b1ecab9a1b1086d3fe7e0288b3865683e129fa5c2938e20979"
+    },
+    {
+      "path": "s3-internal-control/espl_graphics_s3_memory.bin",
+      "bytes": 221152,
+      "sha256": "951dc8f43468bf6a98234502a266ccd4b3062cf4da34638af1dd46b7f941b113"
+    },
+    {
+      "path": "s3-internal-control/espl_graphics_s3_memory.elf",
+      "bytes": 3538588,
+      "sha256": "4f0b56cc171f522206a8bea249397206072df588f3bb430890a0aa1e55a18877"
+    },
+    {
+      "path": "s3-internal-control/espl_graphics_s3_memory.map",
+      "bytes": 2868061,
+      "sha256": "7bc9d57ffe0674b5f8403e4ed7c8b1efc42610fe5c36d5616a931614665d19e5"
+    },
+    {
+      "path": "s3-internal-control/partition_table/partition-table.bin",
+      "bytes": 3072,
+      "sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820"
+    },
+    {
+      "path": "s3-internal-control/receipt.json",
+      "bytes": 2709,
+      "sha256": "7a3b51343e3769605c2cf2c5b8efc2ead5bd24df7ff4ad743b0f1e8172dc4b89"
+    },
+    {
+      "path": "s3-internal-control/sdkconfig",
+      "bytes": 73112,
+      "sha256": "06bbb53c3f7e341a2cad122835710f113c506253755eb6331c7ffb41ea4df561"
+    },
+    {
+      "path": "s3-internal-control/size.txt",
+      "bytes": 4289,
+      "sha256": "3f89d63c5452b865bd2be504cc0e6dd72960cb185c1cf7a9c0a7a410f43a8613"
+    },
+    {
+      "path": "s3-octal120-experimental/DISPOSITION.txt",
+      "bytes": 311,
+      "sha256": "2d8692e1f1dc8d7e185c1b4d7c26e206fb0a072cbca7402374d40240835c56d9"
+    },
+    {
+      "path": "s3-octal120-experimental/DOWNLOAD-RECEIPT.json",
+      "bytes": 503,
+      "sha256": "7b3354bc56d26eba746f39844451cfd7935a8762ebfcffcd11029325ff37e694"
+    },
+    {
+      "path": "s3-octal120-experimental/SHA256SUMS",
+      "bytes": 955,
+      "sha256": "ab49de2d78d74c08222ef978f5835801bd00e64047e2b315df66b39f0f7b54bb"
+    },
+    {
+      "path": "s3-octal120-experimental/bootloader/bootloader.bin",
+      "bytes": 20864,
+      "sha256": "91d72419dc1b268a74377754b4303025f0d0027b5573cb030fe177d1e6dc2931"
+    },
+    {
+      "path": "s3-octal120-experimental/build.log",
+      "bytes": 136185,
+      "sha256": "5de4115eef7051086cf57c2f11eebc9a367d1e663f5b48d403717d996afc213a"
+    },
+    {
+      "path": "s3-octal120-experimental/configuration-check.json",
+      "bytes": 767,
+      "sha256": "850fe32d980c00637850409b2b7eb9340224ea29d1baf46a7057ba171c3b8917"
+    },
+    {
+      "path": "s3-octal120-experimental/espl_graphics_s3_memory.bin",
+      "bytes": 230976,
+      "sha256": "a1ff8d685e79459b551f4c133d68ae59d303dca500712353bf0b63233df2687e"
+    },
+    {
+      "path": "s3-octal120-experimental/espl_graphics_s3_memory.elf",
+      "bytes": 3713424,
+      "sha256": "0b2d01f25690fe0595bfd13621b5ba8a4ba1524de383f73b08a556b70e0219e8"
+    },
+    {
+      "path": "s3-octal120-experimental/espl_graphics_s3_memory.map",
+      "bytes": 3005400,
+      "sha256": "18c0c956de77d8277db4901b0f75ffbb4d9e7e8ae225bed0dbe1cb996e308518"
+    },
+    {
+      "path": "s3-octal120-experimental/partition_table/partition-table.bin",
+      "bytes": 3072,
+      "sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820"
+    },
+    {
+      "path": "s3-octal120-experimental/receipt.json",
+      "bytes": 2835,
+      "sha256": "8f1af542ccb525510be5edc45a504d82dfae7152aac1b1d75b6ca30525e12b67"
+    },
+    {
+      "path": "s3-octal120-experimental/sdkconfig",
+      "bytes": 74637,
+      "sha256": "eac990eeaf11f41bbca921de7772855c54adec8643ec9bdc4f991bd83e0a49f8"
+    },
+    {
+      "path": "s3-octal120-experimental/size.txt",
+      "bytes": 4334,
+      "sha256": "da6256469e3b8f894ad4a2da96ab80d6a853464c22c324fa27b9bef905288a49"
+    },
+    {
+      "path": "s3-octal40/DISPOSITION.txt",
+      "bytes": 209,
+      "sha256": "254602d567dba3bd364830deef618ce924c00af1898f363ccd94cb8852731888"
+    },
+    {
+      "path": "s3-octal40/DOWNLOAD-RECEIPT.json",
+      "bytes": 489,
+      "sha256": "8eab7177d43da92b96b02521a10e8d7a5077873faad5eb4a4f84f6e5675ffebf"
+    },
+    {
+      "path": "s3-octal40/SHA256SUMS",
+      "bytes": 955,
+      "sha256": "4b3e3fbf453ee27f7536aefea67c39b75587c051e75b3800b290bb47a3ef1c11"
+    },
+    {
+      "path": "s3-octal40/bootloader/bootloader.bin",
+      "bytes": 20864,
+      "sha256": "d34cfc1b23cdce7dea5cde4d0d5b020bb60696a7a9500aaa29c73de26ace7d36"
+    },
+    {
+      "path": "s3-octal40/build.log",
+      "bytes": 134841,
+      "sha256": "1a04104260f43f1a8bf454a0a991b2006337c88de363a22698c9cfd5126a6bc4"
+    },
+    {
+      "path": "s3-octal40/configuration-check.json",
+      "bytes": 579,
+      "sha256": "aa2f2c3e79fbfa85ddbd8f96068891edea5d64fb3e05be60e0654f660e1006ef"
+    },
+    {
+      "path": "s3-octal40/espl_graphics_s3_memory.bin",
+      "bytes": 224944,
+      "sha256": "82034713c2619c4809347266921e0b6bb543223ee632d495c270fd63d37a05f3"
+    },
+    {
+      "path": "s3-octal40/espl_graphics_s3_memory.elf",
+      "bytes": 3594748,
+      "sha256": "45d3190cdf3377921629516f62a23952fa74d91b3db327a8db9e5c1b2c4fe7a6"
+    },
+    {
+      "path": "s3-octal40/espl_graphics_s3_memory.map",
+      "bytes": 2950758,
+      "sha256": "9ec87f75a1970ab50fd9bd9569359f342edb52165a26a774219911d6cf81c610"
+    },
+    {
+      "path": "s3-octal40/partition_table/partition-table.bin",
+      "bytes": 3072,
+      "sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820"
+    },
+    {
+      "path": "s3-octal40/receipt.json",
+      "bytes": 2710,
+      "sha256": "8d97a100b0f479a7b504bd5061131ed00cb26f5502eed4ff9024c0086b187113"
+    },
+    {
+      "path": "s3-octal40/sdkconfig",
+      "bytes": 74334,
+      "sha256": "a517c4835ee0b7858d523b9ddec49c9c337cc26f7739689604bad6604ba9ac8d"
+    },
+    {
+      "path": "s3-octal40/size.txt",
+      "bytes": 4208,
+      "sha256": "8158962006eb356773052ddd0569ca4213918561b0bf10268e995b1baf75f0a5"
+    },
+    {
+      "path": "s3-octal80/DISPOSITION.txt",
+      "bytes": 211,
+      "sha256": "af4e5736519bf08401724f4044b64d476602dd7812211086b0ba1ba88f5e75f4"
+    },
+    {
+      "path": "s3-octal80/DOWNLOAD-RECEIPT.json",
+      "bytes": 489,
+      "sha256": "5f274a2cac988ec84527b655caa38e3cfff8ca0d1085ba940e741b395aa172b7"
+    },
+    {
+      "path": "s3-octal80/SHA256SUMS",
+      "bytes": 955,
+      "sha256": "b43bb297a97e1875ef974a3f8609b1bdc1eea68a9c192461457c70d410ebbb26"
+    },
+    {
+      "path": "s3-octal80/bootloader/bootloader.bin",
+      "bytes": 20864,
+      "sha256": "b0dcc773de7f406d3d941025d68cca50f797f998fdbeac82e1084d68ac60cbb5"
+    },
+    {
+      "path": "s3-octal80/build.log",
+      "bytes": 134841,
+      "sha256": "0642e48c526a5c5a1fc996b5c28b37448c0800c3d4a7da986be39b0866e43aef"
+    },
+    {
+      "path": "s3-octal80/configuration-check.json",
+      "bytes": 581,
+      "sha256": "bdc038f654292c2f341b789c14633437e474c457ab20c2ca86055e57e4e40d4d"
+    },
+    {
+      "path": "s3-octal80/espl_graphics_s3_memory.bin",
+      "bytes": 227568,
+      "sha256": "daa0e66a924cee95f7db6b591dd4ba4e6e89e7274121ca6e8e4ff8aa7dda08b1"
+    },
+    {
+      "path": "s3-octal80/espl_graphics_s3_memory.elf",
+      "bytes": 3678948,
+      "sha256": "a9928d67f6b4024e00ece08fdca113b81769eaa209dabb3eabbc510717d535bd"
+    },
+    {
+      "path": "s3-octal80/espl_graphics_s3_memory.map",
+      "bytes": 2975681,
+      "sha256": "1b6147c21ae72953ade63afa1ecd7b3c885a09235ae689075fdd72d038a1e1a3"
+    },
+    {
+      "path": "s3-octal80/partition_table/partition-table.bin",
+      "bytes": 3072,
+      "sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820"
+    },
+    {
+      "path": "s3-octal80/receipt.json",
+      "bytes": 2712,
+      "sha256": "a773b5db81009d240016cd04ac8be05ca26ffa7d472aeb61ecb8a82da3739674"
+    },
+    {
+      "path": "s3-octal80/sdkconfig",
+      "bytes": 74284,
+      "sha256": "f296263f7f869b1e3107874b353b2659239d80adb36c5bea568f1d03c977bfdd"
+    },
+    {
+      "path": "s3-octal80/size.txt",
+      "bytes": 4208,
+      "sha256": "3ca296f9267788d59611dfdce0131567e221cec5bb926e5e04033210208bf403"
+    },
+    {
+      "path": "s3-quad120-conditional/DISPOSITION.txt",
+      "bytes": 294,
+      "sha256": "2769979adea728c4f3226c7dce78bb2c4ee39a8db70846173e74f4f6c817043f"
+    },
+    {
+      "path": "s3-quad120-conditional/DOWNLOAD-RECEIPT.json",
+      "bytes": 501,
+      "sha256": "4256360f1f2bb56403428e83e44c3a5713f30c7a6063305b56e8b46aca3d62c2"
+    },
+    {
+      "path": "s3-quad120-conditional/SHA256SUMS",
+      "bytes": 955,
+      "sha256": "294bad8ae4a850738cf07736b95c50cbe356f1e65a6589d0561d79bce5f34109"
+    },
+    {
+      "path": "s3-quad120-conditional/bootloader/bootloader.bin",
+      "bytes": 20864,
+      "sha256": "5d2556a7d9cb98aac2aa4bd84e1296d837ecf14ff21a68509600843ee78c60a3"
+    },
+    {
+      "path": "s3-quad120-conditional/build.log",
+      "bytes": 135082,
+      "sha256": "02a57841734054f383e09044c44a10d27c51d0d42b36da3589d1dc3c97687fe3"
+    },
+    {
+      "path": "s3-quad120-conditional/configuration-check.json",
+      "bytes": 663,
+      "sha256": "3a9af63c5a8c3ad0623cfb6cc20a97d0854bb96596969c0c6dab082314eb9470"
+    },
+    {
+      "path": "s3-quad120-conditional/espl_graphics_s3_memory.bin",
+      "bytes": 227632,
+      "sha256": "42479a30a74b840ee467243660bbe5ad43b9a90968ce0b4f02291ca32605f4e2"
+    },
+    {
+      "path": "s3-quad120-conditional/espl_graphics_s3_memory.elf",
+      "bytes": 3699088,
+      "sha256": "8f10653c61474af672cb9c4514e7b58510fb2cd920212eccc857c7ff03cd3577"
+    },
+    {
+      "path": "s3-quad120-conditional/espl_graphics_s3_memory.map",
+      "bytes": 2979121,
+      "sha256": "2bd6fe5355239ea6e88638f92adf53a3b2c43997a4d3b66b5828a503969090cd"
+    },
+    {
+      "path": "s3-quad120-conditional/partition_table/partition-table.bin",
+      "bytes": 3072,
+      "sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820"
+    },
+    {
+      "path": "s3-quad120-conditional/receipt.json",
+      "bytes": 2804,
+      "sha256": "1ebae8f761845be16374c92a441e09a43b70590b955a06f57d28f8a90aaa3f6b"
+    },
+    {
+      "path": "s3-quad120-conditional/sdkconfig",
+      "bytes": 74421,
+      "sha256": "bf7558913620d178629cd715cb9a84843b5f49669b0508652e1e89885c0892cb"
+    },
+    {
+      "path": "s3-quad120-conditional/size.txt",
+      "bytes": 4316,
+      "sha256": "2f9fa898d80a4ecaa24416704b6618019def8497db004767676189b85cea6338"
+    },
+    {
+      "path": "s3-quad40/DISPOSITION.txt",
+      "bytes": 204,
+      "sha256": "9a7f84b06467c55fccd41137238872058488f512f39feb70401504e4cb939b6b"
+    },
+    {
+      "path": "s3-quad40/DOWNLOAD-RECEIPT.json",
+      "bytes": 432,
+      "sha256": "4d925d0d62b77a1f7b6e80d8b5833614563d791800422e532c9f2bb84fde64a6"
+    },
+    {
+      "path": "s3-quad40/SHA256SUMS",
+      "bytes": 955,
+      "sha256": "249534f0ab6f95a6209cff98641cdc2cfbcc7a149bd84f4d3a292bf43cdfed78"
+    },
+    {
+      "path": "s3-quad40/bootloader/bootloader.bin",
+      "bytes": 20864,
+      "sha256": "86c0f37b4b367a08ba29bee1f1f651bb5bb665281e8e8da6112a3674d853df03"
+    },
+    {
+      "path": "s3-quad40/build.log",
+      "bytes": 134822,
+      "sha256": "f25e6afa05ceceb31694b0fcccd38a15dfed19fa5185c5a12893fb803383f7f0"
+    },
+    {
+      "path": "s3-quad40/configuration-check.json",
+      "bytes": 571,
+      "sha256": "a1dab57a8f06c20527a6633243ba0b7be0a8e5a161da9e2f16071496db3f7888"
+    },
+    {
+      "path": "s3-quad40/espl_graphics_s3_memory.bin",
+      "bytes": 225008,
+      "sha256": "54d227c979af9e05781abf938018df25528bb856a1b4c1be403480e926871e6b"
+    },
+    {
+      "path": "s3-quad40/espl_graphics_s3_memory.elf",
+      "bytes": 3614952,
+      "sha256": "0b16c57cc010ac959f3928af1e3172cf8851e08276491cbe01ee27304aadee00"
+    },
+    {
+      "path": "s3-quad40/espl_graphics_s3_memory.map",
+      "bytes": 2953757,
+      "sha256": "e94f6b6dc0574f404aefc12225b03fe445ea42d995f72dba66db6d49b932d8d7"
+    },
+    {
+      "path": "s3-quad40/partition_table/partition-table.bin",
+      "bytes": 3072,
+      "sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820"
+    },
+    {
+      "path": "s3-quad40/receipt.json",
+      "bytes": 2698,
+      "sha256": "10f0f6a4098ce26bf6050a6f72cabebe516fbc1d000a9f4cc722b8db222a7aff"
+    },
+    {
+      "path": "s3-quad40/sdkconfig",
+      "bytes": 74420,
+      "sha256": "a4427daab86116fb338f8a1ff3b5862b7ebbb434cc9a0e9b4eb6999199f53014"
+    },
+    {
+      "path": "s3-quad40/size.txt",
+      "bytes": 4199,
+      "sha256": "5117af568714716a4ee48d56f49af04866b599a0256f60e4ca0c17623f8b5cef"
+    },
+    {
+      "path": "s3-quad80/DISPOSITION.txt",
+      "bytes": 211,
+      "sha256": "4119b32d520d31e03412dacb06deeb1d18b8c7aff56df9a23bfbfe3150300a28"
+    },
+    {
+      "path": "s3-quad80/DOWNLOAD-RECEIPT.json",
+      "bytes": 488,
+      "sha256": "11e676e498d0b96227980d014dd03aa770a899452b5ddfd97bc4380becc45ad6"
+    },
+    {
+      "path": "s3-quad80/SHA256SUMS",
+      "bytes": 955,
+      "sha256": "c5cc6246ceab60148038b7b78e6ec74f47a55b2830ae0a3bbe97217ef5a9af38"
+    },
+    {
+      "path": "s3-quad80/bootloader/bootloader.bin",
+      "bytes": 20864,
+      "sha256": "1ee0b58efc1262929852991755f6ac9c19d7e3b4c77ad5be3a0529e6ea8ec3a0"
+    },
+    {
+      "path": "s3-quad80/build.log",
+      "bytes": 134822,
+      "sha256": "3b4189aff0b59f4d7aa469406a1d871ea4738259c806d1661c87f03004923ff9"
+    },
+    {
+      "path": "s3-quad80/configuration-check.json",
+      "bytes": 578,
+      "sha256": "43893b291f516bf07d17f38e9e23353478b693b3aab452d561319aee32519d9a"
+    },
+    {
+      "path": "s3-quad80/espl_graphics_s3_memory.bin",
+      "bytes": 225008,
+      "sha256": "78a756be242d347db96f13ea34a27af7164d363d947ab04b36093085373a88ca"
+    },
+    {
+      "path": "s3-quad80/espl_graphics_s3_memory.elf",
+      "bytes": 3614952,
+      "sha256": "956a4c3641701f5ab1090e2032da0c6ccd9ab84f71dddccda1efc563c81aef1a"
+    },
+    {
+      "path": "s3-quad80/espl_graphics_s3_memory.map",
+      "bytes": 2953757,
+      "sha256": "e94f6b6dc0574f404aefc12225b03fe445ea42d995f72dba66db6d49b932d8d7"
+    },
+    {
+      "path": "s3-quad80/partition_table/partition-table.bin",
+      "bytes": 3072,
+      "sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820"
+    },
+    {
+      "path": "s3-quad80/receipt.json",
+      "bytes": 2705,
+      "sha256": "974cad931b9e1a78e0bb1b2cf5b59f60a8075380d2dd84ae0ad418e34ed9c679"
+    },
+    {
+      "path": "s3-quad80/sdkconfig",
+      "bytes": 74370,
+      "sha256": "b8df4de3c425e9b48423c755da539ef8f2d1105a43ea459cbc4ad5ac0e184785"
+    },
+    {
+      "path": "s3-quad80/size.txt",
+      "bytes": 4199,
+      "sha256": "6c2476a4bcd5d643b9ece1c1bafa2ff94d0c426759346cc99c31f4e2a59e86a0"
+    },
+    {
+      "path": "s3-stream-quad40/DISPOSITION.txt",
+      "bytes": 204,
+      "sha256": "9a7f84b06467c55fccd41137238872058488f512f39feb70401504e4cb939b6b"
+    },
+    {
+      "path": "s3-stream-quad40/DOWNLOAD-RECEIPT.json",
+      "bytes": 495,
+      "sha256": "74c895471fde4337ed267b5aca66f30e6ee3bddcd42f85d30d4ccc4326008b9b"
+    },
+    {
+      "path": "s3-stream-quad40/SHA256SUMS",
+      "bytes": 955,
+      "sha256": "81a057424678adf177a59ffabdad1e4883bd2a1348d027a245d498beb2fc31ff"
+    },
+    {
+      "path": "s3-stream-quad40/bootloader/bootloader.bin",
+      "bytes": 20864,
+      "sha256": "6ced81caae0da67d23d478f73f038688a8c9ecfe6dc78bed8406edc385755c60"
+    },
+    {
+      "path": "s3-stream-quad40/build.log",
+      "bytes": 134945,
+      "sha256": "58150b2a58a0b5eec781684db39bc66fa79430b8f3402665ceeb809137040de1"
+    },
+    {
+      "path": "s3-stream-quad40/configuration-check.json",
+      "bytes": 571,
+      "sha256": "a1dab57a8f06c20527a6633243ba0b7be0a8e5a161da9e2f16071496db3f7888"
+    },
+    {
+      "path": "s3-stream-quad40/espl_graphics_s3_memory.bin",
+      "bytes": 215968,
+      "sha256": "14a0f77ad6a40efab4b1f74666232230b593bd73dba05f922a8ef0982d6a2e96"
+    },
+    {
+      "path": "s3-stream-quad40/espl_graphics_s3_memory.elf",
+      "bytes": 3520600,
+      "sha256": "dd586634ddaf11788719f539c1a6cb3be02553e7ac4687a6321da4f18e65f8b4"
+    },
+    {
+      "path": "s3-stream-quad40/espl_graphics_s3_memory.map",
+      "bytes": 2914236,
+      "sha256": "5a20b25694a8e7834c2bb584ab19d5880ef32dee85dd699de19c0c211f35be40"
+    },
+    {
+      "path": "s3-stream-quad40/partition_table/partition-table.bin",
+      "bytes": 3072,
+      "sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820"
+    },
+    {
+      "path": "s3-stream-quad40/receipt.json",
+      "bytes": 2730,
+      "sha256": "fec9d9f1f49a0b16014c19ac9a4979798e8797657f274837db3496b67d82752f"
+    },
+    {
+      "path": "s3-stream-quad40/sdkconfig",
+      "bytes": 74420,
+      "sha256": "a4427daab86116fb338f8a1ff3b5862b7ebbb434cc9a0e9b4eb6999199f53014"
+    },
+    {
+      "path": "s3-stream-quad40/size.txt",
+      "bytes": 4262,
+      "sha256": "204a3b067d6660e6ef9f26ec3d7007a45a93da6344b4ab0e3528e986bbeaa4cf"
+    }
+  ],
+  "delivery_input_verifier_sha256": "1def923fe42ff31a8ca30d268a04a851a8dd206d37dbaac2098dc82be96eb20f",
+  "remaining_boundaries": [
+    "No new physical board or optical presentation evidence",
+    "Actual board population, pin identity, owner authorization and exclusive lease required",
+    "80MHz LCD and 120MHz PSRAM candidates are isolated experimental profiles",
+    "No direct CYD-S3 bulk streaming backend or physical distributed camera renderer",
+    "Native browser execution of the offline reviewer remains unverified",
+    "Original RP2350 SHA256SUMS also names two auxiliary .dis/.hex files omitted by CI upload; BIN/ELF/map/resource records are supplied and verified"
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "schema": "espluster.graphics.generated-corpus-summary.v1",
+  "source_commit": "61a714ed597226d3be3168f315a396ae38f89e7b",
+  "measurement_class": "host-functional",
+  "physical_measurements": false,
+  "manifest_sha256": "96a6b39b2c2dc0433c4a4110be0eb7d0dd88f12a64f70524bbf7ad04c400fa25",
+  "source_pins": {
+    "scalar": "1e579c617395fd44cb869ee819696d10527cc40b",
+    "native_adapter": "7573580ba0296506f0e0ddccf39cabaf5da3944b",
+    "generator_sha256": "1642006235543af11d403b1c00c40cdddd18b50c4151c729c51b409177ea23e2",
+    "capture_sha256": "4dcc4affc2cff9c98d6700addceb45b3c0e329e416adf72a2af166aa6ae61994"
+  },
+  "frames": 660,
+  "unique_assets": 360,
+  "clips": [
+    {
+      "clip_id": "crystal-run-curve-2s-20fps",
+      "frames": 40
+    },
+    {
+      "clip_id": "crystal-run-curve-2s-30fps",
+      "frames": 60
+    },
+    {
+      "clip_id": "crystal-run-curve-2s-60fps",
+      "frames": 120
+    },
+    {
+      "clip_id": "roofed-atlas-curve-2s-20fps",
+      "frames": 40
+    },
+    {
+      "clip_id": "roofed-atlas-curve-2s-30fps",
+      "frames": 60
+    },
+    {
+      "clip_id": "roofed-atlas-curve-2s-60fps",
+      "frames": 120
+    },
+    {
+      "clip_id": "longwood-curve-2s-20fps",
+      "frames": 40
+    },
+    {
+      "clip_id": "longwood-curve-2s-30fps",
+      "frames": 60
+    },
+    {
+      "clip_id": "longwood-curve-2s-60fps",
+      "frames": 120
+    }
+  ]
+}

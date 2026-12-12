@@ -6,6 +6,26 @@ selected resident-compute foundation, PR #18 at
 `a10f71d661c7e0d7a5c7518700438345ec3dd106`. Other memory and carrier proposals
 remain separately held. See [SOURCE-PINS.json](SOURCE-PINS.json).
 
+## Selected delivery
+
+The selected firmware and runtime source is
+`61a714ed597226d3be3168f315a396ae38f89e7b`, tree
+`61d5893784bd41600562214ed6b52b3017e09bf4`.
+[CI run 48998974980](https://github.com/techrote/espluster/actions/runs/48998974980)
+passed all 20 jobs: 18 firmware profiles and three host qualification jobs.
+GCC and Clang with sanitizers each passed 38 CTest entries; Windows MSVC passed
+37, excluding the explicitly GCC/Clang-only extracted display-branch harness.
+The inherited fabric and MEMTILE workflows also passed at this source; their
+existing physical and electrical HOLDs remain in force.
+
+[EVALUATION-CANDIDATE.json](EVALUATION-CANDIDATE.json) identifies all 321 delivered
+artifact files, exact SHA-256 values, expanded profile receipts and source pins.
+The supplied Windows evaluator uses static-runtime executables and local-only
+launchers. It includes a 20-frame authentic corpus, an offline visual reviewer,
+source snapshots and retained raw evidence. No device is opened by its offline
+checks. See [DELIVERY-VALIDATION.md](DELIVERY-VALIDATION.md) for verification and
+the explicitly separated later report/package-producer source.
+
 ## What is executable
 
 The laboratory provides native 320×240 RGB565 display references; independently
@@ -52,6 +72,7 @@ The generator extracts exact pinned donor sources and hashes its actual inputs.
 git clone https://github.com/techrote/CYD-WANDERER.git build/donor
 python runtime/graphics/corpus/generate.py --donor build/donor --out build/corpus-screen --synthetic
 python runtime/graphics/corpus/generate.py --donor build/donor --out build/corpus-staged --motions curve --staged
+python runtime/graphics/corpus/generate.py --donor build/donor --out build/corpus-two-second --motions curve --durations 2 --fps 20 30 60
 python runtime/graphics/tools/add_photography.py --output build/corpus-photography
 python runtime/graphics/codecs/codec_lab.py compare build/corpus-screen/manifest.json --output build/codec-comparison --repeats 3 --lossy
 ```
@@ -63,7 +84,9 @@ resolution for some scenes; a stretched image would not satisfy this lab.
 
 The screen corpus includes 360 frames, of which 240 are authentic rendered
 frames. The additional staged corpus covers 3 s at30 FPS, 5 s at20 FPS and1 s
-at60 FPS for each authentic scene. The generator supports the full1/2/3/5 s,
+at60 FPS for each authentic scene. A separate two-second supplement has660
+frame positions in9 clips at20/30/60 FPS, sharing360 unique reference assets.
+The generator supports the full1/2/3/5 s,
 20/30/60 FPS cross-product without storing duplicated assets. The photographic
 supplement contributes20 real photographic pan frames. See the corpus manifests
 and [FRAME-FORMAT.md](FRAME-FORMAT.md), rather than assuming every fixture has

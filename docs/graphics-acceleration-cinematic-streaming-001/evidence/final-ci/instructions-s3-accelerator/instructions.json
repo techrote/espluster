@@ -1,0 +1,19 @@
+{
+  "measurement_class": "compiled-target-resource-observation",
+  "elf": "/workspace/scratch/947e19ae760a/espluster/build/delivery-inputs/artifacts/s3-accelerator/espluster_s3_graphics_accelerator.elf",
+  "elf_sha256": "0a6e59f2522e62de1064c945805645b3c4c649e59821dd629530a1b7fea2af3f",
+  "objdump": "GNU objdump (crosstool-NG esp-14.2.0_20241119) 2.43.1",
+  "symbols_found": [
+    "gxk_palette_expand",
+    "gxk_byteswap16",
+    "gxk_xor",
+    "gxk_blend565",
+    "gxk_crc32",
+    "gxk_copy"
+  ],
+  "s3_pie_opcodes_present": false,
+  "public_wrappers_call_pie": false,
+  "physically_executed": false,
+  "speedup_demonstrated": false,
+  "interpretation": "ISA presence and call reachability only; board correctness, preemption stability and speed remain unmeasured."
+}

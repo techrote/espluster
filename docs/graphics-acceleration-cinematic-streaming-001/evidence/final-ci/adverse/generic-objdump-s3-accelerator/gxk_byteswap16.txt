@@ -1,0 +1,62 @@
+
+/workspace/scratch/947e19ae760a/espluster/build/delivery-inputs/artifacts/s3-accelerator/espluster_s3_graphics_accelerator.elf:     file format elf32-xtensa-le
+
+
+Disassembly of section .iram0.vectors:
+
+Disassembly of section .iram0.text:
+
+Disassembly of section .flash.text:
+
+4200e2d4 <gxk_byteswap16>:
+4200e2d4:	006136               	entry	a1, 48
+4200e2d7:	206220               	or	a6, a2, a2
+4200e2da:	c98f81               	l32r	a8, 42000918 <_stext+0x8f8> (100000 <UserFrameTotalSize+0xfff00>)
+4200e2dd:	733847               	bltu	a8, a4, 4200e354 <gxk_byteswap16+0x80>
+4200e2e0:	01a0d2               	movi	a13, 1
+4200e2e3:	80c440               	add	a12, a4, a4
+4200e2e6:	03bd                	mov.n	a11, a3
+4200e2e8:	02ad                	mov.n	a10, a2
+4200e2ea:	ffc765               	call8	4200df60 <one>
+4200e2ed:	0a2d                	mov.n	a2, a10
+4200e2ef:	063a56               	bnez	a10, 4200e356 <gxk_byteswap16+0x82>
+4200e2f2:	0abd                	mov.n	a11, a10
+4200e2f4:	000dc6               	j	4200e32f <gxk_byteswap16+0x5b>
+4200e2f7:	ba0000               	ceil.s	a0, f0, 0
+4200e2fa:	0c5b                	addi.n	a0, a12, 5
+4200e2fc:	604c                	movi.n	a0, 70
+4200e2fe:	90bb                	addi.n	a9, a0, 11
+4200e300:	01ad                	mov.n	a10, a1
+4200e302:	c77381               	l32r	a8, 420000d0 <_stext+0xb0> (400011f4 <memcpy>)
+4200e305:	0008e0               	callx8	a8
+4200e308:	0188                	l32i.n	a8, a1, 0
+4200e30a:	119880               	slli	a9, a8, 8
+4200e30d:	c9c1a1               	l32r	a10, 42000a14 <_stext+0x9f4> (ff00ff00 <_rtc_reserved_end+0x9ef0ff00>)
+4200e310:	1099a0               	and	a9, a9, a10
+4200e313:	418880               	srli	a8, a8, 8
+4200e316:	c9c0a1               	l32r	a10, 42000a18 <_stext+0x9f8> (ff00ff <UserFrameTotalSize+0xfeffff>)
+4200e319:	1088a0               	and	a8, a8, a10
+4200e31c:	208980               	or	a8, a9, a8
+4200e31f:	0189                	s32i.n	a8, a1, 0
+4200e321:	4c0c                	movi.n	a12, 4
+4200e323:	01bd                	mov.n	a11, a1
+4200e325:	a35a                	add.n	a10, a3, a5
+4200e327:	c76a81               	l32r	a8, 420000d0 <_stext+0xb0> (400011f4 <memcpy>)
+4200e32a:	0008e0               	callx8	a8
+4200e32d:	07bd                	mov.n	a11, a7
+4200e32f:	7b2b                	addi.n	a7, a11, 2
+4200e331:	c4b477               	bgeu	a4, a7, 4200e2f9 <gxk_byteswap16+0x25>
+4200e334:	1ebb47               	bgeu	a11, a4, 4200e356 <gxk_byteswap16+0x82>
+4200e337:	8bba                	add.n	a8, a11, a11
+4200e339:	90bb60               	addx2	a11, a11, a6
+4200e33c:	000ba2               	l8ui	a10, a11, 0
+4200e33f:	981b                	addi.n	a9, a8, 1
+4200e341:	669a                	add.n	a6, a6, a9
+4200e343:	0006b2               	l8ui	a11, a6, 0
+4200e346:	838a                	add.n	a8, a3, a8
+4200e348:	0048b2               	s8i	a11, a8, 0
+4200e34b:	339a                	add.n	a3, a3, a9
+4200e34d:	0043a2               	s8i	a10, a3, 0
+4200e350:	000086               	j	4200e356 <gxk_byteswap16+0x82>
+4200e353:	220c00               	orb	b0, b12, b0
+4200e356:	f01d                	retw.n

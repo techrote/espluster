@@ -130,6 +130,16 @@ checks actual linked ELF disassembly and records ELF SHA256. It confirmed both
 PIE helpers' instructions and calls from the public wrappers. It explicitly
 records `physically_executed=false` and `speedup_demonstrated=false`.
 
+The delivered source61a714 ELFs were rechecked independently. The portable ELF
+SHA-256 is `0a6e59f2522e62de1064c945805645b3c4c649e59821dd629530a1b7fea2af3f`;
+the PIE ELF is `0c85e70a5fe39f07c3dfe61d26a02ac7e5eb827269ced96bbb9bdff7657ad112`.
+The portable image has no PIE symbols, while the optional image has both helpers,
+their expected vector instructions and public-wrapper calls. Exact disassembly
+and commands are retained in `evidence/final-ci/instructions-s3-accelerator*/`.
+Use `xtensa-esp32s3-elf-objdump`, the chip-specific frontend: the generic Xtensa
+frontend can render the extension bytes as `excw`. That initial tool-selection
+failure is retained separately and required no firmware change.
+
 Before either `BENCHG` or `ARMG`, firmware runs **1,024 bounded self-test cases**
 covering aligned/unaligned source and destination, lengths 0–129 around vector
 boundaries, canaries, exact in-place XOR and overlapping copy. These are

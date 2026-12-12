@@ -8,6 +8,15 @@ The intake body and linked prerequisites are retained under `intake/`.
 
 ## Candidate identity and admission
 
+Selected firmware source:
+`61a714ed597226d3be3168f315a396ae38f89e7b`; selected source tree:
+`61d5893784bd41600562214ed6b52b3017e09bf4`.
+The source-matched build matrix is
+[48998974980](https://github.com/techrote/espluster/actions/runs/48998974980)
+(20 jobs passed; 18 firmware profiles). All physical campaign results below
+remain **NOT_RUN** or **BLOCKED**. Later report-only publication does not replace
+this selected firmware source.
+
 Use the exact `firmware_source_commit`, profile, SDK, expanded configuration and
 binary SHA-256 from the delivered `EVALUATION-CANDIDATE.json` and that profile's
 `receipt.json`/`SHA256SUMS`. A branch name, this document's later publication

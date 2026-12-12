@@ -1,0 +1,385 @@
+{
+  "artifacts": [
+    {
+      "id": 16627831352,
+      "name": "graphics-s3-octal120-experimental-build-only-61a714ed597226d3be3168f315a396ae38f89e7b",
+      "size_in_bytes": 1703710,
+      "url": "https://api.github.com/repos/techrote/espluster/actions/artifacts/16627831352",
+      "archive_download_url": "https://api.github.com/repos/techrote/espluster/actions/artifacts/16627831352/zip",
+      "expired": false,
+      "created_at": "2026-12-12T16:52:21Z",
+      "expires_at": "2027-03-12T16:40:23Z",
+      "updated_at": "2026-12-12T16:52:21Z",
+      "digest": "sha256:b2edbcc82cefc7e2d0ec5ed91443a0d821be461ca10d2a112bc26d9853c33bbc",
+      "workflow_run": {
+        "id": 48998974980,
+        "repository_id": 1477489493,
+        "head_repository_id": 1477489493,
+        "head_branch": "research/graphics-acceleration-cinematic-streaming-001",
+        "head_sha": "61a714ed597226d3be3168f315a396ae38f89e7b"
+      }
+    },
+    {
+      "id": 16627745001,
+      "name": "graphics-cyd40-build-only-61a714ed597226d3be3168f315a396ae38f89e7b",
+      "size_in_bytes": 2073342,
+      "url": "https://api.github.com/repos/techrote/espluster/actions/artifacts/16627745001",
+      "archive_download_url": "https://api.github.com/repos/techrote/espluster/actions/artifacts/16627745001/zip",
+      "expired": false,
+      "created_at": "2026-12-12T16:43:13Z",
+      "expires_at": "2027-03-12T16:40:23Z",
+      "updated_at": "2026-12-12T16:43:13Z",
+      "digest": "sha256:9bcef66ea9fd5e3700d8fc14dd67b1e495a18597f8568d00dd3c5016821ab789",
+      "workflow_run": {
+        "id": 48998974980,
+        "repository_id": 1477489493,
+        "head_repository_id": 1477489493,
+        "head_branch": "research/graphics-acceleration-cinematic-streaming-001",
+        "head_sha": "61a714ed597226d3be3168f315a396ae38f89e7b"
+      }
+    },
+    {
+      "id": 16627671014,
+      "name": "graphics-s3-accelerator-pie-build-only-61a714ed597226d3be3168f315a396ae38f89e7b",
+      "size_in_bytes": 1782492,
+      "url": "https://api.github.com/repos/techrote/espluster/actions/artifacts/16627671014",
+      "archive_download_url": "https://api.github.com/repos/techrote/espluster/actions/artifacts/16627671014/zip",
+      "expired": false,
+      "created_at": "2026-12-12T16:45:48Z",
+      "expires_at": "2027-03-12T16:40:23Z",
+      "updated_at": "2026-12-12T16:45:48Z",
+      "digest": "sha256:6e1fb2c1fd3307266120dffaee923bf57b062feb60cc28464a51d251989fdee1",
+      "workflow_run": {
+        "id": 48998974980,
+        "repository_id": 1477489493,
+        "head_repository_id": 1477489493,
+        "head_branch": "research/graphics-acceleration-cinematic-streaming-001",
+        "head_sha": "61a714ed597226d3be3168f315a396ae38f89e7b"
+      }
+    },
+    {
+      "id": 16627592232,
+      "name": "graphics-s3-quad80-build-only-61a714ed597226d3be3168f315a396ae38f89e7b",
+      "size_in_bytes": 1678858,
+      "url": "https://api.github.com/repos/techrote/espluster/actions/artifacts/16627592232",
+      "archive_download_url": "https://api.github.com/repos/techrote/espluster/actions/artifacts/16627592232/zip",
+      "expired": false,
+      "created_at": "2026-12-12T16:50:21Z",
+      "expires_at": "2027-03-12T16:40:23Z",
+      "updated_at": "2026-12-12T16:50:21Z",
+      "digest": "sha256:3d46e16c393e55223f35bcbf0570388502780ff1064918114622e860095a18b9",
+      "workflow_run": {
+        "id": 48998974980,
+        "repository_id": 1477489493,
+        "head_repository_id": 1477489493,
+        "head_branch": "research/graphics-acceleration-cinematic-streaming-001",
+        "head_sha": "61a714ed597226d3be3168f315a396ae38f89e7b"
+      }
+    },
+    {
+      "id": 16627566272,
+      "name": "graphics-s3-accelerator-build-only-61a714ed597226d3be3168f315a396ae38f89e7b",
+      "size_in_bytes": 1781187,
+      "url": "https://api.github.com/repos/techrote/espluster/actions/artifacts/16627566272",
+      "archive_download_url": "https://api.github.com/repos/techrote/espluster/actions/artifacts/16627566272/zip",
+      "expired": false,
+      "created_at": "2026-12-12T16:45:10Z",
+      "expires_at": "2027-03-12T16:40:23Z",
+      "updated_at": "2026-12-12T16:45:10Z",
+      "digest": "sha256:3f35ca5e041a80a950acc86ec6ae9a54af5a297bfa5a1334ab5458ec77191689",
+      "workflow_run": {
+        "id": 48998974980,
+        "repository_id": 1477489493,
+        "head_repository_id": 1477489493,
+        "head_branch": "research/graphics-acceleration-cinematic-streaming-001",
+        "head_sha": "61a714ed597226d3be3168f315a396ae38f89e7b"
+      }
+    },
+    {
+      "id": 16627490405,
+      "name": "graphics-cyd80-build-only-61a714ed597226d3be3168f315a396ae38f89e7b",
+      "size_in_bytes": 2073335,
+      "url": "https://api.github.com/repos/techrote/espluster/actions/artifacts/16627490405",
+      "archive_download_url": "https://api.github.com/repos/techrote/espluster/actions/artifacts/16627490405/zip",
+      "expired": false,
+      "created_at": "2026-12-12T16:43:10Z",
+      "expires_at": "2027-03-12T16:40:23Z",
+      "updated_at": "2026-12-12T16:43:10Z",
+      "digest": "sha256:bf1d95f65c4b716493c3bf5eab74b7b4d3318c1d91fd1cafef6ff57414201ee3",
+      "workflow_run": {
+        "id": 48998974980,
+        "repository_id": 1477489493,
+        "head_repository_id": 1477489493,
+        "head_branch": "research/graphics-acceleration-cinematic-streaming-001",
+        "head_sha": "61a714ed597226d3be3168f315a396ae38f89e7b"
+      }
+    },
+    {
+      "id": 16627486893,
+      "name": "graphics-s3-accelerator-quad40-build-only-61a714ed597226d3be3168f315a396ae38f89e7b",
+      "size_in_bytes": 1820930,
+      "url": "https://api.github.com/repos/techrote/espluster/actions/artifacts/16627486893",
+      "archive_download_url": "https://api.github.com/repos/techrote/espluster/actions/artifacts/16627486893/zip",
+      "expired": false,
+      "created_at": "2026-12-12T16:47:45Z",
+      "expires_at": "2027-03-12T16:40:23Z",
+      "updated_at": "2026-12-12T16:47:45Z",
+      "digest": "sha256:9a6ecae093551cd410ccf5acc9ba4fd725814b96868813f1aa2487fdeeca3072",
+      "workflow_run": {
+        "id": 48998974980,
+        "repository_id": 1477489493,
+        "head_repository_id": 1477489493,
+        "head_branch": "research/graphics-acceleration-cinematic-streaming-001",
+        "head_sha": "61a714ed597226d3be3168f315a396ae38f89e7b"
+      }
+    },
+    {
+      "id": 16627481972,
+      "name": "graphics-s3-internal-control-build-only-61a714ed597226d3be3168f315a396ae38f89e7b",
+      "size_in_bytes": 1638543,
+      "url": "https://api.github.com/repos/techrote/espluster/actions/artifacts/16627481972",
+      "archive_download_url": "https://api.github.com/repos/techrote/espluster/actions/artifacts/16627481972/zip",
+      "expired": false,
+      "created_at": "2026-12-12T16:48:21Z",
+      "expires_at": "2027-03-12T16:40:23Z",
+      "updated_at": "2026-12-12T16:48:21Z",
+      "digest": "sha256:9a0a3e53f5ff5f5deeace6cd9923dc56f07db05cc49651b5a5ee70fe2f064919",
+      "workflow_run": {
+        "id": 48998974980,
+        "repository_id": 1477489493,
+        "head_repository_id": 1477489493,
+        "head_branch": "research/graphics-acceleration-cinematic-streaming-001",
+        "head_sha": "61a714ed597226d3be3168f315a396ae38f89e7b"
+      }
+    },
+    {
+      "id": 16627397473,
+      "name": "graphics-s3-stream-quad40-build-only-61a714ed597226d3be3168f315a396ae38f89e7b",
+      "size_in_bytes": 1612970,
+      "url": "https://api.github.com/repos/techrote/espluster/actions/artifacts/16627397473",
+      "archive_download_url": "https://api.github.com/repos/techrote/espluster/actions/artifacts/16627397473/zip",
+      "expired": false,
+      "created_at": "2026-12-12T16:52:58Z",
+      "expires_at": "2027-03-12T16:40:23Z",
+      "updated_at": "2026-12-12T16:52:58Z",
+      "digest": "sha256:b1dcb2381fcf55172bf562280dc8b164a6138a8cd7523bd530729383648ed6eb",
+      "workflow_run": {
+        "id": 48998974980,
+        "repository_id": 1477489493,
+        "head_repository_id": 1477489493,
+        "head_branch": "research/graphics-acceleration-cinematic-streaming-001",
+        "head_sha": "61a714ed597226d3be3168f315a396ae38f89e7b"
+      }
+    },
+    {
+      "id": 16627253239,
+      "name": "graphics-s3-octal80-build-only-61a714ed597226d3be3168f315a396ae38f89e7b",
+      "size_in_bytes": 1684693,
+      "url": "https://api.github.com/repos/techrote/espluster/actions/artifacts/16627253239",
+      "archive_download_url": "https://api.github.com/repos/techrote/espluster/actions/artifacts/16627253239/zip",
+      "expired": false,
+      "created_at": "2026-12-12T16:52:39Z",
+      "expires_at": "2027-03-12T16:40:23Z",
+      "updated_at": "2026-12-12T16:52:39Z",
+      "digest": "sha256:3134dacbbf936b0c3e6df6b8a26b075d09a05adcea12b979cf629d8b0d893f50",
+      "workflow_run": {
+        "id": 48998974980,
+        "repository_id": 1477489493,
+        "head_repository_id": 1477489493,
+        "head_branch": "research/graphics-acceleration-cinematic-streaming-001",
+        "head_sha": "61a714ed597226d3be3168f315a396ae38f89e7b"
+      }
+    },
+    {
+      "id": 16627217560,
+      "name": "graphics-host-gcc-61a714ed597226d3be3168f315a396ae38f89e7b",
+      "size_in_bytes": 112537,
+      "url": "https://api.github.com/repos/techrote/espluster/actions/artifacts/16627217560",
+      "archive_download_url": "https://api.github.com/repos/techrote/espluster/actions/artifacts/16627217560/zip",
+      "expired": false,
+      "created_at": "2026-12-12T16:41:06Z",
+      "expires_at": "2027-03-12T16:40:23Z",
+      "updated_at": "2026-12-12T16:41:06Z",
+      "digest": "sha256:bb2408ca35eb65c5f882cc409e2513bd5d0c3a8e3a2879073f0982d6a5a23ab1",
+      "workflow_run": {
+        "id": 48998974980,
+        "repository_id": 1477489493,
+        "head_repository_id": 1477489493,
+        "head_branch": "research/graphics-acceleration-cinematic-streaming-001",
+        "head_sha": "61a714ed597226d3be3168f315a396ae38f89e7b"
+      }
+    },
+    {
+      "id": 16627207736,
+      "name": "graphics-rp2350-sram-build-only-61a714ed597226d3be3168f315a396ae38f89e7b",
+      "size_in_bytes": 312563,
+      "url": "https://api.github.com/repos/techrote/espluster/actions/artifacts/16627207736",
+      "archive_download_url": "https://api.github.com/repos/techrote/espluster/actions/artifacts/16627207736/zip",
+      "expired": false,
+      "created_at": "2026-12-12T16:41:40Z",
+      "expires_at": "2027-03-12T16:40:23Z",
+      "updated_at": "2026-12-12T16:41:40Z",
+      "digest": "sha256:83364deee4edab152fcd6ab9fccbebc9314c181b6a6e33446c86540d445cce8f",
+      "workflow_run": {
+        "id": 48998974980,
+        "repository_id": 1477489493,
+        "head_repository_id": 1477489493,
+        "head_branch": "research/graphics-acceleration-cinematic-streaming-001",
+        "head_sha": "61a714ed597226d3be3168f315a396ae38f89e7b"
+      }
+    },
+    {
+      "id": 16627197772,
+      "name": "graphics-host-msvc-61a714ed597226d3be3168f315a396ae38f89e7b",
+      "size_in_bytes": 6757494,
+      "url": "https://api.github.com/repos/techrote/espluster/actions/artifacts/16627197772",
+      "archive_download_url": "https://api.github.com/repos/techrote/espluster/actions/artifacts/16627197772/zip",
+      "expired": false,
+      "created_at": "2026-12-12T16:41:38Z",
+      "expires_at": "2027-03-12T16:40:23Z",
+      "updated_at": "2026-12-12T16:41:38Z",
+      "digest": "sha256:b9070d0d101f3fc945e373a5518f3dfa8b88036a139148e728d7bd849dda5734",
+      "workflow_run": {
+        "id": 48998974980,
+        "repository_id": 1477489493,
+        "head_repository_id": 1477489493,
+        "head_branch": "research/graphics-acceleration-cinematic-streaming-001",
+        "head_sha": "61a714ed597226d3be3168f315a396ae38f89e7b"
+      }
+    },
+    {
+      "id": 16627109759,
+      "name": "graphics-s3-quad40-build-only-61a714ed597226d3be3168f315a396ae38f89e7b",
+      "size_in_bytes": 1678873,
+      "url": "https://api.github.com/repos/techrote/espluster/actions/artifacts/16627109759",
+      "archive_download_url": "https://api.github.com/repos/techrote/espluster/actions/artifacts/16627109759/zip",
+      "expired": false,
+      "created_at": "2026-12-12T16:47:50Z",
+      "expires_at": "2027-03-12T16:40:23Z",
+      "updated_at": "2026-12-12T16:47:50Z",
+      "digest": "sha256:1fe2bc0ee8d380077e9166f47c29c517dae30ae54720a66fe16643ba4d7b848c",
+      "workflow_run": {
+        "id": 48998974980,
+        "repository_id": 1477489493,
+        "head_repository_id": 1477489493,
+        "head_branch": "research/graphics-acceleration-cinematic-streaming-001",
+        "head_sha": "61a714ed597226d3be3168f315a396ae38f89e7b"
+      }
+    },
+    {
+      "id": 16626978815,
+      "name": "graphics-s3-quad120-conditional-build-only-61a714ed597226d3be3168f315a396ae38f89e7b",
+      "size_in_bytes": 1695654,
+      "url": "https://api.github.com/repos/techrote/espluster/actions/artifacts/16626978815",
+      "archive_download_url": "https://api.github.com/repos/techrote/espluster/actions/artifacts/16626978815/zip",
+      "expired": false,
+      "created_at": "2026-12-12T16:49:56Z",
+      "expires_at": "2027-03-12T16:40:23Z",
+      "updated_at": "2026-12-12T16:49:56Z",
+      "digest": "sha256:5b8e0ca415abb7fb604384a45fda84c6e0d83036961b58a7d2abf70121a7df24",
+      "workflow_run": {
+        "id": 48998974980,
+        "repository_id": 1477489493,
+        "head_repository_id": 1477489493,
+        "head_branch": "research/graphics-acceleration-cinematic-streaming-001",
+        "head_sha": "61a714ed597226d3be3168f315a396ae38f89e7b"
+      }
+    },
+    {
+      "id": 16626974828,
+      "name": "graphics-s3-octal40-build-only-61a714ed597226d3be3168f315a396ae38f89e7b",
+      "size_in_bytes": 1669099,
+      "url": "https://api.github.com/repos/techrote/espluster/actions/artifacts/16626974828",
+      "archive_download_url": "https://api.github.com/repos/techrote/espluster/actions/artifacts/16626974828/zip",
+      "expired": false,
+      "created_at": "2026-12-12T16:50:59Z",
+      "expires_at": "2027-03-12T16:40:23Z",
+      "updated_at": "2026-12-12T16:50:59Z",
+      "digest": "sha256:ff4875653acb5cd815b645092a2a7e96971dc61929b16c36b5a878830ec20c2d",
+      "workflow_run": {
+        "id": 48998974980,
+        "repository_id": 1477489493,
+        "head_repository_id": 1477489493,
+        "head_branch": "research/graphics-acceleration-cinematic-streaming-001",
+        "head_sha": "61a714ed597226d3be3168f315a396ae38f89e7b"
+      }
+    },
+    {
+      "id": 16626758449,
+      "name": "graphics-cyd40-cinematic20-build-only-61a714ed597226d3be3168f315a396ae38f89e7b",
+      "size_in_bytes": 3296536,
+      "url": "https://api.github.com/repos/techrote/espluster/actions/artifacts/16626758449",
+      "archive_download_url": "https://api.github.com/repos/techrote/espluster/actions/artifacts/16626758449/zip",
+      "expired": false,
+      "created_at": "2026-12-12T16:43:46Z",
+      "expires_at": "2027-03-12T16:40:23Z",
+      "updated_at": "2026-12-12T16:43:46Z",
+      "digest": "sha256:913fef620987a27fb16c18219e795b899250b0e7fd84fc3814635654038789f8",
+      "workflow_run": {
+        "id": 48998974980,
+        "repository_id": 1477489493,
+        "head_repository_id": 1477489493,
+        "head_branch": "research/graphics-acceleration-cinematic-streaming-001",
+        "head_sha": "61a714ed597226d3be3168f315a396ae38f89e7b"
+      }
+    },
+    {
+      "id": 16626384485,
+      "name": "graphics-host-clang-61a714ed597226d3be3168f315a396ae38f89e7b",
+      "size_in_bytes": 1396914,
+      "url": "https://api.github.com/repos/techrote/espluster/actions/artifacts/16626384485",
+      "archive_download_url": "https://api.github.com/repos/techrote/espluster/actions/artifacts/16626384485/zip",
+      "expired": false,
+      "created_at": "2026-12-12T16:40:58Z",
+      "expires_at": "2027-03-12T16:40:23Z",
+      "updated_at": "2026-12-12T16:40:58Z",
+      "digest": "sha256:9a42a879247223fa993e303ed8da88779220f688e7e7690504321e7b36b391e6",
+      "workflow_run": {
+        "id": 48998974980,
+        "repository_id": 1477489493,
+        "head_repository_id": 1477489493,
+        "head_branch": "research/graphics-acceleration-cinematic-streaming-001",
+        "head_sha": "61a714ed597226d3be3168f315a396ae38f89e7b"
+      }
+    },
+    {
+      "id": 16626354895,
+      "name": "graphics-cyd80-cinematic20-build-only-61a714ed597226d3be3168f315a396ae38f89e7b",
+      "size_in_bytes": 3296488,
+      "url": "https://api.github.com/repos/techrote/espluster/actions/artifacts/16626354895",
+      "archive_download_url": "https://api.github.com/repos/techrote/espluster/actions/artifacts/16626354895/zip",
+      "expired": false,
+      "created_at": "2026-12-12T16:45:45Z",
+      "expires_at": "2027-03-12T16:40:23Z",
+      "updated_at": "2026-12-12T16:45:45Z",
+      "digest": "sha256:42cce74ecb42a8ff754c2d7e906a5aaa7cf7ad43d4c8103db163672f3201c99c",
+      "workflow_run": {
+        "id": 48998974980,
+        "repository_id": 1477489493,
+        "head_repository_id": 1477489493,
+        "head_branch": "research/graphics-acceleration-cinematic-streaming-001",
+        "head_sha": "61a714ed597226d3be3168f315a396ae38f89e7b"
+      }
+    },
+    {
+      "id": 16626294419,
+      "name": "graphics-esp8266-build-only-61a714ed597226d3be3168f315a396ae38f89e7b",
+      "size_in_bytes": 3360667,
+      "url": "https://api.github.com/repos/techrote/espluster/actions/artifacts/16626294419",
+      "archive_download_url": "https://api.github.com/repos/techrote/espluster/actions/artifacts/16626294419/zip",
+      "expired": false,
+      "created_at": "2026-12-12T16:41:44Z",
+      "expires_at": "2027-03-12T16:40:23Z",
+      "updated_at": "2026-12-12T16:41:44Z",
+      "digest": "sha256:31a648f5b482dd681761389b6d163d9869ee652324679a608dd8b498c372eb10",
+      "workflow_run": {
+        "id": 48998974980,
+        "repository_id": 1477489493,
+        "head_repository_id": 1477489493,
+        "head_branch": "research/graphics-acceleration-cinematic-streaming-001",
+        "head_sha": "61a714ed597226d3be3168f315a396ae38f89e7b"
+      }
+    }
+  ]
+}
+

@@ -90,7 +90,26 @@
     "initial_checkpoint": "7ebfe40e11cf06a52a04b442f73a78e6e041e35f",
     "initial_ci_run": 48993358611,
     "initial_ci_disposition": "FAILED_RETAINED_NOT_SELECTED",
-    "pr": "https://github.com/techrote/espluster/pull/30"
+    "pr": "https://github.com/techrote/espluster/pull/30",
+    "firmware_source_commit": "61a714ed597226d3be3168f315a396ae38f89e7b",
+    "firmware_source_tree": "61d5893784bd41600562214ed6b52b3017e09bf4",
+    "workflow_run_id": 48998974980,
+    "workflow_conclusion": "success",
+    "jobs_passed": 20,
+    "firmware_profiles": 18,
+    "host_test_counts": {
+      "gcc": 38,
+      "clang_sanitized": 38,
+      "windows_msvc": 37
+    },
+    "artifact_file_count": 321,
+    "physical_measurements": false,
+    "report_source_rule": "Later delivery-only commit, identified independently by evaluator SOURCE-MAP.json",
+    "durable_build_receipts": "evidence/final-ci/receipts",
+    "inherited_successful_runs": [
+      48998974962,
+      48998974960
+    ]
   },
   "toolchains": [
     {

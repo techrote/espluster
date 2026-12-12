@@ -1,0 +1,90 @@
+{
+  "schema": "espluster.graphics.target-build.v1",
+  "measurement_class": "compiled-target-resource-observation",
+  "profile": "cyd80-cinematic20",
+  "intended_hardware_condition": "Identified classic ESP32 CYD with ILI9341_2 panel; donor pin map verified, partition compatibility checked locally",
+  "sdk_commit": "fcae32885b0296b32044cb99ecbdc50d98dddb83",
+  "sdk_version": "5.5.1",
+  "target": "esp32",
+  "source_commit": "61a714ed597226d3be3168f315a396ae38f89e7b",
+  "source_tree": "61d5893784bd41600562214ed6b52b3017e09bf4",
+  "preflight_unqualified": false,
+  "clock_experimental": true,
+  "vector_experimental": false,
+  "memory_mode": "none",
+  "psram_requested_mhz": 0,
+  "flash_requested_mhz": 40,
+  "lcd_requested_hz": 80000000,
+  "requested_clock_is_measured_clock": false,
+  "embedded_fixture": {
+    "preset": "cinematic20-authentic-index8-lz4-v1",
+    "manifest_sha256": "24bf44c55ecd96ce65ad6ae0139eb86d674da0a2968c80808046b3ba90c2e594",
+    "header_sha256": "cc3a0ab32a2fe8211bbf2084620945f97cce36b088e55e12c24ca7bbfcaff5d4"
+  },
+  "physical_measurements": false,
+  "physical_admission": false,
+  "commands": [
+    [
+      "/opt/esp/python_env/idf5.5_py3.12_env/bin/python",
+      "/opt/esp/idf/tools/idf.py",
+      "-B",
+      "/work/build/idf/cyd80-cinematic20",
+      "-DIDF_TARGET=esp32",
+      "-DSDKCONFIG=/work/build/idf/cyd80-cinematic20/sdkconfig",
+      "-DGFX_SOURCE_SHA=61a714ed597226d3be3168f315a396ae38f89e7b",
+      "-DGFX_LCD_HZ=80000000",
+      "-DGFX_ALLOW_EXPERIMENTAL_80MHZ=ON",
+      "-DGFX_EMBEDDED_CLIP_HEADER=/work/build/idf/cyd80-cinematic20/authentic_clip.h",
+      "reconfigure"
+    ],
+    [
+      "cmake",
+      "--build",
+      "/work/build/idf/cyd80-cinematic20",
+      "--parallel",
+      "4"
+    ]
+  ],
+  "build_elapsed_ns": 55958223086,
+  "exit_code": 0,
+  "files": {
+    "espluster_cyd_graphics_playback.bin": {
+      "bytes": 987184,
+      "sha256": "37b06c6b48baa6dea0298186d5cfee1338549dc235d621ad9fd71ea2051878c4"
+    },
+    "espluster_cyd_graphics_playback.elf": {
+      "bytes": 4177744,
+      "sha256": "a1b85103b71ddb3ab7754bfdaa2509bdda8e7fc5088321cddf379091078b5c7e"
+    },
+    "espluster_cyd_graphics_playback.map": {
+      "bytes": 2152634,
+      "sha256": "a2efcba883fdab171225080b025a0574e094fd5ad482fc894e8d60346750bef1"
+    },
+    "sdkconfig": {
+      "bytes": 66097,
+      "sha256": "aa82f4bfe9b35274dab8d1d773140a486f58d16ebeff6fcd29b7c9d24dedb043"
+    },
+    "build.log": {
+      "bytes": 126868,
+      "sha256": "adc5de64afbad39bb8acc8f1227d676f2a8ebd3fc5967a97b27094d50c81f2c0"
+    },
+    "bootloader/bootloader.bin": {
+      "bytes": 18208,
+      "sha256": "7ca9055e1fc11849f78d33cd811cd4ae4e5e32fc7d201303adf581011f657cb1"
+    },
+    "partition_table/partition-table.bin": {
+      "bytes": 3072,
+      "sha256": "64b0450eb90ab040cf6ba74f734a47dad4a5b792df61eb6633565eaad7480a8c"
+    },
+    "authentic_clip.h": {
+      "bytes": 4834803,
+      "sha256": "cc3a0ab32a2fe8211bbf2084620945f97cce36b088e55e12c24ca7bbfcaff5d4"
+    },
+    "authentic_clip.h.json": {
+      "bytes": 34619,
+      "sha256": "9c2fa4d395dfc9db91bedf10a212fd4cf417202c87ba03f30eee0638c8eaa794"
+    }
+  },
+  "compiler": "xtensa-esp-elf-gcc (crosstool-NG esp-14.2.0_20241119) 14.2.0",
+  "size_exit_code": 0
+}

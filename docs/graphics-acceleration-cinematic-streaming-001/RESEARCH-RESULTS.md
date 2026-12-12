@@ -6,6 +6,15 @@ establish a newly measured physical maximum FPS. See `EVALUATION-CANDIDATE.json`
 for the selected firmware source, build receipts and CI identity; later report
 publication commits do not silently replace that firmware source.
 
+The selected firmware source is
+[`61a714ed597226d3be3168f315a396ae38f89e7b`](https://github.com/techrote/espluster/tree/61a714ed597226d3be3168f315a396ae38f89e7b),
+source tree `61d5893784bd41600562214ed6b52b3017e09bf4`.
+[CI run 48998974980](https://github.com/techrote/espluster/actions/runs/48998974980)
+completed all 20 jobs successfully, covering three host qualification jobs and
+18 target profiles. These are host and compiled-target results; physical board
+and display campaigns remain **NOT_RUN**. Later delivery-report commits describe
+this selected source and do not change the firmware identities.
+
 ## Principal conclusions
 
 The strongest implemented standalone playback candidate is an exact native
@@ -42,6 +51,7 @@ DevRig campaigns. No custom memory hardware was enabled.
 |---|---|---|
 | Common screen corpus |360 frames across18 clips;240 authentic Crystal Run/Roofed Atlas/Longwood frames and120 varied synthetic frames | Deterministic host-generated reference assets |
 | Longer staged corpus |750 authentic frame positions;3s/30FPS,5s/20FPS,1s/60FPS in each scene | Host functional corpus generation |
+| Two-second supplement | 660 authentic frame positions across 9 clips; 2 s at 20/30/60 FPS in each of the three scenes; 360 unique reference assets shared across sample grids | Separate host functional corpus generation |
 | Photographic supplement |20 native photographic pan frames from a source-attributed NASA image | Independent non-palette reference population |
 | Main exact codec comparison |3,760 frame/format/codec cases;11,280 retained measured decode samples | Host C decoder/functionality and host benchmark |
 | Photographic codec comparison |120 exact cases;360 measured samples | Separate host population |
@@ -57,6 +67,14 @@ by the generator but was not exhaustively materialized. Content-addressed assets
 avoid duplicating identical reference images. Scene, camera, palette, timestamp,
 frame hashes, actual generator-input hashes and reproducible commands accompany
 the manifests. No host timing is promoted to an embedded performance result.
+
+The two-second supplement follows the curved trajectory in Crystal Run, Roofed
+Atlas and Longwood. Its `build/corpus-two-second/manifest.json` records 40, 60 and
+120 frame positions per scene at 20, 30 and 60 FPS, respectively: 660 positions in
+nine clips, backed by 360 unique content-addressed RGB565 assets. The manifest
+SHA-256 is `96a6b39b2c2dc0433c4a4110be0eb7d0dd88f12a64f70524bbf7ad04c400fa25`.
+This is an additional generation/exactness population; it is not included in
+the original 3,760-case compression comparison or its timing sample count.
 
 ## Standalone display architecture
 
@@ -132,6 +150,13 @@ charges512 palette bytes per independent indexed frame:
 |LZ4 exact INDEX8 + palette |33,572 |122.7µs |
 |Heatshrink W11/L4 exact INDEX8 + palette |18,031 |713.9µs |
 
+These medians time the host ctypes call into the C decoder, including its
+allocations and output copies. They exclude file I/O, RGB565/RGB888 conversion,
+palette expansion, CRC/SHA verification, visual-error calculation and display
+transport. In particular, the INDEX8 and QOI values are **not complete frame
+preparation times**. The exact RGB565 comparison is performed separately, as
+recorded in the [additional codec study](ADDITIONAL-CODEC-STUDY.md).
+
 Thus Heatshrink's matched indexed storage is46.3% smaller, while median host
 decode takes about5.8 times longer. Different frame populations and palette
 charges explain why the main LZ4 mean differs; do not compare them as though
@@ -175,7 +200,8 @@ recovery prerequisite, including possible failure during boot calibration.
 The signalling ceilings are20/40/60MB/s for quad SDR at40/80/120MHz and
 80/160/240MB/s for octal DDR. These are not application memory bandwidth. The
 implemented finite benchmark covers address/walking-bit/pseudorandom integrity,
-sequential/random/bursty copies, multiple block sizes/alignments, dual-core work,
+sequential reads/writes and copies, random-byte and strided short-burst reads,
+multiple block sizes/alignments, dual-core work,
 checksums and bounded allocation probes. Target frequency, throughput, thermal
 stability and corruption rates remain physically unmeasured. See the official
 sources and explicit profile admission in [PSRAM-CHARACTERISATION.md](PSRAM-CHARACTERISATION.md).
@@ -245,8 +271,32 @@ limits stop-and-wait payload efficiency to46.875% before setup/ready delays.
 
 ESP8266 firmware provides a bounded volatile8KiB bank or immutable authentic
 flash sequence, with inherited CRC/replay/ownership semantics. Sixteen compressed
-authentic frames occupy612,762 bytes in the selected flash fixture. The earlier
-twenty-frame image exceeded the admitted application slot and remains rejected.
+authentic frames occupy612,762 bytes in the selected flash fixture. Both appliance
+roles have `BUILD_ONLY_MATCHED` receipts at the selected `61a714ed` source in
+[CI run 48998974980](https://github.com/techrote/espluster/actions/runs/48998974980).
+The retrieved receipts at
+`build/delivery-inputs/artifacts/esp8266/esp8266-{sram,flash}/receipt.json`
+verify source/profile/core/role markers, the 4 MiB DIO/40 MHz image headers,
+actual package pins, and byte-identical BIN reconstruction from each ELF. The
+flash receipt additionally verifies the exact payload and decoded references.
+
+| Selected-source ESP8266 role | Application section bytes / limit | Static RAM bytes / reported limit |
+|---|---:|---:|
+| 8 KiB volatile SRAM bank | 276,471 / 1,044,464 | 65,176 / 81,920 |
+| Immutable 16-frame flash bank | 890,195 / 1,044,464 | 57,172 / 81,920 |
+
+The SRAM role already uses **79.6% of the reported static RAM budget** to offer
+an 8 KiB bank. Its 16,744-byte budget remainder is not measured free heap and
+provides no established allowance for runtime stacks, networking or additional
+decoders. This is a material constraint on extending that appliance. The flash
+application has 154,269 bytes of application-budget headroom; these section
+counts are distinct from the complete BIN file sizes. Runtime memory,
+throughput and reliability remain physically unmeasured.
+
+The earlier twenty-frame image at source `7ebfe40e` exceeded the admitted
+application slot by 6,019 bytes and remains a rejected configuration; the later
+16-frame pass does not erase that resource failure.
+
 The115200-baud8N1 hex envelope has about2.70kB/s theoretical useful bandwidth,
 requiring at least about228 seconds to read the sixteen-frame fixture. It can
 contribute inspectable cheap storage or preload capacity, but this implementation

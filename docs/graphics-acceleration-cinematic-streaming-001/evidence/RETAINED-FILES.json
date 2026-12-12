@@ -833,6 +833,542 @@
       "original_sha256": "cae564277b7c19c73ac2d85e259401f26fb2df7a1b8785a774611bcfa344571f",
       "storage_sha256": "cae564277b7c19c73ac2d85e259401f26fb2df7a1b8785a774611bcfa344571f",
       "lossless_gzip": false
+    },
+    {
+      "source_path": "build/corpus-two-second/manifest.json",
+      "retained_path": "corpus/two-second-manifest.json.gz",
+      "original_bytes": 741075,
+      "original_sha256": "96a6b39b2c2dc0433c4a4110be0eb7d0dd88f12a64f70524bbf7ad04c400fa25",
+      "storage_sha256": "d6a0c738d390b77eab9cebfd928c885e5cd4826c2faa5c98db1bb11d798bb9b8",
+      "lossless_gzip": true
+    },
+    {
+      "source_path": "build/delivery-inputs/rp2350-job.log",
+      "retained_path": "final-ci/rp2350-job.log.gz",
+      "original_bytes": 40804,
+      "original_sha256": "183853b4ae5b00e59063b7f0937e8b8f5e5d6b4d567000d6ffd9fa7c302a3528",
+      "storage_sha256": "465164990bdffd03f1c4d26360d3af28ba5743e70593de3ee69966a57bc938a3",
+      "lossless_gzip": true
+    },
+    {
+      "source_path": "build/delivery-inputs/esp8266-job.log",
+      "retained_path": "final-ci/esp8266-job.log.gz",
+      "original_bytes": 54102,
+      "original_sha256": "a160822ce8e3247c9404cab4fe1a1707aca2a3553d96e40dc5fd64474126908e",
+      "storage_sha256": "bcfe98a1456e2e7af4194fc2125298f0dcdfa0a07ea1db7486b3f3ef30366631",
+      "lossless_gzip": true
+    },
+    {
+      "source_path": "build/delivery-inputs/cbef789-windows-failure.log",
+      "retained_path": "final-ci/adverse/cbef789-windows-failure.log.gz",
+      "original_bytes": 32425,
+      "original_sha256": "71af2993a7d4a3b3628c7eaf792b37c4cc2da19156c90f2d2fbe890e13066c7e",
+      "storage_sha256": "4dcbf0f0ccaf7a311df056a25fb3608dcd5df64f6f2d9832a663fb32918f2dfb",
+      "lossless_gzip": true
+    },
+    {
+      "source_path": "build/delivery-inputs/eb7d352-windows-failure.log",
+      "retained_path": "final-ci/adverse/eb7d352-windows-failure.log.gz",
+      "original_bytes": 74761,
+      "original_sha256": "30fd5ef70da053eb2cd11b6938d51a48b115edc66414fb4cb4d9dbfa6eea7b0b",
+      "storage_sha256": "7dce8e7436cfe4c56f5554fca7f6d97f9c750950af3c7c2a53850ca28f11d68b",
+      "lossless_gzip": true
+    },
+    {
+      "source_path": "build/delivery-inputs/artifacts/cyd40/receipt.json",
+      "retained_path": "final-ci/receipts/cyd40.json",
+      "original_bytes": 2602,
+      "original_sha256": "7f03311a1b0222e025f9dd7d8aabcd03278b5339c2eaa255689934273a017b23",
+      "storage_sha256": "7f03311a1b0222e025f9dd7d8aabcd03278b5339c2eaa255689934273a017b23",
+      "lossless_gzip": false
+    },
+    {
+      "source_path": "build/delivery-inputs/artifacts/cyd40-cinematic20/receipt.json",
+      "retained_path": "final-ci/receipts/cyd40-cinematic20.json",
+      "original_bytes": 3252,
+      "original_sha256": "dcccdfdde98a63ab484c93c24163763814ad716582affb01187fbce863f95fb8",
+      "storage_sha256": "dcccdfdde98a63ab484c93c24163763814ad716582affb01187fbce863f95fb8",
+      "lossless_gzip": false
+    },
+    {
+      "source_path": "build/delivery-inputs/artifacts/cyd80/receipt.json",
+      "retained_path": "final-ci/receipts/cyd80.json",
+      "original_bytes": 2600,
+      "original_sha256": "99b7a224c806278da8b0a3d56adc9c8d58ae99e4c659b821ded444745ae093c8",
+      "storage_sha256": "99b7a224c806278da8b0a3d56adc9c8d58ae99e4c659b821ded444745ae093c8",
+      "lossless_gzip": false
+    },
+    {
+      "source_path": "build/delivery-inputs/artifacts/cyd80-cinematic20/receipt.json",
+      "retained_path": "final-ci/receipts/cyd80-cinematic20.json",
+      "original_bytes": 3250,
+      "original_sha256": "ed626f4cbce55c1e3944d0fba34b0adfeb291d55a75a35a9e5cc9efdc9d376ea",
+      "storage_sha256": "ed626f4cbce55c1e3944d0fba34b0adfeb291d55a75a35a9e5cc9efdc9d376ea",
+      "lossless_gzip": false
+    },
+    {
+      "source_path": "build/delivery-inputs/artifacts/esp8266/esp8266-flash/receipt.json",
+      "retained_path": "final-ci/receipts/esp8266-flash.json",
+      "original_bytes": 16580,
+      "original_sha256": "32e2bfeeafa26716a321eab3b292b06237289e448ded4a9a3f32924c50c29dd1",
+      "storage_sha256": "32e2bfeeafa26716a321eab3b292b06237289e448ded4a9a3f32924c50c29dd1",
+      "lossless_gzip": false
+    },
+    {
+      "source_path": "build/delivery-inputs/artifacts/esp8266/esp8266-sram/receipt.json",
+      "retained_path": "final-ci/receipts/esp8266-sram.json",
+      "original_bytes": 15782,
+      "original_sha256": "60b85864e4f28ebcb5cbc44ce749a2841ec15db68c17b45c9a61ad096e192471",
+      "storage_sha256": "60b85864e4f28ebcb5cbc44ce749a2841ec15db68c17b45c9a61ad096e192471",
+      "lossless_gzip": false
+    },
+    {
+      "source_path": "build/delivery-inputs/artifacts/host-clang/host-package/receipt.json",
+      "retained_path": "final-ci/receipts/host-clang.json",
+      "original_bytes": 1677,
+      "original_sha256": "38d2deba5389e3f503b63a1a3a9ec23e67eace878666ecbb3d51a82fdf03eb29",
+      "storage_sha256": "38d2deba5389e3f503b63a1a3a9ec23e67eace878666ecbb3d51a82fdf03eb29",
+      "lossless_gzip": false
+    },
+    {
+      "source_path": "build/delivery-inputs/artifacts/host-gcc/host-package/receipt.json",
+      "retained_path": "final-ci/receipts/host-gcc.json",
+      "original_bytes": 1672,
+      "original_sha256": "fc57c3343a65bb88531bff388a84d77d11e3623bb3f9ad15eb3f76494e8dabdd",
+      "storage_sha256": "fc57c3343a65bb88531bff388a84d77d11e3623bb3f9ad15eb3f76494e8dabdd",
+      "lossless_gzip": false
+    },
+    {
+      "source_path": "build/delivery-inputs/artifacts/host-msvc/host-package/receipt.json",
+      "retained_path": "final-ci/receipts/host-msvc.json",
+      "original_bytes": 6244,
+      "original_sha256": "133b64b1884ccadfb3ea9b93b6b0ccf2489f443541d174133e68c9b7b1fc0322",
+      "storage_sha256": "133b64b1884ccadfb3ea9b93b6b0ccf2489f443541d174133e68c9b7b1fc0322",
+      "lossless_gzip": false
+    },
+    {
+      "source_path": "build/delivery-inputs/artifacts/s3-accelerator/receipt.json",
+      "retained_path": "final-ci/receipts/s3-accelerator.json",
+      "original_bytes": 2593,
+      "original_sha256": "4c55be100808720a92e45d59d87b2f8119a0613e926a21c81e0719627f541c45",
+      "storage_sha256": "4c55be100808720a92e45d59d87b2f8119a0613e926a21c81e0719627f541c45",
+      "lossless_gzip": false
+    },
+    {
+      "source_path": "build/delivery-inputs/artifacts/s3-accelerator-pie/receipt.json",
+      "retained_path": "final-ci/receipts/s3-accelerator-pie.json",
+      "original_bytes": 2849,
+      "original_sha256": "0fcd46299eb037583e52c5b9729b385dc05e2252cdaf3b29f18968d3682a26eb",
+      "storage_sha256": "0fcd46299eb037583e52c5b9729b385dc05e2252cdaf3b29f18968d3682a26eb",
+      "lossless_gzip": false
+    },
+    {
+      "source_path": "build/delivery-inputs/artifacts/s3-accelerator-quad40/receipt.json",
+      "retained_path": "final-ci/receipts/s3-accelerator-quad40.json",
+      "original_bytes": 2786,
+      "original_sha256": "952e3929f7c119982dd679ad37b0f7856dce5b00a29bc0c4f27c11b29217bc3b",
+      "storage_sha256": "952e3929f7c119982dd679ad37b0f7856dce5b00a29bc0c4f27c11b29217bc3b",
+      "lossless_gzip": false
+    },
+    {
+      "source_path": "build/delivery-inputs/artifacts/s3-internal-control/receipt.json",
+      "retained_path": "final-ci/receipts/s3-internal-control.json",
+      "original_bytes": 2709,
+      "original_sha256": "7a3b51343e3769605c2cf2c5b8efc2ead5bd24df7ff4ad743b0f1e8172dc4b89",
+      "storage_sha256": "7a3b51343e3769605c2cf2c5b8efc2ead5bd24df7ff4ad743b0f1e8172dc4b89",
+      "lossless_gzip": false
+    },
+    {
+      "source_path": "build/delivery-inputs/artifacts/s3-octal120-experimental/receipt.json",
+      "retained_path": "final-ci/receipts/s3-octal120-experimental.json",
+      "original_bytes": 2835,
+      "original_sha256": "8f1af542ccb525510be5edc45a504d82dfae7152aac1b1d75b6ca30525e12b67",
+      "storage_sha256": "8f1af542ccb525510be5edc45a504d82dfae7152aac1b1d75b6ca30525e12b67",
+      "lossless_gzip": false
+    },
+    {
+      "source_path": "build/delivery-inputs/artifacts/s3-octal40/receipt.json",
+      "retained_path": "final-ci/receipts/s3-octal40.json",
+      "original_bytes": 2710,
+      "original_sha256": "8d97a100b0f479a7b504bd5061131ed00cb26f5502eed4ff9024c0086b187113",
+      "storage_sha256": "8d97a100b0f479a7b504bd5061131ed00cb26f5502eed4ff9024c0086b187113",
+      "lossless_gzip": false
+    },
+    {
+      "source_path": "build/delivery-inputs/artifacts/s3-octal80/receipt.json",
+      "retained_path": "final-ci/receipts/s3-octal80.json",
+      "original_bytes": 2712,
+      "original_sha256": "a773b5db81009d240016cd04ac8be05ca26ffa7d472aeb61ecb8a82da3739674",
+      "storage_sha256": "a773b5db81009d240016cd04ac8be05ca26ffa7d472aeb61ecb8a82da3739674",
+      "lossless_gzip": false
+    },
+    {
+      "source_path": "build/delivery-inputs/artifacts/s3-quad120-conditional/receipt.json",
+      "retained_path": "final-ci/receipts/s3-quad120-conditional.json",
+      "original_bytes": 2804,
+      "original_sha256": "1ebae8f761845be16374c92a441e09a43b70590b955a06f57d28f8a90aaa3f6b",
+      "storage_sha256": "1ebae8f761845be16374c92a441e09a43b70590b955a06f57d28f8a90aaa3f6b",
+      "lossless_gzip": false
+    },
+    {
+      "source_path": "build/delivery-inputs/artifacts/s3-quad40/receipt.json",
+      "retained_path": "final-ci/receipts/s3-quad40.json",
+      "original_bytes": 2698,
+      "original_sha256": "10f0f6a4098ce26bf6050a6f72cabebe516fbc1d000a9f4cc722b8db222a7aff",
+      "storage_sha256": "10f0f6a4098ce26bf6050a6f72cabebe516fbc1d000a9f4cc722b8db222a7aff",
+      "lossless_gzip": false
+    },
+    {
+      "source_path": "build/delivery-inputs/artifacts/s3-quad80/receipt.json",
+      "retained_path": "final-ci/receipts/s3-quad80.json",
+      "original_bytes": 2705,
+      "original_sha256": "974cad931b9e1a78e0bb1b2cf5b59f60a8075380d2dd84ae0ad418e34ed9c679",
+      "storage_sha256": "974cad931b9e1a78e0bb1b2cf5b59f60a8075380d2dd84ae0ad418e34ed9c679",
+      "lossless_gzip": false
+    },
+    {
+      "source_path": "build/delivery-inputs/artifacts/s3-stream-quad40/receipt.json",
+      "retained_path": "final-ci/receipts/s3-stream-quad40.json",
+      "original_bytes": 2730,
+      "original_sha256": "fec9d9f1f49a0b16014c19ac9a4979798e8797657f274837db3496b67d82752f",
+      "storage_sha256": "fec9d9f1f49a0b16014c19ac9a4979798e8797657f274837db3496b67d82752f",
+      "lossless_gzip": false
+    },
+    {
+      "source_path": "build/delivery-inputs/artifacts/host-gcc/host-package/Testing/Temporary/LastTest.log",
+      "retained_path": "final-ci/host-gcc-LastTest.log.gz",
+      "original_bytes": 46125,
+      "original_sha256": "33609a0cd14d32ab62af663e3c9c1598ebd1561d2a48f416f87b640ecdbad6e1",
+      "storage_sha256": "ef76ea6d61c60a4d97c32db384fcfa4df1b89b576881df945b3d4945fe81e138",
+      "lossless_gzip": true
+    },
+    {
+      "source_path": "build/delivery-inputs/artifacts/host-clang/host-package/Testing/Temporary/LastTest.log",
+      "retained_path": "final-ci/host-clang-LastTest.log.gz",
+      "original_bytes": 46122,
+      "original_sha256": "0bc3147a0b405d1383ad3c3255ae28f48ca00b6f09787c9b8ff27e611a6bada1",
+      "storage_sha256": "d282c1793a1cc7695f898895dfaf5ef9317ac89680455777628e208bd892a036",
+      "lossless_gzip": true
+    },
+    {
+      "source_path": "build/delivery-inputs/artifacts/host-msvc/host-package/Testing/Temporary/LastTest.log",
+      "retained_path": "final-ci/host-msvc-LastTest.log.gz",
+      "original_bytes": 46200,
+      "original_sha256": "7a97c0c1a96482f3052d3f506e1d5f135210564b81e391f29e4bb5c87cff7861",
+      "storage_sha256": "e915b011ab1ecfba1bd01212f95bae3ca38ea54cc3c1518f1847fc9d2a9e4ef1",
+      "lossless_gzip": true
+    },
+    {
+      "source_path": "final CI connector metadata or independent audit",
+      "retained_path": "final-ci/ci-jobs.json",
+      "original_bytes": 28374,
+      "original_sha256": "e4a008f171df10e148991bd09b3f8d7e976a948f0b371eebc46049052d049731",
+      "storage_sha256": "e4a008f171df10e148991bd09b3f8d7e976a948f0b371eebc46049052d049731",
+      "lossless_gzip": false
+    },
+    {
+      "source_path": "final CI connector metadata or independent audit",
+      "retained_path": "final-ci/ci-artifacts.json",
+      "original_bytes": 17991,
+      "original_sha256": "d962d0424ca0a5cbab30674afeba184abb5fd83f98c417324b7fc2c61fe9d88b",
+      "storage_sha256": "d962d0424ca0a5cbab30674afeba184abb5fd83f98c417324b7fc2c61fe9d88b",
+      "lossless_gzip": false
+    },
+    {
+      "source_path": "final CI connector metadata or independent audit",
+      "retained_path": "final-ci/ci-workflows.json",
+      "original_bytes": 1864,
+      "original_sha256": "8cc8a9d1bcad91c0475027ce4914d71207f908e76fab9d3e22cbcbfd6cce5095",
+      "storage_sha256": "8cc8a9d1bcad91c0475027ce4914d71207f908e76fab9d3e22cbcbfd6cce5095",
+      "lossless_gzip": false
+    },
+    {
+      "source_path": "final CI connector metadata or independent audit",
+      "retained_path": "final-ci/independent-package-audit.json",
+      "original_bytes": 62769,
+      "original_sha256": "959593ae28670b34bec70a3edc2e2af94aeec1dfcf31f102fff7cbac4be77698",
+      "storage_sha256": "959593ae28670b34bec70a3edc2e2af94aeec1dfcf31f102fff7cbac4be77698",
+      "lossless_gzip": false
+    },
+    {
+      "source_path": "source-pinned CI artifact or independent compiled-target inspection",
+      "retained_path": "final-ci/adverse/generic-objdump-s3-accelerator/gxk_blend565.txt",
+      "original_bytes": 2297,
+      "original_sha256": "ded2c24ea2ff9b6a7c6b70870666f236e4e245a182e253f551555bed7abed3f4",
+      "storage_sha256": "ded2c24ea2ff9b6a7c6b70870666f236e4e245a182e253f551555bed7abed3f4",
+      "lossless_gzip": false
+    },
+    {
+      "source_path": "source-pinned CI artifact or independent compiled-target inspection",
+      "retained_path": "final-ci/adverse/generic-objdump-s3-accelerator/gxk_byteswap16.txt",
+      "original_bytes": 3093,
+      "original_sha256": "d4e8f8a10e3c9371cac9ed88bb3ab6349358ba9a09d35fdd2ba04d6f1082fe5f",
+      "storage_sha256": "d4e8f8a10e3c9371cac9ed88bb3ab6349358ba9a09d35fdd2ba04d6f1082fe5f",
+      "lossless_gzip": false
+    },
+    {
+      "source_path": "source-pinned CI artifact or independent compiled-target inspection",
+      "retained_path": "final-ci/adverse/generic-objdump-s3-accelerator/gxk_copy.txt",
+      "original_bytes": 1774,
+      "original_sha256": "762f5676d885d2628c51de5d4b8490ff155507ed3718b56d932bb405f2824c8c",
+      "storage_sha256": "762f5676d885d2628c51de5d4b8490ff155507ed3718b56d932bb405f2824c8c",
+      "lossless_gzip": false
+    },
+    {
+      "source_path": "source-pinned CI artifact or independent compiled-target inspection",
+      "retained_path": "final-ci/adverse/generic-objdump-s3-accelerator/gxk_crc32.txt",
+      "original_bytes": 1461,
+      "original_sha256": "43c640733d7acdaea8f094de2ad880b06754b48029f8e03bd8bd4333254a1690",
+      "storage_sha256": "43c640733d7acdaea8f094de2ad880b06754b48029f8e03bd8bd4333254a1690",
+      "lossless_gzip": false
+    },
+    {
+      "source_path": "source-pinned CI artifact or independent compiled-target inspection",
+      "retained_path": "final-ci/adverse/generic-objdump-s3-accelerator/gxk_palette_expand.txt",
+      "original_bytes": 4283,
+      "original_sha256": "f70e2b8fab04816a85139a525922108290d40954578eb0cdcccce83ecf5a2986",
+      "storage_sha256": "f70e2b8fab04816a85139a525922108290d40954578eb0cdcccce83ecf5a2986",
+      "lossless_gzip": false
+    },
+    {
+      "source_path": "source-pinned CI artifact or independent compiled-target inspection",
+      "retained_path": "final-ci/adverse/generic-objdump-s3-accelerator/gxk_xor.txt",
+      "original_bytes": 3290,
+      "original_sha256": "e5baaa0728b34387e38b3605d5155b16a2db83ff9c755a6f3a0de92b3dcdb548",
+      "storage_sha256": "e5baaa0728b34387e38b3605d5155b16a2db83ff9c755a6f3a0de92b3dcdb548",
+      "lossless_gzip": false
+    },
+    {
+      "source_path": "source-pinned CI artifact or independent compiled-target inspection",
+      "retained_path": "final-ci/adverse/generic-objdump-s3-accelerator/instructions.json",
+      "original_bytes": 770,
+      "original_sha256": "dd572059a7e858f28f1e18353501d321b0f4abc5243f5d32228da982460e8035",
+      "storage_sha256": "dd572059a7e858f28f1e18353501d321b0f4abc5243f5d32228da982460e8035",
+      "lossless_gzip": false
+    },
+    {
+      "source_path": "source-pinned CI artifact or independent compiled-target inspection",
+      "retained_path": "final-ci/adverse/generic-objdump-s3-accelerator-pie/gxk_blend565.txt",
+      "original_bytes": 2301,
+      "original_sha256": "6ee1d6b0d76c5cccdd442acf333f09f5be0203f015552b239e16cb45d4f10b55",
+      "storage_sha256": "6ee1d6b0d76c5cccdd442acf333f09f5be0203f015552b239e16cb45d4f10b55",
+      "lossless_gzip": false
+    },
+    {
+      "source_path": "source-pinned CI artifact or independent compiled-target inspection",
+      "retained_path": "final-ci/adverse/generic-objdump-s3-accelerator-pie/gxk_byteswap16.txt",
+      "original_bytes": 3097,
+      "original_sha256": "777866e91c34df16d73e25fc3313f8904241fb4f7016ad34713acc3cc3434ae2",
+      "storage_sha256": "777866e91c34df16d73e25fc3313f8904241fb4f7016ad34713acc3cc3434ae2",
+      "lossless_gzip": false
+    },
+    {
+      "source_path": "source-pinned CI artifact or independent compiled-target inspection",
+      "retained_path": "final-ci/adverse/generic-objdump-s3-accelerator-pie/gxk_copy.txt",
+      "original_bytes": 3096,
+      "original_sha256": "4eb21df4ac2ac8c49beb132d950b97210ab6a45eb376c670b285a2b2cd284e28",
+      "storage_sha256": "4eb21df4ac2ac8c49beb132d950b97210ab6a45eb376c670b285a2b2cd284e28",
+      "lossless_gzip": false
+    },
+    {
+      "source_path": "source-pinned CI artifact or independent compiled-target inspection",
+      "retained_path": "final-ci/adverse/generic-objdump-s3-accelerator-pie/gxk_crc32.txt",
+      "original_bytes": 1465,
+      "original_sha256": "408ed3895ae4b1ad48c27f3174ac34d977b8c60033839bfb06e7df79989576aa",
+      "storage_sha256": "408ed3895ae4b1ad48c27f3174ac34d977b8c60033839bfb06e7df79989576aa",
+      "lossless_gzip": false
+    },
+    {
+      "source_path": "source-pinned CI artifact or independent compiled-target inspection",
+      "retained_path": "final-ci/adverse/generic-objdump-s3-accelerator-pie/gxk_palette_expand.txt",
+      "original_bytes": 4287,
+      "original_sha256": "f5249d840684b3a4d09065961978f124cc1ebc0a4d2563bb0ecf61726e3c22d2",
+      "storage_sha256": "f5249d840684b3a4d09065961978f124cc1ebc0a4d2563bb0ecf61726e3c22d2",
+      "lossless_gzip": false
+    },
+    {
+      "source_path": "source-pinned CI artifact or independent compiled-target inspection",
+      "retained_path": "final-ci/adverse/generic-objdump-s3-accelerator-pie/gxk_s3_copy_blocks.txt",
+      "original_bytes": 670,
+      "original_sha256": "76d8a5d7494de96e2aa349811c2a1887b62aa414810e742a7aa6622af415e458",
+      "storage_sha256": "76d8a5d7494de96e2aa349811c2a1887b62aa414810e742a7aa6622af415e458",
+      "lossless_gzip": false
+    },
+    {
+      "source_path": "source-pinned CI artifact or independent compiled-target inspection",
+      "retained_path": "final-ci/adverse/generic-objdump-s3-accelerator-pie/gxk_s3_xor_blocks.txt",
+      "original_bytes": 741,
+      "original_sha256": "5b2b974c1895beb15ad2b0bae855e6505edee2953cd823574c77d7ff98a4e3f4",
+      "storage_sha256": "5b2b974c1895beb15ad2b0bae855e6505edee2953cd823574c77d7ff98a4e3f4",
+      "lossless_gzip": false
+    },
+    {
+      "source_path": "source-pinned CI artifact or independent compiled-target inspection",
+      "retained_path": "final-ci/adverse/generic-objdump-s3-accelerator-pie/gxk_xor.txt",
+      "original_bytes": 4343,
+      "original_sha256": "7259c303580155de09e66a02c2099df79917334082d63388df9a053ceaac9cde",
+      "storage_sha256": "7259c303580155de09e66a02c2099df79917334082d63388df9a053ceaac9cde",
+      "lossless_gzip": false
+    },
+    {
+      "source_path": "source-pinned CI artifact or independent compiled-target inspection",
+      "retained_path": "final-ci/adverse/generic-objdump-s3-accelerator-pie/instructions.json",
+      "original_bytes": 824,
+      "original_sha256": "532791f247e7c8c48450a21fea3aec367a5c43d78a43618299dcfe04ab9dd1e0",
+      "storage_sha256": "532791f247e7c8c48450a21fea3aec367a5c43d78a43618299dcfe04ab9dd1e0",
+      "lossless_gzip": false
+    },
+    {
+      "source_path": "source-pinned CI artifact or independent compiled-target inspection",
+      "retained_path": "final-ci/instructions-s3-accelerator/gxk_blend565.txt",
+      "original_bytes": 1971,
+      "original_sha256": "d2dae27704c3813d4b000f3fa7e7cd8e24825ab3898a79b47a245f694baa2c8f",
+      "storage_sha256": "d2dae27704c3813d4b000f3fa7e7cd8e24825ab3898a79b47a245f694baa2c8f",
+      "lossless_gzip": false
+    },
+    {
+      "source_path": "source-pinned CI artifact or independent compiled-target inspection",
+      "retained_path": "final-ci/instructions-s3-accelerator/gxk_byteswap16.txt",
+      "original_bytes": 2673,
+      "original_sha256": "c8418c73f98c776d73ba193aefc167efe59afec8f4789095c83cfecfa6a4f33e",
+      "storage_sha256": "c8418c73f98c776d73ba193aefc167efe59afec8f4789095c83cfecfa6a4f33e",
+      "lossless_gzip": false
+    },
+    {
+      "source_path": "source-pinned CI artifact or independent compiled-target inspection",
+      "retained_path": "final-ci/instructions-s3-accelerator/gxk_copy.txt",
+      "original_bytes": 1549,
+      "original_sha256": "6b645bbcde8a912e9f7582cdb79a8e03855de7afbe69ba1f9542ae6e4e3679a6",
+      "storage_sha256": "6b645bbcde8a912e9f7582cdb79a8e03855de7afbe69ba1f9542ae6e4e3679a6",
+      "lossless_gzip": false
+    },
+    {
+      "source_path": "source-pinned CI artifact or independent compiled-target inspection",
+      "retained_path": "final-ci/instructions-s3-accelerator/gxk_crc32.txt",
+      "original_bytes": 1276,
+      "original_sha256": "d8fe1f89ba1a0ca7158100febd10ffedc0afec6927ff13b533224f2c0176f9af",
+      "storage_sha256": "d8fe1f89ba1a0ca7158100febd10ffedc0afec6927ff13b533224f2c0176f9af",
+      "lossless_gzip": false
+    },
+    {
+      "source_path": "source-pinned CI artifact or independent compiled-target inspection",
+      "retained_path": "final-ci/instructions-s3-accelerator/gxk_palette_expand.txt",
+      "original_bytes": 3615,
+      "original_sha256": "7780f5c38623e5f8463ff55aaa20775614531b0a40b1f7e8f4f21b725e10d009",
+      "storage_sha256": "7780f5c38623e5f8463ff55aaa20775614531b0a40b1f7e8f4f21b725e10d009",
+      "lossless_gzip": false
+    },
+    {
+      "source_path": "source-pinned CI artifact or independent compiled-target inspection",
+      "retained_path": "final-ci/instructions-s3-accelerator/gxk_xor.txt",
+      "original_bytes": 2791,
+      "original_sha256": "d7be5565fd962597c81c8c03eb99e492b3178e3692969642600d5136a695d16b",
+      "storage_sha256": "d7be5565fd962597c81c8c03eb99e492b3178e3692969642600d5136a695d16b",
+      "lossless_gzip": false
+    },
+    {
+      "source_path": "source-pinned CI artifact or independent compiled-target inspection",
+      "retained_path": "final-ci/instructions-s3-accelerator/inspection-receipt.json",
+      "original_bytes": 1087,
+      "original_sha256": "9cf4e0b327e74e302b90eaf8c2423a1f4d825091eaa6ea8ff50d1139058ea0fe",
+      "storage_sha256": "9cf4e0b327e74e302b90eaf8c2423a1f4d825091eaa6ea8ff50d1139058ea0fe",
+      "lossless_gzip": false
+    },
+    {
+      "source_path": "source-pinned CI artifact or independent compiled-target inspection",
+      "retained_path": "final-ci/instructions-s3-accelerator/instructions.json",
+      "original_bytes": 770,
+      "original_sha256": "dd572059a7e858f28f1e18353501d321b0f4abc5243f5d32228da982460e8035",
+      "storage_sha256": "dd572059a7e858f28f1e18353501d321b0f4abc5243f5d32228da982460e8035",
+      "lossless_gzip": false
+    },
+    {
+      "source_path": "source-pinned CI artifact or independent compiled-target inspection",
+      "retained_path": "final-ci/instructions-s3-accelerator-pie/gxk_blend565.txt",
+      "original_bytes": 1975,
+      "original_sha256": "5f678e07f523f80bec25d285537882a1b67d7c11a91b571d4ad6ee73aedb3392",
+      "storage_sha256": "5f678e07f523f80bec25d285537882a1b67d7c11a91b571d4ad6ee73aedb3392",
+      "lossless_gzip": false
+    },
+    {
+      "source_path": "source-pinned CI artifact or independent compiled-target inspection",
+      "retained_path": "final-ci/instructions-s3-accelerator-pie/gxk_byteswap16.txt",
+      "original_bytes": 2677,
+      "original_sha256": "24d8b7db50ecf1cbc810a66a2674d4b1350d4ec93f0ea0813d284e56f3745aab",
+      "storage_sha256": "24d8b7db50ecf1cbc810a66a2674d4b1350d4ec93f0ea0813d284e56f3745aab",
+      "lossless_gzip": false
+    },
+    {
+      "source_path": "source-pinned CI artifact or independent compiled-target inspection",
+      "retained_path": "final-ci/instructions-s3-accelerator-pie/gxk_copy.txt",
+      "original_bytes": 2660,
+      "original_sha256": "d9eb2161840a4a16b3fa3a5a7a31145c72e8d1b90165eedf411e25bbc7ce8b36",
+      "storage_sha256": "d9eb2161840a4a16b3fa3a5a7a31145c72e8d1b90165eedf411e25bbc7ce8b36",
+      "lossless_gzip": false
+    },
+    {
+      "source_path": "source-pinned CI artifact or independent compiled-target inspection",
+      "retained_path": "final-ci/instructions-s3-accelerator-pie/gxk_crc32.txt",
+      "original_bytes": 1280,
+      "original_sha256": "afa303f236ed04eaba2c3ec21bbb61e59d01c6a5118f7a791e34fdfcce29ab4b",
+      "storage_sha256": "afa303f236ed04eaba2c3ec21bbb61e59d01c6a5118f7a791e34fdfcce29ab4b",
+      "lossless_gzip": false
+    },
+    {
+      "source_path": "source-pinned CI artifact or independent compiled-target inspection",
+      "retained_path": "final-ci/instructions-s3-accelerator-pie/gxk_palette_expand.txt",
+      "original_bytes": 3619,
+      "original_sha256": "e9c5c6673ddfe2e473077af306c22e18e14fc78463a5687e1d65e508766261ce",
+      "storage_sha256": "e9c5c6673ddfe2e473077af306c22e18e14fc78463a5687e1d65e508766261ce",
+      "lossless_gzip": false
+    },
+    {
+      "source_path": "source-pinned CI artifact or independent compiled-target inspection",
+      "retained_path": "final-ci/instructions-s3-accelerator-pie/gxk_s3_copy_blocks.txt",
+      "original_bytes": 652,
+      "original_sha256": "2316a6c0e6f969d0c5223c5f7e86625a42443e4f8c923b1e0059685cb63005ff",
+      "storage_sha256": "2316a6c0e6f969d0c5223c5f7e86625a42443e4f8c923b1e0059685cb63005ff",
+      "lossless_gzip": false
+    },
+    {
+      "source_path": "source-pinned CI artifact or independent compiled-target inspection",
+      "retained_path": "final-ci/instructions-s3-accelerator-pie/gxk_s3_xor_blocks.txt",
+      "original_bytes": 743,
+      "original_sha256": "032e53e974dcf68e54b6040540a4d3fcd1d2ce815bbc7b6ef585dac7ae15ddbf",
+      "storage_sha256": "032e53e974dcf68e54b6040540a4d3fcd1d2ce815bbc7b6ef585dac7ae15ddbf",
+      "lossless_gzip": false
+    },
+    {
+      "source_path": "source-pinned CI artifact or independent compiled-target inspection",
+      "retained_path": "final-ci/instructions-s3-accelerator-pie/gxk_xor.txt",
+      "original_bytes": 3733,
+      "original_sha256": "5711db87f728a93ceccaa28896ff7123df396a2f2878b5e3ad4b64e21de3703b",
+      "storage_sha256": "5711db87f728a93ceccaa28896ff7123df396a2f2878b5e3ad4b64e21de3703b",
+      "lossless_gzip": false
+    },
+    {
+      "source_path": "source-pinned CI artifact or independent compiled-target inspection",
+      "retained_path": "final-ci/instructions-s3-accelerator-pie/inspection-receipt.json",
+      "original_bytes": 1120,
+      "original_sha256": "77071595e3aa37bd888253e1d2b1ecfa85e23abbdb980c950a2510f4e3a2f988",
+      "storage_sha256": "77071595e3aa37bd888253e1d2b1ecfa85e23abbdb980c950a2510f4e3a2f988",
+      "lossless_gzip": false
+    },
+    {
+      "source_path": "source-pinned CI artifact or independent compiled-target inspection",
+      "retained_path": "final-ci/instructions-s3-accelerator-pie/instructions.json",
+      "original_bytes": 823,
+      "original_sha256": "17e8580da0260d0413f1fd3bc8e7595a31158469ebab7b6e9a4017174d5f7979",
+      "storage_sha256": "17e8580da0260d0413f1fd3bc8e7595a31158469ebab7b6e9a4017174d5f7979",
+      "lossless_gzip": false
+    },
+    {
+      "source_path": "generated two-second corpus manifest",
+      "retained_path": "corpus/two-second-summary.json",
+      "original_bytes": 1388,
+      "original_sha256": "9d73e7f4aa90d660294f93a197961da318a8d5dd2f65d4aacbf3a9bb8b0fe8e4",
+      "storage_sha256": "9d73e7f4aa90d660294f93a197961da318a8d5dd2f65d4aacbf3a9bb8b0fe8e4",
+      "lossless_gzip": false
     }
   ]
 }

@@ -3,6 +3,12 @@
 Disposition is **Experimental / Draft / HOLD**. Passing host tests or target
 compilation does not erase adverse measurements or authorize physical use.
 
+The selected corrected firmware source is `61a714ed597226d3be3168f315a396ae38f89e7b`.
+CI48998974980 passed all20 jobs, including Windows37/37, GCC38/38 and sanitized
+Clang38/38. The earlier failed sources and their raw logs remain retained;
+statements below about required follow-up gates describe the original defects,
+whose host/build corrections are now independently covered by this selected run.
+
 ## Corrected defects with retained adverse evidence
 
 | ID | Finding | Correction and retained evidence |
@@ -19,6 +25,7 @@ compilation does not erase adverse measurements or authorize physical use.
 | F10 | A later independent S3 kernel benchmark omitted self-test telemetry because an earlier result was cached | Each BENCHG performs a fresh finite self-test and emits its own evidence before timing; no earlier capture is silently assumed present |
 | F11 | Clean-source Windows CI at cbef789 rejected a GCC-only printf format annotation in the shared memory-console declaration | Retain the format check for GCC/Clang and use the ordinary C declaration on MSVC. Hosted run48998048302/job150707858376 preserves the compile error; the corrected source requires its own Windows build/test pass |
 | F12 | Windows debug stack initialization exposed an uninitialized `gd_frame` in the new address-window test; its valid active-frame guard correctly refused the indeterminate state | Zero-initialize the test caller and explicitly document the existing first-use contract. GCC pattern initialization reproduces the old failure; corrected debug/optimized/sanitized tests pass5,652,173 checks. A negative control removing the active guard fails. Runtime ownership behavior is unchanged; eb7/run48998354649/job150708920289 remains adverse evidence |
+| F13 | The initial evaluator producer selected20 frames while retaining whole-corpus totals in the copied manifest | The later delivery-only producer recomputes subset totals, retains the original manifest separately, verifies INDEX8 expansion and matches every ordered frame to both firmware fixtures. The runtime snapshot remains selected61; SOURCE-MAP.json identifies the corrected producer/report revision independently |
 
 ## Negative experimental findings
 
@@ -78,6 +85,12 @@ The local PlatformIO registry download failed with HTTP403 for its toolchain;
 the official fallback compiler was recoverable, but a legacy uploader package
 then remained unavailable. GitHub CI is the independent ESP8266 build route.
 No uploader was used on hardware.
+
+The RP2350 CI upload contains the BIN, ELF, map, source and resource records,
+but omitted the auxiliary disassembly and Intel HEX files named in its original
+SHA256SUMS. The original manifest is retained unchanged; the candidate explicitly
+lists those two missing auxiliary outputs. Supplied RP files were verified
+against their original digests. No missing file is treated as delivered.
 
 Headless browser execution of the desktop reviewer was blocked: the installed
 Chromium launcher lacked its executable and Playwright had no bundled browser.
