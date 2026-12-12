@@ -17,6 +17,7 @@ compilation does not erase adverse measurements or authorize physical use.
 | F08 | Queued display completion initially needed stronger coverage/lease proof | Independent rectangle coverage validation, duplicate/overlap rejection, accepted/retired descriptor tracking, bounded drain and quarantine prevent submission being counted as safe reuse |
 | F09 | Repeated SPI result errors could renew the500ms drain deadline indefinitely, retaining resources without ever reaching a finite terminal state | Only the first fault starts a deadline; an existing cancellation deadline is preserved.110 host checks execute extracted actual branches with the real buffer pool, retain active loans and reject restoration of the old renewal. GCC/Clang harness; MSVC is explicitly not supported by that extracted-source compiler wrapper |
 | F10 | A later independent S3 kernel benchmark omitted self-test telemetry because an earlier result was cached | Each BENCHG performs a fresh finite self-test and emits its own evidence before timing; no earlier capture is silently assumed present |
+| F11 | Clean-source Windows CI at cbef789 rejected a GCC-only printf format annotation in the shared memory-console declaration | Retain the format check for GCC/Clang and use the ordinary C declaration on MSVC. Hosted run48998048302/job150707858376 preserves the compile error; the corrected source requires its own Windows build/test pass |
 
 ## Negative experimental findings
 
