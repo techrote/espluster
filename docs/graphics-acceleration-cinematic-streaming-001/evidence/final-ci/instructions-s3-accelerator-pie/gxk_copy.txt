@@ -1,0 +1,63 @@
+
+/workspace/scratch/947e19ae760a/espluster/build/delivery-inputs/artifacts/s3-accelerator-pie/espluster_s3_graphics_accelerator.elf:     file format elf32-xtensa-le
+
+
+Disassembly of section .iram0.vectors:
+
+Disassembly of section .iram0.text:
+
+Disassembly of section .flash.text:
+
+4200e138 <gxk_copy>:
+4200e138:	004136        	entry	a1, 32
+4200e13b:	027d      	mov.n	a7, a2
+4200e13d:	ca3281        	l32r	a8, 42000a08 <_stext+0x9e8> (200000 <UserFrameTotalSize+0x1fff00>)
+4200e140:	643847        	bltu	a8, a4, 4200e1a8 <gxk_copy+0x70>
+4200e143:	04bd      	mov.n	a11, a4
+4200e145:	02ad      	mov.n	a10, a2
+4200e147:	1062a5        	call8	4201e770 <span>
+4200e14a:	05fa16        	beqz	a10, 4200e1ad <gxk_copy+0x75>
+4200e14d:	04bd      	mov.n	a11, a4
+4200e14f:	03ad      	mov.n	a10, a3
+4200e151:	1061e5        	call8	4201e770 <span>
+4200e154:	05aa16        	beqz	a10, 4200e1b2 <gxk_copy+0x7a>
+4200e157:	f80c      	movi.n	a8, 15
+4200e159:	37b847        	bgeu	a8, a4, 4200e194 <gxk_copy+0x5c>
+4200e15c:	202230        	or	a2, a2, a3
+4200e15f:	102280        	and	a2, a2, a8
+4200e162:	e2ec      	bnez.n	a2, 4200e194 <gxk_copy+0x5c>
+4200e164:	04dd      	mov.n	a13, a4
+4200e166:	03cd      	mov.n	a12, a3
+4200e168:	04bd      	mov.n	a11, a4
+4200e16a:	07ad      	mov.n	a10, a7
+4200e16c:	106265        	call8	4201e794 <overlap>
+4200e16f:	1aec      	bnez.n	a10, 4200e194 <gxk_copy+0x5c>
+4200e171:	41c440        	srli	a12, a4, 4
+4200e174:	03bd      	mov.n	a11, a3
+4200e176:	07ad      	mov.n	a10, a7
+4200e178:	1069a5        	call8	4201e814 <gxk_s3_copy_blocks>
+4200e17b:	0a7c      	movi.n	a10, -16
+4200e17d:	10a4a0        	and	a10, a4, a10
+4200e180:	36ba47        	bgeu	a10, a4, 4200e1ba <gxk_copy+0x82>
+4200e183:	c0c4a0        	sub	a12, a4, a10
+4200e186:	b7aa      	add.n	a11, a7, a10
+4200e188:	a3aa      	add.n	a10, a3, a10
+4200e18a:	c7d181        	l32r	a8, 420000d0 <_stext+0xb0> (400011f4 <memcpy>)
+4200e18d:	0008e0        	callx8	a8
+4200e190:	000986        	j	4200e1ba <gxk_copy+0x82>
+4200e193:	04ac00        	extui	a10, a0, 12, 1
+4200e196:	04cd      	mov.n	a12, a4
+4200e198:	07bd      	mov.n	a11, a7
+4200e19a:	03ad      	mov.n	a10, a3
+4200e19c:	c9bb81        	l32r	a8, 42000888 <_stext+0x868> (40001200 <memmove>)
+4200e19f:	0008e0        	callx8	a8
+4200e1a2:	020c      	movi.n	a2, 0
+4200e1a4:	000486        	j	4200e1ba <gxk_copy+0x82>
+4200e1a7:	220c00        	orb	b0, b12, b0
+4200e1aa:	000306        	j	4200e1ba <gxk_copy+0x82>
+4200e1ad:	120c      	movi.n	a2, 1
+4200e1af:	0001c6        	j	4200e1ba <gxk_copy+0x82>
+4200e1b2:	120c      	movi.n	a2, 1
+4200e1b4:	000086        	j	4200e1ba <gxk_copy+0x82>
+4200e1b7:	042d00        	extui	a2, a0, 13, 1
+4200e1ba:	f01d      	retw.n

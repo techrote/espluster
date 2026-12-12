@@ -1,0 +1,203 @@
+{
+  "schema": "espluster.graphics-source-pins.v1",
+  "intake_date_utc": "2026-12-12",
+  "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+  "branch": "research/graphics-acceleration-cinematic-streaming-001",
+  "base": {
+    "repository": "techrote/espluster",
+    "commit": "a10f71d661c7e0d7a5c7518700438345ec3dd106",
+    "tree": "5392553d674d312b3681534fc022df41020bccfc",
+    "role": "selected resident-compute implementation; PR18"
+  },
+  "main": {
+    "repository": "techrote/espluster",
+    "commit": "c4ffbe84244d3787b6529f89552de3c972cd8ba2"
+  },
+  "espluster_donors": [
+    {
+      "pr": 18,
+      "head_ref": "development/resident-compute-002",
+      "observed_head": "a10f71d661c7e0d7a5c7518700438345ec3dd106",
+      "url": "https://github.com/techrote/espluster/pull/18",
+      "selection": "IMPLEMENTATION_BASE",
+      "disposition": "DRAFT_HOLD"
+    },
+    {
+      "pr": 25,
+      "head_ref": "research/multi-host-memory-fabric-001",
+      "observed_head": "6657a55c2d59aeca9849bb3abc08b567edd5dd3d",
+      "url": "https://github.com/techrote/espluster/pull/25",
+      "selection": "READ_ONLY_REFERENCE",
+      "disposition": "DRAFT_HOLD"
+    },
+    {
+      "pr": 16,
+      "head_ref": "hardware/rp2350-dual-cordwood-001",
+      "observed_head": "501ce8f34a75a1dc9f31a027c6c105bd82f009db",
+      "url": "https://github.com/techrote/espluster/pull/16",
+      "selection": "READ_ONLY_REFERENCE",
+      "disposition": "DRAFT_HOLD"
+    },
+    {
+      "pr": 10,
+      "head_ref": "hardware/rp2350-memtile-001",
+      "observed_head": "f92a19e56fceb3dea9dac7ce6e36e0fce4627938",
+      "url": "https://github.com/techrote/espluster/pull/10",
+      "selection": "READ_ONLY_REFERENCE",
+      "disposition": "DRAFT_HOLD"
+    },
+    {
+      "pr": 24,
+      "head_ref": "hardware/native-qmi-reset-and-transaction-interlock-005b",
+      "observed_head": "b047ece16c20b72552b0b843057a53743ba6db50",
+      "url": "https://github.com/techrote/espluster/pull/24",
+      "selection": "READ_ONLY_REFERENCE",
+      "disposition": "DRAFT_HOLD"
+    },
+    {
+      "pr": 27,
+      "head_ref": "hardware/pio-memory-tile-production-closure-005d",
+      "observed_head": "8eb886792fd088b8e7a6a7d0184c3feba0f32cb7",
+      "url": "https://github.com/techrote/espluster/pull/27",
+      "selection": "READ_ONLY_REFERENCE",
+      "disposition": "DRAFT_HOLD"
+    },
+    {
+      "pr": 28,
+      "head_ref": "prototype/cyd-s3-portrait-p4clear",
+      "observed_head": "1fe9faa7500eb86bd65c3b465f96d4de12972c39",
+      "url": "https://github.com/techrote/espluster/pull/28",
+      "selection": "READ_ONLY_REFERENCE",
+      "disposition": "DRAFT_HOLD"
+    }
+  ],
+  "wanderer": {
+    "repository": "techrote/CYD-WANDERER",
+    "observed_pr19_head": "b75554a0a11b0d45aa09970bfb2fad7ed494d162",
+    "selected_report": "7573580ba0296506f0e0ddccf39cabaf5da3944b",
+    "selected_scalar_renderer": "1e579c617395fd44cb869ee819696d10527cc40b",
+    "selected_wire_palette_reference": "e0533435150362255e721330062f19efa1e47e6b",
+    "donor_mutation": false
+  },
+  "physical_register": {
+    "url": "https://github.com/techrote/espluster/issues/29",
+    "state_at_intake": "open",
+    "comments_at_intake": 0,
+    "execution_authorization": false
+  },
+  "selected_delivery": {
+    "manifest": "EVALUATION-CANDIDATE.json",
+    "initial_checkpoint": "7ebfe40e11cf06a52a04b442f73a78e6e041e35f",
+    "initial_ci_run": 48993358611,
+    "initial_ci_disposition": "FAILED_RETAINED_NOT_SELECTED",
+    "pr": "https://github.com/techrote/espluster/pull/30",
+    "firmware_source_commit": "61a714ed597226d3be3168f315a396ae38f89e7b",
+    "firmware_source_tree": "61d5893784bd41600562214ed6b52b3017e09bf4",
+    "workflow_run_id": 48998974980,
+    "workflow_conclusion": "success",
+    "jobs_passed": 20,
+    "firmware_profiles": 18,
+    "host_test_counts": {
+      "gcc": 38,
+      "clang_sanitized": 38,
+      "windows_msvc": 37
+    },
+    "artifact_file_count": 321,
+    "physical_measurements": false,
+    "report_source_rule": "Later delivery-only commit, identified independently by evaluator SOURCE-MAP.json",
+    "durable_build_receipts": "evidence/final-ci/receipts",
+    "inherited_successful_runs": [
+      48998974962,
+      48998974960
+    ]
+  },
+  "toolchains": [
+    {
+      "name": "ESP-IDF",
+      "version": "5.5.1",
+      "commit": "fcae32885b0296b32044cb99ecbdc50d98dddb83"
+    },
+    {
+      "name": "Pico SDK",
+      "version": "2.2.0",
+      "commit": "a1438dff1d38bd9c65dbd693f0e5db4b9ae91779"
+    },
+    {
+      "name": "ESP8266 Arduino",
+      "version": "3.1.2",
+      "platformio_framework_package": "3.30102.0",
+      "platform": "espressif8266@4.2.1",
+      "toolchain_package": "platformio/toolchain-xtensa@2.100300.220621"
+    }
+  ],
+  "additional_source_intake": [
+    {
+      "repository": "techrote/USBaudio-ESP32S3",
+      "pr": 66,
+      "commit": "73e4cfa3c11b7c54bad0b36c9ce07c1bb258a90a",
+      "source_blob": "9f11de92c8524bfcfacfe36933c699bf72e81fc5",
+      "path": "specimens/dsp/DSP-01-02-fir-stream-001/src/fir.hpp",
+      "selection": "READ_ONLY_REFERENCE",
+      "finding": "Q15/float64tap FIR;227540 source functional checks; target build does not prove physical throughput"
+    },
+    {
+      "repository": "techrote/USBaudio-ESP32S3",
+      "pr": 46,
+      "commit": "2ac966eeea7d19b5004e43e7ae35765a14459c6a",
+      "source_blob": "aae44a8a35585e6fe33a0529e8bc6d426d14cd01",
+      "receipt_blob": "17bba80836b608730b16bd4d712faf016157f453",
+      "selection": "READ_ONLY_REFERENCE",
+      "finding": "513-entry Q15 lookup and fixed-point reciprocal; actual Xtensa object inspected; no __divsf3; no target execution claim"
+    },
+    {
+      "repository": "techrote/USBaudio-ESP32S3",
+      "pr": 49,
+      "commit": "3f4620fed5816b73c82348ab6de5d547fc02162e",
+      "selection": "READ_ONLY_REFERENCE",
+      "finding": "Bounded framed asynchronous USB vendor transport; physical graphics throughput not measured"
+    },
+    {
+      "repository": "techrote/CYD-VISI0NS",
+      "commit": "7ef683d33c76ad155d4369bd24be71c4c85c3fe0",
+      "selection": "READ_ONLY_REFERENCE",
+      "evidence": "../../runtime/graphics/display/evidence/additional-donor-intake.json",
+      "finding": "PIPE1 physical submission timing; final DMA drain excluded, not optical/completed-transfer FPS"
+    }
+  ],
+  "third_party": [
+    {
+      "name": "LovyanGFX",
+      "commit": "e2cc321544fd4e2b6d02f613f3b8555210d2c690",
+      "version": "1.2.32",
+      "use": "ILI9341_2 initialization reference",
+      "notice": "runtime/graphics/display/licenses/LovyanGFX-license.txt"
+    },
+    {
+      "name": "QOI",
+      "commit": "ffb2d2cb74a1de60819b21b939f7209aa53e91c1",
+      "license": "MIT",
+      "use": "host comparative codec"
+    },
+    {
+      "name": "Heatshrink",
+      "commit": "7d419e1fa4830d0b919b9b6a91fe2fb786cf3280",
+      "license": "ISC",
+      "use": "host comparative codec"
+    },
+    {
+      "name": "libjpeg-turbo",
+      "version": "3.2.0",
+      "commit": "c85e6b905bf237038faa936dab160ebfc5da0344",
+      "license": "upstream IJG/BSD/zlib notices retained",
+      "use": "independent-frame JPEG host study"
+    },
+    {
+      "name": "NASA astronaut via scikit-image",
+      "version": "0.25.2",
+      "sha256": "2418889d0d83962d51facc3832b55cf1849690018a1e873d1c551146555cd02f",
+      "use": "public-domain photographic reference",
+      "notice": "runtime/graphics/corpus/assets/PROVENANCE.md"
+    }
+  ],
+  "licence_scope": "Owner-directed use of owner repositories; no blanket repository licence invented. Read-only DSP/VIBEWARE intake is not relicensed. Retained third-party notices apply to their own files."
+}

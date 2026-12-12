@@ -1,0 +1,866 @@
+[
+  {
+    "frame_id": "crystal-run-corridor-1s-20fps-0",
+    "codec": "heatshrink-w11-l4-index8",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "crystal-run-corridor-1s-20fps-0",
+    "codec": "heatshrink-w8-l4-index8",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "crystal-run-corridor-1s-20fps-0",
+    "codec": "jpeg420-q90",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "crystal-run-corridor-1s-20fps-0",
+    "codec": "jpeg420-q75",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "crystal-run-corridor-1s-20fps-0",
+    "codec": "jpeg420-q50",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "crystal-run-corridor-1s-20fps-0",
+    "codec": "heatshrink-w11-l4-rgb565",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "crystal-run-corridor-1s-20fps-0",
+    "codec": "heatshrink-w8-l4-rgb565",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "crystal-run-corridor-1s-20fps-0",
+    "codec": "qoi-rgb888",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "crystal-run-corridor-1s-20fps-9",
+    "codec": "heatshrink-w11-l4-index8",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "crystal-run-corridor-1s-20fps-9",
+    "codec": "heatshrink-w8-l4-index8",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "crystal-run-corridor-1s-20fps-9",
+    "codec": "jpeg420-q90",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "crystal-run-corridor-1s-20fps-9",
+    "codec": "jpeg420-q75",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "crystal-run-corridor-1s-20fps-9",
+    "codec": "jpeg420-q50",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "crystal-run-corridor-1s-20fps-9",
+    "codec": "heatshrink-w11-l4-rgb565",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "crystal-run-corridor-1s-20fps-9",
+    "codec": "heatshrink-w8-l4-rgb565",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "crystal-run-corridor-1s-20fps-9",
+    "codec": "qoi-rgb888",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "crystal-run-corridor-1s-20fps-19",
+    "codec": "heatshrink-w11-l4-index8",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "crystal-run-corridor-1s-20fps-19",
+    "codec": "heatshrink-w8-l4-index8",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "crystal-run-corridor-1s-20fps-19",
+    "codec": "jpeg420-q90",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "crystal-run-corridor-1s-20fps-19",
+    "codec": "jpeg420-q75",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "crystal-run-corridor-1s-20fps-19",
+    "codec": "jpeg420-q50",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "crystal-run-corridor-1s-20fps-19",
+    "codec": "heatshrink-w11-l4-rgb565",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "crystal-run-corridor-1s-20fps-19",
+    "codec": "heatshrink-w8-l4-rgb565",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "crystal-run-corridor-1s-20fps-19",
+    "codec": "qoi-rgb888",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "crystal-run-complex-1s-20fps-0",
+    "codec": "heatshrink-w11-l4-index8",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "crystal-run-complex-1s-20fps-0",
+    "codec": "heatshrink-w8-l4-index8",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "crystal-run-complex-1s-20fps-0",
+    "codec": "jpeg420-q90",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "crystal-run-complex-1s-20fps-0",
+    "codec": "jpeg420-q75",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "crystal-run-complex-1s-20fps-0",
+    "codec": "jpeg420-q50",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "crystal-run-complex-1s-20fps-0",
+    "codec": "heatshrink-w11-l4-rgb565",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "crystal-run-complex-1s-20fps-0",
+    "codec": "heatshrink-w8-l4-rgb565",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "crystal-run-complex-1s-20fps-0",
+    "codec": "qoi-rgb888",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "crystal-run-complex-1s-20fps-9",
+    "codec": "heatshrink-w11-l4-index8",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "crystal-run-complex-1s-20fps-9",
+    "codec": "heatshrink-w8-l4-index8",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "crystal-run-complex-1s-20fps-9",
+    "codec": "jpeg420-q90",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "crystal-run-complex-1s-20fps-9",
+    "codec": "jpeg420-q75",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "crystal-run-complex-1s-20fps-9",
+    "codec": "jpeg420-q50",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "crystal-run-complex-1s-20fps-9",
+    "codec": "heatshrink-w11-l4-rgb565",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "crystal-run-complex-1s-20fps-9",
+    "codec": "heatshrink-w8-l4-rgb565",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "crystal-run-complex-1s-20fps-9",
+    "codec": "qoi-rgb888",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "crystal-run-complex-1s-20fps-19",
+    "codec": "heatshrink-w11-l4-index8",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "crystal-run-complex-1s-20fps-19",
+    "codec": "heatshrink-w8-l4-index8",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "crystal-run-complex-1s-20fps-19",
+    "codec": "jpeg420-q90",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "crystal-run-complex-1s-20fps-19",
+    "codec": "jpeg420-q75",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "crystal-run-complex-1s-20fps-19",
+    "codec": "jpeg420-q50",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "crystal-run-complex-1s-20fps-19",
+    "codec": "heatshrink-w11-l4-rgb565",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "crystal-run-complex-1s-20fps-19",
+    "codec": "heatshrink-w8-l4-rgb565",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "crystal-run-complex-1s-20fps-19",
+    "codec": "qoi-rgb888",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "roofed-atlas-stacked-1s-20fps-0",
+    "codec": "heatshrink-w11-l4-index8",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "roofed-atlas-stacked-1s-20fps-0",
+    "codec": "heatshrink-w8-l4-index8",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "roofed-atlas-stacked-1s-20fps-0",
+    "codec": "jpeg420-q90",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "roofed-atlas-stacked-1s-20fps-0",
+    "codec": "jpeg420-q75",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "roofed-atlas-stacked-1s-20fps-0",
+    "codec": "jpeg420-q50",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "roofed-atlas-stacked-1s-20fps-0",
+    "codec": "heatshrink-w11-l4-rgb565",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "roofed-atlas-stacked-1s-20fps-0",
+    "codec": "heatshrink-w8-l4-rgb565",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "roofed-atlas-stacked-1s-20fps-0",
+    "codec": "qoi-rgb888",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "roofed-atlas-stacked-1s-20fps-9",
+    "codec": "heatshrink-w11-l4-index8",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "roofed-atlas-stacked-1s-20fps-9",
+    "codec": "heatshrink-w8-l4-index8",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "roofed-atlas-stacked-1s-20fps-9",
+    "codec": "jpeg420-q90",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "roofed-atlas-stacked-1s-20fps-9",
+    "codec": "jpeg420-q75",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "roofed-atlas-stacked-1s-20fps-9",
+    "codec": "jpeg420-q50",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "roofed-atlas-stacked-1s-20fps-9",
+    "codec": "heatshrink-w11-l4-rgb565",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "roofed-atlas-stacked-1s-20fps-9",
+    "codec": "heatshrink-w8-l4-rgb565",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "roofed-atlas-stacked-1s-20fps-9",
+    "codec": "qoi-rgb888",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "roofed-atlas-stacked-1s-20fps-19",
+    "codec": "heatshrink-w11-l4-index8",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "roofed-atlas-stacked-1s-20fps-19",
+    "codec": "heatshrink-w8-l4-index8",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "roofed-atlas-stacked-1s-20fps-19",
+    "codec": "jpeg420-q90",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "roofed-atlas-stacked-1s-20fps-19",
+    "codec": "jpeg420-q75",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "roofed-atlas-stacked-1s-20fps-19",
+    "codec": "jpeg420-q50",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "roofed-atlas-stacked-1s-20fps-19",
+    "codec": "heatshrink-w11-l4-rgb565",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "roofed-atlas-stacked-1s-20fps-19",
+    "codec": "heatshrink-w8-l4-rgb565",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "roofed-atlas-stacked-1s-20fps-19",
+    "codec": "qoi-rgb888",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "longwood-forward-1s-20fps-0",
+    "codec": "heatshrink-w11-l4-index8",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "longwood-forward-1s-20fps-0",
+    "codec": "heatshrink-w8-l4-index8",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "longwood-forward-1s-20fps-0",
+    "codec": "jpeg420-q90",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "longwood-forward-1s-20fps-0",
+    "codec": "jpeg420-q75",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "longwood-forward-1s-20fps-0",
+    "codec": "jpeg420-q50",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "longwood-forward-1s-20fps-0",
+    "codec": "heatshrink-w11-l4-rgb565",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "longwood-forward-1s-20fps-0",
+    "codec": "heatshrink-w8-l4-rgb565",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "longwood-forward-1s-20fps-0",
+    "codec": "qoi-rgb888",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "longwood-forward-1s-20fps-9",
+    "codec": "heatshrink-w11-l4-index8",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "longwood-forward-1s-20fps-9",
+    "codec": "heatshrink-w8-l4-index8",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "longwood-forward-1s-20fps-9",
+    "codec": "jpeg420-q90",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "longwood-forward-1s-20fps-9",
+    "codec": "jpeg420-q75",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "longwood-forward-1s-20fps-9",
+    "codec": "jpeg420-q50",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "longwood-forward-1s-20fps-9",
+    "codec": "heatshrink-w11-l4-rgb565",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "longwood-forward-1s-20fps-9",
+    "codec": "heatshrink-w8-l4-rgb565",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "longwood-forward-1s-20fps-9",
+    "codec": "qoi-rgb888",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "longwood-forward-1s-20fps-19",
+    "codec": "heatshrink-w11-l4-index8",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "longwood-forward-1s-20fps-19",
+    "codec": "heatshrink-w8-l4-index8",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "longwood-forward-1s-20fps-19",
+    "codec": "jpeg420-q90",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "longwood-forward-1s-20fps-19",
+    "codec": "jpeg420-q75",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "longwood-forward-1s-20fps-19",
+    "codec": "jpeg420-q50",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "longwood-forward-1s-20fps-19",
+    "codec": "heatshrink-w11-l4-rgb565",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "longwood-forward-1s-20fps-19",
+    "codec": "heatshrink-w8-l4-rgb565",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "longwood-forward-1s-20fps-19",
+    "codec": "qoi-rgb888",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "synthetic-panels-1s-20fps-0",
+    "codec": "jpeg420-q90",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "synthetic-panels-1s-20fps-0",
+    "codec": "jpeg420-q75",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "synthetic-panels-1s-20fps-0",
+    "codec": "jpeg420-q50",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "synthetic-panels-1s-20fps-0",
+    "codec": "heatshrink-w11-l4-rgb565",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "synthetic-panels-1s-20fps-0",
+    "codec": "heatshrink-w8-l4-rgb565",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "synthetic-panels-1s-20fps-0",
+    "codec": "qoi-rgb888",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "synthetic-panels-1s-20fps-19",
+    "codec": "jpeg420-q90",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "synthetic-panels-1s-20fps-19",
+    "codec": "jpeg420-q75",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "synthetic-panels-1s-20fps-19",
+    "codec": "jpeg420-q50",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "synthetic-panels-1s-20fps-19",
+    "codec": "heatshrink-w11-l4-rgb565",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "synthetic-panels-1s-20fps-19",
+    "codec": "heatshrink-w8-l4-rgb565",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "synthetic-panels-1s-20fps-19",
+    "codec": "qoi-rgb888",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "synthetic-entropy-1s-20fps-0",
+    "codec": "jpeg420-q90",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "synthetic-entropy-1s-20fps-0",
+    "codec": "jpeg420-q75",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "synthetic-entropy-1s-20fps-0",
+    "codec": "jpeg420-q50",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "synthetic-entropy-1s-20fps-0",
+    "codec": "heatshrink-w11-l4-rgb565",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "synthetic-entropy-1s-20fps-0",
+    "codec": "heatshrink-w8-l4-rgb565",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "synthetic-entropy-1s-20fps-0",
+    "codec": "qoi-rgb888",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "synthetic-entropy-1s-20fps-9",
+    "codec": "jpeg420-q90",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "synthetic-entropy-1s-20fps-9",
+    "codec": "jpeg420-q75",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "synthetic-entropy-1s-20fps-9",
+    "codec": "jpeg420-q50",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "synthetic-entropy-1s-20fps-9",
+    "codec": "heatshrink-w11-l4-rgb565",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "synthetic-entropy-1s-20fps-9",
+    "codec": "heatshrink-w8-l4-rgb565",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "synthetic-entropy-1s-20fps-9",
+    "codec": "qoi-rgb888",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "synthetic-entropy-1s-20fps-19",
+    "codec": "jpeg420-q90",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "synthetic-entropy-1s-20fps-19",
+    "codec": "jpeg420-q75",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "synthetic-entropy-1s-20fps-19",
+    "codec": "jpeg420-q50",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "synthetic-entropy-1s-20fps-19",
+    "codec": "heatshrink-w11-l4-rgb565",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "synthetic-entropy-1s-20fps-19",
+    "codec": "heatshrink-w8-l4-rgb565",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "synthetic-entropy-1s-20fps-19",
+    "codec": "qoi-rgb888",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "nasa-astronaut-pan-1s-20fps-0",
+    "codec": "jpeg420-q90",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "nasa-astronaut-pan-1s-20fps-0",
+    "codec": "jpeg420-q75",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "nasa-astronaut-pan-1s-20fps-0",
+    "codec": "jpeg420-q50",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "nasa-astronaut-pan-1s-20fps-0",
+    "codec": "heatshrink-w11-l4-rgb565",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "nasa-astronaut-pan-1s-20fps-0",
+    "codec": "heatshrink-w8-l4-rgb565",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "nasa-astronaut-pan-1s-20fps-0",
+    "codec": "qoi-rgb888",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "nasa-astronaut-pan-1s-20fps-9",
+    "codec": "jpeg420-q90",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "nasa-astronaut-pan-1s-20fps-9",
+    "codec": "jpeg420-q75",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "nasa-astronaut-pan-1s-20fps-9",
+    "codec": "jpeg420-q50",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "nasa-astronaut-pan-1s-20fps-9",
+    "codec": "heatshrink-w11-l4-rgb565",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "nasa-astronaut-pan-1s-20fps-9",
+    "codec": "heatshrink-w8-l4-rgb565",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "nasa-astronaut-pan-1s-20fps-9",
+    "codec": "qoi-rgb888",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "nasa-astronaut-pan-1s-20fps-19",
+    "codec": "jpeg420-q90",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "nasa-astronaut-pan-1s-20fps-19",
+    "codec": "jpeg420-q75",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "nasa-astronaut-pan-1s-20fps-19",
+    "codec": "jpeg420-q50",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "nasa-astronaut-pan-1s-20fps-19",
+    "codec": "heatshrink-w11-l4-rgb565",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "nasa-astronaut-pan-1s-20fps-19",
+    "codec": "heatshrink-w8-l4-rgb565",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  },
+  {
+    "frame_id": "nasa-astronaut-pan-1s-20fps-19",
+    "codec": "qoi-rgb888",
+    "half_truncation_detected": true,
+    "display_corruption_hash_detected": true
+  }
+]

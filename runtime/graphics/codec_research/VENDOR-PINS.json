@@ -1,0 +1,79 @@
+{
+  "schema": "espluster.graphics.codec-study-pins.v1",
+  "files": [
+    {
+      "repository": "qoi",
+      "commit": "ffb2d2cb74a1de60819b21b939f7209aa53e91c1",
+      "path": "runtime/graphics/codec_research/vendor/qoi/qoi.h",
+      "sha256": "7de6fca1a285b1c20d38f2723dec8b774eb9f144edb9710800a95feeea09375a",
+      "bytes": 18326
+    },
+    {
+      "repository": "qoi",
+      "commit": "ffb2d2cb74a1de60819b21b939f7209aa53e91c1",
+      "path": "runtime/graphics/codec_research/vendor/qoi/LICENSE",
+      "sha256": "0caf25d92ae0e7e12107e144a86782ccaad37ddaa3ee51e86e193c7db9ed1487",
+      "bytes": 1075
+    },
+    {
+      "repository": "heatshrink",
+      "commit": "7d419e1fa4830d0b919b9b6a91fe2fb786cf3280",
+      "path": "runtime/graphics/codec_research/vendor/heatshrink/heatshrink_encoder.c",
+      "sha256": "67ec42bb911790cab8e2c2ec5f8d5f81d6feb3a121609d8e8fd1381706e5484c",
+      "bytes": 20498
+    },
+    {
+      "repository": "heatshrink",
+      "commit": "7d419e1fa4830d0b919b9b6a91fe2fb786cf3280",
+      "path": "runtime/graphics/codec_research/vendor/heatshrink/heatshrink_encoder.h",
+      "sha256": "941a4f89e29a774faf2d2ce3ef86a23e3fb7c42fb04dd9e68d0abb207ba9e950",
+      "bytes": 3615
+    },
+    {
+      "repository": "heatshrink",
+      "commit": "7d419e1fa4830d0b919b9b6a91fe2fb786cf3280",
+      "path": "runtime/graphics/codec_research/vendor/heatshrink/heatshrink_decoder.c",
+      "sha256": "5ced6bb057741a5772edaf46f7c8466b5da1751d7e704ffdb79eedd5aadf7821",
+      "bytes": 13337
+    },
+    {
+      "repository": "heatshrink",
+      "commit": "7d419e1fa4830d0b919b9b6a91fe2fb786cf3280",
+      "path": "runtime/graphics/codec_research/vendor/heatshrink/heatshrink_decoder.h",
+      "sha256": "2678f67add847b08b5debd234e2435135f3b83c8e5cee565789cf9f8c4887096",
+      "bytes": 3849
+    },
+    {
+      "repository": "heatshrink",
+      "commit": "7d419e1fa4830d0b919b9b6a91fe2fb786cf3280",
+      "path": "runtime/graphics/codec_research/vendor/heatshrink/heatshrink_common.h",
+      "sha256": "b64f5af3614f6f892d0e01cbe030bf13f1f781a018840a27b64ede82d6971ef3",
+      "bytes": 501
+    },
+    {
+      "repository": "heatshrink",
+      "commit": "7d419e1fa4830d0b919b9b6a91fe2fb786cf3280",
+      "path": "runtime/graphics/codec_research/vendor/heatshrink/heatshrink_config.h",
+      "sha256": "7e91307108451351dfe5631410c7344466ff153f3d2a2454dcf8d003325512ff",
+      "bytes": 761
+    },
+    {
+      "repository": "heatshrink",
+      "commit": "7d419e1fa4830d0b919b9b6a91fe2fb786cf3280",
+      "path": "runtime/graphics/codec_research/vendor/heatshrink/LICENSE",
+      "sha256": "719955e6b3498b00d36046f19f4b785b238c65501bd009373b5af573912a7037",
+      "bytes": 778
+    }
+  ],
+  "jpeg": {
+    "repository": "https://github.com/libjpeg-turbo/libjpeg-turbo",
+    "commit": "c85e6b905bf237038faa936dab160ebfc5da0344",
+    "tag": "3.2.0",
+    "source_vendored": false,
+    "build": "self-built C host library, O2, upstream SIMD disabled, static library, PIC; compiler optimizations are permitted",
+    "licence_files": {
+      "runtime/graphics/codec_research/vendor/libjpeg-turbo/README.ijg": "75815e3bf6484201a3c3d17a1bbf10f2e8e3237f84df10a2357ea896db2a81d6",
+      "runtime/graphics/codec_research/vendor/libjpeg-turbo/LICENSE.md": "ba6bceebcba0fdd35488477c2cca8c4632ce82c74dbfbc87d886ce6fc4433579"
+    }
+  }
+}

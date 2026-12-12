@@ -1,0 +1,40 @@
+{
+  "schema": "espluster.graphics.display-source-intake.v1",
+  "measurement_class": "historical_physical_board_record_not_repeated",
+  "selected_scalar_source": "1e579c617395fd44cb869ee819696d10527cc40b",
+  "historical_firmware_source": "da4b0cc0b76b6e8b45a516687800d9c254aad080",
+  "historical_record_url": "https://github.com/techrote/CYD-WANDERER/blob/1e579c617395fd44cb869ee819696d10527cc40b/experiments/voxel-frontiers-003/evidence/crystal-run-020-com9/samples.json",
+  "historical_record_sha256": "723136de827499c620ce78f456b32ba3c1a1c9537ca836d4497837d876785405",
+  "readback_errors": {
+    "40MHz": [
+      0,
+      0,
+      0
+    ],
+    "80MHz": [
+      0,
+      0,
+      0
+    ],
+    "return": 0
+  },
+  "40MHz_write_us": [
+    36681,
+    36347,
+    36331
+  ],
+  "80MHz_write_us": [
+    21164,
+    20966,
+    20966
+  ],
+  "40MHz_median_us": 36347,
+  "80MHz_median_us": 20966,
+  "40MHz_transfer_equivalent_fps": 27.512587008556416,
+  "80MHz_transfer_equivalent_fps": 47.69627015167414,
+  "historical_native_qualification": "INVALID: touch queue overflow and safety pause",
+  "historical_max_native_queue_seen": 31,
+  "historical_dropped_touch_after_native": 17,
+  "optical_verified": false,
+  "scope": "Three short GRAM write patterns per clock; not sustained unique-frame playback, independent clock measurement or optical presentation. No new board execution."
+}

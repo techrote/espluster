@@ -1,0 +1,124 @@
+[  1%] Building C object CMakeFiles/graphics_display.dir/display/gfx_display.c.o
+[  2%] Building C object compute/CMakeFiles/graphics_kernels.dir/workspace/scratch/947e19ae760a/espluster/runtime/graphics/kernels/src/gfx_kernels.c.o
+[  3%] Building C object compute/fabric/CMakeFiles/fabric.dir/src/codec.c.o
+[  4%] Building C object CMakeFiles/graphics_codecs.dir/codecs/gfx_codecs.c.o
+[  5%] Building C object compute/fabric/CMakeFiles/fabric.dir/src/bank.c.o
+[  6%] Building C object CMakeFiles/graphics_codecs.dir/codecs/gfx_temporal.c.o
+[  7%] Building C object CMakeFiles/graphics_display.dir/display/dirty_regions.c.o
+[  9%] Linking C static library libgraphics_kernels.a
+[ 10%] Linking C static library libgraphics_codecs.a
+[ 10%] Built target graphics_kernels
+[ 11%] Building C object compute/CMakeFiles/compute_kernels.dir/kernels/audio.c.o
+[ 11%] Built target graphics_codecs
+[ 12%] Linking C static library libgraphics_display.a
+[ 13%] Building C object compute/fabric/CMakeFiles/fabric.dir/src/client.c.o
+[ 14%] Building C object CMakeFiles/graphics_scheduler.dir/scheduler/src/gfx_scheduler.c.o
+[ 14%] Built target graphics_display
+[ 15%] Building C object CMakeFiles/graphics_memory_console_tests.dir/targets/s3-memory/tests/test_console.c.o
+[ 17%] Building C object compute/fabric/CMakeFiles/fabric.dir/src/router.c.o
+[ 18%] Linking C static library libgraphics_scheduler.a
+[ 18%] Built target graphics_scheduler
+[ 20%] Building C object compute/CMakeFiles/compute_kernels.dir/kernels/fields.c.o
+[ 20%] Building C object compute/fabric/CMakeFiles/fabric.dir/src/fd.c.o
+[ 21%] Building C object compute/CMakeFiles/compute_transport.dir/src/transport.c.o
+[ 22%] Building C object CMakeFiles/graphics_memory_console_tests.dir/targets/s3-memory/main/gfx_memory_console.c.o
+[ 23%] Building C object compute/fabric/CMakeFiles/fabric.dir/src/master.c.o
+[ 25%] Linking C executable graphics_memory_console_tests
+[ 26%] Building C object compute/CMakeFiles/compute_kernels.dir/kernels/fft.c.o
+[ 27%] Linking C static library libcompute_transport.a
+[ 27%] Built target graphics_memory_console_tests
+[ 27%] Built target compute_transport
+[ 28%] Building C object CMakeFiles/graphics_codec_tests.dir/codecs/test_codecs.c.o
+[ 29%] Linking C static library libfabric.a
+[ 30%] Building C object CMakeFiles/graphics_temporal_tests.dir/codecs/test_temporal.c.o
+[ 30%] Built target fabric
+[ 31%] Linking C static library libcompute_kernels.a
+[ 32%] Building C object CMakeFiles/graphics_display_tests.dir/display/test_display.c.o
+[ 34%] Linking C executable graphics_temporal_tests
+[ 34%] Built target compute_kernels
+[ 35%] Linking C executable graphics_codec_tests
+[ 36%] Building C object CMakeFiles/graphics_kernel_tests.dir/kernels/tests/test_graphics_kernels.c.o
+[ 36%] Built target graphics_codec_tests
+[ 36%] Built target graphics_temporal_tests
+[ 37%] Building C object compute/CMakeFiles/compute_service.dir/src/service.c.o
+[ 38%] Building C object CMakeFiles/graphics_kernel_benchmark.dir/kernels/benchmark.c.o
+[ 39%] Linking C executable graphics_kernel_tests
+[ 40%] Linking C executable graphics_kernel_benchmark
+[ 42%] Linking C executable graphics_display_tests
+[ 42%] Built target graphics_kernel_tests
+[ 42%] Built target graphics_kernel_benchmark
+[ 43%] Building C object CMakeFiles/graphics_memory.dir/memory/gfx_memory_test.c.o
+[ 44%] Building C object CMakeFiles/graphics_scheduler_tests.dir/scheduler/tests/test_graphics_scheduler.c.o
+[ 44%] Built target graphics_display_tests
+[ 45%] Building C object compute/CMakeFiles/compute_kernel_tests.dir/tests/test_kernels.c.o
+[ 46%] Building C object CMakeFiles/graphics_memory.dir/memory/gfx_block_store.c.o
+[ 47%] Building C object CMakeFiles/graphics_memory.dir/memory/gfx_flash_bank.c.o
+[ 48%] Linking C executable graphics_scheduler_tests
+[ 50%] Linking C static library libcompute_service.a
+[ 50%] Built target graphics_scheduler_tests
+[ 51%] Linking C static library libgraphics_memory.a
+[ 51%] Built target compute_service
+[ 52%] Building C object compute/CMakeFiles/compute_transport_tests.dir/tests/test_transport.c.o
+[ 52%] Built target graphics_memory
+[ 53%] Building C object compute/CMakeFiles/compute_foundry.dir/workloads/foundry.c.o
+[ 54%] Linking C executable compute_kernel_tests
+[ 55%] Building C object compute/CMakeFiles/compute_resident_client_tests.dir/tests/test_resident_client.c.o
+[ 55%] Built target compute_kernel_tests
+[ 56%] Linking C executable compute_transport_tests
+[ 57%] Building C object compute/CMakeFiles/resident_lab.dir/workloads/resident_lab.c.o
+[ 59%] Building C object compute/CMakeFiles/compute_resident_client_tests.dir/targets/common/resident_client.c.o
+[ 59%] Built target compute_transport_tests
+[ 60%] Building C object compute/fabric/CMakeFiles/fabric_tests.dir/tests/test_fabric.c.o
+[ 61%] Linking C executable compute_foundry
+[ 62%] Linking C executable compute_resident_client_tests
+[ 62%] Built target compute_foundry
+[ 62%] Built target compute_resident_client_tests
+[ 63%] Building C object compute/fabric/CMakeFiles/fabric_eval.dir/tools/eval.c.o
+[ 64%] Building C object compute/memory/CMakeFiles/compute_memory.dir/psram_guard.c.o
+[ 65%] Linking C executable resident_lab
+[ 67%] Linking C static library libcompute_memory.a
+[ 68%] Linking C executable fabric_eval
+[ 68%] Built target resident_lab
+[ 68%] Built target compute_memory
+[ 69%] Building C object compute/memory/CMakeFiles/compute_service_adversarial.dir/test_service_adversarial.c.o
+[ 70%] Building C object compute/fabric/CMakeFiles/fabric_tests.dir/targets/smoke.c.o
+[ 71%] Building C object CMakeFiles/graphics_resident.dir/resident/gfx_resident.c.o
+[ 71%] Built target fabric_eval
+[ 72%] Building C object CMakeFiles/graphics_native_worker.dir/targets/native-worker.c.o
+[ 73%] Linking C executable fabric_tests
+[ 75%] Linking C executable compute_service_adversarial
+[ 75%] Built target fabric_tests
+[ 76%] Linking C static library libgraphics_resident.a
+[ 77%] Linking C executable graphics_native_worker
+[ 78%] Building C object CMakeFiles/graphics_service_tests.dir/workspace/scratch/947e19ae760a/espluster/runtime/compute/tests/test_graphics_service.c.o
+[ 78%] Built target graphics_resident
+[ 78%] Built target compute_service_adversarial
+[ 79%] Building C object CMakeFiles/graphics_memory_tests.dir/memory/test_memory.c.o
+[ 79%] Built target graphics_native_worker
+[ 80%] Building C object CMakeFiles/graphics_flash_bank_tests.dir/memory/test_flash_bank.c.o
+[ 81%] Building C object compute/CMakeFiles/compute_service_tests.dir/tests/test_service.c.o
+[ 82%] Linking C executable graphics_memory_tests
+[ 84%] Linking C executable graphics_flash_bank_tests
+[ 85%] Linking C executable graphics_service_tests
+[ 85%] Built target graphics_flash_bank_tests
+[ 85%] Built target graphics_memory_tests
+[ 86%] Building C object compute/CMakeFiles/compute_client_demo_tests.dir/tests/test_client_demo.c.o
+[ 87%] Building C object compute/CMakeFiles/compute_fir_client_tests.dir/tests/test_fir_client.c.o
+[ 87%] Built target graphics_service_tests
+[ 88%] Building C object compute/CMakeFiles/compute_fir_client_tests.dir/targets/common/fir_client.c.o
+[ 89%] Building C object compute/CMakeFiles/compute_client_demo_tests.dir/targets/common/client_demo.c.o
+[ 90%] Building C object compute/memory/CMakeFiles/compute_memory_tests.dir/test_memory.c.o
+[ 92%] Linking C executable compute_fir_client_tests
+[ 93%] Linking C executable compute_client_demo_tests
+[ 94%] Linking C executable compute_service_tests
+[ 94%] Built target compute_fir_client_tests
+[ 95%] Building C object compute/memory/CMakeFiles/compute_dual_bank_tests.dir/test_dual_bank.c.o
+[ 95%] Built target compute_client_demo_tests
+[ 95%] Built target compute_service_tests
+[ 96%] Linking C executable compute_memory_tests
+[ 97%] Building C object CMakeFiles/graphics_resident_tests.dir/resident/test_resident.c.o
+[ 97%] Built target compute_memory_tests
+[ 98%] Linking C executable compute_dual_bank_tests
+[ 98%] Built target compute_dual_bank_tests
+[100%] Linking C executable graphics_resident_tests
+[100%] Built target graphics_resident_tests

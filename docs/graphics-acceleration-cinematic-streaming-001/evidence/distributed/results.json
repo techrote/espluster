@@ -1,0 +1,4140 @@
+{
+  "schema": "espluster.graphics.parallel-render.v1",
+  "measurement_class": "host-benchmark",
+  "physical_measurements": false,
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "capture_sha256": "a3e435291494d0caafd6125f560d1a641247774f608427a38892a2ff222348c1",
+  "scene": "crystal-run",
+  "motion": "curve",
+  "seconds": 1,
+  "fps": 20,
+  "runs": [
+    {
+      "repeat": 0,
+      "workers": 1,
+      "elapsed_ns": 402517514,
+      "worker_stage_ns": 399649406,
+      "coordinator_cpu_ns": 6541142,
+      "frame_count": 20,
+      "distinct_frames": 20,
+      "exact": true,
+      "completion_order": [
+        0
+      ],
+      "worker_elapsed_ns": [
+        396439743
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "sha256": "b162ea885d2ebb4aacd35546235b81e2f4e93017745681be5eed2be545d356d5",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 0,
+          "camera": [
+            "4.5",
+            "1",
+            "14.5",
+            "1.38954794",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 16674.552,
+          "worker": 0
+        },
+        {
+          "index": 1,
+          "sha256": "6a24029763ec4a27e774f7e7d97870ae0bd29573b335ac5b07dbc821784436f0",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 50000,
+          "camera": [
+            "4.54349995",
+            "1",
+            "14.5079708",
+            "1.38959396",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 16679.818,
+          "worker": 0
+        },
+        {
+          "index": 2,
+          "sha256": "479bcdb45223dbdf1532744b9039bd6146490f811c7c9579388eaf12d35292b3",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 100000,
+          "camera": [
+            "4.66800022",
+            "1",
+            "14.5307484",
+            "1.39023352",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 17241.092,
+          "worker": 0
+        },
+        {
+          "index": 3,
+          "sha256": "cb6ea019c1616f4f3bc0d5d014d7dad4a99c721890262cf5eafd2627c9cbeea2",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 150000,
+          "camera": [
+            "4.86450005",
+            "1",
+            "14.5663929",
+            "1.3927691",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 20305.908,
+          "worker": 0
+        },
+        {
+          "index": 4,
+          "sha256": "b1969d570b3f1e62c2e0bac6773a9af9f85955c0564d0116a61cc4cfb1cdd6b8",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 200000,
+          "camera": [
+            "5.12400007",
+            "1",
+            "14.6123304",
+            "1.39894354",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 16854.462,
+          "worker": 0
+        },
+        {
+          "index": 5,
+          "sha256": "d86b4c22aa6595677b9b0bc01e2405a33d4107c1e2d6a30d56b67bd9f1fb29f7",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 250000,
+          "camera": [
+            "5.4375",
+            "1",
+            "14.6649885",
+            "1.41056144",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 16787.561,
+          "worker": 0
+        },
+        {
+          "index": 6,
+          "sha256": "4377100289d831376ad0abf470c059b678195c9f642bad29b4f8d301c3d0539b",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 300000,
+          "camera": [
+            "5.796",
+            "1",
+            "14.7196922",
+            "1.42909181",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 18388.685,
+          "worker": 0
+        },
+        {
+          "index": 7,
+          "sha256": "0951c727f1e67594fd0e82d4e0f949bf0c573dd5ac78a394552b3ecad0247842",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 350000,
+          "camera": [
+            "6.19050026",
+            "1",
+            "14.7709017",
+            "1.45527697",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 17731.459,
+          "worker": 0
+        },
+        {
+          "index": 8,
+          "sha256": "8926e968a928a6986e05576e6dd447509001873ac10ff8d86dd6b51163dad927",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 400000,
+          "camera": [
+            "6.61200047",
+            "1",
+            "14.8128443",
+            "1.48881006",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 18952.384,
+          "worker": 0
+        },
+        {
+          "index": 9,
+          "sha256": "bd03ba3b78e45bd1465aa9e91c5b18e84952ca4f2d699d94968cdb671b019a4a",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 450000,
+          "camera": [
+            "7.05149984",
+            "1",
+            "14.8403931",
+            "1.52818096",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 16803.696,
+          "worker": 0
+        },
+        {
+          "index": 10,
+          "sha256": "f75765c740e18d5476eea94b4824ae007772b19c42d74bccea8fc1e1f9695b83",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 500000,
+          "camera": [
+            "7.5",
+            "1",
+            "14.8500004",
+            "1.57079637",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 18323.709,
+          "worker": 0
+        },
+        {
+          "index": 11,
+          "sha256": "337016ddb9185ed4c83c93b68693f1783d423bacf60fc2fa678ac613fdb01f5b",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 550000,
+          "camera": [
+            "7.94850016",
+            "1",
+            "14.8403931",
+            "1.61341166",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 18084.889,
+          "worker": 0
+        },
+        {
+          "index": 12,
+          "sha256": "782ef6202d053bebb03eac34142530b4807b38491362b21740d653b5788a4981",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 600000,
+          "camera": [
+            "8.38800049",
+            "1",
+            "14.8128443",
+            "1.65278268",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 18727.396,
+          "worker": 0
+        },
+        {
+          "index": 13,
+          "sha256": "b361ba502d6cb64d48ed99c8dfcf1d0523a7dc1f1d601a295165db3e66214f95",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 650000,
+          "camera": [
+            "8.80949974",
+            "1",
+            "14.7709017",
+            "1.68631566",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 17898.41,
+          "worker": 0
+        },
+        {
+          "index": 14,
+          "sha256": "3df8c1e80f0f5f040cb661caf2b45b9b287e8f342d967d7042a9c0eec535b575",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 700000,
+          "camera": [
+            "9.20400047",
+            "1",
+            "14.7196922",
+            "1.71250081",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 18056.348,
+          "worker": 0
+        },
+        {
+          "index": 15,
+          "sha256": "4e95dbd265f609b0cd8fd0b4f5ffe649b7ee2d97548a253d7ad12e861468e012",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 750000,
+          "camera": [
+            "9.5625",
+            "1",
+            "14.6649885",
+            "1.7310313",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 16944.877,
+          "worker": 0
+        },
+        {
+          "index": 16,
+          "sha256": "da8a151828fb7fe889eba445aee725e72c29a606f7b03b545211a6791da88478",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 800000,
+          "camera": [
+            "9.8760004",
+            "1",
+            "14.6123304",
+            "1.74264908",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 18592.852,
+          "worker": 0
+        },
+        {
+          "index": 17,
+          "sha256": "b4eb28f14bb7babaa059c7318d91448a778d0770c410eca31b1c10ddb2931bd5",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 850000,
+          "camera": [
+            "10.1355",
+            "1",
+            "14.5663929",
+            "1.74882352",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 16489.273,
+          "worker": 0
+        },
+        {
+          "index": 18,
+          "sha256": "1aa89f9940e5f7a4c267949f441f585990ca7511f74aee6d1ecd2f0c8ad372af",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 900000,
+          "camera": [
+            "10.3319998",
+            "1",
+            "14.5307484",
+            "1.75135911",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 16655.643,
+          "worker": 0
+        },
+        {
+          "index": 19,
+          "sha256": "9ed6df349c59574b2efdf764284029d491825d734aa2869b64729b9e8f5bdad8",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 950000,
+          "camera": [
+            "10.4565001",
+            "1",
+            "14.5079708",
+            "1.75199878",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 18583.339,
+          "worker": 0
+        }
+      ]
+    },
+    {
+      "repeat": 0,
+      "workers": 2,
+      "elapsed_ns": 194304154,
+      "worker_stage_ns": 191311508,
+      "coordinator_cpu_ns": 4834425,
+      "frame_count": 20,
+      "distinct_frames": 20,
+      "exact": true,
+      "completion_order": [
+        0,
+        1
+      ],
+      "worker_elapsed_ns": [
+        190543705,
+        190443885
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "sha256": "b162ea885d2ebb4aacd35546235b81e2f4e93017745681be5eed2be545d356d5",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 0,
+          "camera": [
+            "4.5",
+            "1",
+            "14.5",
+            "1.38954794",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 15515.761,
+          "worker": 0
+        },
+        {
+          "index": 1,
+          "sha256": "6a24029763ec4a27e774f7e7d97870ae0bd29573b335ac5b07dbc821784436f0",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 50000,
+          "camera": [
+            "4.54349995",
+            "1",
+            "14.5079708",
+            "1.38959396",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 15519.136,
+          "worker": 1
+        },
+        {
+          "index": 2,
+          "sha256": "479bcdb45223dbdf1532744b9039bd6146490f811c7c9579388eaf12d35292b3",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 100000,
+          "camera": [
+            "4.66800022",
+            "1",
+            "14.5307484",
+            "1.39023352",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 15897.294,
+          "worker": 0
+        },
+        {
+          "index": 3,
+          "sha256": "cb6ea019c1616f4f3bc0d5d014d7dad4a99c721890262cf5eafd2627c9cbeea2",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 150000,
+          "camera": [
+            "4.86450005",
+            "1",
+            "14.5663929",
+            "1.3927691",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 16155.962,
+          "worker": 1
+        },
+        {
+          "index": 4,
+          "sha256": "b1969d570b3f1e62c2e0bac6773a9af9f85955c0564d0116a61cc4cfb1cdd6b8",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 200000,
+          "camera": [
+            "5.12400007",
+            "1",
+            "14.6123304",
+            "1.39894354",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 15513.556,
+          "worker": 0
+        },
+        {
+          "index": 5,
+          "sha256": "d86b4c22aa6595677b9b0bc01e2405a33d4107c1e2d6a30d56b67bd9f1fb29f7",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 250000,
+          "camera": [
+            "5.4375",
+            "1",
+            "14.6649885",
+            "1.41056144",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 15889.942,
+          "worker": 1
+        },
+        {
+          "index": 6,
+          "sha256": "4377100289d831376ad0abf470c059b678195c9f642bad29b4f8d301c3d0539b",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 300000,
+          "camera": [
+            "5.796",
+            "1",
+            "14.7196922",
+            "1.42909181",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 16529.263,
+          "worker": 0
+        },
+        {
+          "index": 7,
+          "sha256": "0951c727f1e67594fd0e82d4e0f949bf0c573dd5ac78a394552b3ecad0247842",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 350000,
+          "camera": [
+            "6.19050026",
+            "1",
+            "14.7709017",
+            "1.45527697",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 16998.758,
+          "worker": 1
+        },
+        {
+          "index": 8,
+          "sha256": "8926e968a928a6986e05576e6dd447509001873ac10ff8d86dd6b51163dad927",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 400000,
+          "camera": [
+            "6.61200047",
+            "1",
+            "14.8128443",
+            "1.48881006",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 17633.673,
+          "worker": 0
+        },
+        {
+          "index": 9,
+          "sha256": "bd03ba3b78e45bd1465aa9e91c5b18e84952ca4f2d699d94968cdb671b019a4a",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 450000,
+          "camera": [
+            "7.05149984",
+            "1",
+            "14.8403931",
+            "1.52818096",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 16884.987,
+          "worker": 1
+        },
+        {
+          "index": 10,
+          "sha256": "f75765c740e18d5476eea94b4824ae007772b19c42d74bccea8fc1e1f9695b83",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 500000,
+          "camera": [
+            "7.5",
+            "1",
+            "14.8500004",
+            "1.57079637",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 17178.478,
+          "worker": 0
+        },
+        {
+          "index": 11,
+          "sha256": "337016ddb9185ed4c83c93b68693f1783d423bacf60fc2fa678ac613fdb01f5b",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 550000,
+          "camera": [
+            "7.94850016",
+            "1",
+            "14.8403931",
+            "1.61341166",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 16949.955,
+          "worker": 1
+        },
+        {
+          "index": 12,
+          "sha256": "782ef6202d053bebb03eac34142530b4807b38491362b21740d653b5788a4981",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 600000,
+          "camera": [
+            "8.38800049",
+            "1",
+            "14.8128443",
+            "1.65278268",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 16938.728,
+          "worker": 0
+        },
+        {
+          "index": 13,
+          "sha256": "b361ba502d6cb64d48ed99c8dfcf1d0523a7dc1f1d601a295165db3e66214f95",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 650000,
+          "camera": [
+            "8.80949974",
+            "1",
+            "14.7709017",
+            "1.68631566",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 17073.249,
+          "worker": 1
+        },
+        {
+          "index": 14,
+          "sha256": "3df8c1e80f0f5f040cb661caf2b45b9b287e8f342d967d7042a9c0eec535b575",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 700000,
+          "camera": [
+            "9.20400047",
+            "1",
+            "14.7196922",
+            "1.71250081",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 16898.828,
+          "worker": 0
+        },
+        {
+          "index": 15,
+          "sha256": "4e95dbd265f609b0cd8fd0b4f5ffe649b7ee2d97548a253d7ad12e861468e012",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 750000,
+          "camera": [
+            "9.5625",
+            "1",
+            "14.6649885",
+            "1.7310313",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 17317.897,
+          "worker": 1
+        },
+        {
+          "index": 16,
+          "sha256": "da8a151828fb7fe889eba445aee725e72c29a606f7b03b545211a6791da88478",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 800000,
+          "camera": [
+            "9.8760004",
+            "1",
+            "14.6123304",
+            "1.74264908",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 17199.39,
+          "worker": 0
+        },
+        {
+          "index": 17,
+          "sha256": "b4eb28f14bb7babaa059c7318d91448a778d0770c410eca31b1c10ddb2931bd5",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 850000,
+          "camera": [
+            "10.1355",
+            "1",
+            "14.5663929",
+            "1.74882352",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 16421.371,
+          "worker": 1
+        },
+        {
+          "index": 18,
+          "sha256": "1aa89f9940e5f7a4c267949f441f585990ca7511f74aee6d1ecd2f0c8ad372af",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 900000,
+          "camera": [
+            "10.3319998",
+            "1",
+            "14.5307484",
+            "1.75135911",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 16783.275,
+          "worker": 0
+        },
+        {
+          "index": 19,
+          "sha256": "9ed6df349c59574b2efdf764284029d491825d734aa2869b64729b9e8f5bdad8",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 950000,
+          "camera": [
+            "10.4565001",
+            "1",
+            "14.5079708",
+            "1.75199878",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 17108.634,
+          "worker": 1
+        }
+      ]
+    },
+    {
+      "repeat": 0,
+      "workers": 4,
+      "elapsed_ns": 111520264,
+      "worker_stage_ns": 108501929,
+      "coordinator_cpu_ns": 5601225,
+      "frame_count": 20,
+      "distinct_frames": 20,
+      "exact": true,
+      "completion_order": [
+        1,
+        3,
+        0,
+        2
+      ],
+      "worker_elapsed_ns": [
+        105704797,
+        97392438,
+        107528306,
+        97825389
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "sha256": "b162ea885d2ebb4aacd35546235b81e2f4e93017745681be5eed2be545d356d5",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 0,
+          "camera": [
+            "4.5",
+            "1",
+            "14.5",
+            "1.38954794",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 17211.087,
+          "worker": 0
+        },
+        {
+          "index": 1,
+          "sha256": "6a24029763ec4a27e774f7e7d97870ae0bd29573b335ac5b07dbc821784436f0",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 50000,
+          "camera": [
+            "4.54349995",
+            "1",
+            "14.5079708",
+            "1.38959396",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 15403.812,
+          "worker": 1
+        },
+        {
+          "index": 2,
+          "sha256": "479bcdb45223dbdf1532744b9039bd6146490f811c7c9579388eaf12d35292b3",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 100000,
+          "camera": [
+            "4.66800022",
+            "1",
+            "14.5307484",
+            "1.39023352",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 17350.397,
+          "worker": 2
+        },
+        {
+          "index": 3,
+          "sha256": "cb6ea019c1616f4f3bc0d5d014d7dad4a99c721890262cf5eafd2627c9cbeea2",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 150000,
+          "camera": [
+            "4.86450005",
+            "1",
+            "14.5663929",
+            "1.3927691",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 15487.448,
+          "worker": 3
+        },
+        {
+          "index": 4,
+          "sha256": "b1969d570b3f1e62c2e0bac6773a9af9f85955c0564d0116a61cc4cfb1cdd6b8",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 200000,
+          "camera": [
+            "5.12400007",
+            "1",
+            "14.6123304",
+            "1.39894354",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 17148.793,
+          "worker": 0
+        },
+        {
+          "index": 5,
+          "sha256": "d86b4c22aa6595677b9b0bc01e2405a33d4107c1e2d6a30d56b67bd9f1fb29f7",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 250000,
+          "camera": [
+            "5.4375",
+            "1",
+            "14.6649885",
+            "1.41056144",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 15529.051,
+          "worker": 1
+        },
+        {
+          "index": 6,
+          "sha256": "4377100289d831376ad0abf470c059b678195c9f642bad29b4f8d301c3d0539b",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 300000,
+          "camera": [
+            "5.796",
+            "1",
+            "14.7196922",
+            "1.42909181",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 17767.254,
+          "worker": 2
+        },
+        {
+          "index": 7,
+          "sha256": "0951c727f1e67594fd0e82d4e0f949bf0c573dd5ac78a394552b3ecad0247842",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 350000,
+          "camera": [
+            "6.19050026",
+            "1",
+            "14.7709017",
+            "1.45527697",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 15908.221,
+          "worker": 3
+        },
+        {
+          "index": 8,
+          "sha256": "8926e968a928a6986e05576e6dd447509001873ac10ff8d86dd6b51163dad927",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 400000,
+          "camera": [
+            "6.61200047",
+            "1",
+            "14.8128443",
+            "1.48881006",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 18007.484,
+          "worker": 0
+        },
+        {
+          "index": 9,
+          "sha256": "bd03ba3b78e45bd1465aa9e91c5b18e84952ca4f2d699d94968cdb671b019a4a",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 450000,
+          "camera": [
+            "7.05149984",
+            "1",
+            "14.8403931",
+            "1.52818096",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 15932.907,
+          "worker": 1
+        },
+        {
+          "index": 10,
+          "sha256": "f75765c740e18d5476eea94b4824ae007772b19c42d74bccea8fc1e1f9695b83",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 500000,
+          "camera": [
+            "7.5",
+            "1",
+            "14.8500004",
+            "1.57079637",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 17741.454,
+          "worker": 2
+        },
+        {
+          "index": 11,
+          "sha256": "337016ddb9185ed4c83c93b68693f1783d423bacf60fc2fa678ac613fdb01f5b",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 550000,
+          "camera": [
+            "7.94850016",
+            "1",
+            "14.8403931",
+            "1.61341166",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 16269.253,
+          "worker": 3
+        },
+        {
+          "index": 12,
+          "sha256": "782ef6202d053bebb03eac34142530b4807b38491362b21740d653b5788a4981",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 600000,
+          "camera": [
+            "8.38800049",
+            "1",
+            "14.8128443",
+            "1.65278268",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 16369.493,
+          "worker": 0
+        },
+        {
+          "index": 13,
+          "sha256": "b361ba502d6cb64d48ed99c8dfcf1d0523a7dc1f1d601a295165db3e66214f95",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 650000,
+          "camera": [
+            "8.80949974",
+            "1",
+            "14.7709017",
+            "1.68631566",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 17216.444,
+          "worker": 1
+        },
+        {
+          "index": 14,
+          "sha256": "3df8c1e80f0f5f040cb661caf2b45b9b287e8f342d967d7042a9c0eec535b575",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 700000,
+          "camera": [
+            "9.20400047",
+            "1",
+            "14.7196922",
+            "1.71250081",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 17333.071,
+          "worker": 2
+        },
+        {
+          "index": 15,
+          "sha256": "4e95dbd265f609b0cd8fd0b4f5ffe649b7ee2d97548a253d7ad12e861468e012",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 750000,
+          "camera": [
+            "9.5625",
+            "1",
+            "14.6649885",
+            "1.7310313",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 17019.429,
+          "worker": 3
+        },
+        {
+          "index": 16,
+          "sha256": "da8a151828fb7fe889eba445aee725e72c29a606f7b03b545211a6791da88478",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 800000,
+          "camera": [
+            "9.8760004",
+            "1",
+            "14.6123304",
+            "1.74264908",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 16604.726,
+          "worker": 0
+        },
+        {
+          "index": 17,
+          "sha256": "b4eb28f14bb7babaa059c7318d91448a778d0770c410eca31b1c10ddb2931bd5",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 850000,
+          "camera": [
+            "10.1355",
+            "1",
+            "14.5663929",
+            "1.74882352",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 16171.636,
+          "worker": 1
+        },
+        {
+          "index": 18,
+          "sha256": "1aa89f9940e5f7a4c267949f441f585990ca7511f74aee6d1ecd2f0c8ad372af",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 900000,
+          "camera": [
+            "10.3319998",
+            "1",
+            "14.5307484",
+            "1.75135911",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 17192.139,
+          "worker": 2
+        },
+        {
+          "index": 19,
+          "sha256": "9ed6df349c59574b2efdf764284029d491825d734aa2869b64729b9e8f5bdad8",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 950000,
+          "camera": [
+            "10.4565001",
+            "1",
+            "14.5079708",
+            "1.75199878",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 16635.313,
+          "worker": 3
+        }
+      ]
+    },
+    {
+      "repeat": 0,
+      "workers": 8,
+      "elapsed_ns": 77088214,
+      "worker_stage_ns": 74087025,
+      "coordinator_cpu_ns": 9836498,
+      "frame_count": 20,
+      "distinct_frames": 20,
+      "exact": true,
+      "completion_order": [
+        6,
+        5,
+        4,
+        7,
+        1,
+        3,
+        2,
+        0
+      ],
+      "worker_elapsed_ns": [
+        73123417,
+        68089634,
+        71477815,
+        70621157,
+        50013538,
+        48984953,
+        48180323,
+        50460450
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "sha256": "b162ea885d2ebb4aacd35546235b81e2f4e93017745681be5eed2be545d356d5",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 0,
+          "camera": [
+            "4.5",
+            "1",
+            "14.5",
+            "1.38954794",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 17113.731,
+          "worker": 0
+        },
+        {
+          "index": 1,
+          "sha256": "6a24029763ec4a27e774f7e7d97870ae0bd29573b335ac5b07dbc821784436f0",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 50000,
+          "camera": [
+            "4.54349995",
+            "1",
+            "14.5079708",
+            "1.38959396",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 17020.591,
+          "worker": 1
+        },
+        {
+          "index": 2,
+          "sha256": "479bcdb45223dbdf1532744b9039bd6146490f811c7c9579388eaf12d35292b3",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 100000,
+          "camera": [
+            "4.66800022",
+            "1",
+            "14.5307484",
+            "1.39023352",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 17231.137,
+          "worker": 2
+        },
+        {
+          "index": 3,
+          "sha256": "cb6ea019c1616f4f3bc0d5d014d7dad4a99c721890262cf5eafd2627c9cbeea2",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 150000,
+          "camera": [
+            "4.86450005",
+            "1",
+            "14.5663929",
+            "1.3927691",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 16781.081,
+          "worker": 3
+        },
+        {
+          "index": 4,
+          "sha256": "b1969d570b3f1e62c2e0bac6773a9af9f85955c0564d0116a61cc4cfb1cdd6b8",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 200000,
+          "camera": [
+            "5.12400007",
+            "1",
+            "14.6123304",
+            "1.39894354",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 16029.973,
+          "worker": 4
+        },
+        {
+          "index": 5,
+          "sha256": "d86b4c22aa6595677b9b0bc01e2405a33d4107c1e2d6a30d56b67bd9f1fb29f7",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 250000,
+          "camera": [
+            "5.4375",
+            "1",
+            "14.6649885",
+            "1.41056144",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 15990.624,
+          "worker": 5
+        },
+        {
+          "index": 6,
+          "sha256": "4377100289d831376ad0abf470c059b678195c9f642bad29b4f8d301c3d0539b",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 300000,
+          "camera": [
+            "5.796",
+            "1",
+            "14.7196922",
+            "1.42909181",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 17134.012,
+          "worker": 6
+        },
+        {
+          "index": 7,
+          "sha256": "0951c727f1e67594fd0e82d4e0f949bf0c573dd5ac78a394552b3ecad0247842",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 350000,
+          "camera": [
+            "6.19050026",
+            "1",
+            "14.7709017",
+            "1.45527697",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 17640.713,
+          "worker": 7
+        },
+        {
+          "index": 8,
+          "sha256": "8926e968a928a6986e05576e6dd447509001873ac10ff8d86dd6b51163dad927",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 400000,
+          "camera": [
+            "6.61200047",
+            "1",
+            "14.8128443",
+            "1.48881006",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 18982.889,
+          "worker": 0
+        },
+        {
+          "index": 9,
+          "sha256": "bd03ba3b78e45bd1465aa9e91c5b18e84952ca4f2d699d94968cdb671b019a4a",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 450000,
+          "camera": [
+            "7.05149984",
+            "1",
+            "14.8403931",
+            "1.52818096",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 17886.241,
+          "worker": 1
+        },
+        {
+          "index": 10,
+          "sha256": "f75765c740e18d5476eea94b4824ae007772b19c42d74bccea8fc1e1f9695b83",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 500000,
+          "camera": [
+            "7.5",
+            "1",
+            "14.8500004",
+            "1.57079637",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 18187.675,
+          "worker": 2
+        },
+        {
+          "index": 11,
+          "sha256": "337016ddb9185ed4c83c93b68693f1783d423bacf60fc2fa678ac613fdb01f5b",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 550000,
+          "camera": [
+            "7.94850016",
+            "1",
+            "14.8403931",
+            "1.61341166",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 18391.981,
+          "worker": 3
+        },
+        {
+          "index": 12,
+          "sha256": "782ef6202d053bebb03eac34142530b4807b38491362b21740d653b5788a4981",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 600000,
+          "camera": [
+            "8.38800049",
+            "1",
+            "14.8128443",
+            "1.65278268",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 19391.297,
+          "worker": 4
+        },
+        {
+          "index": 13,
+          "sha256": "b361ba502d6cb64d48ed99c8dfcf1d0523a7dc1f1d601a295165db3e66214f95",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 650000,
+          "camera": [
+            "8.80949974",
+            "1",
+            "14.7709017",
+            "1.68631566",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 16080.268,
+          "worker": 5
+        },
+        {
+          "index": 14,
+          "sha256": "3df8c1e80f0f5f040cb661caf2b45b9b287e8f342d967d7042a9c0eec535b575",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 700000,
+          "camera": [
+            "9.20400047",
+            "1",
+            "14.7196922",
+            "1.71250081",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 17599.941,
+          "worker": 6
+        },
+        {
+          "index": 15,
+          "sha256": "4e95dbd265f609b0cd8fd0b4f5ffe649b7ee2d97548a253d7ad12e861468e012",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 750000,
+          "camera": [
+            "9.5625",
+            "1",
+            "14.6649885",
+            "1.7310313",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 17932.672,
+          "worker": 7
+        },
+        {
+          "index": 16,
+          "sha256": "da8a151828fb7fe889eba445aee725e72c29a606f7b03b545211a6791da88478",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 800000,
+          "camera": [
+            "9.8760004",
+            "1",
+            "14.6123304",
+            "1.74264908",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 20994.571,
+          "worker": 0
+        },
+        {
+          "index": 17,
+          "sha256": "b4eb28f14bb7babaa059c7318d91448a778d0770c410eca31b1c10ddb2931bd5",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 850000,
+          "camera": [
+            "10.1355",
+            "1",
+            "14.5663929",
+            "1.74882352",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 16962.828,
+          "worker": 1
+        },
+        {
+          "index": 18,
+          "sha256": "1aa89f9940e5f7a4c267949f441f585990ca7511f74aee6d1ecd2f0c8ad372af",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 900000,
+          "camera": [
+            "10.3319998",
+            "1",
+            "14.5307484",
+            "1.75135911",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 18834.656,
+          "worker": 2
+        },
+        {
+          "index": 19,
+          "sha256": "9ed6df349c59574b2efdf764284029d491825d734aa2869b64729b9e8f5bdad8",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 950000,
+          "camera": [
+            "10.4565001",
+            "1",
+            "14.5079708",
+            "1.75199878",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 18314.164,
+          "worker": 3
+        }
+      ]
+    },
+    {
+      "repeat": 1,
+      "workers": 8,
+      "elapsed_ns": 70908650,
+      "worker_stage_ns": 67909605,
+      "coordinator_cpu_ns": 8544241,
+      "frame_count": 20,
+      "distinct_frames": 20,
+      "exact": true,
+      "completion_order": [
+        7,
+        6,
+        4,
+        5,
+        3,
+        0,
+        2,
+        1
+      ],
+      "worker_elapsed_ns": [
+        64503407,
+        66936763,
+        65382903,
+        62120026,
+        51183125,
+        50995143,
+        50450114,
+        47171829
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "sha256": "b162ea885d2ebb4aacd35546235b81e2f4e93017745681be5eed2be545d356d5",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 0,
+          "camera": [
+            "4.5",
+            "1",
+            "14.5",
+            "1.38954794",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 16011.135,
+          "worker": 0
+        },
+        {
+          "index": 1,
+          "sha256": "6a24029763ec4a27e774f7e7d97870ae0bd29573b335ac5b07dbc821784436f0",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 50000,
+          "camera": [
+            "4.54349995",
+            "1",
+            "14.5079708",
+            "1.38959396",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 17137.547,
+          "worker": 1
+        },
+        {
+          "index": 2,
+          "sha256": "479bcdb45223dbdf1532744b9039bd6146490f811c7c9579388eaf12d35292b3",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 100000,
+          "camera": [
+            "4.66800022",
+            "1",
+            "14.5307484",
+            "1.39023352",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 16944.017,
+          "worker": 2
+        },
+        {
+          "index": 3,
+          "sha256": "cb6ea019c1616f4f3bc0d5d014d7dad4a99c721890262cf5eafd2627c9cbeea2",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 150000,
+          "camera": [
+            "4.86450005",
+            "1",
+            "14.5663929",
+            "1.3927691",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 16505.768,
+          "worker": 3
+        },
+        {
+          "index": 4,
+          "sha256": "b1969d570b3f1e62c2e0bac6773a9af9f85955c0564d0116a61cc4cfb1cdd6b8",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 200000,
+          "camera": [
+            "5.12400007",
+            "1",
+            "14.6123304",
+            "1.39894354",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 17086.019,
+          "worker": 4
+        },
+        {
+          "index": 5,
+          "sha256": "d86b4c22aa6595677b9b0bc01e2405a33d4107c1e2d6a30d56b67bd9f1fb29f7",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 250000,
+          "camera": [
+            "5.4375",
+            "1",
+            "14.6649885",
+            "1.41056144",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 17397.658,
+          "worker": 5
+        },
+        {
+          "index": 6,
+          "sha256": "4377100289d831376ad0abf470c059b678195c9f642bad29b4f8d301c3d0539b",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 300000,
+          "camera": [
+            "5.796",
+            "1",
+            "14.7196922",
+            "1.42909181",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 17744.619,
+          "worker": 6
+        },
+        {
+          "index": 7,
+          "sha256": "0951c727f1e67594fd0e82d4e0f949bf0c573dd5ac78a394552b3ecad0247842",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 350000,
+          "camera": [
+            "6.19050026",
+            "1",
+            "14.7709017",
+            "1.45527697",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 17030.486,
+          "worker": 7
+        },
+        {
+          "index": 8,
+          "sha256": "8926e968a928a6986e05576e6dd447509001873ac10ff8d86dd6b51163dad927",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 400000,
+          "camera": [
+            "6.61200047",
+            "1",
+            "14.8128443",
+            "1.48881006",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 16546.589,
+          "worker": 0
+        },
+        {
+          "index": 9,
+          "sha256": "bd03ba3b78e45bd1465aa9e91c5b18e84952ca4f2d699d94968cdb671b019a4a",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 450000,
+          "camera": [
+            "7.05149984",
+            "1",
+            "14.8403931",
+            "1.52818096",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 17728.525,
+          "worker": 1
+        },
+        {
+          "index": 10,
+          "sha256": "f75765c740e18d5476eea94b4824ae007772b19c42d74bccea8fc1e1f9695b83",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 500000,
+          "camera": [
+            "7.5",
+            "1",
+            "14.8500004",
+            "1.57079637",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 16411.546,
+          "worker": 2
+        },
+        {
+          "index": 11,
+          "sha256": "337016ddb9185ed4c83c93b68693f1783d423bacf60fc2fa678ac613fdb01f5b",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 550000,
+          "camera": [
+            "7.94850016",
+            "1",
+            "14.8403931",
+            "1.61341166",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 16580.019,
+          "worker": 3
+        },
+        {
+          "index": 12,
+          "sha256": "782ef6202d053bebb03eac34142530b4807b38491362b21740d653b5788a4981",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 600000,
+          "camera": [
+            "8.38800049",
+            "1",
+            "14.8128443",
+            "1.65278268",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 17911.7,
+          "worker": 4
+        },
+        {
+          "index": 13,
+          "sha256": "b361ba502d6cb64d48ed99c8dfcf1d0523a7dc1f1d601a295165db3e66214f95",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 650000,
+          "camera": [
+            "8.80949974",
+            "1",
+            "14.7709017",
+            "1.68631566",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 18138.932,
+          "worker": 5
+        },
+        {
+          "index": 14,
+          "sha256": "3df8c1e80f0f5f040cb661caf2b45b9b287e8f342d967d7042a9c0eec535b575",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 700000,
+          "camera": [
+            "9.20400047",
+            "1",
+            "14.7196922",
+            "1.71250081",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 17404.478,
+          "worker": 6
+        },
+        {
+          "index": 15,
+          "sha256": "4e95dbd265f609b0cd8fd0b4f5ffe649b7ee2d97548a253d7ad12e861468e012",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 750000,
+          "camera": [
+            "9.5625",
+            "1",
+            "14.6649885",
+            "1.7310313",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 17253.431,
+          "worker": 7
+        },
+        {
+          "index": 16,
+          "sha256": "da8a151828fb7fe889eba445aee725e72c29a606f7b03b545211a6791da88478",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 800000,
+          "camera": [
+            "9.8760004",
+            "1",
+            "14.6123304",
+            "1.74264908",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 17535.183,
+          "worker": 0
+        },
+        {
+          "index": 17,
+          "sha256": "b4eb28f14bb7babaa059c7318d91448a778d0770c410eca31b1c10ddb2931bd5",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 850000,
+          "camera": [
+            "10.1355",
+            "1",
+            "14.5663929",
+            "1.74882352",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 15904.214,
+          "worker": 1
+        },
+        {
+          "index": 18,
+          "sha256": "1aa89f9940e5f7a4c267949f441f585990ca7511f74aee6d1ecd2f0c8ad372af",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 900000,
+          "camera": [
+            "10.3319998",
+            "1",
+            "14.5307484",
+            "1.75135911",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 17458.738,
+          "worker": 2
+        },
+        {
+          "index": 19,
+          "sha256": "9ed6df349c59574b2efdf764284029d491825d734aa2869b64729b9e8f5bdad8",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 950000,
+          "camera": [
+            "10.4565001",
+            "1",
+            "14.5079708",
+            "1.75199878",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 15779.907,
+          "worker": 3
+        }
+      ]
+    },
+    {
+      "repeat": 1,
+      "workers": 4,
+      "elapsed_ns": 108334576,
+      "worker_stage_ns": 105488371,
+      "coordinator_cpu_ns": 6023021,
+      "frame_count": 20,
+      "distinct_frames": 20,
+      "exact": true,
+      "completion_order": [
+        2,
+        3,
+        0,
+        1
+      ],
+      "worker_elapsed_ns": [
+        104369199,
+        104738859,
+        96877915,
+        100697968
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "sha256": "b162ea885d2ebb4aacd35546235b81e2f4e93017745681be5eed2be545d356d5",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 0,
+          "camera": [
+            "4.5",
+            "1",
+            "14.5",
+            "1.38954794",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 16314.2,
+          "worker": 0
+        },
+        {
+          "index": 1,
+          "sha256": "6a24029763ec4a27e774f7e7d97870ae0bd29573b335ac5b07dbc821784436f0",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 50000,
+          "camera": [
+            "4.54349995",
+            "1",
+            "14.5079708",
+            "1.38959396",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 15272.305,
+          "worker": 1
+        },
+        {
+          "index": 2,
+          "sha256": "479bcdb45223dbdf1532744b9039bd6146490f811c7c9579388eaf12d35292b3",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 100000,
+          "camera": [
+            "4.66800022",
+            "1",
+            "14.5307484",
+            "1.39023352",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 16901.983,
+          "worker": 2
+        },
+        {
+          "index": 3,
+          "sha256": "cb6ea019c1616f4f3bc0d5d014d7dad4a99c721890262cf5eafd2627c9cbeea2",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 150000,
+          "camera": [
+            "4.86450005",
+            "1",
+            "14.5663929",
+            "1.3927691",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 16584.937,
+          "worker": 3
+        },
+        {
+          "index": 4,
+          "sha256": "b1969d570b3f1e62c2e0bac6773a9af9f85955c0564d0116a61cc4cfb1cdd6b8",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 200000,
+          "camera": [
+            "5.12400007",
+            "1",
+            "14.6123304",
+            "1.39894354",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 15778.666,
+          "worker": 0
+        },
+        {
+          "index": 5,
+          "sha256": "d86b4c22aa6595677b9b0bc01e2405a33d4107c1e2d6a30d56b67bd9f1fb29f7",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 250000,
+          "camera": [
+            "5.4375",
+            "1",
+            "14.6649885",
+            "1.41056144",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 16179.678,
+          "worker": 1
+        },
+        {
+          "index": 6,
+          "sha256": "4377100289d831376ad0abf470c059b678195c9f642bad29b4f8d301c3d0539b",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 300000,
+          "camera": [
+            "5.796",
+            "1",
+            "14.7196922",
+            "1.42909181",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 15992.347,
+          "worker": 2
+        },
+        {
+          "index": 7,
+          "sha256": "0951c727f1e67594fd0e82d4e0f949bf0c573dd5ac78a394552b3ecad0247842",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 350000,
+          "camera": [
+            "6.19050026",
+            "1",
+            "14.7709017",
+            "1.45527697",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 18823.41,
+          "worker": 3
+        },
+        {
+          "index": 8,
+          "sha256": "8926e968a928a6986e05576e6dd447509001873ac10ff8d86dd6b51163dad927",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 400000,
+          "camera": [
+            "6.61200047",
+            "1",
+            "14.8128443",
+            "1.48881006",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 18253.853,
+          "worker": 0
+        },
+        {
+          "index": 9,
+          "sha256": "bd03ba3b78e45bd1465aa9e91c5b18e84952ca4f2d699d94968cdb671b019a4a",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 450000,
+          "camera": [
+            "7.05149984",
+            "1",
+            "14.8403931",
+            "1.52818096",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 18433.628,
+          "worker": 1
+        },
+        {
+          "index": 10,
+          "sha256": "f75765c740e18d5476eea94b4824ae007772b19c42d74bccea8fc1e1f9695b83",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 500000,
+          "camera": [
+            "7.5",
+            "1",
+            "14.8500004",
+            "1.57079637",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 16042.24,
+          "worker": 2
+        },
+        {
+          "index": 11,
+          "sha256": "337016ddb9185ed4c83c93b68693f1783d423bacf60fc2fa678ac613fdb01f5b",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 550000,
+          "camera": [
+            "7.94850016",
+            "1",
+            "14.8403931",
+            "1.61341166",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 16279.688,
+          "worker": 3
+        },
+        {
+          "index": 12,
+          "sha256": "782ef6202d053bebb03eac34142530b4807b38491362b21740d653b5788a4981",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 600000,
+          "camera": [
+            "8.38800049",
+            "1",
+            "14.8128443",
+            "1.65278268",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 17989.667,
+          "worker": 0
+        },
+        {
+          "index": 13,
+          "sha256": "b361ba502d6cb64d48ed99c8dfcf1d0523a7dc1f1d601a295165db3e66214f95",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 650000,
+          "camera": [
+            "8.80949974",
+            "1",
+            "14.7709017",
+            "1.68631566",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 18066.732,
+          "worker": 1
+        },
+        {
+          "index": 14,
+          "sha256": "3df8c1e80f0f5f040cb661caf2b45b9b287e8f342d967d7042a9c0eec535b575",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 700000,
+          "camera": [
+            "9.20400047",
+            "1",
+            "14.7196922",
+            "1.71250081",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 15768.1,
+          "worker": 2
+        },
+        {
+          "index": 15,
+          "sha256": "4e95dbd265f609b0cd8fd0b4f5ffe649b7ee2d97548a253d7ad12e861468e012",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 750000,
+          "camera": [
+            "9.5625",
+            "1",
+            "14.6649885",
+            "1.7310313",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 15920.988,
+          "worker": 3
+        },
+        {
+          "index": 16,
+          "sha256": "da8a151828fb7fe889eba445aee725e72c29a606f7b03b545211a6791da88478",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 800000,
+          "camera": [
+            "9.8760004",
+            "1",
+            "14.6123304",
+            "1.74264908",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 17831.239,
+          "worker": 0
+        },
+        {
+          "index": 17,
+          "sha256": "b4eb28f14bb7babaa059c7318d91448a778d0770c410eca31b1c10ddb2931bd5",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 850000,
+          "camera": [
+            "10.1355",
+            "1",
+            "14.5663929",
+            "1.74882352",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 18045.361,
+          "worker": 1
+        },
+        {
+          "index": 18,
+          "sha256": "1aa89f9940e5f7a4c267949f441f585990ca7511f74aee6d1ecd2f0c8ad372af",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 900000,
+          "camera": [
+            "10.3319998",
+            "1",
+            "14.5307484",
+            "1.75135911",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 15574.488,
+          "worker": 2
+        },
+        {
+          "index": 19,
+          "sha256": "9ed6df349c59574b2efdf764284029d491825d734aa2869b64729b9e8f5bdad8",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 950000,
+          "camera": [
+            "10.4565001",
+            "1",
+            "14.5079708",
+            "1.75199878",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 16247.79,
+          "worker": 3
+        }
+      ]
+    },
+    {
+      "repeat": 1,
+      "workers": 2,
+      "elapsed_ns": 206615226,
+      "worker_stage_ns": 203723161,
+      "coordinator_cpu_ns": 4399705,
+      "frame_count": 20,
+      "distinct_frames": 20,
+      "exact": true,
+      "completion_order": [
+        0,
+        1
+      ],
+      "worker_elapsed_ns": [
+        193288048,
+        203145046
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "sha256": "b162ea885d2ebb4aacd35546235b81e2f4e93017745681be5eed2be545d356d5",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 0,
+          "camera": [
+            "4.5",
+            "1",
+            "14.5",
+            "1.38954794",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 16398.787,
+          "worker": 0
+        },
+        {
+          "index": 1,
+          "sha256": "6a24029763ec4a27e774f7e7d97870ae0bd29573b335ac5b07dbc821784436f0",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 50000,
+          "camera": [
+            "4.54349995",
+            "1",
+            "14.5079708",
+            "1.38959396",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 18975.558,
+          "worker": 1
+        },
+        {
+          "index": 2,
+          "sha256": "479bcdb45223dbdf1532744b9039bd6146490f811c7c9579388eaf12d35292b3",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 100000,
+          "camera": [
+            "4.66800022",
+            "1",
+            "14.5307484",
+            "1.39023352",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 16512.077,
+          "worker": 0
+        },
+        {
+          "index": 3,
+          "sha256": "cb6ea019c1616f4f3bc0d5d014d7dad4a99c721890262cf5eafd2627c9cbeea2",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 150000,
+          "camera": [
+            "4.86450005",
+            "1",
+            "14.5663929",
+            "1.3927691",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 20064.023,
+          "worker": 1
+        },
+        {
+          "index": 4,
+          "sha256": "b1969d570b3f1e62c2e0bac6773a9af9f85955c0564d0116a61cc4cfb1cdd6b8",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 200000,
+          "camera": [
+            "5.12400007",
+            "1",
+            "14.6123304",
+            "1.39894354",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 15484.103,
+          "worker": 0
+        },
+        {
+          "index": 5,
+          "sha256": "d86b4c22aa6595677b9b0bc01e2405a33d4107c1e2d6a30d56b67bd9f1fb29f7",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 250000,
+          "camera": [
+            "5.4375",
+            "1",
+            "14.6649885",
+            "1.41056144",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 18448.055,
+          "worker": 1
+        },
+        {
+          "index": 6,
+          "sha256": "4377100289d831376ad0abf470c059b678195c9f642bad29b4f8d301c3d0539b",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 300000,
+          "camera": [
+            "5.796",
+            "1",
+            "14.7196922",
+            "1.42909181",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 17242.945,
+          "worker": 0
+        },
+        {
+          "index": 7,
+          "sha256": "0951c727f1e67594fd0e82d4e0f949bf0c573dd5ac78a394552b3ecad0247842",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 350000,
+          "camera": [
+            "6.19050026",
+            "1",
+            "14.7709017",
+            "1.45527697",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 15981.23,
+          "worker": 1
+        },
+        {
+          "index": 8,
+          "sha256": "8926e968a928a6986e05576e6dd447509001873ac10ff8d86dd6b51163dad927",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 400000,
+          "camera": [
+            "6.61200047",
+            "1",
+            "14.8128443",
+            "1.48881006",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 19300.617,
+          "worker": 0
+        },
+        {
+          "index": 9,
+          "sha256": "bd03ba3b78e45bd1465aa9e91c5b18e84952ca4f2d699d94968cdb671b019a4a",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 450000,
+          "camera": [
+            "7.05149984",
+            "1",
+            "14.8403931",
+            "1.52818096",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 20072.075,
+          "worker": 1
+        },
+        {
+          "index": 10,
+          "sha256": "f75765c740e18d5476eea94b4824ae007772b19c42d74bccea8fc1e1f9695b83",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 500000,
+          "camera": [
+            "7.5",
+            "1",
+            "14.8500004",
+            "1.57079637",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 17964.288,
+          "worker": 0
+        },
+        {
+          "index": 11,
+          "sha256": "337016ddb9185ed4c83c93b68693f1783d423bacf60fc2fa678ac613fdb01f5b",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 550000,
+          "camera": [
+            "7.94850016",
+            "1",
+            "14.8403931",
+            "1.61341166",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 17676.217,
+          "worker": 1
+        },
+        {
+          "index": 12,
+          "sha256": "782ef6202d053bebb03eac34142530b4807b38491362b21740d653b5788a4981",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 600000,
+          "camera": [
+            "8.38800049",
+            "1",
+            "14.8128443",
+            "1.65278268",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 16015.841,
+          "worker": 0
+        },
+        {
+          "index": 13,
+          "sha256": "b361ba502d6cb64d48ed99c8dfcf1d0523a7dc1f1d601a295165db3e66214f95",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 650000,
+          "camera": [
+            "8.80949974",
+            "1",
+            "14.7709017",
+            "1.68631566",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 16065.476,
+          "worker": 1
+        },
+        {
+          "index": 14,
+          "sha256": "3df8c1e80f0f5f040cb661caf2b45b9b287e8f342d967d7042a9c0eec535b575",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 700000,
+          "camera": [
+            "9.20400047",
+            "1",
+            "14.7196922",
+            "1.71250081",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 15498.064,
+          "worker": 0
+        },
+        {
+          "index": 15,
+          "sha256": "4e95dbd265f609b0cd8fd0b4f5ffe649b7ee2d97548a253d7ad12e861468e012",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 750000,
+          "camera": [
+            "9.5625",
+            "1",
+            "14.6649885",
+            "1.7310313",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 16167.148,
+          "worker": 1
+        },
+        {
+          "index": 16,
+          "sha256": "da8a151828fb7fe889eba445aee725e72c29a606f7b03b545211a6791da88478",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 800000,
+          "camera": [
+            "9.8760004",
+            "1",
+            "14.6123304",
+            "1.74264908",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 15907.468,
+          "worker": 0
+        },
+        {
+          "index": 17,
+          "sha256": "b4eb28f14bb7babaa059c7318d91448a778d0770c410eca31b1c10ddb2931bd5",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 850000,
+          "camera": [
+            "10.1355",
+            "1",
+            "14.5663929",
+            "1.74882352",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 16184.435,
+          "worker": 1
+        },
+        {
+          "index": 18,
+          "sha256": "1aa89f9940e5f7a4c267949f441f585990ca7511f74aee6d1ecd2f0c8ad372af",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 900000,
+          "camera": [
+            "10.3319998",
+            "1",
+            "14.5307484",
+            "1.75135911",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 16645.767,
+          "worker": 0
+        },
+        {
+          "index": 19,
+          "sha256": "9ed6df349c59574b2efdf764284029d491825d734aa2869b64729b9e8f5bdad8",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 950000,
+          "camera": [
+            "10.4565001",
+            "1",
+            "14.5079708",
+            "1.75199878",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 16762.453,
+          "worker": 1
+        }
+      ]
+    },
+    {
+      "repeat": 1,
+      "workers": 1,
+      "elapsed_ns": 447650820,
+      "worker_stage_ns": 437928293,
+      "coordinator_cpu_ns": 21648194,
+      "frame_count": 20,
+      "distinct_frames": 20,
+      "exact": true,
+      "completion_order": [
+        0
+      ],
+      "worker_elapsed_ns": [
+        434211890
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "sha256": "b162ea885d2ebb4aacd35546235b81e2f4e93017745681be5eed2be545d356d5",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 0,
+          "camera": [
+            "4.5",
+            "1",
+            "14.5",
+            "1.38954794",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 15122.58,
+          "worker": 0
+        },
+        {
+          "index": 1,
+          "sha256": "6a24029763ec4a27e774f7e7d97870ae0bd29573b335ac5b07dbc821784436f0",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 50000,
+          "camera": [
+            "4.54349995",
+            "1",
+            "14.5079708",
+            "1.38959396",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 15421.179,
+          "worker": 0
+        },
+        {
+          "index": 2,
+          "sha256": "479bcdb45223dbdf1532744b9039bd6146490f811c7c9579388eaf12d35292b3",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 100000,
+          "camera": [
+            "4.66800022",
+            "1",
+            "14.5307484",
+            "1.39023352",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 16395.241,
+          "worker": 0
+        },
+        {
+          "index": 3,
+          "sha256": "cb6ea019c1616f4f3bc0d5d014d7dad4a99c721890262cf5eafd2627c9cbeea2",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 150000,
+          "camera": [
+            "4.86450005",
+            "1",
+            "14.5663929",
+            "1.3927691",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 17513.211,
+          "worker": 0
+        },
+        {
+          "index": 4,
+          "sha256": "b1969d570b3f1e62c2e0bac6773a9af9f85955c0564d0116a61cc4cfb1cdd6b8",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 200000,
+          "camera": [
+            "5.12400007",
+            "1",
+            "14.6123304",
+            "1.39894354",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 16161.811,
+          "worker": 0
+        },
+        {
+          "index": 5,
+          "sha256": "d86b4c22aa6595677b9b0bc01e2405a33d4107c1e2d6a30d56b67bd9f1fb29f7",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 250000,
+          "camera": [
+            "5.4375",
+            "1",
+            "14.6649885",
+            "1.41056144",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 17201.493,
+          "worker": 0
+        },
+        {
+          "index": 6,
+          "sha256": "4377100289d831376ad0abf470c059b678195c9f642bad29b4f8d301c3d0539b",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 300000,
+          "camera": [
+            "5.796",
+            "1",
+            "14.7196922",
+            "1.42909181",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 17639.02,
+          "worker": 0
+        },
+        {
+          "index": 7,
+          "sha256": "0951c727f1e67594fd0e82d4e0f949bf0c573dd5ac78a394552b3ecad0247842",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 350000,
+          "camera": [
+            "6.19050026",
+            "1",
+            "14.7709017",
+            "1.45527697",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 15767.938,
+          "worker": 0
+        },
+        {
+          "index": 8,
+          "sha256": "8926e968a928a6986e05576e6dd447509001873ac10ff8d86dd6b51163dad927",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 400000,
+          "camera": [
+            "6.61200047",
+            "1",
+            "14.8128443",
+            "1.48881006",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 17314.272,
+          "worker": 0
+        },
+        {
+          "index": 9,
+          "sha256": "bd03ba3b78e45bd1465aa9e91c5b18e84952ca4f2d699d94968cdb671b019a4a",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 450000,
+          "camera": [
+            "7.05149984",
+            "1",
+            "14.8403931",
+            "1.52818096",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 16088.932,
+          "worker": 0
+        },
+        {
+          "index": 10,
+          "sha256": "f75765c740e18d5476eea94b4824ae007772b19c42d74bccea8fc1e1f9695b83",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 500000,
+          "camera": [
+            "7.5",
+            "1",
+            "14.8500004",
+            "1.57079637",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 16365.467,
+          "worker": 0
+        },
+        {
+          "index": 11,
+          "sha256": "337016ddb9185ed4c83c93b68693f1783d423bacf60fc2fa678ac613fdb01f5b",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 550000,
+          "camera": [
+            "7.94850016",
+            "1",
+            "14.8403931",
+            "1.61341166",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 29329.338,
+          "worker": 0
+        },
+        {
+          "index": 12,
+          "sha256": "782ef6202d053bebb03eac34142530b4807b38491362b21740d653b5788a4981",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 600000,
+          "camera": [
+            "8.38800049",
+            "1",
+            "14.8128443",
+            "1.65278268",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 27078.918,
+          "worker": 0
+        },
+        {
+          "index": 13,
+          "sha256": "b361ba502d6cb64d48ed99c8dfcf1d0523a7dc1f1d601a295165db3e66214f95",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 650000,
+          "camera": [
+            "8.80949974",
+            "1",
+            "14.7709017",
+            "1.68631566",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 18070.539,
+          "worker": 0
+        },
+        {
+          "index": 14,
+          "sha256": "3df8c1e80f0f5f040cb661caf2b45b9b287e8f342d967d7042a9c0eec535b575",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 700000,
+          "camera": [
+            "9.20400047",
+            "1",
+            "14.7196922",
+            "1.71250081",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 17645.729,
+          "worker": 0
+        },
+        {
+          "index": 15,
+          "sha256": "4e95dbd265f609b0cd8fd0b4f5ffe649b7ee2d97548a253d7ad12e861468e012",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 750000,
+          "camera": [
+            "9.5625",
+            "1",
+            "14.6649885",
+            "1.7310313",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 18986.094,
+          "worker": 0
+        },
+        {
+          "index": 16,
+          "sha256": "da8a151828fb7fe889eba445aee725e72c29a606f7b03b545211a6791da88478",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 800000,
+          "camera": [
+            "9.8760004",
+            "1",
+            "14.6123304",
+            "1.74264908",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 17733.001,
+          "worker": 0
+        },
+        {
+          "index": 17,
+          "sha256": "b4eb28f14bb7babaa059c7318d91448a778d0770c410eca31b1c10ddb2931bd5",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 850000,
+          "camera": [
+            "10.1355",
+            "1",
+            "14.5663929",
+            "1.74882352",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 17286.731,
+          "worker": 0
+        },
+        {
+          "index": 18,
+          "sha256": "1aa89f9940e5f7a4c267949f441f585990ca7511f74aee6d1ecd2f0c8ad372af",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 900000,
+          "camera": [
+            "10.3319998",
+            "1",
+            "14.5307484",
+            "1.75135911",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 17520.192,
+          "worker": 0
+        },
+        {
+          "index": 19,
+          "sha256": "9ed6df349c59574b2efdf764284029d491825d734aa2869b64729b9e8f5bdad8",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 950000,
+          "camera": [
+            "10.4565001",
+            "1",
+            "14.5079708",
+            "1.75199878",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 17784.077,
+          "worker": 0
+        }
+      ]
+    },
+    {
+      "repeat": 2,
+      "workers": 1,
+      "elapsed_ns": 359777253,
+      "worker_stage_ns": 356486949,
+      "coordinator_cpu_ns": 5627032,
+      "frame_count": 20,
+      "distinct_frames": 20,
+      "exact": true,
+      "completion_order": [
+        0
+      ],
+      "worker_elapsed_ns": [
+        355551234
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "sha256": "b162ea885d2ebb4aacd35546235b81e2f4e93017745681be5eed2be545d356d5",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 0,
+          "camera": [
+            "4.5",
+            "1",
+            "14.5",
+            "1.38954794",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 15162.389,
+          "worker": 0
+        },
+        {
+          "index": 1,
+          "sha256": "6a24029763ec4a27e774f7e7d97870ae0bd29573b335ac5b07dbc821784436f0",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 50000,
+          "camera": [
+            "4.54349995",
+            "1",
+            "14.5079708",
+            "1.38959396",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 15426.025,
+          "worker": 0
+        },
+        {
+          "index": 2,
+          "sha256": "479bcdb45223dbdf1532744b9039bd6146490f811c7c9579388eaf12d35292b3",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 100000,
+          "camera": [
+            "4.66800022",
+            "1",
+            "14.5307484",
+            "1.39023352",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 15530.772,
+          "worker": 0
+        },
+        {
+          "index": 3,
+          "sha256": "cb6ea019c1616f4f3bc0d5d014d7dad4a99c721890262cf5eafd2627c9cbeea2",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 150000,
+          "camera": [
+            "4.86450005",
+            "1",
+            "14.5663929",
+            "1.3927691",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 15504.944,
+          "worker": 0
+        },
+        {
+          "index": 4,
+          "sha256": "b1969d570b3f1e62c2e0bac6773a9af9f85955c0564d0116a61cc4cfb1cdd6b8",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 200000,
+          "camera": [
+            "5.12400007",
+            "1",
+            "14.6123304",
+            "1.39894354",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 15753.919,
+          "worker": 0
+        },
+        {
+          "index": 5,
+          "sha256": "d86b4c22aa6595677b9b0bc01e2405a33d4107c1e2d6a30d56b67bd9f1fb29f7",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 250000,
+          "camera": [
+            "5.4375",
+            "1",
+            "14.6649885",
+            "1.41056144",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 15381.959,
+          "worker": 0
+        },
+        {
+          "index": 6,
+          "sha256": "4377100289d831376ad0abf470c059b678195c9f642bad29b4f8d301c3d0539b",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 300000,
+          "camera": [
+            "5.796",
+            "1",
+            "14.7196922",
+            "1.42909181",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 15928.451,
+          "worker": 0
+        },
+        {
+          "index": 7,
+          "sha256": "0951c727f1e67594fd0e82d4e0f949bf0c573dd5ac78a394552b3ecad0247842",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 350000,
+          "camera": [
+            "6.19050026",
+            "1",
+            "14.7709017",
+            "1.45527697",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 15655.16,
+          "worker": 0
+        },
+        {
+          "index": 8,
+          "sha256": "8926e968a928a6986e05576e6dd447509001873ac10ff8d86dd6b51163dad927",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 400000,
+          "camera": [
+            "6.61200047",
+            "1",
+            "14.8128443",
+            "1.48881006",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 16178.265,
+          "worker": 0
+        },
+        {
+          "index": 9,
+          "sha256": "bd03ba3b78e45bd1465aa9e91c5b18e84952ca4f2d699d94968cdb671b019a4a",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 450000,
+          "camera": [
+            "7.05149984",
+            "1",
+            "14.8403931",
+            "1.52818096",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 15803.762,
+          "worker": 0
+        },
+        {
+          "index": 10,
+          "sha256": "f75765c740e18d5476eea94b4824ae007772b19c42d74bccea8fc1e1f9695b83",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 500000,
+          "camera": [
+            "7.5",
+            "1",
+            "14.8500004",
+            "1.57079637",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 16069.833,
+          "worker": 0
+        },
+        {
+          "index": 11,
+          "sha256": "337016ddb9185ed4c83c93b68693f1783d423bacf60fc2fa678ac613fdb01f5b",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 550000,
+          "camera": [
+            "7.94850016",
+            "1",
+            "14.8403931",
+            "1.61341166",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 16309.803,
+          "worker": 0
+        },
+        {
+          "index": 12,
+          "sha256": "782ef6202d053bebb03eac34142530b4807b38491362b21740d653b5788a4981",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 600000,
+          "camera": [
+            "8.38800049",
+            "1",
+            "14.8128443",
+            "1.65278268",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 15909.871,
+          "worker": 0
+        },
+        {
+          "index": 13,
+          "sha256": "b361ba502d6cb64d48ed99c8dfcf1d0523a7dc1f1d601a295165db3e66214f95",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 650000,
+          "camera": [
+            "8.80949974",
+            "1",
+            "14.7709017",
+            "1.68631566",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 16086.588,
+          "worker": 0
+        },
+        {
+          "index": 14,
+          "sha256": "3df8c1e80f0f5f040cb661caf2b45b9b287e8f342d967d7042a9c0eec535b575",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 700000,
+          "camera": [
+            "9.20400047",
+            "1",
+            "14.7196922",
+            "1.71250081",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 15560.158,
+          "worker": 0
+        },
+        {
+          "index": 15,
+          "sha256": "4e95dbd265f609b0cd8fd0b4f5ffe649b7ee2d97548a253d7ad12e861468e012",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 750000,
+          "camera": [
+            "9.5625",
+            "1",
+            "14.6649885",
+            "1.7310313",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 15654.548,
+          "worker": 0
+        },
+        {
+          "index": 16,
+          "sha256": "da8a151828fb7fe889eba445aee725e72c29a606f7b03b545211a6791da88478",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 800000,
+          "camera": [
+            "9.8760004",
+            "1",
+            "14.6123304",
+            "1.74264908",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 15992.286,
+          "worker": 0
+        },
+        {
+          "index": 17,
+          "sha256": "b4eb28f14bb7babaa059c7318d91448a778d0770c410eca31b1c10ddb2931bd5",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 850000,
+          "camera": [
+            "10.1355",
+            "1",
+            "14.5663929",
+            "1.74882352",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 15443.792,
+          "worker": 0
+        },
+        {
+          "index": 18,
+          "sha256": "1aa89f9940e5f7a4c267949f441f585990ca7511f74aee6d1ecd2f0c8ad372af",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 900000,
+          "camera": [
+            "10.3319998",
+            "1",
+            "14.5307484",
+            "1.75135911",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 15537.793,
+          "worker": 0
+        },
+        {
+          "index": 19,
+          "sha256": "9ed6df349c59574b2efdf764284029d491825d734aa2869b64729b9e8f5bdad8",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 950000,
+          "camera": [
+            "10.4565001",
+            "1",
+            "14.5079708",
+            "1.75199878",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 15648.469,
+          "worker": 0
+        }
+      ]
+    },
+    {
+      "repeat": 2,
+      "workers": 2,
+      "elapsed_ns": 203498597,
+      "worker_stage_ns": 200658400,
+      "coordinator_cpu_ns": 5034803,
+      "frame_count": 20,
+      "distinct_frames": 20,
+      "exact": true,
+      "completion_order": [
+        0,
+        1
+      ],
+      "worker_elapsed_ns": [
+        197299013,
+        199667496
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "sha256": "b162ea885d2ebb4aacd35546235b81e2f4e93017745681be5eed2be545d356d5",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 0,
+          "camera": [
+            "4.5",
+            "1",
+            "14.5",
+            "1.38954794",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 15785.136,
+          "worker": 0
+        },
+        {
+          "index": 1,
+          "sha256": "6a24029763ec4a27e774f7e7d97870ae0bd29573b335ac5b07dbc821784436f0",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 50000,
+          "camera": [
+            "4.54349995",
+            "1",
+            "14.5079708",
+            "1.38959396",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 17092.58,
+          "worker": 1
+        },
+        {
+          "index": 2,
+          "sha256": "479bcdb45223dbdf1532744b9039bd6146490f811c7c9579388eaf12d35292b3",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 100000,
+          "camera": [
+            "4.66800022",
+            "1",
+            "14.5307484",
+            "1.39023352",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 16215.252,
+          "worker": 0
+        },
+        {
+          "index": 3,
+          "sha256": "cb6ea019c1616f4f3bc0d5d014d7dad4a99c721890262cf5eafd2627c9cbeea2",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 150000,
+          "camera": [
+            "4.86450005",
+            "1",
+            "14.5663929",
+            "1.3927691",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 16924.077,
+          "worker": 1
+        },
+        {
+          "index": 4,
+          "sha256": "b1969d570b3f1e62c2e0bac6773a9af9f85955c0564d0116a61cc4cfb1cdd6b8",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 200000,
+          "camera": [
+            "5.12400007",
+            "1",
+            "14.6123304",
+            "1.39894354",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 16035.781,
+          "worker": 0
+        },
+        {
+          "index": 5,
+          "sha256": "d86b4c22aa6595677b9b0bc01e2405a33d4107c1e2d6a30d56b67bd9f1fb29f7",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 250000,
+          "camera": [
+            "5.4375",
+            "1",
+            "14.6649885",
+            "1.41056144",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 16850.045,
+          "worker": 1
+        },
+        {
+          "index": 6,
+          "sha256": "4377100289d831376ad0abf470c059b678195c9f642bad29b4f8d301c3d0539b",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 300000,
+          "camera": [
+            "5.796",
+            "1",
+            "14.7196922",
+            "1.42909181",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 17350.787,
+          "worker": 0
+        },
+        {
+          "index": 7,
+          "sha256": "0951c727f1e67594fd0e82d4e0f949bf0c573dd5ac78a394552b3ecad0247842",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 350000,
+          "camera": [
+            "6.19050026",
+            "1",
+            "14.7709017",
+            "1.45527697",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 18495.136,
+          "worker": 1
+        },
+        {
+          "index": 8,
+          "sha256": "8926e968a928a6986e05576e6dd447509001873ac10ff8d86dd6b51163dad927",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 400000,
+          "camera": [
+            "6.61200047",
+            "1",
+            "14.8128443",
+            "1.48881006",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 17571.579,
+          "worker": 0
+        },
+        {
+          "index": 9,
+          "sha256": "bd03ba3b78e45bd1465aa9e91c5b18e84952ca4f2d699d94968cdb671b019a4a",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 450000,
+          "camera": [
+            "7.05149984",
+            "1",
+            "14.8403931",
+            "1.52818096",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 17732.78,
+          "worker": 1
+        },
+        {
+          "index": 10,
+          "sha256": "f75765c740e18d5476eea94b4824ae007772b19c42d74bccea8fc1e1f9695b83",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 500000,
+          "camera": [
+            "7.5",
+            "1",
+            "14.8500004",
+            "1.57079637",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 17199.851,
+          "worker": 0
+        },
+        {
+          "index": 11,
+          "sha256": "337016ddb9185ed4c83c93b68693f1783d423bacf60fc2fa678ac613fdb01f5b",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 550000,
+          "camera": [
+            "7.94850016",
+            "1",
+            "14.8403931",
+            "1.61341166",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 18140.264,
+          "worker": 1
+        },
+        {
+          "index": 12,
+          "sha256": "782ef6202d053bebb03eac34142530b4807b38491362b21740d653b5788a4981",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 600000,
+          "camera": [
+            "8.38800049",
+            "1",
+            "14.8128443",
+            "1.65278268",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 17259.22,
+          "worker": 0
+        },
+        {
+          "index": 13,
+          "sha256": "b361ba502d6cb64d48ed99c8dfcf1d0523a7dc1f1d601a295165db3e66214f95",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 650000,
+          "camera": [
+            "8.80949974",
+            "1",
+            "14.7709017",
+            "1.68631566",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 17219.851,
+          "worker": 1
+        },
+        {
+          "index": 14,
+          "sha256": "3df8c1e80f0f5f040cb661caf2b45b9b287e8f342d967d7042a9c0eec535b575",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 700000,
+          "camera": [
+            "9.20400047",
+            "1",
+            "14.7196922",
+            "1.71250081",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 16716.303,
+          "worker": 0
+        },
+        {
+          "index": 15,
+          "sha256": "4e95dbd265f609b0cd8fd0b4f5ffe649b7ee2d97548a253d7ad12e861468e012",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 750000,
+          "camera": [
+            "9.5625",
+            "1",
+            "14.6649885",
+            "1.7310313",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 16396.734,
+          "worker": 1
+        },
+        {
+          "index": 16,
+          "sha256": "da8a151828fb7fe889eba445aee725e72c29a606f7b03b545211a6791da88478",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 800000,
+          "camera": [
+            "9.8760004",
+            "1",
+            "14.6123304",
+            "1.74264908",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 17282.615,
+          "worker": 0
+        },
+        {
+          "index": 17,
+          "sha256": "b4eb28f14bb7babaa059c7318d91448a778d0770c410eca31b1c10ddb2931bd5",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 850000,
+          "camera": [
+            "10.1355",
+            "1",
+            "14.5663929",
+            "1.74882352",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 16812.298,
+          "worker": 1
+        },
+        {
+          "index": 18,
+          "sha256": "1aa89f9940e5f7a4c267949f441f585990ca7511f74aee6d1ecd2f0c8ad372af",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 900000,
+          "camera": [
+            "10.3319998",
+            "1",
+            "14.5307484",
+            "1.75135911",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 17742.115,
+          "worker": 0
+        },
+        {
+          "index": 19,
+          "sha256": "9ed6df349c59574b2efdf764284029d491825d734aa2869b64729b9e8f5bdad8",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 950000,
+          "camera": [
+            "10.4565001",
+            "1",
+            "14.5079708",
+            "1.75199878",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 17997.199,
+          "worker": 1
+        }
+      ]
+    },
+    {
+      "repeat": 2,
+      "workers": 4,
+      "elapsed_ns": 113064764,
+      "worker_stage_ns": 109991267,
+      "coordinator_cpu_ns": 6658787,
+      "frame_count": 20,
+      "distinct_frames": 20,
+      "exact": true,
+      "completion_order": [
+        0,
+        1,
+        3,
+        2
+      ],
+      "worker_elapsed_ns": [
+        105393835,
+        106328985,
+        108693036,
+        107409403
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "sha256": "b162ea885d2ebb4aacd35546235b81e2f4e93017745681be5eed2be545d356d5",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 0,
+          "camera": [
+            "4.5",
+            "1",
+            "14.5",
+            "1.38954794",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 15943.463,
+          "worker": 0
+        },
+        {
+          "index": 1,
+          "sha256": "6a24029763ec4a27e774f7e7d97870ae0bd29573b335ac5b07dbc821784436f0",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 50000,
+          "camera": [
+            "4.54349995",
+            "1",
+            "14.5079708",
+            "1.38959396",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 15202.95,
+          "worker": 1
+        },
+        {
+          "index": 2,
+          "sha256": "479bcdb45223dbdf1532744b9039bd6146490f811c7c9579388eaf12d35292b3",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 100000,
+          "camera": [
+            "4.66800022",
+            "1",
+            "14.5307484",
+            "1.39023352",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 16747.941,
+          "worker": 2
+        },
+        {
+          "index": 3,
+          "sha256": "cb6ea019c1616f4f3bc0d5d014d7dad4a99c721890262cf5eafd2627c9cbeea2",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 150000,
+          "camera": [
+            "4.86450005",
+            "1",
+            "14.5663929",
+            "1.3927691",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 18668.758,
+          "worker": 3
+        },
+        {
+          "index": 4,
+          "sha256": "b1969d570b3f1e62c2e0bac6773a9af9f85955c0564d0116a61cc4cfb1cdd6b8",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 200000,
+          "camera": [
+            "5.12400007",
+            "1",
+            "14.6123304",
+            "1.39894354",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 17808.434,
+          "worker": 0
+        },
+        {
+          "index": 5,
+          "sha256": "d86b4c22aa6595677b9b0bc01e2405a33d4107c1e2d6a30d56b67bd9f1fb29f7",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 250000,
+          "camera": [
+            "5.4375",
+            "1",
+            "14.6649885",
+            "1.41056144",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 19176.42,
+          "worker": 1
+        },
+        {
+          "index": 6,
+          "sha256": "4377100289d831376ad0abf470c059b678195c9f642bad29b4f8d301c3d0539b",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 300000,
+          "camera": [
+            "5.796",
+            "1",
+            "14.7196922",
+            "1.42909181",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 19935.054,
+          "worker": 2
+        },
+        {
+          "index": 7,
+          "sha256": "0951c727f1e67594fd0e82d4e0f949bf0c573dd5ac78a394552b3ecad0247842",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 350000,
+          "camera": [
+            "6.19050026",
+            "1",
+            "14.7709017",
+            "1.45527697",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 17848.835,
+          "worker": 3
+        },
+        {
+          "index": 8,
+          "sha256": "8926e968a928a6986e05576e6dd447509001873ac10ff8d86dd6b51163dad927",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 400000,
+          "camera": [
+            "6.61200047",
+            "1",
+            "14.8128443",
+            "1.48881006",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 16997.356,
+          "worker": 0
+        },
+        {
+          "index": 9,
+          "sha256": "bd03ba3b78e45bd1465aa9e91c5b18e84952ca4f2d699d94968cdb671b019a4a",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 450000,
+          "camera": [
+            "7.05149984",
+            "1",
+            "14.8403931",
+            "1.52818096",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 17819.571,
+          "worker": 1
+        },
+        {
+          "index": 10,
+          "sha256": "f75765c740e18d5476eea94b4824ae007772b19c42d74bccea8fc1e1f9695b83",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 500000,
+          "camera": [
+            "7.5",
+            "1",
+            "14.8500004",
+            "1.57079637",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 18044.549,
+          "worker": 2
+        },
+        {
+          "index": 11,
+          "sha256": "337016ddb9185ed4c83c93b68693f1783d423bacf60fc2fa678ac613fdb01f5b",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 550000,
+          "camera": [
+            "7.94850016",
+            "1",
+            "14.8403931",
+            "1.61341166",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 18020.713,
+          "worker": 3
+        },
+        {
+          "index": 12,
+          "sha256": "782ef6202d053bebb03eac34142530b4807b38491362b21740d653b5788a4981",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 600000,
+          "camera": [
+            "8.38800049",
+            "1",
+            "14.8128443",
+            "1.65278268",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 16936.425,
+          "worker": 0
+        },
+        {
+          "index": 13,
+          "sha256": "b361ba502d6cb64d48ed99c8dfcf1d0523a7dc1f1d601a295165db3e66214f95",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 650000,
+          "camera": [
+            "8.80949974",
+            "1",
+            "14.7709017",
+            "1.68631566",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 18073.052,
+          "worker": 1
+        },
+        {
+          "index": 14,
+          "sha256": "3df8c1e80f0f5f040cb661caf2b45b9b287e8f342d967d7042a9c0eec535b575",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 700000,
+          "camera": [
+            "9.20400047",
+            "1",
+            "14.7196922",
+            "1.71250081",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 17597.508,
+          "worker": 2
+        },
+        {
+          "index": 15,
+          "sha256": "4e95dbd265f609b0cd8fd0b4f5ffe649b7ee2d97548a253d7ad12e861468e012",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 750000,
+          "camera": [
+            "9.5625",
+            "1",
+            "14.6649885",
+            "1.7310313",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 15672.716,
+          "worker": 3
+        },
+        {
+          "index": 16,
+          "sha256": "da8a151828fb7fe889eba445aee725e72c29a606f7b03b545211a6791da88478",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 800000,
+          "camera": [
+            "9.8760004",
+            "1",
+            "14.6123304",
+            "1.74264908",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 17055.124,
+          "worker": 0
+        },
+        {
+          "index": 17,
+          "sha256": "b4eb28f14bb7babaa059c7318d91448a778d0770c410eca31b1c10ddb2931bd5",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 850000,
+          "camera": [
+            "10.1355",
+            "1",
+            "14.5663929",
+            "1.74882352",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 17241.108,
+          "worker": 1
+        },
+        {
+          "index": 18,
+          "sha256": "1aa89f9940e5f7a4c267949f441f585990ca7511f74aee6d1ecd2f0c8ad372af",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 900000,
+          "camera": [
+            "10.3319998",
+            "1",
+            "14.5307484",
+            "1.75135911",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 17224.758,
+          "worker": 2
+        },
+        {
+          "index": 19,
+          "sha256": "9ed6df349c59574b2efdf764284029d491825d734aa2869b64729b9e8f5bdad8",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 950000,
+          "camera": [
+            "10.4565001",
+            "1",
+            "14.5079708",
+            "1.75199878",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 17999.302,
+          "worker": 3
+        }
+      ]
+    },
+    {
+      "repeat": 2,
+      "workers": 8,
+      "elapsed_ns": 73114569,
+      "worker_stage_ns": 70194983,
+      "coordinator_cpu_ns": 13395509,
+      "frame_count": 20,
+      "distinct_frames": 20,
+      "exact": true,
+      "completion_order": [
+        6,
+        4,
+        7,
+        5,
+        3,
+        1,
+        0,
+        2
+      ],
+      "worker_elapsed_ns": [
+        68158779,
+        63494712,
+        68719777,
+        62267429,
+        52653775,
+        52582748,
+        47209045,
+        48626745
+      ],
+      "frames": [
+        {
+          "index": 0,
+          "sha256": "b162ea885d2ebb4aacd35546235b81e2f4e93017745681be5eed2be545d356d5",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 0,
+          "camera": [
+            "4.5",
+            "1",
+            "14.5",
+            "1.38954794",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 17141.102,
+          "worker": 0
+        },
+        {
+          "index": 1,
+          "sha256": "6a24029763ec4a27e774f7e7d97870ae0bd29573b335ac5b07dbc821784436f0",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 50000,
+          "camera": [
+            "4.54349995",
+            "1",
+            "14.5079708",
+            "1.38959396",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 15645.745,
+          "worker": 1
+        },
+        {
+          "index": 2,
+          "sha256": "479bcdb45223dbdf1532744b9039bd6146490f811c7c9579388eaf12d35292b3",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 100000,
+          "camera": [
+            "4.66800022",
+            "1",
+            "14.5307484",
+            "1.39023352",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 17035.964,
+          "worker": 2
+        },
+        {
+          "index": 3,
+          "sha256": "cb6ea019c1616f4f3bc0d5d014d7dad4a99c721890262cf5eafd2627c9cbeea2",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 150000,
+          "camera": [
+            "4.86450005",
+            "1",
+            "14.5663929",
+            "1.3927691",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 15551.484,
+          "worker": 3
+        },
+        {
+          "index": 4,
+          "sha256": "b1969d570b3f1e62c2e0bac6773a9af9f85955c0564d0116a61cc4cfb1cdd6b8",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 200000,
+          "camera": [
+            "5.12400007",
+            "1",
+            "14.6123304",
+            "1.39894354",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 16832.758,
+          "worker": 4
+        },
+        {
+          "index": 5,
+          "sha256": "d86b4c22aa6595677b9b0bc01e2405a33d4107c1e2d6a30d56b67bd9f1fb29f7",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 250000,
+          "camera": [
+            "5.4375",
+            "1",
+            "14.6649885",
+            "1.41056144",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 17389.966,
+          "worker": 5
+        },
+        {
+          "index": 6,
+          "sha256": "4377100289d831376ad0abf470c059b678195c9f642bad29b4f8d301c3d0539b",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 300000,
+          "camera": [
+            "5.796",
+            "1",
+            "14.7196922",
+            "1.42909181",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 16523.624,
+          "worker": 6
+        },
+        {
+          "index": 7,
+          "sha256": "0951c727f1e67594fd0e82d4e0f949bf0c573dd5ac78a394552b3ecad0247842",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 350000,
+          "camera": [
+            "6.19050026",
+            "1",
+            "14.7709017",
+            "1.45527697",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 17538.128,
+          "worker": 7
+        },
+        {
+          "index": 8,
+          "sha256": "8926e968a928a6986e05576e6dd447509001873ac10ff8d86dd6b51163dad927",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 400000,
+          "camera": [
+            "6.61200047",
+            "1",
+            "14.8128443",
+            "1.48881006",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 18111.571,
+          "worker": 0
+        },
+        {
+          "index": 9,
+          "sha256": "bd03ba3b78e45bd1465aa9e91c5b18e84952ca4f2d699d94968cdb671b019a4a",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 450000,
+          "camera": [
+            "7.05149984",
+            "1",
+            "14.8403931",
+            "1.52818096",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 16613.34,
+          "worker": 1
+        },
+        {
+          "index": 10,
+          "sha256": "f75765c740e18d5476eea94b4824ae007772b19c42d74bccea8fc1e1f9695b83",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 500000,
+          "camera": [
+            "7.5",
+            "1",
+            "14.8500004",
+            "1.57079637",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 18102.847,
+          "worker": 2
+        },
+        {
+          "index": 11,
+          "sha256": "337016ddb9185ed4c83c93b68693f1783d423bacf60fc2fa678ac613fdb01f5b",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 550000,
+          "camera": [
+            "7.94850016",
+            "1",
+            "14.8403931",
+            "1.61341166",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 16272.297,
+          "worker": 3
+        },
+        {
+          "index": 12,
+          "sha256": "782ef6202d053bebb03eac34142530b4807b38491362b21740d653b5788a4981",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 600000,
+          "camera": [
+            "8.38800049",
+            "1",
+            "14.8128443",
+            "1.65278268",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 16734.381,
+          "worker": 4
+        },
+        {
+          "index": 13,
+          "sha256": "b361ba502d6cb64d48ed99c8dfcf1d0523a7dc1f1d601a295165db3e66214f95",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 650000,
+          "camera": [
+            "8.80949974",
+            "1",
+            "14.7709017",
+            "1.68631566",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 18086.793,
+          "worker": 5
+        },
+        {
+          "index": 14,
+          "sha256": "3df8c1e80f0f5f040cb661caf2b45b9b287e8f342d967d7042a9c0eec535b575",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 700000,
+          "camera": [
+            "9.20400047",
+            "1",
+            "14.7196922",
+            "1.71250081",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 16400.97,
+          "worker": 6
+        },
+        {
+          "index": 15,
+          "sha256": "4e95dbd265f609b0cd8fd0b4f5ffe649b7ee2d97548a253d7ad12e861468e012",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 750000,
+          "camera": [
+            "9.5625",
+            "1",
+            "14.6649885",
+            "1.7310313",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 17063.655,
+          "worker": 7
+        },
+        {
+          "index": 16,
+          "sha256": "da8a151828fb7fe889eba445aee725e72c29a606f7b03b545211a6791da88478",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 800000,
+          "camera": [
+            "9.8760004",
+            "1",
+            "14.6123304",
+            "1.74264908",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 16943.776,
+          "worker": 0
+        },
+        {
+          "index": 17,
+          "sha256": "b4eb28f14bb7babaa059c7318d91448a778d0770c410eca31b1c10ddb2931bd5",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 850000,
+          "camera": [
+            "10.1355",
+            "1",
+            "14.5663929",
+            "1.74882352",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 16847.591,
+          "worker": 1
+        },
+        {
+          "index": 18,
+          "sha256": "1aa89f9940e5f7a4c267949f441f585990ca7511f74aee6d1ecd2f0c8ad372af",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 900000,
+          "camera": [
+            "10.3319998",
+            "1",
+            "14.5307484",
+            "1.75135911",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 17179.951,
+          "worker": 2
+        },
+        {
+          "index": 19,
+          "sha256": "9ed6df349c59574b2efdf764284029d491825d734aa2869b64729b9e8f5bdad8",
+          "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+          "timestamp_us": 950000,
+          "camera": [
+            "10.4565001",
+            "1",
+            "14.5079708",
+            "1.75199878",
+            "0.119999997"
+          ],
+          "scene_hash": "11263139749705388784",
+          "render_us_host": 15643.262,
+          "worker": 3
+        }
+      ]
+    }
+  ],
+  "negative_controls": {
+    "duplicate": "detected",
+    "missing": "detected",
+    "corruption": "detected"
+  }
+}

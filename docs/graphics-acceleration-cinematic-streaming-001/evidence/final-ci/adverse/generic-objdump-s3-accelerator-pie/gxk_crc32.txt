@@ -1,0 +1,34 @@
+
+/workspace/scratch/947e19ae760a/espluster/build/delivery-inputs/artifacts/s3-accelerator-pie/espluster_s3_graphics_accelerator.elf:     file format elf32-xtensa-le
+
+
+Disassembly of section .iram0.vectors:
+
+Disassembly of section .iram0.text:
+
+Disassembly of section .flash.text:
+
+4200e5ec <gxk_crc32>:
+4200e5ec:	004136               	entry	a1, 32
+4200e5ef:	0a0c                	movi.n	a10, 0
+4200e5f1:	f87c                	movi.n	a8, -1
+4200e5f3:	000a06               	j	4200e61f <gxk_crc32+0x33>
+4200e5f6:	92aa                	add.n	a9, a2, a10
+4200e5f8:	000992               	l8ui	a9, a9, 0
+4200e5fb:	309980               	xor	a9, a9, a8
+4200e5fe:	418490               	srli	a8, a9, 4
+4200e601:	349090               	extui	a9, a9, 0, 4
+4200e604:	c906b1               	l32r	a11, 42000a1c <_stext+0x9fc> (3c036f10 <table$0>)
+4200e607:	a099b0               	addx4	a9, a9, a11
+4200e60a:	0998                	l32i.n	a9, a9, 0
+4200e60c:	308890               	xor	a8, a8, a9
+4200e60f:	419480               	srli	a9, a8, 4
+4200e612:	348080               	extui	a8, a8, 0, 4
+4200e615:	a088b0               	addx4	a8, a8, a11
+4200e618:	0888                	l32i.n	a8, a8, 0
+4200e61a:	308980               	xor	a8, a9, a8
+4200e61d:	aa1b                	addi.n	a10, a10, 1
+4200e61f:	d33a37               	bltu	a10, a3, 4200e5f6 <gxk_crc32+0xa>
+4200e622:	f27c                	movi.n	a2, -1
+4200e624:	302820               	xor	a2, a8, a2
+4200e627:	f01d                	retw.n

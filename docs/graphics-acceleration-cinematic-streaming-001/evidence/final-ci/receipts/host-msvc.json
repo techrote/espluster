@@ -1,0 +1,176 @@
+{
+  "schema": "espluster.graphics.host-build.v1",
+  "source_commit": "61a714ed597226d3be3168f315a396ae38f89e7b",
+  "source_tree": "61d5893784bd41600562214ed6b52b3017e09bf4",
+  "compiler_label": "msvc",
+  "compiled_worker_identity": {
+    "source_commit": "61a714ed597226d3be3168f315a396ae38f89e7b",
+    "measurement_class": "compiled-host",
+    "protocol": "ESPLv0/RG01",
+    "physical_measurements": false
+  },
+  "measurement_class": "compiled-host-and-host-functional-tests",
+  "physical_measurements": false,
+  "files": [
+    {
+      "path": "CMakeCache.txt",
+      "bytes": 16994,
+      "sha256": "dfcc6e822d8e44a982eb94f005ede805745c6b99ccf49e0c2744fe9d275bb675"
+    },
+    {
+      "path": "independent-protocol.json",
+      "bytes": 331,
+      "sha256": "f8e9580f8d927d1f70f5472ae1af5f4e768aa47c051a48e8017a17b7e1c4a654"
+    },
+    {
+      "path": "Debug/graphics_codec_tests.exe",
+      "bytes": 777216,
+      "sha256": "a78c7887d3e64e16ec2938ca37f5af1699ebfdbee066613f6f4fb163513e901e"
+    },
+    {
+      "path": "Debug/graphics_display_tests.exe",
+      "bytes": 829440,
+      "sha256": "1c4d0c33d00bcafb65da672101e2b07d25823a2fe83b72bd9702067eb18492a8"
+    },
+    {
+      "path": "Debug/graphics_flash_bank_tests.exe",
+      "bytes": 794624,
+      "sha256": "03e30e52107b0cace1482a27cf83af265976ee600bfed3c4415385424ba8b49c"
+    },
+    {
+      "path": "Debug/graphics_kernel_benchmark.exe",
+      "bytes": 775168,
+      "sha256": "a5477903ad793cd803def368a2058c931626d384d11dc4eed7799695ff399382"
+    },
+    {
+      "path": "Debug/graphics_kernel_tests.exe",
+      "bytes": 784896,
+      "sha256": "52700c521155062182689a7ab1d69ddc72c8edc8d6422f8db5435ab20f0df06d"
+    },
+    {
+      "path": "Debug/graphics_memory_console_tests.exe",
+      "bytes": 778752,
+      "sha256": "e21eaec8aac2988cb9b2e8e80b1fb70d48d2a8066933c20a93e3ca881b147bc7"
+    },
+    {
+      "path": "Debug/graphics_memory_tests.exe",
+      "bytes": 790016,
+      "sha256": "e5506d87cdf2077587313f42613bc32d21221ae999810eac280a3210b564ca2e"
+    },
+    {
+      "path": "Debug/graphics_native_worker.exe",
+      "bytes": 883712,
+      "sha256": "b2cd6dd5e22479f45aec9c7155e916b85bf0797156ce54e66de7f7952a3e9f70"
+    },
+    {
+      "path": "Debug/graphics_resident_tests.exe",
+      "bytes": 838144,
+      "sha256": "89655cec97e9c954cc4ff738e06781eca55609c39f1d8bafadcd9c6b20264165"
+    },
+    {
+      "path": "Debug/graphics_scheduler_tests.exe",
+      "bytes": 806400,
+      "sha256": "eac09d33d4076cd10be7b5e62d3a85c7810201f64a2d70c68166a7061f7bef92"
+    },
+    {
+      "path": "Debug/graphics_service_tests.exe",
+      "bytes": 902656,
+      "sha256": "0ba8732a408c3db65a18989b696f10a4f3201b05d14627ced536d734f21a2870"
+    },
+    {
+      "path": "Debug/graphics_temporal_tests.exe",
+      "bytes": 782336,
+      "sha256": "f34109413fa6b3f1ffedb6971df82ec1b0b83a2fe3de2b4f828e284f0d8b7b73"
+    },
+    {
+      "path": "CMakeFiles/4.5.0/CMakeCCompiler.cmake",
+      "bytes": 3352,
+      "sha256": "5a1dc27546e2c82211b2225db9eab712f0df5298e1eda10ace2b79256ab03c10"
+    },
+    {
+      "path": "CMakeFiles/4.5.0/CMakeCXXCompiler.cmake",
+      "bytes": 6588,
+      "sha256": "0b3afc2b0a7ee1659901caa2580973089e0e8e6e42feac7d95fc2c5770966007"
+    },
+    {
+      "path": "CMakeFiles/4.5.0/CompilerIdC/CompilerIdC.exe",
+      "bytes": 15360,
+      "sha256": "9245200ce092b82b6a9acb3efbc4c9f4937bb631bb4cfe0132de951c4623a447"
+    },
+    {
+      "path": "CMakeFiles/4.5.0/CompilerIdCXX/CompilerIdCXX.exe",
+      "bytes": 15360,
+      "sha256": "691875f0f96e2f1f878fef3d2bc38f27ef3d7e6faca16ad008237c10fc46619b"
+    },
+    {
+      "path": "compute/Debug/compute_client_demo_tests.exe",
+      "bytes": 884736,
+      "sha256": "51ad985e940ad4a1914ed283a140e35ee99fd2dfca83bfdc281e3c040d50cf57"
+    },
+    {
+      "path": "compute/Debug/compute_fir_client_tests.exe",
+      "bytes": 897536,
+      "sha256": "0d06a8d2bc6c022892e7065d7d92d82e3b0d6d84ef2fac50aa7e2ccea1ad0ab4"
+    },
+    {
+      "path": "compute/Debug/compute_foundry.exe",
+      "bytes": 818176,
+      "sha256": "8f5b88f70ccb37704d5058900adab16d1e2d7f594ab1320727af84e8d5493da5"
+    },
+    {
+      "path": "compute/Debug/compute_kernel_tests.exe",
+      "bytes": 878592,
+      "sha256": "7012e21c93b4d3c68ed0a24913d015c37d629df19cb73de6258bb09d5786d50b"
+    },
+    {
+      "path": "compute/Debug/compute_resident_client_tests.exe",
+      "bytes": 884736,
+      "sha256": "4b26bd42421913deb9ffb7022a49e0fa2e35defdff6c5dde04d50955abd35f55"
+    },
+    {
+      "path": "compute/Debug/compute_service_tests.exe",
+      "bytes": 959488,
+      "sha256": "0b9ca66a7d25d05d0e91f207bb3805614e2f2a3f5ac197e8523de9228a085f11"
+    },
+    {
+      "path": "compute/Debug/compute_transport_tests.exe",
+      "bytes": 782848,
+      "sha256": "540092214b0759f3047e7d2f698049be0fb41a244f929d9927fdfc39ee0bdfb3"
+    },
+    {
+      "path": "compute/Debug/resident_lab.exe",
+      "bytes": 960512,
+      "sha256": "37d3b40ae50e490688c31a0d4454ac7149d1429aae995619d2756cbded64564a"
+    },
+    {
+      "path": "compute/fabric/Debug/fabric_eval.exe",
+      "bytes": 792064,
+      "sha256": "aaec892b087f8b9eb8862660bac5c818f5a8dd3790af17f706a7bcd10f0d7b57"
+    },
+    {
+      "path": "compute/fabric/Debug/fabric_tests.exe",
+      "bytes": 875520,
+      "sha256": "7f46ef4e252253417b68b13bbed674a3c2a3a67508c4afaa885ea8da71f8234a"
+    },
+    {
+      "path": "compute/memory/Debug/compute_dual_bank_tests.exe",
+      "bytes": 810496,
+      "sha256": "92a4b32dd3790360b827a46910188d76c70b8be09e855d9c848000ef252e93bf"
+    },
+    {
+      "path": "compute/memory/Debug/compute_memory_tests.exe",
+      "bytes": 824832,
+      "sha256": "f1aef8f0f75d617cb99d2246f3ec5f2d204d2984cee43be5868e866c87f6b788"
+    },
+    {
+      "path": "compute/memory/Debug/compute_service_adversarial.exe",
+      "bytes": 888832,
+      "sha256": "952e09637fc4417166026ca89e1d9bdd0124ad3be9a018c7c9cfd6f14fd8c5eb"
+    },
+    {
+      "path": "Testing/Temporary/LastTest.log",
+      "bytes": 46200,
+      "sha256": "7a97c0c1a96482f3052d3f506e1d5f135210564b81e391f29e4bb5c87cff7861"
+    }
+  ]
+}

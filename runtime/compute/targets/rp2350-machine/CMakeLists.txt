@@ -23,9 +23,10 @@ add_executable(espl_compute_machine main.c
  ${CM_ROOT}/src/service.c ${CM_ROOT}/src/transport.c ${CM_ROOT}/pico/cm_pio_link.c
  ${CM_ROOT}/memory/psram_guard.c ../rp2350-qmi/rp2350_qmi.c
  ${CM_ROOT}/kernels/audio.c ${CM_ROOT}/kernels/fields.c ${CM_ROOT}/kernels/fft.c
+ ${CM_ROOT}/../graphics/kernels/src/gfx_kernels.c
  ${FR_ROOT}/src/codec.c ${FR_ROOT}/src/bank.c ${FR_ROOT}/src/client.c)
 target_include_directories(espl_compute_machine PRIVATE ${CM_ROOT}/include ${CM_ROOT}/kernels
- ${CM_ROOT}/memory ${CM_ROOT}/pico ${FR_ROOT}/include ../rp2350-qmi)
+ ${CM_ROOT}/memory ${CM_ROOT}/pico ${FR_ROOT}/include ../rp2350-qmi ${CM_ROOT}/../graphics/kernels/include)
 target_link_libraries(espl_compute_machine pico_stdlib hardware_pio hardware_dma hardware_gpio hardware_clocks hardware_sync m)
 target_compile_options(espl_compute_machine PRIVATE -Wall -Wextra -Werror -fstack-usage)
 target_compile_definitions(espl_compute_machine PRIVATE CM_MACHINE_EXPERIMENTAL=$<BOOL:${CM_MACHINE_EXPERIMENTAL}>

@@ -1,0 +1,671 @@
+﻿2026-12-12T15:45:37.7518228Z Current runner version: '2.338.2'
+2026-12-12T15:45:37.7542772Z ##[group]Runner Image Provisioner
+2026-12-12T15:45:37.7543485Z Hosted Compute Agent
+2026-12-12T15:45:37.7543921Z Version: 20261207.648
+2026-12-12T15:45:37.7544393Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-12T15:45:37.7544969Z Build Date: 2026-12-07T12:11:09Z
+2026-12-12T15:45:37.7545482Z Worker ID: {3c994a40-57c1-4f69-88da-7c265a631ef6}
+2026-12-12T15:45:37.7546004Z Region: eastus2
+2026-12-12T15:45:37.7546424Z Cloud: Azure
+2026-12-12T15:45:37.7546837Z ##[endgroup]
+2026-12-12T15:45:37.7548018Z ##[group]Operating System
+2026-12-12T15:45:37.7548500Z Microsoft Windows Server 2025
+2026-12-12T15:45:37.7548966Z 10.0.26100
+2026-12-12T15:45:37.7549364Z Datacenter
+2026-12-12T15:45:37.7549753Z ##[endgroup]
+2026-12-12T15:45:37.7550164Z ##[group]Runner Image
+2026-12-12T15:45:37.7550603Z Image: windows-2025-vs2026
+2026-12-12T15:45:37.7551034Z Version: 20261207.335.1
+2026-12-12T15:45:37.7552334Z Included Software: https://github.com/actions/runner-images/blob/win25-vs2026/20261207.335/images/windows/Windows2025-VS2026-Readme.md
+2026-12-12T15:45:37.7553617Z Image Release: https://github.com/actions/runner-images/releases/tag/win25-vs2026%2F20261207.335
+2026-12-12T15:45:37.7554368Z ##[endgroup]
+2026-12-12T15:45:37.7555399Z ##[group]GITHUB_TOKEN Permissions
+2026-12-12T15:45:37.7557289Z Contents: read
+2026-12-12T15:45:37.7557835Z Metadata: read
+2026-12-12T15:45:37.7558248Z ##[endgroup]
+2026-12-12T15:45:37.7560018Z Secret source: Actions
+2026-12-12T15:45:37.7560849Z Cache mode: write
+2026-12-12T15:45:37.7561669Z Prepare workflow directory
+2026-12-12T15:45:37.7858251Z Prepare all required actions
+2026-12-12T15:45:37.7897874Z Getting action download info
+2026-12-12T15:45:38.0395841Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-12T15:45:38.1396223Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-12T15:45:38.4072954Z Complete job name: host (windows-2025, msvc, OFF)
+2026-12-12T15:45:38.5409487Z ##[group]Run actions/checkout@v4
+2026-12-12T15:45:38.5410904Z with:
+2026-12-12T15:45:38.5411258Z   ref: 7ebfe40e11cf06a52a04b442f73a78e6e041e35f
+2026-12-12T15:45:38.5411713Z   repository: techrote/espluster
+2026-12-12T15:45:38.5415034Z   token: ***
+2026-12-12T15:45:38.5415338Z   ssh-strict: true
+2026-12-12T15:45:38.5415650Z   ssh-user: git
+2026-12-12T15:45:38.5415966Z   persist-credentials: true
+2026-12-12T15:45:38.5416308Z   clean: true
+2026-12-12T15:45:38.5416627Z   sparse-checkout-cone-mode: true
+2026-12-12T15:45:38.5417005Z   fetch-depth: 1
+2026-12-12T15:45:38.5417299Z   fetch-tags: false
+2026-12-12T15:45:38.5417605Z   show-progress: true
+2026-12-12T15:45:38.5417912Z   lfs: false
+2026-12-12T15:45:38.5418197Z   submodules: false
+2026-12-12T15:45:38.5418512Z   set-safe-directory: true
+2026-12-12T15:45:38.5418877Z   allow-unsafe-pr-checkout: false
+2026-12-12T15:45:38.5419453Z ##[endgroup]
+2026-12-12T15:45:38.6644190Z Syncing repository: techrote/espluster
+2026-12-12T15:45:38.6645626Z ##[group]Getting Git version info
+2026-12-12T15:45:38.6646413Z Working directory is 'D:\a\espluster\espluster'
+2026-12-12T15:45:38.7281913Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-12T15:45:39.2656567Z git version 2.56.1.windows.2
+2026-12-12T15:45:39.2703080Z ##[endgroup]
+2026-12-12T15:45:39.2724143Z Temporarily overriding HOME='D:\a\_temp\f27a2b93-b70f-409c-bf8d-35e7cbfe36cf' before making global git config changes
+2026-12-12T15:45:39.2725886Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-12T15:45:39.2734601Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\espluster\espluster
+2026-12-12T15:45:39.3306480Z Deleting the contents of 'D:\a\espluster\espluster'
+2026-12-12T15:45:39.3311962Z ##[group]Initializing the repository
+2026-12-12T15:45:39.3320517Z [command]"C:\Program Files\Git\bin\git.exe" init D:\a\espluster\espluster
+2026-12-12T15:45:39.4017981Z Initialized empty Git repository in D:/a/espluster/espluster/.git/
+2026-12-12T15:45:39.4061196Z [command]"C:\Program Files\Git\bin\git.exe" remote add origin https://github.com/techrote/espluster
+2026-12-12T15:45:39.4606709Z ##[endgroup]
+2026-12-12T15:45:39.4607401Z ##[group]Disabling automatic garbage collection
+2026-12-12T15:45:39.4613958Z [command]"C:\Program Files\Git\bin\git.exe" config --local gc.auto 0
+2026-12-12T15:45:39.4903695Z ##[endgroup]
+2026-12-12T15:45:39.4904583Z ##[group]Setting up auth
+2026-12-12T15:45:39.4913052Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-12T15:45:39.5239878Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-12T15:45:41.1816713Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-12T15:45:41.2143282Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-12T15:45:41.7362503Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-12T15:45:41.7678938Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-12T15:45:42.4843024Z [command]"C:\Program Files\Git\bin\git.exe" config --local http.https://github.com/.extraheader "AUTHORIZATION: basic ***"
+2026-12-12T15:45:42.5251803Z ##[endgroup]
+2026-12-12T15:45:42.5252394Z ##[group]Fetching the repository
+2026-12-12T15:45:42.5270445Z [command]"C:\Program Files\Git\bin\git.exe" -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 7ebfe40e11cf06a52a04b442f73a78e6e041e35f
+2026-12-12T15:45:44.3835501Z From https://github.com/techrote/espluster
+2026-12-12T15:45:44.3836208Z  * branch            7ebfe40e11cf06a52a04b442f73a78e6e041e35f -> FETCH_HEAD
+2026-12-12T15:45:44.3877850Z ##[endgroup]
+2026-12-12T15:45:44.3878336Z ##[group]Determining the checkout info
+2026-12-12T15:45:44.3880036Z ##[endgroup]
+2026-12-12T15:45:44.3889479Z [command]"C:\Program Files\Git\bin\git.exe" sparse-checkout disable
+2026-12-12T15:45:44.4421104Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all extensions.worktreeConfig
+2026-12-12T15:45:44.4750280Z ##[group]Checking out the ref
+2026-12-12T15:45:44.4758734Z [command]"C:\Program Files\Git\bin\git.exe" checkout --progress --force 7ebfe40e11cf06a52a04b442f73a78e6e041e35f
+2026-12-12T15:45:44.6162464Z Note: switching to '7ebfe40e11cf06a52a04b442f73a78e6e041e35f'.
+2026-12-12T15:45:44.6162909Z 
+2026-12-12T15:45:44.6163155Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-12T15:45:44.6163888Z changes and commit them, and you can discard any commits you make in this
+2026-12-12T15:45:44.6164493Z state without impacting any branches by switching back to a branch.
+2026-12-12T15:45:44.6164841Z 
+2026-12-12T15:45:44.6165072Z If you want to create a new branch to retain commits you create, you may
+2026-12-12T15:45:44.6165652Z do so (now or later) by using -c with the switch command. Example:
+2026-12-12T15:45:44.6165985Z 
+2026-12-12T15:45:44.6166163Z   git switch -c <new-branch-name>
+2026-12-12T15:45:44.6166685Z 
+2026-12-12T15:45:44.6166824Z Or undo this operation with:
+2026-12-12T15:45:44.6167031Z 
+2026-12-12T15:45:44.6167126Z   git switch -
+2026-12-12T15:45:44.6167283Z 
+2026-12-12T15:45:44.6167538Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-12T15:45:44.6167940Z 
+2026-12-12T15:45:44.6168319Z HEAD is now at 7ebfe40 Establish draft graphics streaming and resident acceleration laboratory
+2026-12-12T15:45:44.6308124Z ##[endgroup]
+2026-12-12T15:45:44.6736871Z [command]"C:\Program Files\Git\bin\git.exe" log -1 --format=%H
+2026-12-12T15:45:44.6989132Z 7ebfe40e11cf06a52a04b442f73a78e6e041e35f
+2026-12-12T15:45:44.7408111Z ##[group]Run cmake -S runtime/graphics -B build/host -DGFX_SANITIZE=OFF -DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreaded
+2026-12-12T15:45:44.7408893Z [36;1mcmake -S runtime/graphics -B build/host -DGFX_SANITIZE=OFF -DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreaded[0m
+2026-12-12T15:45:44.7994466Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-12T15:45:44.7994791Z ##[endgroup]
+2026-12-12T15:45:57.8988938Z -- Building for: Visual Studio 18 2026
+2026-12-12T15:45:57.8989555Z -- The C compiler identification is MSVC 19.52.37029.0
+2026-12-12T15:45:59.3657993Z -- The CXX compiler identification is MSVC 19.52.37029.0
+2026-12-12T15:45:59.5402475Z -- Detecting C compiler ABI info
+2026-12-12T15:46:04.1087493Z -- Detecting C compiler ABI info - done
+2026-12-12T15:46:04.1522388Z -- Check for working C compiler: C:/Program Files/Microsoft Visual Studio/18/Enterprise/VC/Tools/MSVC/14.52.37025/bin/Hostx64/x64/cl.exe - skipped
+2026-12-12T15:46:04.1544198Z -- Detecting C compile features
+2026-12-12T15:46:04.1555508Z -- Detecting C compile features - done
+2026-12-12T15:46:04.2053209Z -- Detecting CXX compiler ABI info
+2026-12-12T15:46:04.8542250Z -- Detecting CXX compiler ABI info - done
+2026-12-12T15:46:04.8849734Z -- Check for working CXX compiler: C:/Program Files/Microsoft Visual Studio/18/Enterprise/VC/Tools/MSVC/14.52.37025/bin/Hostx64/x64/cl.exe - skipped
+2026-12-12T15:46:04.8855471Z -- Detecting CXX compile features
+2026-12-12T15:46:04.8862596Z -- Detecting CXX compile features - done
+2026-12-12T15:46:06.0217591Z -- Found Python3: C:/hostedtoolcache/windows/Python/3.15.2/x64/python3.exe (found version "3.15.2") found components: Interpreter
+2026-12-12T15:46:06.4286998Z -- Configuring done (20.5s)
+2026-12-12T15:46:06.6214148Z -- Generating done (0.2s)
+2026-12-12T15:46:06.6221992Z -- Build files have been written to: D:/a/espluster/espluster/build/host
+2026-12-12T15:46:06.7332278Z ##[group]Run cmake --build build/host --config Debug --parallel 4
+2026-12-12T15:46:06.7332701Z [36;1mcmake --build build/host --config Debug --parallel 4[0m
+2026-12-12T15:46:06.7390879Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-12T15:46:06.7391156Z ##[endgroup]
+2026-12-12T15:46:07.0678804Z MSBuild version 18.12.3-1.26559.12+8df097b6f for .NET Framework
+2026-12-12T15:46:07.1076646Z 
+2026-12-12T15:46:07.3870511Z   1>Checking Build System
+2026-12-12T15:46:07.7238522Z   Building Custom Rule D:/a/espluster/espluster/runtime/compute/CMakeLists.txt
+2026-12-12T15:46:07.8788124Z   audio.c
+2026-12-12T15:46:08.2151856Z   fields.c
+2026-12-12T15:46:08.2343779Z   Building Custom Rule D:/a/espluster/espluster/runtime/compute/CMakeLists.txt
+2026-12-12T15:46:08.2402989Z   Building Custom Rule D:/a/espluster/espluster/runtime/fabric/CMakeLists.txt
+2026-12-12T15:46:08.2480828Z   fft.c
+2026-12-12T15:46:08.2759768Z   Building Custom Rule D:/a/espluster/espluster/runtime/compute/CMakeLists.txt
+2026-12-12T15:46:08.3121814Z   Generating Code...
+2026-12-12T15:46:08.3452652Z   transport.c
+2026-12-12T15:46:08.4827477Z   codec.c
+2026-12-12T15:46:08.4947205Z   gfx_kernels.c
+2026-12-12T15:46:08.5248177Z   bank.c
+2026-12-12T15:46:08.5453113Z   Building Custom Rule D:/a/espluster/espluster/runtime/graphics/CMakeLists.txt
+2026-12-12T15:46:08.5849409Z   client.c
+2026-12-12T15:46:08.5893656Z   Building Custom Rule D:/a/espluster/espluster/runtime/graphics/CMakeLists.txt
+2026-12-12T15:46:08.5949250Z   compute_kernels.vcxproj -> D:\a\espluster\espluster\build\host\compute\Debug\compute_kernels.lib
+2026-12-12T15:46:08.6163951Z   router.c
+2026-12-12T15:46:08.6906830Z   compute_transport.vcxproj -> D:\a\espluster\espluster\build\host\compute\Debug\compute_transport.lib
+2026-12-12T15:46:08.7201993Z   fd.c
+2026-12-12T15:46:08.7948422Z   master.c
+2026-12-12T15:46:08.8038131Z   Generating Code...
+2026-12-12T15:46:08.8049395Z   Building Custom Rule D:/a/espluster/espluster/runtime/compute/CMakeLists.txt
+2026-12-12T15:46:08.8090737Z   gfx_display.c
+2026-12-12T15:46:08.8171206Z   dirty_regions.c
+2026-12-12T15:46:08.8277410Z   gfx_codecs.c
+2026-12-12T15:46:08.8359600Z   Generating Code...
+2026-12-12T15:46:08.8430629Z   graphics_kernels.vcxproj -> D:\a\espluster\espluster\build\host\compute\Debug\graphics_kernels.lib
+2026-12-12T15:46:08.8994253Z   gfx_temporal.c
+2026-12-12T15:46:08.9338452Z   Building Custom Rule D:/a/espluster/espluster/runtime/compute/CMakeLists.txt
+2026-12-12T15:46:08.9476278Z   Generating Code...
+2026-12-12T15:46:09.0092764Z   Building Custom Rule D:/a/espluster/espluster/runtime/graphics/CMakeLists.txt
+2026-12-12T15:46:09.0415627Z   test_kernels.c
+2026-12-12T15:46:09.0979676Z   foundry.c
+2026-12-12T15:46:09.1557050Z   graphics_codecs.vcxproj -> D:\a\espluster\espluster\build\host\Debug\graphics_codecs.lib
+2026-12-12T15:46:09.1724749Z   Building Custom Rule D:/a/espluster/espluster/runtime/graphics/CMakeLists.txt
+2026-12-12T15:46:09.1929975Z   fabric.vcxproj -> D:\a\espluster\espluster\build\host\compute\fabric\Debug\fabric.lib
+2026-12-12T15:46:09.2669346Z   Building Custom Rule D:/a/espluster/espluster/runtime/compute/CMakeLists.txt
+2026-12-12T15:46:09.2786179Z   test_graphics_kernels.c
+2026-12-12T15:46:09.3520915Z   gfx_scheduler.c
+2026-12-12T15:46:09.3699212Z   graphics_display.vcxproj -> D:\a\espluster\espluster\build\host\Debug\graphics_display.lib
+2026-12-12T15:46:09.7372342Z   graphics_kernel_tests.vcxproj -> D:\a\espluster\espluster\build\host\Debug\graphics_kernel_tests.exe
+2026-12-12T15:46:09.7822295Z   compute_foundry.vcxproj -> D:\a\espluster\espluster\build\host\compute\Debug\compute_foundry.exe
+2026-12-12T15:46:09.7988153Z   Building Custom Rule D:/a/espluster/espluster/runtime/graphics/CMakeLists.txt
+2026-12-12T15:46:09.8108755Z   compute_kernel_tests.vcxproj -> D:\a\espluster\espluster\build\host\compute\Debug\compute_kernel_tests.exe
+2026-12-12T15:46:09.8519106Z   Building Custom Rule D:/a/espluster/espluster/runtime/compute/memory/CMakeLists.txt
+2026-12-12T15:46:09.8751114Z   Building Custom Rule D:/a/espluster/espluster/runtime/graphics/CMakeLists.txt
+2026-12-12T15:46:09.8881987Z   graphics_scheduler.vcxproj -> D:\a\espluster\espluster\build\host\Debug\graphics_scheduler.lib
+2026-12-12T15:46:09.9309841Z   Building Custom Rule D:/a/espluster/espluster/runtime/fabric/CMakeLists.txt
+2026-12-12T15:46:09.9388285Z   Building Custom Rule D:/a/espluster/espluster/runtime/graphics/CMakeLists.txt
+2026-12-12T15:46:09.9675273Z   test_display.c
+2026-12-12T15:46:10.0198662Z   eval.c
+2026-12-12T15:46:10.0404439Z   Building Custom Rule D:/a/espluster/espluster/runtime/graphics/CMakeLists.txt
+2026-12-12T15:46:10.0429362Z   psram_guard.c
+2026-12-12T15:46:10.1049093Z   Building Custom Rule D:/a/espluster/espluster/runtime/fabric/CMakeLists.txt
+2026-12-12T15:46:10.1565455Z   Building Custom Rule D:/a/espluster/espluster/runtime/compute/CMakeLists.txt
+2026-12-12T15:46:10.1672264Z   gfx_resident.c
+2026-12-12T15:46:10.1964704Z   test_fabric.c
+2026-12-12T15:46:10.2914233Z   service.c
+2026-12-12T15:46:10.3046726Z   smoke.c
+2026-12-12T15:46:10.3582980Z   Generating Code...
+2026-12-12T15:46:10.4059802Z   graphics_resident.vcxproj -> D:\a\espluster\espluster\build\host\Debug\graphics_resident.lib
+2026-12-12T15:46:10.4085605Z   graphics_display_tests.vcxproj -> D:\a\espluster\espluster\build\host\Debug\graphics_display_tests.exe
+2026-12-12T15:46:10.4704317Z   compute_service.vcxproj -> D:\a\espluster\espluster\build\host\compute\Debug\compute_service.lib
+2026-12-12T15:46:10.5206652Z   fabric_eval.vcxproj -> D:\a\espluster\espluster\build\host\compute\fabric\Debug\fabric_eval.exe
+2026-12-12T15:46:10.5271520Z   Building Custom Rule D:/a/espluster/espluster/runtime/compute/memory/CMakeLists.txt
+2026-12-12T15:46:10.5272813Z   Building Custom Rule D:/a/espluster/espluster/runtime/compute/CMakeLists.txt
+2026-12-12T15:46:10.5758407Z   Building Custom Rule D:/a/espluster/espluster/runtime/compute/CMakeLists.txt
+2026-12-12T15:46:10.5985784Z   Building Custom Rule D:/a/espluster/espluster/runtime/compute/CMakeLists.txt
+2026-12-12T15:46:10.6019093Z   Building Custom Rule D:/a/espluster/espluster/runtime/graphics/CMakeLists.txt
+2026-12-12T15:46:10.6861648Z   test_client_demo.c
+2026-12-12T15:46:10.7027171Z   test_graphics_service.c
+2026-12-12T15:46:10.7067111Z   test_service_adversarial.c
+2026-12-12T15:46:10.7424727Z   test_fir_client.c
+2026-12-12T15:46:10.7471625Z   client_demo.c
+2026-12-12T15:46:10.7798081Z   Generating Code...
+2026-12-12T15:46:10.8241127Z   fir_client.c
+2026-12-12T15:46:10.8468830Z   Building Custom Rule D:/a/espluster/espluster/runtime/graphics/CMakeLists.txt
+2026-12-12T15:46:10.8777596Z   Generating Code...
+2026-12-12T15:46:11.2848568Z   fabric_tests.vcxproj -> D:\a\espluster\espluster\build\host\compute\fabric\Debug\fabric_tests.exe
+2026-12-12T15:46:11.3525657Z   resident_lab.c
+2026-12-12T15:46:11.3695655Z   graphics_service_tests.vcxproj -> D:\a\espluster\espluster\build\host\Debug\graphics_service_tests.exe
+2026-12-12T15:46:11.4002221Z   compute_memory.vcxproj -> D:\a\espluster\espluster\build\host\compute\memory\Debug\compute_memory.lib
+2026-12-12T15:46:11.4541003Z   Building Custom Rule D:/a/espluster/espluster/runtime/graphics/CMakeLists.txt
+2026-12-12T15:46:11.4647389Z   compute_service_adversarial.vcxproj -> D:\a\espluster\espluster\build\host\compute\memory\Debug\compute_service_adversarial.exe
+2026-12-12T15:46:11.5705884Z   gfx_memory_test.c
+2026-12-12T15:46:11.6016207Z   gfx_block_store.c
+2026-12-12T15:46:11.6693148Z   gfx_flash_bank.c
+2026-12-12T15:46:11.6852262Z   Generating Code...
+2026-12-12T15:46:11.7674450Z   compute_fir_client_tests.vcxproj -> D:\a\espluster\espluster\build\host\compute\Debug\compute_fir_client_tests.exe
+2026-12-12T15:46:11.8229717Z   resident_lab.vcxproj -> D:\a\espluster\espluster\build\host\compute\Debug\resident_lab.exe
+2026-12-12T15:46:11.8243869Z   compute_client_demo_tests.vcxproj -> D:\a\espluster\espluster\build\host\compute\Debug\compute_client_demo_tests.exe
+2026-12-12T15:46:11.8826432Z   test_resident.c
+2026-12-12T15:46:11.8866980Z   Building Custom Rule D:/a/espluster/espluster/runtime/graphics/CMakeLists.txt
+2026-12-12T15:46:11.9018442Z   graphics_memory.vcxproj -> D:\a\espluster\espluster\build\host\Debug\graphics_memory.lib
+2026-12-12T15:46:11.9874094Z   test_transport.c
+2026-12-12T15:46:11.9885441Z   test_graphics_scheduler.c
+2026-12-12T15:46:11.9894566Z   Building Custom Rule D:/a/espluster/espluster/runtime/graphics/CMakeLists.txt
+2026-12-12T15:46:12.1086134Z   native-worker.c
+2026-12-12T15:46:12.1423339Z   Building Custom Rule D:/a/espluster/espluster/runtime/compute/CMakeLists.txt
+2026-12-12T15:46:12.2594507Z   test_service.c
+2026-12-12T15:46:12.2715633Z   graphics_resident_tests.vcxproj -> D:\a\espluster\espluster\build\host\Debug\graphics_resident_tests.exe
+2026-12-12T15:46:12.3993391Z   graphics_scheduler_tests.vcxproj -> D:\a\espluster\espluster\build\host\Debug\graphics_scheduler_tests.exe
+2026-12-12T15:46:12.7657722Z   compute_transport_tests.vcxproj -> D:\a\espluster\espluster\build\host\compute\Debug\compute_transport_tests.exe
+2026-12-12T15:46:12.9553320Z   compute_service_tests.vcxproj -> D:\a\espluster\espluster\build\host\compute\Debug\compute_service_tests.exe
+2026-12-12T15:46:13.1619861Z   graphics_native_worker.vcxproj -> D:\a\espluster\espluster\build\host\Debug\graphics_native_worker.exe
+2026-12-12T15:46:13.2047542Z   Building Custom Rule D:/a/espluster/espluster/runtime/compute/CMakeLists.txt
+2026-12-12T15:46:13.2748720Z   Building Custom Rule D:/a/espluster/espluster/runtime/graphics/CMakeLists.txt
+2026-12-12T15:46:13.2757998Z   Building Custom Rule D:/a/espluster/espluster/runtime/graphics/CMakeLists.txt
+2026-12-12T15:46:13.2826880Z   test_resident_client.c
+2026-12-12T15:46:13.3261188Z   resident_client.c
+2026-12-12T15:46:13.3449165Z   Generating Code...
+2026-12-12T15:46:13.9944939Z   compute_resident_client_tests.vcxproj -> D:\a\espluster\espluster\build\host\compute\Debug\compute_resident_client_tests.exe
+2026-12-12T15:46:14.0687418Z   test_codecs.c
+2026-12-12T15:46:14.0751712Z   test_temporal.c
+2026-12-12T15:46:14.0806805Z   Building Custom Rule D:/a/espluster/espluster/runtime/compute/memory/CMakeLists.txt
+2026-12-12T15:46:14.0898070Z   test_memory.c
+2026-12-12T15:46:14.1156847Z   Building Custom Rule D:/a/espluster/espluster/runtime/compute/memory/CMakeLists.txt
+2026-12-12T15:46:14.1313308Z   test_flash_bank.c
+2026-12-12T15:46:14.4499322Z   graphics_memory_tests.vcxproj -> D:\a\espluster\espluster\build\host\Debug\graphics_memory_tests.exe
+2026-12-12T15:46:14.4903566Z   graphics_codec_tests.vcxproj -> D:\a\espluster\espluster\build\host\Debug\graphics_codec_tests.exe
+2026-12-12T15:46:14.4966759Z   graphics_temporal_tests.vcxproj -> D:\a\espluster\espluster\build\host\Debug\graphics_temporal_tests.exe
+2026-12-12T15:46:14.5195163Z   test_dual_bank.c
+2026-12-12T15:46:14.5456654Z   test_memory.c
+2026-12-12T15:46:14.8746344Z   graphics_flash_bank_tests.vcxproj -> D:\a\espluster\espluster\build\host\Debug\graphics_flash_bank_tests.exe
+2026-12-12T15:46:14.9022302Z   compute_dual_bank_tests.vcxproj -> D:\a\espluster\espluster\build\host\compute\memory\Debug\compute_dual_bank_tests.exe
+2026-12-12T15:46:14.9581574Z   compute_memory_tests.vcxproj -> D:\a\espluster\espluster\build\host\compute\memory\Debug\compute_memory_tests.exe
+2026-12-12T15:46:15.0162804Z   Building Custom Rule D:/a/espluster/espluster/runtime/graphics/CMakeLists.txt
+2026-12-12T15:46:15.4093061Z ##[group]Run ctest --test-dir build/host -C Debug --output-on-failure -V
+2026-12-12T15:46:15.4093896Z [36;1mctest --test-dir build/host -C Debug --output-on-failure -V[0m
+2026-12-12T15:46:15.4150781Z shell: C:\Program Files\PowerShell\7\pwsh.EXE -command ". '{0}'"
+2026-12-12T15:46:15.4151072Z ##[endgroup]
+2026-12-12T15:46:16.0870499Z UpdateCTestConfiguration  from :D:/a/espluster/espluster/build/host/DartConfiguration.tcl
+2026-12-12T15:46:16.1783798Z Test project D:/a/espluster/espluster/build/host
+2026-12-12T15:46:16.1798081Z Constructing a list of tests
+2026-12-12T15:46:16.2031612Z Done constructing a list of tests
+2026-12-12T15:46:16.2033992Z Updating test list for fixtures
+2026-12-12T15:46:16.2034286Z Added 0 tests to meet fixture requirements
+2026-12-12T15:46:16.2042980Z Checking test dependency graph...
+2026-12-12T15:46:16.2043330Z Checking test dependency graph end
+2026-12-12T15:46:16.2083782Z test 1
+2026-12-12T15:46:16.2086347Z       Start  1: graphics_resident
+2026-12-12T15:46:16.2088537Z 
+2026-12-12T15:46:16.2088916Z 1: Test command: D:\a\espluster\espluster\build\host\Debug\graphics_resident_tests.exe
+2026-12-12T15:46:16.2089387Z 1: Working Directory: D:/a/espluster/espluster/build/host
+2026-12-12T15:46:16.2089632Z 1: Test timeout computed to be: 10000000
+2026-12-12T15:46:16.2220660Z 1: resident graphics: 269 checks PASS (host functional; physical NOT_RUN)
+2026-12-12T15:46:16.2234090Z  1/29 Test  #1: graphics_resident ................   Passed    0.01 sec
+2026-12-12T15:46:16.2276452Z test 2
+2026-12-12T15:46:16.2277699Z       Start  2: graphics_codecs
+2026-12-12T15:46:16.2278047Z 
+2026-12-12T15:46:16.2278707Z 2: Test command: D:\a\espluster\espluster\build\host\Debug\graphics_codec_tests.exe
+2026-12-12T15:46:16.2279378Z 2: Working Directory: D:/a/espluster/espluster/build/host
+2026-12-12T15:46:16.2279764Z 2: Test timeout computed to be: 10000000
+2026-12-12T15:46:16.3343756Z 2: {"suite":"gfx-codecs","measurement_class":"host_functional","checks":340496,"random_seed":"7428e3b9","fuzz_cases":100000,"status":"pass"}
+2026-12-12T15:46:16.3360312Z  2/29 Test  #2: graphics_codecs ..................   Passed    0.11 sec
+2026-12-12T15:46:16.3365282Z test 3
+2026-12-12T15:46:16.3365700Z       Start  3: graphics_temporal
+2026-12-12T15:46:16.3366641Z 
+2026-12-12T15:46:16.3366911Z 3: Test command: D:\a\espluster\espluster\build\host\Debug\graphics_temporal_tests.exe
+2026-12-12T15:46:16.3367375Z 3: Working Directory: D:/a/espluster/espluster/build/host
+2026-12-12T15:46:16.3367883Z 3: Test timeout computed to be: 10000000
+2026-12-12T15:46:16.3440517Z 3: {"suite":"gfx-temporal","measurement_class":"host_functional","negative_controls":["bad_crc","poisoned_chain","changed_cancellation","changed_scene","changed_palette","missing_frame"],"status":"pass"}
+2026-12-12T15:46:16.3452313Z  3/29 Test  #3: graphics_temporal ................   Passed    0.01 sec
+2026-12-12T15:46:16.3456809Z test 4
+2026-12-12T15:46:16.3457067Z       Start  4: graphics_display
+2026-12-12T15:46:16.3457313Z 
+2026-12-12T15:46:16.3457609Z 4: Test command: D:\a\espluster\espluster\build\host\Debug\graphics_display_tests.exe
+2026-12-12T15:46:16.3458193Z 4: Working Directory: D:/a/espluster/espluster/build/host
+2026-12-12T15:46:16.3458597Z 4: Test timeout computed to be: 10000000
+2026-12-12T15:46:16.3833319Z 4: {"suite":"display-functional-fault","measurement_class":"host_functional","checks":1488671,"status":"PASS","physical_measurements":0}
+2026-12-12T15:46:16.3849813Z  4/29 Test  #4: graphics_display .................   Passed    0.04 sec
+2026-12-12T15:46:16.3855358Z test 5
+2026-12-12T15:46:16.3855762Z       Start  5: graphics_kernels
+2026-12-12T15:46:16.3856701Z 
+2026-12-12T15:46:16.3857132Z 5: Test command: D:\a\espluster\espluster\build\host\Debug\graphics_kernel_tests.exe
+2026-12-12T15:46:16.3857698Z 5: Working Directory: D:/a/espluster/espluster/build/host
+2026-12-12T15:46:16.3858068Z 5: Test timeout computed to be: 10000000
+2026-12-12T15:46:16.4667248Z 5: graphics kernels PASS checks=3177714 class=host-functional target_simd=0
+2026-12-12T15:46:16.4681954Z  5/29 Test  #5: graphics_kernels .................   Passed    0.08 sec
+2026-12-12T15:46:16.4687915Z test 6
+2026-12-12T15:46:16.4688264Z       Start  6: graphics_rpc_service
+2026-12-12T15:46:16.4689344Z 
+2026-12-12T15:46:16.4689705Z 6: Test command: D:\a\espluster\espluster\build\host\Debug\graphics_service_tests.exe
+2026-12-12T15:46:16.4690259Z 6: Working Directory: D:/a/espluster/espluster/build/host
+2026-12-12T15:46:16.4690663Z 6: Test timeout computed to be: 10000000
+2026-12-12T15:46:16.4788909Z 6: graphics service PASS checks=602 encoded_rpc=true physical=false
+2026-12-12T15:46:16.4801874Z  6/29 Test  #6: graphics_rpc_service .............   Passed    0.01 sec
+2026-12-12T15:46:16.4806391Z test 7
+2026-12-12T15:46:16.4806624Z       Start  7: graphics_memory
+2026-12-12T15:46:16.4806956Z 
+2026-12-12T15:46:16.4807364Z 7: Test command: D:\a\espluster\espluster\build\host\Debug\graphics_memory_tests.exe
+2026-12-12T15:46:16.4807964Z 7: Working Directory: D:/a/espluster/espluster/build/host
+2026-12-12T15:46:16.4808358Z 7: Test timeout computed to be: 10000000
+2026-12-12T15:46:16.4892175Z 7: {"suite":"gfx-memory","measurement_class":"host_functional","negative_controls":["bitflip","wrong_generation","bounds","readonly_write","cancel","backend_fault","bad_stream_crc"],"status":"pass"}
+2026-12-12T15:46:16.4902631Z  7/29 Test  #7: graphics_memory ..................   Passed    0.01 sec
+2026-12-12T15:46:16.4906167Z test 8
+2026-12-12T15:46:16.4906679Z       Start  8: graphics_flash_bank
+2026-12-12T15:46:16.4907284Z 
+2026-12-12T15:46:16.4907577Z 8: Test command: D:\a\espluster\espluster\build\host\Debug\graphics_flash_bank_tests.exe
+2026-12-12T15:46:16.4908100Z 8: Working Directory: D:/a/espluster/espluster/build/host
+2026-12-12T15:46:16.4908431Z 8: Test timeout computed to be: 10000000
+2026-12-12T15:46:16.4973314Z 8: {"suite":"gfx-flash-bank","measurement_class":"host_functional","status":"pass","cases":["immutable_import","unaligned_tail_read","bounds","mutation_denial","wire_read","exact_replay"]}
+2026-12-12T15:46:16.4984831Z  8/29 Test  #8: graphics_flash_bank ..............   Passed    0.01 sec
+2026-12-12T15:46:16.4987963Z test 9
+2026-12-12T15:46:16.4988505Z       Start  9: graphics_scheduler
+2026-12-12T15:46:16.4989084Z 
+2026-12-12T15:46:16.4989373Z 9: Test command: D:\a\espluster\espluster\build\host\Debug\graphics_scheduler_tests.exe
+2026-12-12T15:46:16.4990101Z 9: Working Directory: D:/a/espluster/espluster/build/host
+2026-12-12T15:46:16.4990822Z 9: Test timeout computed to be: 10000000
+2026-12-12T15:46:16.5055357Z 9: scheduler_model workers=1 jobs=64 modeled_makespan_us=101392 physical=false
+2026-12-12T15:46:16.5056061Z 9: scheduler_model workers=2 jobs=64 modeled_makespan_us=51090 physical=false
+2026-12-12T15:46:16.5056434Z 9: scheduler_model workers=4 jobs=64 modeled_makespan_us=25771 physical=false
+2026-12-12T15:46:16.5056813Z 9: scheduler_model workers=8 jobs=64 modeled_makespan_us=13379 physical=false
+2026-12-12T15:46:16.5057180Z 9: graphics scheduler PASS checks=1028 class=host-functional state_bytes=80768
+2026-12-12T15:46:16.5066427Z  9/29 Test  #9: graphics_scheduler ...............   Passed    0.01 sec
+2026-12-12T15:46:16.5069909Z test 10
+2026-12-12T15:46:16.5070434Z       Start 10: graphics_independent_protocol
+2026-12-12T15:46:16.5072177Z 
+2026-12-12T15:46:16.5073279Z 10: Test command: C:\hostedtoolcache\windows\Python\3.15.2\x64\python3.exe "D:/a/espluster/espluster/runtime/graphics/tools/test_fabric_client.py" "--worker" "D:/a/espluster/espluster/build/host/Debug/graphics_native_worker.exe" "--receipt" "D:/a/espluster/espluster/build/host/independent-protocol.json"
+2026-12-12T15:46:16.5074274Z 10: Working Directory: D:/a/espluster/espluster/build/host
+2026-12-12T15:46:16.5074526Z 10: Test timeout computed to be: 10000000
+2026-12-12T15:46:17.3632681Z 10: test_corrupt_publish_is_not_success (__main__.NativeProtocol.test_corrupt_publish_is_not_success) ... ok
+2026-12-12T15:46:17.4167323Z 10: test_exact_whole_frame_and_awkward_strips (__main__.NativeProtocol.test_exact_whole_frame_and_awkward_strips) ... ok
+2026-12-12T15:46:17.4225850Z 10: test_immutable_publish_and_stale_generation (__main__.NativeProtocol.test_immutable_publish_and_stale_generation) ... ok
+2026-12-12T15:46:17.4275598Z 10: test_lost_reply_replays_exact_mutation_once (__main__.NativeProtocol.test_lost_reply_replays_exact_mutation_once) ... ok
+2026-12-12T15:46:17.4328214Z 10: test_output_verifier_negative_control (__main__.NativeProtocol.test_output_verifier_negative_control) ... ok
+2026-12-12T15:46:17.4373445Z 10: test_wire_fault_negative_controls (__main__.NativeProtocol.test_wire_fault_negative_controls) ... ok
+2026-12-12T15:46:17.4578636Z 10: test_worker_loss_leaves_unknown_request (__main__.NativeProtocol.test_worker_loss_leaves_unknown_request) ... ERROR
+2026-12-12T15:46:17.4579279Z 10: 
+2026-12-12T15:46:17.4579453Z 10: ======================================================================
+2026-12-12T15:46:17.4580077Z 10: ERROR: test_worker_loss_leaves_unknown_request (__main__.NativeProtocol.test_worker_loss_leaves_unknown_request)
+2026-12-12T15:46:17.4580531Z 10: ----------------------------------------------------------------------
+2026-12-12T15:46:17.4580797Z 10: Traceback (most recent call last):
+2026-12-12T15:46:17.4581228Z 10:   File "D:\a\espluster\espluster\runtime\graphics\tools\test_fabric_client.py", line 40, in test_worker_loss_leaves_unknown_request
+2026-12-12T15:46:17.4581775Z 10:     with self.assertRaises((ProtocolError,BrokenPipeError)):self.client.alloc(256)
+2026-12-12T15:46:17.4582108Z 10:                                                             ~~~~~~~~~~~~~~~~~^^^^^
+2026-12-12T15:46:17.4582452Z 10:   File "D:\a\espluster\espluster\runtime\graphics\tools\fabric_client.py", line 129, in alloc
+2026-12-12T15:46:17.4582917Z 10:     p=self.request(ALLOC,struct.pack("<II",n,256),expect=12);handle=struct.unpack_from("<II",p)
+2026-12-12T15:46:17.4583399Z 10:   File "D:\a\espluster\espluster\runtime\graphics\tools\fabric_client.py", line 116, in request
+2026-12-12T15:46:17.4583767Z 10:     status,data=self._roundtrip(raw,seq,seq);self.seq+=1
+2026-12-12T15:46:17.4584003Z 10:                 ~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+2026-12-12T15:46:17.4584335Z 10:   File "D:\a\espluster\espluster\runtime\graphics\tools\fabric_client.py", line 86, in _roundtrip
+2026-12-12T15:46:17.4584788Z 10:     self.link.send(raw);self.wire_tx_bytes+=SLOT;deadline=time.monotonic()+self.timeout
+2026-12-12T15:46:17.4585354Z 10:     ~~~~~~~~~~~~~~^^^^^
+2026-12-12T15:46:17.4585632Z 10:   File "D:\a\espluster\espluster\runtime\graphics\tools\fabric_client.py", line 60, in send
+2026-12-12T15:46:17.4586004Z 10:     self.process.stdin.write(raw);self.process.stdin.flush()
+2026-12-12T15:46:17.4586254Z 10:     ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+2026-12-12T15:46:17.4586445Z 10: OSError: [Errno 22] Invalid argument
+2026-12-12T15:46:17.4586627Z 10: 
+2026-12-12T15:46:17.4586816Z 10: ----------------------------------------------------------------------
+2026-12-12T15:46:17.4587061Z 10: Ran 7 tests in 0.110s
+2026-12-12T15:46:17.4587218Z 10: 
+2026-12-12T15:46:17.4587339Z 10: FAILED (errors=1)
+2026-12-12T15:46:17.4673853Z 10: {"measurement_class": "host-functional", "physical_measurements": false, "worker": "D:\\a\\espluster\\espluster\\build\\host\\Debug\\graphics_native_worker.exe", "worker_sha256": "ed5b4473df6ecfb621a67c7b77700f48649177de3dd264ab63db551fbdd8e6e3", "tests": 7, "failures": 0, "errors": 1, "passed": false}
+2026-12-12T15:46:17.4831383Z 10/29 Test #10: graphics_independent_protocol ....***Failed    0.98 sec
+2026-12-12T15:46:17.4832154Z test_corrupt_publish_is_not_success (__main__.NativeProtocol.test_corrupt_publish_is_not_success) ... ok
+2026-12-12T15:46:17.4832969Z test_exact_whole_frame_and_awkward_strips (__main__.NativeProtocol.test_exact_whole_frame_and_awkward_strips) ... ok
+2026-12-12T15:46:17.4834148Z test_immutable_publish_and_stale_generation (__main__.NativeProtocol.test_immutable_publish_and_stale_generation) ... ok
+2026-12-12T15:46:17.4835384Z test_lost_reply_replays_exact_mutation_once (__main__.NativeProtocol.test_lost_reply_replays_exact_mutation_once) ... ok
+2026-12-12T15:46:17.4836355Z test_output_verifier_negative_control (__main__.NativeProtocol.test_output_verifier_negative_control) ... ok
+2026-12-12T15:46:17.4837176Z test_wire_fault_negative_controls (__main__.NativeProtocol.test_wire_fault_negative_controls) ... ok
+2026-12-12T15:46:17.4838067Z test_worker_loss_leaves_unknown_request (__main__.NativeProtocol.test_worker_loss_leaves_unknown_request) ... ERROR
+2026-12-12T15:46:17.4838602Z 
+2026-12-12T15:46:17.4838735Z ======================================================================
+2026-12-12T15:46:17.4839418Z ERROR: test_worker_loss_leaves_unknown_request (__main__.NativeProtocol.test_worker_loss_leaves_unknown_request)
+2026-12-12T15:46:17.4840107Z ----------------------------------------------------------------------
+2026-12-12T15:46:17.4840522Z Traceback (most recent call last):
+2026-12-12T15:46:17.4841213Z   File "D:\a\espluster\espluster\runtime\graphics\tools\test_fabric_client.py", line 40, in test_worker_loss_leaves_unknown_request
+2026-12-12T15:46:17.4842086Z     with self.assertRaises((ProtocolError,BrokenPipeError)):self.client.alloc(256)
+2026-12-12T15:46:17.4842604Z                                                             ~~~~~~~~~~~~~~~~~^^^^^
+2026-12-12T15:46:17.4843157Z   File "D:\a\espluster\espluster\runtime\graphics\tools\fabric_client.py", line 129, in alloc
+2026-12-12T15:46:17.4843970Z     p=self.request(ALLOC,struct.pack("<II",n,256),expect=12);handle=struct.unpack_from("<II",p)
+2026-12-12T15:46:17.4844676Z   File "D:\a\espluster\espluster\runtime\graphics\tools\fabric_client.py", line 116, in request
+2026-12-12T15:46:17.4845230Z     status,data=self._roundtrip(raw,seq,seq);self.seq+=1
+2026-12-12T15:46:17.4845622Z                 ~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+2026-12-12T15:46:17.4846127Z   File "D:\a\espluster\espluster\runtime\graphics\tools\fabric_client.py", line 86, in _roundtrip
+2026-12-12T15:46:17.4846823Z     self.link.send(raw);self.wire_tx_bytes+=SLOT;deadline=time.monotonic()+self.timeout
+2026-12-12T15:46:17.4847243Z     ~~~~~~~~~~~~~~^^^^^
+2026-12-12T15:46:17.4847655Z   File "D:\a\espluster\espluster\runtime\graphics\tools\fabric_client.py", line 60, in send
+2026-12-12T15:46:17.4848239Z     self.process.stdin.write(raw);self.process.stdin.flush()
+2026-12-12T15:46:17.4848622Z     ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^
+2026-12-12T15:46:17.4849817Z OSError: [Errno 22] Invalid argument
+2026-12-12T15:46:17.4850012Z 
+2026-12-12T15:46:17.4850172Z ----------------------------------------------------------------------
+2026-12-12T15:46:17.4850529Z Ran 7 tests in 0.110s
+2026-12-12T15:46:17.4850679Z 
+2026-12-12T15:46:17.4850757Z FAILED (errors=1)
+2026-12-12T15:46:17.4852097Z {"measurement_class": "host-functional", "physical_measurements": false, "worker": "D:\\a\\espluster\\espluster\\build\\host\\Debug\\graphics_native_worker.exe", "worker_sha256": "ed5b4473df6ecfb621a67c7b77700f48649177de3dd264ab63db551fbdd8e6e3", "tests": 7, "failures": 0, "errors": 1, "passed": false}
+2026-12-12T15:46:17.4853329Z 
+2026-12-12T15:46:17.4853424Z test 11
+2026-12-12T15:46:17.4853637Z       Start 11: compute_kernels
+2026-12-12T15:46:17.4853839Z 
+2026-12-12T15:46:17.4854156Z 11: Test command: D:\a\espluster\espluster\build\host\compute\Debug\compute_kernel_tests.exe
+2026-12-12T15:46:17.4854782Z 11: Working Directory: D:/a/espluster/espluster/build/host/compute
+2026-12-12T15:46:17.4855499Z 11: Test timeout computed to be: 10000000
+2026-12-12T15:46:17.4936174Z 11: kernel tests PASS: 40369 assertions; integer oracles, double DFT/filter references, partition and persistence checks
+2026-12-12T15:46:17.4947704Z 11/29 Test #11: compute_kernels ..................   Passed    0.01 sec
+2026-12-12T15:46:17.4951379Z test 12
+2026-12-12T15:46:17.4951810Z       Start 12: compute_transport
+2026-12-12T15:46:17.4952618Z 
+2026-12-12T15:46:17.4953157Z 12: Test command: D:\a\espluster\espluster\build\host\compute\Debug\compute_transport_tests.exe
+2026-12-12T15:46:17.4953874Z 12: Working Directory: D:/a/espluster/espluster/build/host/compute
+2026-12-12T15:46:17.4954153Z 12: Test timeout computed to be: 10000000
+2026-12-12T15:46:17.5027201Z 12: transport ownership PASS: 12752 assertions; link=4328 bytes; 750 fair completions; software only
+2026-12-12T15:46:17.5038289Z 12/29 Test #12: compute_transport ................   Passed    0.01 sec
+2026-12-12T15:46:17.5041837Z test 13
+2026-12-12T15:46:17.5042252Z       Start 13: pio_execution_model
+2026-12-12T15:46:17.5043248Z 
+2026-12-12T15:46:17.5043939Z 13: Test command: C:\hostedtoolcache\windows\Python\3.15.2\x64\python3.exe "D:/a/espluster/espluster/runtime/compute/tests/test_pio_model.py"
+2026-12-12T15:46:17.5044850Z 13: Working Directory: D:/a/espluster/espluster/build/host/compute
+2026-12-12T15:46:17.5045297Z 13: Test timeout computed to be: 10000000
+2026-12-12T15:46:20.9423152Z 13: PIO source model PASS: 5 cases, 1448194 synthetic cycles; exact bytes/count/ACK; no physical timing claim
+2026-12-12T15:46:20.9477912Z 13/29 Test #13: pio_execution_model ..............   Passed    3.44 sec
+2026-12-12T15:46:20.9482434Z test 14
+2026-12-12T15:46:20.9483767Z       Start 14: compute_service
+2026-12-12T15:46:20.9484673Z 
+2026-12-12T15:46:20.9485030Z 14: Test command: D:\a\espluster\espluster\build\host\compute\Debug\compute_service_tests.exe
+2026-12-12T15:46:20.9485532Z 14: Working Directory: D:/a/espluster/espluster/build/host/compute
+2026-12-12T15:46:20.9485821Z 14: Test timeout computed to be: 10000000
+2026-12-12T15:46:21.0334059Z 14: resident_crc: repeated=8 dataset_bytes=4096 result=7d3e2a96 added_rpc_clock_slots=74
+2026-12-12T15:46:21.0334555Z 14: compute service PASS: 175023 checks; two banks/four clients; modeled_rpc_clock_slots=2852
+2026-12-12T15:46:21.0351050Z 14/29 Test #14: compute_service ..................   Passed    0.09 sec
+2026-12-12T15:46:21.0356067Z test 15
+2026-12-12T15:46:21.0356486Z       Start 15: compute_s3_client
+2026-12-12T15:46:21.0357225Z 
+2026-12-12T15:46:21.0357611Z 15: Test command: D:\a\espluster\espluster\build\host\compute\Debug\compute_client_demo_tests.exe
+2026-12-12T15:46:21.0358094Z 15: Working Directory: D:/a/espluster/espluster/build/host/compute
+2026-12-12T15:46:21.0358360Z 15: Test timeout computed to be: 10000000
+2026-12-12T15:46:21.1645296Z 15: S3 model cache=0 reply_loss=0 requested=8 slots=102 ops=50 crc=7a55dd55
+2026-12-12T15:46:21.1645731Z 15: S3 model cache=0 reply_loss=1 requested=8 slots=102 ops=48 crc=7a55dd55
+2026-12-12T15:46:21.1646411Z 15: S3 model cache=1 reply_loss=0 requested=8 slots=102 ops=50 crc=7a55dd55
+2026-12-12T15:46:21.1646725Z 15: S3 model cache=1 reply_loss=1 requested=8 slots=101 ops=49 crc=7a55dd55
+2026-12-12T15:46:21.1647070Z 15: S3 model cache=1 reply_loss=0 requested=128 slots=1302 ops=650 crc=7a55dd55
+2026-12-12T15:46:21.1647431Z 15: S3 model cache=1 reply_loss=1 requested=512 slots=5141 ops=2569 crc=7a55dd55
+2026-12-12T15:46:21.1647787Z 15: shared S3 client PASS: 31058 assertions; software only
+2026-12-12T15:46:21.1660674Z 15/29 Test #15: compute_s3_client ................   Passed    0.13 sec
+2026-12-12T15:46:21.1680040Z test 16
+2026-12-12T15:46:21.1680289Z       Start 16: compute_fir_client
+2026-12-12T15:46:21.1680499Z 
+2026-12-12T15:46:21.1680813Z 16: Test command: D:\a\espluster\espluster\build\host\compute\Debug\compute_fir_client_tests.exe
+2026-12-12T15:46:21.1681348Z 16: Working Directory: D:/a/espluster/espluster/build/host/compute
+2026-12-12T15:46:21.1681727Z 16: Test timeout computed to be: 10000000
+2026-12-12T15:46:21.2345880Z 16: FIR service cache=0 loss=0 reset_history=0 slots=332 jobs=8 verified=8 state=5f23ec37
+2026-12-12T15:46:21.2346589Z 16: FIR service cache=0 loss=1 reset_history=0 slots=332 jobs=8 verified=8 state=5f23ec37
+2026-12-12T15:46:21.2347205Z 16: FIR service cache=1 loss=0 reset_history=0 slots=332 jobs=8 verified=8 state=5f23ec37
+2026-12-12T15:46:21.2349419Z 16: FIR service cache=1 loss=1 reset_history=0 slots=333 jobs=8 verified=8 state=5f23ec37
+2026-12-12T15:46:21.2350095Z 16: FIR service cache=1 loss=0 reset_history=1 slots=102 jobs=2 verified=1 state=00000000
+2026-12-12T15:46:21.2350705Z 16: shared FIR client PASS: 6967 assertions; client=4264 bytes; software only
+2026-12-12T15:46:21.2361988Z 16/29 Test #16: compute_fir_client ...............   Passed    0.07 sec
+2026-12-12T15:46:21.2366552Z test 17
+2026-12-12T15:46:21.2366974Z       Start 17: compute_foundry
+2026-12-12T15:46:21.2367988Z 
+2026-12-12T15:46:21.2368307Z 17: Test command: D:\a\espluster\espluster\build\host\compute\Debug\compute_foundry.exe
+2026-12-12T15:46:21.2368838Z 17: Working Directory: D:/a/espluster/espluster/build/host/compute
+2026-12-12T15:46:21.2369106Z 17: Test timeout computed to be: 10000000
+2026-12-12T15:46:21.3656222Z 17: {"schema":"espl.compute.foundry.v1","evidence":"deterministic_host_execution","hardware_measured":false,"physical_seconds":null,"target_cycles":null,"byte_semantics":"logical_payload_only_excludes_framing_control_replays","counter_semantics":"algorithmic_MACs_and_scalar_ops_exclude_validation_and_CRC","workloads":[
+2026-12-12T15:46:21.3660800Z 17: {"name":"fir32_stream","domain":"DSP","partition":"one_tile","numeric":"integer_exact","jobs":32,"kernel_calls":32,"resident_bytes":0,"sram_state_bytes":196,"sram_scratch_bytes":1024,"logical_s3_input_bytes":16448,"logical_s3_output_bytes":16384,"logical_peer_payload_bytes":0,"stateless_state_transfer_bytes":0,"macs":262144,"scalar_ops":32768,"logical_kernel_input_bytes":16384,"logical_kernel_output_bytes":16384,"logical_kernel_state_reads":1048576,"logical_kernel_state_writes":16384,"result_crc32_le":"15005374","state_crc32_le":"00000000","host_checks_passed":true,"details":{"taps":32,"block_samples":256,"blocks_per_channel":32,"coefficient_q15":1024}},
+2026-12-12T15:46:21.3666505Z 17: {"name":"fir32_stereo_independent","domain":"DSP","partition":"independent_channels","numeric":"integer_exact","jobs":64,"kernel_calls":64,"resident_bytes":0,"sram_state_bytes":392,"sram_scratch_bytes":2048,"logical_s3_input_bytes":32896,"logical_s3_output_bytes":32768,"logical_peer_payload_bytes":0,"stateless_state_transfer_bytes":0,"macs":524288,"scalar_ops":65536,"logical_kernel_input_bytes":32768,"logical_kernel_output_bytes":32768,"logical_kernel_state_reads":2097152,"logical_kernel_state_writes":32768,"result_crc32_le":"8e460d40","state_crc32_le":"00000000","host_checks_passed":true,"details":{"taps":32,"block_samples":256,"blocks_per_channel":32,"coefficient_q15":1024}},
+2026-12-12T15:46:21.3673044Z 17: {"name":"biquad_bank4","domain":"DSP","partition":"independent_channels","numeric":"float_tolerance","jobs":32,"kernel_calls":32,"resident_bytes":0,"sram_state_bytes":112,"sram_scratch_bytes":2560,"logical_s3_input_bytes":16464,"logical_s3_output_bytes":16384,"logical_peer_payload_bytes":0,"stateless_state_transfer_bytes":0,"macs":131072,"scalar_ops":32768,"logical_kernel_input_bytes":32768,"logical_kernel_output_bytes":32768,"logical_kernel_state_reads":917504,"logical_kernel_state_writes":262144,"result_crc32_le":"3c8a0878","state_crc32_le":"00000000","host_checks_passed":true,"details":{"stages":4,"samples":8192,"coefficient_validation":"strict_Jury","host_output_energy":1316.00628,"crc_cross_platform_exact":false}},
+2026-12-12T15:46:21.3680395Z 17: {"name":"delay_resident_512k","domain":"DSP_memory","partition":"one_ring_per_tile","numeric":"integer_exact","jobs":2049,"kernel_calls":2049,"resident_bytes":524288,"sram_state_bytes":4,"sram_scratch_bytes":1536,"logical_s3_input_bytes":1049088,"logical_s3_output_bytes":1049088,"logical_peer_payload_bytes":0,"stateless_state_transfer_bytes":2148532224,"macs":1573632,"scalar_ops":2098176,"logical_kernel_input_bytes":1049088,"logical_kernel_output_bytes":1049088,"logical_kernel_state_reads":1049088,"logical_kernel_state_writes":1049088,"result_crc32_le":"d060e613","state_crc32_le":"7cb88273","host_checks_passed":true,"details":{"ring_samples":262144,"processed_samples":524544,"final_cursor":256,"feedback_q15":16384,"wet_q15":24576,"initial_ring":"lazy_zero"}},
+2026-12-12T15:46:21.3686842Z 17: {"name":"ca_resident_64x64","domain":"cellular_simulation","partition":"two_half_worlds_with_halos","numeric":"integer_exact","jobs":8,"kernel_calls":256,"resident_bytes":8192,"sram_state_bytes":0,"sram_scratch_bytes":4292,"logical_s3_input_bytes":4096,"logical_s3_output_bytes":32768,"logical_peer_payload_bytes":32768,"stateless_state_transfer_bytes":1048576,"macs":0,"scalar_ops":6815744,"logical_kernel_input_bytes":574464,"logical_kernel_output_bytes":524288,"logical_kernel_state_reads":4718592,"logical_kernel_state_writes":524288,"result_crc32_le":"a6666f7e","state_crc32_le":"dfb5768c","host_checks_passed":true,"details":{"width":64,"height":64,"ticks":128,"snapshot_every":16,"boundary":"toroidal","peer_rows_per_tick_total":4,"rule":"B3S23"}},
+2026-12-12T15:46:21.4745314Z 17: {"name":"diffusion_resident_128x128","domain":"field_simulation","partition":"two_half_fields_with_halos","numeric":"integer_exact","jobs":2,"kernel_calls":128,"resident_bytes":65536,"sram_state_bytes":0,"sram_scratch_bytes":33544,"logical_s3_input_bytes":32768,"logical_s3_output_bytes":65536,"logical_peer_payload_bytes":65536,"stateless_state_transfer_bytes":4194304,"macs":0,"scalar_ops":8388608,"logical_kernel_input_bytes":2196480,"logical_kernel_output_bytes":2097152,"logical_kernel_state_reads":10485760,"logical_kernel_state_writes":2097152,"result_crc32_le":"e924e11f","state_crc32_le":"fe47bd92","host_checks_passed":true,"details":{"width":128,"height":128,"ticks":64,"snapshot_every":32,"boundary":"toroidal","format":"uint16","quantization":"signed_truncate_toward_zero"}},
+2026-12-12T15:46:21.4748931Z 17: {"name":"field_palette_composite","domain":"graphics","partition":"independent_tiles","numeric":"integer_exact","jobs":8,"kernel_calls":24,"resident_bytes":2560,"sram_state_bytes":0,"sram_scratch_bytes":6144,"logical_s3_input_bytes":2656,"logical_s3_output_bytes":16384,"logical_peer_payload_bytes":0,"stateless_state_transfer_bytes":0,"macs":24576,"scalar_ops":335872,"logical_kernel_input_bytes":49152,"logical_kernel_output_bytes":40960,"logical_kernel_state_reads":16384,"logical_kernel_state_writes":0,"result_crc32_le":"3de08209","state_crc32_le":"60b83a1d","host_checks_passed":true,"details":{"width":32,"height":32,"frames":8,"return_format":"RGB565","role":"communication_heavy_negative_control"}},
+2026-12-12T15:46:21.4753255Z 17: {"name":"sdr_spool_decimate_spectrum","domain":"SDR","partition":"FIR_then_FFT_pipeline_model","numeric":"float_tolerance","jobs":4,"kernel_calls":3072,"resident_bytes":1048576,"sram_state_bytes":1352,"sram_scratch_bytes":7168,"logical_s3_input_bytes":1048640,"logical_s3_output_bytes":4096,"logical_peer_payload_bytes":1048576,"stateless_state_transfer_bytes":4194304,"macs":17301504,"scalar_ops":21233664,"logical_kernel_input_bytes":8388608,"logical_kernel_output_bytes":4194304,"logical_kernel_state_reads":70123520,"logical_kernel_state_writes":23986176,"result_crc32_le":"00000000","state_crc32_le":"21b61e82","host_checks_passed":true,"details":{"capture_iq_pairs":262144,"analysis_passes":4,"decimation_factor":4,"fir_taps":32,"fft_points":256,"spectra_per_pass":256,"peak_bin":8,"mean_peak_power":0.300016463,"result_crc_applicable":false,"spectrum_return_bytes_per_pass":1024}},
+2026-12-12T15:46:21.4760146Z 17: {"name":"oscillator_bank8","domain":"synthesis","partition":"one_voice_bank_per_tile","numeric":"integer_exact","jobs":32,"kernel_calls":32,"resident_bytes":0,"sram_state_bytes":96,"sram_scratch_bytes":512,"logical_s3_input_bytes":96,"logical_s3_output_bytes":16384,"logical_peer_payload_bytes":0,"stateless_state_transfer_bytes":0,"macs":65536,"scalar_ops":540672,"logical_kernel_input_bytes":0,"logical_kernel_output_bytes":16384,"logical_kernel_state_reads":917504,"logical_kernel_state_writes":262144,"result_crc32_le":"1e639fc2","state_crc32_le":"00000000","host_checks_passed":true,"details":{"voices":8,"samples":8192,"amplitude_q15_each":1000,"phase_modulus":4294967296,"table_bytes":512}},
+2026-12-12T15:46:21.4766169Z 17: {"name":"modal_bank8","domain":"synthesis","partition":"independent_instruments","numeric":"float_tolerance","jobs":32,"kernel_calls":32,"resident_bytes":0,"sram_state_bytes":160,"sram_scratch_bytes":2560,"logical_s3_input_bytes":160,"logical_s3_output_bytes":16384,"logical_peer_payload_bytes":0,"stateless_state_transfer_bytes":0,"macs":196608,"scalar_ops":0,"logical_kernel_input_bytes":32768,"logical_kernel_output_bytes":32768,"logical_kernel_state_reads":1310720,"logical_kernel_state_writes":524288,"result_crc32_le":"9b57956d","state_crc32_le":"00000000","host_checks_passed":true,"details":{"modes":8,"samples":8192,"impulses":16,"sample_rate_parameter":48000,"host_output_energy":8.9086796,"crc_cross_platform_exact":false}}
+2026-12-12T15:46:21.4769100Z 17: ]}
+2026-12-12T15:46:21.4769408Z 17/29 Test #17: compute_foundry ..................   Passed    0.24 sec
+2026-12-12T15:46:21.4770993Z test 18
+2026-12-12T15:46:21.4771561Z       Start 18: foundry_oracle
+2026-12-12T15:46:21.4772534Z 
+2026-12-12T15:46:21.4773671Z 18: Test command: C:\hostedtoolcache\windows\Python\3.15.2\x64\python3.exe "D:/a/espluster/espluster/runtime/compute/workloads/check_foundry.py" "D:/a/espluster/espluster/build/host/compute/Debug/compute_foundry.exe"
+2026-12-12T15:46:21.4774947Z 18: Working Directory: D:/a/espluster/espluster/build/host/compute
+2026-12-12T15:46:21.4775562Z 18: Test timeout computed to be: 10000000
+2026-12-12T15:46:22.5038900Z 18: {"biquad_double_energy": 1316.0063835370638, "float_workloads_verified": 3, "hardware_measured": false, "integer_output_crcs_verified": 7, "modal_double_energy": 8.90867584725893, "passed": true, "schema": "espl.compute.foundry.oracle.v1", "sdr_direct_dft_mean_power": 0.30001626469110276, "sdr_direct_dft_peak_bin": 8, "workload_accounts_verified": 10}
+2026-12-12T15:46:22.5114738Z 18/29 Test #18: foundry_oracle ...................   Passed    1.03 sec
+2026-12-12T15:46:22.5119353Z test 19
+2026-12-12T15:46:22.5120009Z       Start 19: qualification_capture
+2026-12-12T15:46:22.5121076Z 
+2026-12-12T15:46:22.5121675Z 19: Test command: C:\hostedtoolcache\windows\Python\3.15.2\x64\python3.exe "D:/a/espluster/espluster/runtime/compute/tests/test_qualification_capture.py"
+2026-12-12T15:46:22.5122394Z 19: Working Directory: D:/a/espluster/espluster/build/host/compute
+2026-12-12T15:46:22.5122666Z 19: Test timeout computed to be: 10000000
+2026-12-12T15:46:22.6933090Z 19: ................
+2026-12-12T15:46:22.6933546Z 19: ----------------------------------------------------------------------
+2026-12-12T15:46:22.6934264Z 19: Ran 16 tests in 0.089s
+2026-12-12T15:46:22.6934518Z 19: 
+2026-12-12T15:46:22.6934687Z 19: OK
+2026-12-12T15:46:22.7061647Z 19/29 Test #19: qualification_capture ............   Passed    0.19 sec
+2026-12-12T15:46:22.7065592Z test 20
+2026-12-12T15:46:22.7066196Z       Start 20: cost_model
+2026-12-12T15:46:22.7067146Z 
+2026-12-12T15:46:22.7068053Z 20: Test command: C:\hostedtoolcache\windows\Python\3.15.2\x64\python3.exe "D:/a/espluster/espluster/runtime/compute/workloads/cost_model.py" "--self-test" "--output" "D:/a/espluster/espluster/build/host/compute/cost-model.json"
+2026-12-12T15:46:22.7068941Z 20: Working Directory: D:/a/espluster/espluster/build/host/compute
+2026-12-12T15:46:22.7069215Z 20: Test timeout computed to be: 10000000
+2026-12-12T15:46:22.7844436Z 20: {"hardware_measured": false, "output": "D:\\a\\espluster\\espluster\\build\\host\\compute\\cost-model.json", "selfcheck": {"arithmetic_checks": 827, "hardware_measured": false, "passed": true}}
+2026-12-12T15:46:22.7923909Z 20/29 Test #20: cost_model .......................   Passed    0.09 sec
+2026-12-12T15:46:22.7928050Z test 21
+2026-12-12T15:46:22.7928706Z       Start 21: compute_resident_client
+2026-12-12T15:46:22.7929487Z 
+2026-12-12T15:46:22.7929840Z 21: Test command: D:\a\espluster\espluster\build\host\compute\Debug\compute_resident_client_tests.exe
+2026-12-12T15:46:22.7930453Z 21: Working Directory: D:/a/espluster/espluster/build/host/compute
+2026-12-12T15:46:22.7930772Z 21: Test timeout computed to be: 10000000
+2026-12-12T15:46:22.8544373Z 21: resident client cache=0 loss=0 slots=1070 jobs=2 final_crc=a045b652
+2026-12-12T15:46:22.8544920Z 21: resident client cache=0 loss=1 slots=1070 jobs=2 final_crc=a045b652
+2026-12-12T15:46:22.8545247Z 21: resident client cache=1 loss=0 slots=1070 jobs=2 final_crc=a045b652
+2026-12-12T15:46:22.8545556Z 21: resident client cache=1 loss=1 slots=1071 jobs=2 final_crc=a045b652
+2026-12-12T15:46:22.8546076Z 21: resident world client PASS: 19805 assertions; synthetic slots only
+2026-12-12T15:46:22.8560370Z 21/29 Test #21: compute_resident_client ..........   Passed    0.06 sec
+2026-12-12T15:46:22.8565007Z test 22
+2026-12-12T15:46:22.8565665Z       Start 22: resident_lab
+2026-12-12T15:46:22.8566646Z 
+2026-12-12T15:46:22.8567357Z 22: Test command: D:\a\espluster\espluster\build\host\compute\Debug\resident_lab.exe "demo" "D:/a/espluster/espluster/build/host/compute"
+2026-12-12T15:46:22.8567982Z 22: Working Directory: D:/a/espluster/espluster/build/host/compute
+2026-12-12T15:46:22.8568290Z 22: Test timeout computed to be: 10000000
+2026-12-12T15:46:22.9479799Z 22: resident laboratory PASS (native software only)
+2026-12-12T15:46:22.9498445Z 22/29 Test #22: resident_lab .....................   Passed    0.09 sec
+2026-12-12T15:46:22.9503196Z test 23
+2026-12-12T15:46:22.9503899Z       Start 23: fabric_core
+2026-12-12T15:46:22.9505258Z 
+2026-12-12T15:46:22.9505595Z 23: Test command: D:\a\espluster\espluster\build\host\compute\fabric\Debug\fabric_tests.exe
+2026-12-12T15:46:22.9506189Z 23: Working Directory: D:/a/espluster/espluster/build/host/compute/fabric
+2026-12-12T15:46:22.9506480Z 23: Test timeout computed to be: 10000000
+2026-12-12T15:46:23.0225291Z 23: PASS fabric core: 37001 assertions; bank metadata=22440 B, router=9400 B, FD=2088 B
+2026-12-12T15:46:23.0246760Z 23/29 Test #23: fabric_core ......................   Passed    0.07 sec
+2026-12-12T15:46:23.0251857Z test 24
+2026-12-12T15:46:23.0252537Z       Start 24: fabric_eval
+2026-12-12T15:46:23.0253489Z 
+2026-12-12T15:46:23.0254039Z 24: Test command: D:\a\espluster\espluster\build\host\compute\fabric\Debug\fabric_eval.exe
+2026-12-12T15:46:23.0254720Z 24: Working Directory: D:/a/espluster/espluster/build/host/compute/fabric
+2026-12-12T15:46:23.0255186Z 24: Test timeout computed to be: 10000000
+2026-12-12T15:46:23.1332109Z 24: {"evidence_kind":"host_model","physical_admission":false,"physical_goodput_mb_s":null,"physical_latency_us":null,"physical_energy_j":null,"profiles":[{"profile":"aux-hat","banks":2,"clients":4,"routed":true,"model_ticks":585,"request_reply_slot_count":1170,"unique_write_bytes":262144,"unique_read_bytes":262144,"accepted_ops":564,"replayed_ops":21,"completion_ticks_p50":1,"completion_ticks_p95":4,"completion_ticks_p99":4,"per_client_min_ops":141,"per_client_max_ops":141,"digest":"f743a745"},{"profile":"aux-devbase","banks":2,"clients":4,"routed":true,"model_ticks":585,"request_reply_slot_count":1170,"unique_write_bytes":262144,"unique_read_bytes":262144,"accepted_ops":564,"replayed_ops":21,"completion_ticks_p50":1,"completion_ticks_p95":4,"completion_ticks_p99":4,"per_client_min_ops":141,"per_client_max_ops":141,"digest":"f743a745"},{"profile":"dual-cordwood","banks":2,"clients":4,"routed":false,"model_ticks":585,"request_reply_slot_count":1170,"unique_write_bytes":262144,"unique_read_bytes":262144,"accepted_ops":564,"replayed_ops":21,"completion_ticks_p50":1,"completion_ticks_p95":1,"completion_ticks_p99":2,"per_client_min_ops":141,"per_client_max_ops":141,"digest":"f743a745"},{"profile":"quad-cordwood","banks":4,"clients":8,"routed":false,"model_ticks":1169,"request_reply_slot_count":2338,"unique_write_bytes":524288,"unique_read_bytes":524288,"accepted_ops":1128,"replayed_ops":41,"completion_ticks_p50":1,"completion_ticks_p95":1,"completion_ticks_p99":2,"per_client_min_ops":141,"per_client_max_ops":141,"digest":"d9b39dc5"}]}
+2026-12-12T15:46:23.1344597Z 24/29 Test #24: fabric_eval ......................   Passed    0.11 sec
+2026-12-12T15:46:23.1349468Z test 25
+2026-12-12T15:46:23.1350144Z       Start 25: wire_oracle
+2026-12-12T15:46:23.1352252Z 
+2026-12-12T15:46:23.1353255Z 25: Test command: C:\hostedtoolcache\windows\Python\3.15.2\x64\python3.exe "D:/a/espluster/espluster/runtime/fabric/tests/wire_oracle.py" "D:/a/espluster/espluster/build/host/compute/fabric/Debug/fabric_tests.exe"
+2026-12-12T15:46:23.1354466Z 25: Working Directory: D:/a/espluster/espluster/build/host/compute/fabric
+2026-12-12T15:46:23.1354952Z 25: Test timeout computed to be: 10000000
+2026-12-12T15:46:23.1691049Z 25: PASS independent ESPL v0 memory namespace golden vector: 4553504c000084000100640078563412030000000200000001000500ddccbbaa00000100fc430516000102ff80
+2026-12-12T15:46:23.1739718Z 25/29 Test #25: wire_oracle ......................   Passed    0.04 sec
+2026-12-12T15:46:23.1744648Z test 26
+2026-12-12T15:46:23.1745376Z       Start 26: profiles
+2026-12-12T15:46:23.1746416Z 
+2026-12-12T15:46:23.1746956Z 26: Test command: C:\hostedtoolcache\windows\Python\3.15.2\x64\python3.exe "D:/a/espluster/espluster/runtime/fabric/tools/check_profiles.py"
+2026-12-12T15:46:23.1747505Z 26: Working Directory: D:/a/espluster/espluster/build/host/compute/fabric
+2026-12-12T15:46:23.1747806Z 26: Test timeout computed to be: 10000000
+2026-12-12T15:46:23.2047367Z 26: PASS four unqualified logical board profiles
+2026-12-12T15:46:23.2092840Z 26/29 Test #26: profiles .........................   Passed    0.03 sec
+2026-12-12T15:46:23.2098864Z test 27
+2026-12-12T15:46:23.2099542Z       Start 27: compute_memory
+2026-12-12T15:46:23.2100863Z 
+2026-12-12T15:46:23.2101308Z 27: Test command: D:\a\espluster\espluster\build\host\compute\memory\Debug\compute_memory_tests.exe
+2026-12-12T15:46:23.2101893Z 27: Working Directory: D:/a/espluster/espluster/build/host/compute/memory
+2026-12-12T15:46:23.2102209Z 27: Test timeout computed to be: 10000000
+2026-12-12T15:46:23.2185724Z 27: memory: 11639 assertions PASS (host model only)
+2026-12-12T15:46:23.2197409Z 27/29 Test #27: compute_memory ...................   Passed    0.01 sec
+2026-12-12T15:46:23.2200805Z test 28
+2026-12-12T15:46:23.2201603Z       Start 28: compute_service_adversarial
+2026-12-12T15:46:23.2202282Z 
+2026-12-12T15:46:23.2202640Z 28: Test command: D:\a\espluster\espluster\build\host\compute\memory\Debug\compute_service_adversarial.exe
+2026-12-12T15:46:23.2203149Z 28: Working Directory: D:/a/espluster/espluster/build/host/compute/memory
+2026-12-12T15:46:23.2203429Z 28: Test timeout computed to be: 10000000
+2026-12-12T15:46:23.2269969Z 28: compute service adversarial: 241 checks PASS (host only)
+2026-12-12T15:46:23.2280704Z 28/29 Test #28: compute_service_adversarial ......   Passed    0.01 sec
+2026-12-12T15:46:23.2284276Z test 29
+2026-12-12T15:46:23.2284930Z       Start 29: compute_dual_bank
+2026-12-12T15:46:23.2285787Z 
+2026-12-12T15:46:23.2286156Z 29: Test command: D:\a\espluster\espluster\build\host\compute\memory\Debug\compute_dual_bank_tests.exe
+2026-12-12T15:46:23.2286839Z 29: Working Directory: D:/a/espluster/espluster/build/host/compute/memory
+2026-12-12T15:46:23.2287141Z 29: Test timeout computed to be: 10000000
+2026-12-12T15:46:23.2395895Z 29: handoff normal: 4097 dataset bytes; 960 staging bytes; 15 request/reply pairs; 30720 fixed-slot wire bytes (host model)
+2026-12-12T15:46:23.2396922Z 29: handoff queue-pressure: 4097 dataset bytes; 960 staging bytes; 16 request/reply pairs; 32768 fixed-slot wire bytes (host model)
+2026-12-12T15:46:23.2397854Z 29: dual-bank explicit handoff: 2264 assertions PASS; seven deterministic cases; no hardware timing claim
+2026-12-12T15:46:23.2409075Z 29/29 Test #29: compute_dual_bank ................   Passed    0.01 sec
+2026-12-12T15:46:23.2418826Z 
+2026-12-12T15:46:23.2418979Z 97% tests passed, 1 tests failed out of 29
+2026-12-12T15:46:23.2419196Z 
+2026-12-12T15:46:23.2419291Z Total Test time (real) =   7.06 sec
+2026-12-12T15:46:23.2419483Z 
+2026-12-12T15:46:23.2419584Z The following tests FAILED:
+2026-12-12T15:46:23.2424792Z 	 10 - graphics_independent_protocol (Failed)
+2026-12-12T15:46:23.2432857Z Errors while running CTest
+2026-12-12T15:46:23.3506947Z ##[error]Process completed with exit code 1.
+2026-12-12T15:46:23.3687198Z ##[group]Run actions/upload-artifact@v4
+2026-12-12T15:46:23.3687463Z with:
+2026-12-12T15:46:23.3687708Z   name: graphics-host-msvc-8f22ebe5eebeaf4821d29b8f533f201fa98240b4
+2026-12-12T15:46:23.3688311Z   path: build/host/Testing/Temporary/LastTest.log
+build/host/independent-protocol.json
+build/host/Debug/*.exe
+build/host/graphics_native_worker
+
+2026-12-12T15:46:23.3688796Z   if-no-files-found: warn
+2026-12-12T15:46:23.3688993Z   compression-level: 6
+2026-12-12T15:46:23.3689147Z   overwrite: false
+2026-12-12T15:46:23.3689302Z   include-hidden-files: false
+2026-12-12T15:46:23.3689474Z ##[endgroup]
+2026-12-12T15:46:23.5250876Z (node:1828) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-12T15:46:23.5251613Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-12T15:46:23.5358813Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-12-12T15:46:23.5362073Z The least common ancestor is D:\a\espluster\espluster\build\host. This will be the root directory of the artifact
+2026-12-12T15:46:23.5362834Z With the provided path, there will be 12 files uploaded
+2026-12-12T15:46:23.5367066Z Artifact name is valid!
+2026-12-12T15:46:23.5368468Z Root directory input is valid!
+2026-12-12T15:46:23.7365279Z Beginning upload of artifact content to blob storage
+2026-12-12T15:46:23.9223429Z (node:1828) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-12T15:46:24.0848301Z Uploaded bytes 2617414
+2026-12-12T15:46:24.1041561Z Finished uploading artifact content to blob storage!
+2026-12-12T15:46:24.1042465Z SHA256 digest of uploaded artifact zip is d10a4fce65014638e72caf2354ad2e2703bdff1a7623e422f47a58b54a0864eb
+2026-12-12T15:46:24.1044350Z Finalizing artifact upload
+2026-12-12T15:46:24.4316408Z Artifact graphics-host-msvc-8f22ebe5eebeaf4821d29b8f533f201fa98240b4.zip successfully finalized. Artifact ID 16624831740
+2026-12-12T15:46:24.4317618Z Artifact graphics-host-msvc-8f22ebe5eebeaf4821d29b8f533f201fa98240b4 has been successfully uploaded! Final size is 2617414 bytes. Artifact ID is 16624831740
+2026-12-12T15:46:24.4327087Z Artifact download URL: https://github.com/techrote/espluster/actions/runs/48993358611/artifacts/16624831740
+2026-12-12T15:46:24.4649237Z Post job cleanup.
+2026-12-12T15:46:24.5952613Z [command]"C:\Program Files\Git\bin\git.exe" version
+2026-12-12T15:46:24.6224986Z git version 2.56.1.windows.2
+2026-12-12T15:46:24.6279620Z Temporarily overriding HOME='D:\a\_temp\89ac4f5c-e548-48ff-95b5-bd3ed1a19e1f' before making global git config changes
+2026-12-12T15:46:24.6280539Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-12T15:46:24.6287830Z [command]"C:\Program Files\Git\bin\git.exe" config --global --add safe.directory D:\a\espluster\espluster
+2026-12-12T15:46:24.6617754Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp core\.sshCommand
+2026-12-12T15:46:24.6958379Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\""
+2026-12-12T15:46:25.2070962Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-12T15:46:25.2356046Z http.https://github.com/.extraheader
+2026-12-12T15:46:25.2395091Z [command]"C:\Program Files\Git\bin\git.exe" config --local --unset-all http.https://github.com/.extraheader
+2026-12-12T15:46:25.2706345Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "sh -c \"git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :\""
+2026-12-12T15:46:25.7236196Z [command]"C:\Program Files\Git\bin\git.exe" config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-12T15:46:25.7546372Z [command]"C:\Program Files\Git\bin\git.exe" submodule foreach --recursive "git config --local --show-origin --name-only --get-regexp remote.origin.url"
+2026-12-12T15:46:26.2335135Z Cleaning up orphan processes
+2026-12-12T15:46:26.2819608Z Terminate orphan process: pid (6400) (vctip)
+2026-12-12T15:46:26.2860751Z Terminate orphan process: pid (1976) (MSBuild)
+2026-12-12T15:46:26.2912100Z Terminate orphan process: pid (1960) (MSBuild)
+2026-12-12T15:46:26.3003597Z Terminate orphan process: pid (3756) (MSBuild)
+2026-12-12T15:46:26.3072221Z Terminate orphan process: pid (8428) (conhost)
+2026-12-12T15:46:26.3205889Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

@@ -1,0 +1,49 @@
+
+/workspace/scratch/947e19ae760a/espluster/build/delivery-inputs/artifacts/s3-accelerator/espluster_s3_graphics_accelerator.elf:     file format elf32-xtensa-le
+
+
+Disassembly of section .iram0.vectors:
+
+Disassembly of section .iram0.text:
+
+Disassembly of section .flash.text:
+
+4200e47c <gxk_blend565>:
+4200e47c:	006136               	entry	a1, 48
+4200e47f:	016122               	s32i	a2, a1, 4
+4200e482:	026132               	s32i	a3, a1, 8
+4200e485:	746060               	extui	a6, a6, 0, 8
+4200e488:	c92481               	l32r	a8, 42000918 <_stext+0x8f8> (100000 <UserFrameTotalSize+0xfff00>)
+4200e48b:	433857               	bltu	a8, a5, 4200e4d2 <gxk_blend565+0x56>
+4200e48e:	80d550               	add	a13, a5, a5
+4200e491:	04cd                	mov.n	a12, a4
+4200e493:	03bd                	mov.n	a11, a3
+4200e495:	02ad                	mov.n	a10, a2
+4200e497:	ffb265               	call8	4200dfbc <pair>
+4200e49a:	31a9                	s32i.n	a10, a1, 12
+4200e49c:	0a7d                	mov.n	a7, a10
+4200e49e:	034a56               	bnez	a10, 4200e4d6 <gxk_blend565+0x5a>
+4200e4a1:	0009c6               	j	4200e4cc <gxk_blend565+0x50>
+4200e4a4:	277a                	add.n	a2, a7, a7
+4200e4a6:	903740               	addx2	a3, a7, a4
+4200e4a9:	1188                	l32i.n	a8, a1, 4
+4200e4ab:	90a780               	addx2	a10, a7, a8
+4200e4ae:	102a65               	call8	4201e754 <be16>
+4200e4b1:	01a9                	s32i.n	a10, a1, 0
+4200e4b3:	2188                	l32i.n	a8, a1, 8
+4200e4b5:	a82a                	add.n	a10, a8, a2
+4200e4b7:	1029e5               	call8	4201e754 <be16>
+4200e4ba:	06cd                	mov.n	a12, a6
+4200e4bc:	0abd                	mov.n	a11, a10
+4200e4be:	01a8                	l32i.n	a10, a1, 0
+4200e4c0:	ffbfa5               	call8	4200e0bc <blend_packed>
+4200e4c3:	0abd                	mov.n	a11, a10
+4200e4c5:	03ad                	mov.n	a10, a3
+4200e4c7:	102a25               	call8	4201e768 <put16>
+4200e4ca:	771b                	addi.n	a7, a7, 1
+4200e4cc:	d43757               	bltu	a7, a5, 4200e4a4 <gxk_blend565+0x28>
+4200e4cf:	0000c6               	j	4200e4d6 <gxk_blend565+0x5a>
+4200e4d2:	280c                	movi.n	a8, 2
+4200e4d4:	3189                	s32i.n	a8, a1, 12
+4200e4d6:	3128                	l32i.n	a2, a1, 12
+4200e4d8:	f01d                	retw.n

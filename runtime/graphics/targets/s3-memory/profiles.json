@@ -1,0 +1,16 @@
+{
+  "schema": "espluster.graphics.psram-profiles.v1",
+  "sdk": "ESP-IDF v5.5.1",
+  "sdk_commit": "fcae32885b0296b32044cb99ecbdc50d98dddb83",
+  "physical_qualification": false,
+  "profiles": [
+    {"id":"s3-internal-control","overlay":null,"mode":"none","psram_mhz":0,"flash_mhz":40,"hardware_condition":"Any individually identified stock ESP32-S3 with compatible quad flash; no PSRAM presumed"},
+    {"id":"s3-quad40","overlay":"sdkconfig.quad40","mode":"quad","psram_mhz":40,"flash_mhz":40,"hardware_condition":"Exact F4R4 board identified; FH4R2 Matrix and RH2/R2 GEEK candidates"},
+    {"id":"s3-quad80","overlay":"sdkconfig.quad80","mode":"quad","psram_mhz":80,"flash_mhz":80,"hardware_condition":"Exact F4R4 board identified with flash and PSRAM rated for requested clocks"},
+    {"id":"s3-quad120-conditional","overlay":"sdkconfig.quad120-conditional","mode":"quad","psram_mhz":120,"flash_mhz":40,"hardware_condition":"Explicit individually admitted F4R4 board; supported SDK pairing is not board stability evidence","isolated_clock_campaign":true},
+    {"id":"s3-octal40","overlay":"sdkconfig.octal40","mode":"octal","psram_mhz":40,"flash_mhz":40,"hardware_condition":"Exact F4R8 board identified, matching voltage and octal PSRAM arrangement"},
+    {"id":"s3-octal80","overlay":"sdkconfig.octal80","mode":"octal","psram_mhz":80,"flash_mhz":80,"hardware_condition":"Exact F4R8 board identified with flash and PSRAM rated for requested clocks"},
+    {"id":"s3-octal120-experimental","overlay":"sdkconfig.octal120-EXPERIMENTAL","mode":"octal","psram_mhz":120,"flash_mhz":120,"hardware_condition":"F4R8 with verified 120MHz/HPM-capable flash and octal PSRAM, finite thermal/integrity campaign and recovery image","isolated_clock_campaign":true,"idf_experimental_required":true,"temperature_tuning_required":true}
+  ],
+  "not_admitted": ["Unknown SuperMini memory identity","Classic ESP32 PSRAM at120MHz","Octal flash board using these F4R8 defaults","ESP8266 ordinary native memory-mapped PSRAM","Flash80MHz plus quadPSRAM120MHz pairing"]
+}

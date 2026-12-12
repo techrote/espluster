@@ -1,0 +1,91 @@
+
+/workspace/scratch/947e19ae760a/espluster/build/delivery-inputs/artifacts/s3-accelerator/espluster_s3_graphics_accelerator.elf:     file format elf32-xtensa-le
+
+
+Disassembly of section .iram0.vectors:
+
+Disassembly of section .iram0.text:
+
+Disassembly of section .flash.text:
+
+4200e1c0 <gxk_palette_expand>:
+4200e1c0:	006136        	entry	a1, 48
+4200e1c3:	05dd      	mov.n	a13, a5
+4200e1c5:	0159      	s32i.n	a5, a1, 0
+4200e1c7:	04cd      	mov.n	a12, a4
+4200e1c9:	03bd      	mov.n	a11, a3
+4200e1cb:	02ad      	mov.n	a10, a2
+4200e1cd:	ffe125        	call8	4200dfe0 <palette_args>
+4200e1d0:	0a5d      	mov.n	a5, a10
+4200e1d2:	0b2a56        	bnez	a10, 4200e288 <gxk_palette_expand+0xc8>
+4200e1d5:	0a8d      	mov.n	a8, a10
+4200e1d7:	11a9      	s32i.n	a10, a1, 4
+4200e1d9:	001d46        	j	4200e252 <gxk_palette_expand+0x92>
+4200e1dc:	928a      	add.n	a9, a2, a8
+4200e1de:	000972        	l8ui	a7, a9, 0
+4200e1e1:	907730        	addx2	a7, a7, a3
+4200e1e4:	f81b      	addi.n	a15, a8, 1
+4200e1e6:	92fa      	add.n	a9, a2, a15
+4200e1e8:	0009e2        	l8ui	a14, a9, 0
+4200e1eb:	90ee30        	addx2	a14, a14, a3
+4200e1ee:	d82b      	addi.n	a13, a8, 2
+4200e1f0:	92da      	add.n	a9, a2, a13
+4200e1f2:	0009c2        	l8ui	a12, a9, 0
+4200e1f5:	90cc30        	addx2	a12, a12, a3
+4200e1f8:	b83b      	addi.n	a11, a8, 3
+4200e1fa:	92ba      	add.n	a9, a2, a11
+4200e1fc:	0009a2        	l8ui	a10, a9, 0
+4200e1ff:	90aa30        	addx2	a10, a10, a3
+4200e202:	988a      	add.n	a9, a8, a8
+4200e204:	908840        	addx2	a8, a8, a4
+4200e207:	000752        	l8ui	a5, a7, 0
+4200e20a:	004852        	s8i	a5, a8, 0
+4200e20d:	891b      	addi.n	a8, a9, 1
+4200e20f:	848a      	add.n	a8, a4, a8
+4200e211:	010772        	l8ui	a7, a7, 1
+4200e214:	004872        	s8i	a7, a8, 0
+4200e217:	90ff40        	addx2	a15, a15, a4
+4200e21a:	000e82        	l8ui	a8, a14, 0
+4200e21d:	004f82        	s8i	a8, a15, 0
+4200e220:	893b      	addi.n	a8, a9, 3
+4200e222:	848a      	add.n	a8, a4, a8
+4200e224:	010ee2        	l8ui	a14, a14, 1
+4200e227:	0048e2        	s8i	a14, a8, 0
+4200e22a:	90dd40        	addx2	a13, a13, a4
+4200e22d:	000c82        	l8ui	a8, a12, 0
+4200e230:	004d82        	s8i	a8, a13, 0
+4200e233:	895b      	addi.n	a8, a9, 5
+4200e235:	848a      	add.n	a8, a4, a8
+4200e237:	010cc2        	l8ui	a12, a12, 1
+4200e23a:	0048c2        	s8i	a12, a8, 0
+4200e23d:	90bb40        	addx2	a11, a11, a4
+4200e240:	000a82        	l8ui	a8, a10, 0
+4200e243:	004b82        	s8i	a8, a11, 0
+4200e246:	997b      	addi.n	a9, a9, 7
+4200e248:	949a      	add.n	a9, a4, a9
+4200e24a:	010a82        	l8ui	a8, a10, 1
+4200e24d:	004982        	s8i	a8, a9, 0
+4200e250:	068d      	mov.n	a8, a6
+4200e252:	684b      	addi.n	a6, a8, 4
+4200e254:	0198      	l32i.n	a9, a1, 0
+4200e256:	82b967        	bgeu	a9, a6, 4200e1dc <gxk_palette_expand+0x1c>
+4200e259:	1158      	l32i.n	a5, a1, 4
+4200e25b:	09cd      	mov.n	a12, a9
+4200e25d:	000906        	j	4200e285 <gxk_palette_expand+0xc5>
+4200e260:	b28a      	add.n	a11, a2, a8
+4200e262:	000ba2        	l8ui	a10, a11, 0
+4200e265:	988a      	add.n	a9, a8, a8
+4200e267:	90d840        	addx2	a13, a8, a4
+4200e26a:	90aa30        	addx2	a10, a10, a3
+4200e26d:	000aa2        	l8ui	a10, a10, 0
+4200e270:	004da2        	s8i	a10, a13, 0
+4200e273:	000ba2        	l8ui	a10, a11, 0
+4200e276:	991b      	addi.n	a9, a9, 1
+4200e278:	949a      	add.n	a9, a4, a9
+4200e27a:	90aa30        	addx2	a10, a10, a3
+4200e27d:	010aa2        	l8ui	a10, a10, 1
+4200e280:	0049a2        	s8i	a10, a9, 0
+4200e283:	881b      	addi.n	a8, a8, 1
+4200e285:	d738c7        	bltu	a8, a12, 4200e260 <gxk_palette_expand+0xa0>
+4200e288:	052d      	mov.n	a2, a5
+4200e28a:	f01d      	retw.n

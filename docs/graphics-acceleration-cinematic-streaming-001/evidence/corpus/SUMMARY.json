@@ -1,0 +1,73 @@
+[
+  {
+    "population": "corpus-screen",
+    "manifest_sha256": "f4eb8e91eb5a828835001aa13c05991af062261cf335a44fe8fbfa259b3010a5",
+    "clips": 18,
+    "frames": 360,
+    "unique_reference_hashes": 357,
+    "source_pins": {
+      "scalar": "1e579c617395fd44cb869ee819696d10527cc40b",
+      "native_adapter": "7573580ba0296506f0e0ddccf39cabaf5da3944b",
+      "generator_sha256": "41e6691961616d9820047391c4ed88e257ac2464b7268e14ef3597976e31d658",
+      "capture_sha256": "4d918f08e7097ae6ff07e4ade1faeaa11061a2fcf6a049af24b68af5b01bce02"
+    },
+    "clip_ids": [
+      "crystal-run-corridor-1s-20fps",
+      "crystal-run-complex-1s-20fps",
+      "crystal-run-curve-1s-20fps",
+      "crystal-run-rotate360-1s-20fps",
+      "roofed-atlas-curve-1s-20fps",
+      "roofed-atlas-stacked-1s-20fps",
+      "roofed-atlas-pitch-1s-20fps",
+      "roofed-atlas-rotate180-1s-20fps",
+      "longwood-forward-1s-20fps",
+      "longwood-rotate90-1s-20fps",
+      "longwood-near-wall-1s-20fps",
+      "longwood-lighting-1s-20fps",
+      "synthetic-panels-1s-20fps",
+      "synthetic-text-scroll-1s-20fps",
+      "synthetic-particles-1s-20fps",
+      "synthetic-cellular-1s-20fps",
+      "synthetic-texture-1s-20fps",
+      "synthetic-entropy-1s-20fps"
+    ]
+  },
+  {
+    "population": "corpus-staged",
+    "manifest_sha256": "70f0fb34bfa249edc3ef827cd94f6ff85fa72261a5960637bfbc731efe56a5d1",
+    "clips": 9,
+    "frames": 750,
+    "unique_reference_hashes": 600,
+    "source_pins": {
+      "scalar": "1e579c617395fd44cb869ee819696d10527cc40b",
+      "native_adapter": "7573580ba0296506f0e0ddccf39cabaf5da3944b",
+      "generator_sha256": "1642006235543af11d403b1c00c40cdddd18b50c4151c729c51b409177ea23e2",
+      "capture_sha256": "4dcc4affc2cff9c98d6700addceb45b3c0e329e416adf72a2af166aa6ae61994"
+    },
+    "clip_ids": [
+      "crystal-run-curve-3s-30fps",
+      "crystal-run-curve-5s-20fps",
+      "crystal-run-curve-1s-60fps",
+      "roofed-atlas-curve-3s-30fps",
+      "roofed-atlas-curve-5s-20fps",
+      "roofed-atlas-curve-1s-60fps",
+      "longwood-curve-3s-30fps",
+      "longwood-curve-5s-20fps",
+      "longwood-curve-1s-60fps"
+    ]
+  },
+  {
+    "population": "corpus-photography",
+    "manifest_sha256": "cd0fdc96d301da24f216f9ff297faef699dec5df48e301c57b020e8450262874",
+    "clips": 1,
+    "frames": 20,
+    "unique_reference_hashes": 20,
+    "source_pins": {
+      "photograph_sha256": "2418889d0d83962d51facc3832b55cf1849690018a1e873d1c551146555cd02f",
+      "generator_sha256": "3d802c5371dcf957b76a92190df95b08f639199c67b9ce64b4b95315121ff88b"
+    },
+    "clip_ids": [
+      "nasa-astronaut-pan-1s-20fps"
+    ]
+  }
+]

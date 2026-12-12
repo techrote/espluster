@@ -1,0 +1,1318 @@
+{
+  "schema": "espluster.graphics.independent-package-audit.v1",
+  "status": "PASS_NO_CONCRETE_BLOCKER_FOUND",
+  "measurement_class": "host_artifact_integrity_and_source_review",
+  "physical_measurements": false,
+  "auditor": "Specialist A \u2014 display transport; independent review of director-owned package producer and collected artifacts",
+  "selected_runtime_and_binary_source_commit": "61a714ed597226d3be3168f315a396ae38f89e7b",
+  "selected_source_tree": "61d5893784bd41600562214ed6b52b3017e09bf4",
+  "audit_record_written_after_completed_checks": true,
+  "workspace_artifact_root_relative_to_repository": "build/delivery-inputs/artifacts",
+  "delivered_artifact_root_relative_to_package": "artifacts",
+  "scope": {
+    "reviewed_source_files": [
+      {
+        "path": "runtime/graphics/tools/package_evaluator.py",
+        "sha256": "68b1e2942941ab1dcf9a45587fc05e069b50002df4d197cea1de5afb04d2a73b"
+      },
+      {
+        "path": "runtime/graphics/tools/offline_evaluate.py",
+        "sha256": "afd21a75dc7e889427b1a3d98f9ac0ee6c6420d425539d76d1001e1d2790a560"
+      },
+      {
+        "path": "runtime/graphics/tools/collect_host.py",
+        "sha256": "3b61649ea9f847fc24d9a679f904f21b2c09d6fd92c3f3eb483f7f699676a60d"
+      }
+    ],
+    "package_producer_revision_state_at_review": "Uncommitted delivery-only changes reviewed by content SHA256; director will commit before package production.",
+    "runtime_archive_source": "61a714ed597226d3be3168f315a396ae38f89e7b",
+    "reports_and_producer_source": "Later clean delivery-only commit, recorded by package SOURCE-MAP.json at production.",
+    "source_edits_during_audit": false,
+    "windows_executables_executed_in_this_audit": false,
+    "ports_opened": false,
+    "flashing_or_reset": false
+  },
+  "host_msvc": {
+    "receipt_path": "host-msvc/host-package/receipt.json",
+    "receipt_sha256": "133b64b1884ccadfb3ea9b93b6b0ccf2489f443541d174133e68c9b7b1fc0322",
+    "receipt_source_commit": "61a714ed597226d3be3168f315a396ae38f89e7b",
+    "compiled_worker_identity": {
+      "source_commit": "61a714ed597226d3be3168f315a396ae38f89e7b",
+      "measurement_class": "compiled-host",
+      "protocol": "ESPLv0/RG01",
+      "physical_measurements": false
+    },
+    "receipt_file_count_verified": 32,
+    "receipt_files": [
+      {
+        "artifact_relative_path": "host-msvc/host-package/CMakeCache.txt",
+        "bytes": 16994,
+        "expected_sha256": "dfcc6e822d8e44a982eb94f005ede805745c6b99ccf49e0c2744fe9d275bb675",
+        "observed_sha256": "dfcc6e822d8e44a982eb94f005ede805745c6b99ccf49e0c2744fe9d275bb675",
+        "hash_and_size_match": true
+      },
+      {
+        "artifact_relative_path": "host-msvc/host-package/independent-protocol.json",
+        "bytes": 331,
+        "expected_sha256": "f8e9580f8d927d1f70f5472ae1af5f4e768aa47c051a48e8017a17b7e1c4a654",
+        "observed_sha256": "f8e9580f8d927d1f70f5472ae1af5f4e768aa47c051a48e8017a17b7e1c4a654",
+        "hash_and_size_match": true
+      },
+      {
+        "artifact_relative_path": "host-msvc/host-package/Debug/graphics_codec_tests.exe",
+        "bytes": 777216,
+        "expected_sha256": "a78c7887d3e64e16ec2938ca37f5af1699ebfdbee066613f6f4fb163513e901e",
+        "observed_sha256": "a78c7887d3e64e16ec2938ca37f5af1699ebfdbee066613f6f4fb163513e901e",
+        "hash_and_size_match": true
+      },
+      {
+        "artifact_relative_path": "host-msvc/host-package/Debug/graphics_display_tests.exe",
+        "bytes": 829440,
+        "expected_sha256": "1c4d0c33d00bcafb65da672101e2b07d25823a2fe83b72bd9702067eb18492a8",
+        "observed_sha256": "1c4d0c33d00bcafb65da672101e2b07d25823a2fe83b72bd9702067eb18492a8",
+        "hash_and_size_match": true
+      },
+      {
+        "artifact_relative_path": "host-msvc/host-package/Debug/graphics_flash_bank_tests.exe",
+        "bytes": 794624,
+        "expected_sha256": "03e30e52107b0cace1482a27cf83af265976ee600bfed3c4415385424ba8b49c",
+        "observed_sha256": "03e30e52107b0cace1482a27cf83af265976ee600bfed3c4415385424ba8b49c",
+        "hash_and_size_match": true
+      },
+      {
+        "artifact_relative_path": "host-msvc/host-package/Debug/graphics_kernel_benchmark.exe",
+        "bytes": 775168,
+        "expected_sha256": "a5477903ad793cd803def368a2058c931626d384d11dc4eed7799695ff399382",
+        "observed_sha256": "a5477903ad793cd803def368a2058c931626d384d11dc4eed7799695ff399382",
+        "hash_and_size_match": true
+      },
+      {
+        "artifact_relative_path": "host-msvc/host-package/Debug/graphics_kernel_tests.exe",
+        "bytes": 784896,
+        "expected_sha256": "52700c521155062182689a7ab1d69ddc72c8edc8d6422f8db5435ab20f0df06d",
+        "observed_sha256": "52700c521155062182689a7ab1d69ddc72c8edc8d6422f8db5435ab20f0df06d",
+        "hash_and_size_match": true
+      },
+      {
+        "artifact_relative_path": "host-msvc/host-package/Debug/graphics_memory_console_tests.exe",
+        "bytes": 778752,
+        "expected_sha256": "e21eaec8aac2988cb9b2e8e80b1fb70d48d2a8066933c20a93e3ca881b147bc7",
+        "observed_sha256": "e21eaec8aac2988cb9b2e8e80b1fb70d48d2a8066933c20a93e3ca881b147bc7",
+        "hash_and_size_match": true
+      },
+      {
+        "artifact_relative_path": "host-msvc/host-package/Debug/graphics_memory_tests.exe",
+        "bytes": 790016,
+        "expected_sha256": "e5506d87cdf2077587313f42613bc32d21221ae999810eac280a3210b564ca2e",
+        "observed_sha256": "e5506d87cdf2077587313f42613bc32d21221ae999810eac280a3210b564ca2e",
+        "hash_and_size_match": true
+      },
+      {
+        "artifact_relative_path": "host-msvc/host-package/Debug/graphics_native_worker.exe",
+        "bytes": 883712,
+        "expected_sha256": "b2cd6dd5e22479f45aec9c7155e916b85bf0797156ce54e66de7f7952a3e9f70",
+        "observed_sha256": "b2cd6dd5e22479f45aec9c7155e916b85bf0797156ce54e66de7f7952a3e9f70",
+        "hash_and_size_match": true
+      },
+      {
+        "artifact_relative_path": "host-msvc/host-package/Debug/graphics_resident_tests.exe",
+        "bytes": 838144,
+        "expected_sha256": "89655cec97e9c954cc4ff738e06781eca55609c39f1d8bafadcd9c6b20264165",
+        "observed_sha256": "89655cec97e9c954cc4ff738e06781eca55609c39f1d8bafadcd9c6b20264165",
+        "hash_and_size_match": true
+      },
+      {
+        "artifact_relative_path": "host-msvc/host-package/Debug/graphics_scheduler_tests.exe",
+        "bytes": 806400,
+        "expected_sha256": "eac09d33d4076cd10be7b5e62d3a85c7810201f64a2d70c68166a7061f7bef92",
+        "observed_sha256": "eac09d33d4076cd10be7b5e62d3a85c7810201f64a2d70c68166a7061f7bef92",
+        "hash_and_size_match": true
+      },
+      {
+        "artifact_relative_path": "host-msvc/host-package/Debug/graphics_service_tests.exe",
+        "bytes": 902656,
+        "expected_sha256": "0ba8732a408c3db65a18989b696f10a4f3201b05d14627ced536d734f21a2870",
+        "observed_sha256": "0ba8732a408c3db65a18989b696f10a4f3201b05d14627ced536d734f21a2870",
+        "hash_and_size_match": true
+      },
+      {
+        "artifact_relative_path": "host-msvc/host-package/Debug/graphics_temporal_tests.exe",
+        "bytes": 782336,
+        "expected_sha256": "f34109413fa6b3f1ffedb6971df82ec1b0b83a2fe3de2b4f828e284f0d8b7b73",
+        "observed_sha256": "f34109413fa6b3f1ffedb6971df82ec1b0b83a2fe3de2b4f828e284f0d8b7b73",
+        "hash_and_size_match": true
+      },
+      {
+        "artifact_relative_path": "host-msvc/host-package/CMakeFiles/4.5.0/CMakeCCompiler.cmake",
+        "bytes": 3352,
+        "expected_sha256": "5a1dc27546e2c82211b2225db9eab712f0df5298e1eda10ace2b79256ab03c10",
+        "observed_sha256": "5a1dc27546e2c82211b2225db9eab712f0df5298e1eda10ace2b79256ab03c10",
+        "hash_and_size_match": true
+      },
+      {
+        "artifact_relative_path": "host-msvc/host-package/CMakeFiles/4.5.0/CMakeCXXCompiler.cmake",
+        "bytes": 6588,
+        "expected_sha256": "0b3afc2b0a7ee1659901caa2580973089e0e8e6e42feac7d95fc2c5770966007",
+        "observed_sha256": "0b3afc2b0a7ee1659901caa2580973089e0e8e6e42feac7d95fc2c5770966007",
+        "hash_and_size_match": true
+      },
+      {
+        "artifact_relative_path": "host-msvc/host-package/CMakeFiles/4.5.0/CompilerIdC/CompilerIdC.exe",
+        "bytes": 15360,
+        "expected_sha256": "9245200ce092b82b6a9acb3efbc4c9f4937bb631bb4cfe0132de951c4623a447",
+        "observed_sha256": "9245200ce092b82b6a9acb3efbc4c9f4937bb631bb4cfe0132de951c4623a447",
+        "hash_and_size_match": true
+      },
+      {
+        "artifact_relative_path": "host-msvc/host-package/CMakeFiles/4.5.0/CompilerIdCXX/CompilerIdCXX.exe",
+        "bytes": 15360,
+        "expected_sha256": "691875f0f96e2f1f878fef3d2bc38f27ef3d7e6faca16ad008237c10fc46619b",
+        "observed_sha256": "691875f0f96e2f1f878fef3d2bc38f27ef3d7e6faca16ad008237c10fc46619b",
+        "hash_and_size_match": true
+      },
+      {
+        "artifact_relative_path": "host-msvc/host-package/compute/Debug/compute_client_demo_tests.exe",
+        "bytes": 884736,
+        "expected_sha256": "51ad985e940ad4a1914ed283a140e35ee99fd2dfca83bfdc281e3c040d50cf57",
+        "observed_sha256": "51ad985e940ad4a1914ed283a140e35ee99fd2dfca83bfdc281e3c040d50cf57",
+        "hash_and_size_match": true
+      },
+      {
+        "artifact_relative_path": "host-msvc/host-package/compute/Debug/compute_fir_client_tests.exe",
+        "bytes": 897536,
+        "expected_sha256": "0d06a8d2bc6c022892e7065d7d92d82e3b0d6d84ef2fac50aa7e2ccea1ad0ab4",
+        "observed_sha256": "0d06a8d2bc6c022892e7065d7d92d82e3b0d6d84ef2fac50aa7e2ccea1ad0ab4",
+        "hash_and_size_match": true
+      },
+      {
+        "artifact_relative_path": "host-msvc/host-package/compute/Debug/compute_foundry.exe",
+        "bytes": 818176,
+        "expected_sha256": "8f5b88f70ccb37704d5058900adab16d1e2d7f594ab1320727af84e8d5493da5",
+        "observed_sha256": "8f5b88f70ccb37704d5058900adab16d1e2d7f594ab1320727af84e8d5493da5",
+        "hash_and_size_match": true
+      },
+      {
+        "artifact_relative_path": "host-msvc/host-package/compute/Debug/compute_kernel_tests.exe",
+        "bytes": 878592,
+        "expected_sha256": "7012e21c93b4d3c68ed0a24913d015c37d629df19cb73de6258bb09d5786d50b",
+        "observed_sha256": "7012e21c93b4d3c68ed0a24913d015c37d629df19cb73de6258bb09d5786d50b",
+        "hash_and_size_match": true
+      },
+      {
+        "artifact_relative_path": "host-msvc/host-package/compute/Debug/compute_resident_client_tests.exe",
+        "bytes": 884736,
+        "expected_sha256": "4b26bd42421913deb9ffb7022a49e0fa2e35defdff6c5dde04d50955abd35f55",
+        "observed_sha256": "4b26bd42421913deb9ffb7022a49e0fa2e35defdff6c5dde04d50955abd35f55",
+        "hash_and_size_match": true
+      },
+      {
+        "artifact_relative_path": "host-msvc/host-package/compute/Debug/compute_service_tests.exe",
+        "bytes": 959488,
+        "expected_sha256": "0b9ca66a7d25d05d0e91f207bb3805614e2f2a3f5ac197e8523de9228a085f11",
+        "observed_sha256": "0b9ca66a7d25d05d0e91f207bb3805614e2f2a3f5ac197e8523de9228a085f11",
+        "hash_and_size_match": true
+      },
+      {
+        "artifact_relative_path": "host-msvc/host-package/compute/Debug/compute_transport_tests.exe",
+        "bytes": 782848,
+        "expected_sha256": "540092214b0759f3047e7d2f698049be0fb41a244f929d9927fdfc39ee0bdfb3",
+        "observed_sha256": "540092214b0759f3047e7d2f698049be0fb41a244f929d9927fdfc39ee0bdfb3",
+        "hash_and_size_match": true
+      },
+      {
+        "artifact_relative_path": "host-msvc/host-package/compute/Debug/resident_lab.exe",
+        "bytes": 960512,
+        "expected_sha256": "37d3b40ae50e490688c31a0d4454ac7149d1429aae995619d2756cbded64564a",
+        "observed_sha256": "37d3b40ae50e490688c31a0d4454ac7149d1429aae995619d2756cbded64564a",
+        "hash_and_size_match": true
+      },
+      {
+        "artifact_relative_path": "host-msvc/host-package/compute/fabric/Debug/fabric_eval.exe",
+        "bytes": 792064,
+        "expected_sha256": "aaec892b087f8b9eb8862660bac5c818f5a8dd3790af17f706a7bcd10f0d7b57",
+        "observed_sha256": "aaec892b087f8b9eb8862660bac5c818f5a8dd3790af17f706a7bcd10f0d7b57",
+        "hash_and_size_match": true
+      },
+      {
+        "artifact_relative_path": "host-msvc/host-package/compute/fabric/Debug/fabric_tests.exe",
+        "bytes": 875520,
+        "expected_sha256": "7f46ef4e252253417b68b13bbed674a3c2a3a67508c4afaa885ea8da71f8234a",
+        "observed_sha256": "7f46ef4e252253417b68b13bbed674a3c2a3a67508c4afaa885ea8da71f8234a",
+        "hash_and_size_match": true
+      },
+      {
+        "artifact_relative_path": "host-msvc/host-package/compute/memory/Debug/compute_dual_bank_tests.exe",
+        "bytes": 810496,
+        "expected_sha256": "92a4b32dd3790360b827a46910188d76c70b8be09e855d9c848000ef252e93bf",
+        "observed_sha256": "92a4b32dd3790360b827a46910188d76c70b8be09e855d9c848000ef252e93bf",
+        "hash_and_size_match": true
+      },
+      {
+        "artifact_relative_path": "host-msvc/host-package/compute/memory/Debug/compute_memory_tests.exe",
+        "bytes": 824832,
+        "expected_sha256": "f1aef8f0f75d617cb99d2246f3ec5f2d204d2984cee43be5868e866c87f6b788",
+        "observed_sha256": "f1aef8f0f75d617cb99d2246f3ec5f2d204d2984cee43be5868e866c87f6b788",
+        "hash_and_size_match": true
+      },
+      {
+        "artifact_relative_path": "host-msvc/host-package/compute/memory/Debug/compute_service_adversarial.exe",
+        "bytes": 888832,
+        "expected_sha256": "952e09637fc4417166026ca89e1d9bdd0124ad3be9a018c7c9cfd6f14fd8c5eb",
+        "observed_sha256": "952e09637fc4417166026ca89e1d9bdd0124ad3be9a018c7c9cfd6f14fd8c5eb",
+        "hash_and_size_match": true
+      },
+      {
+        "artifact_relative_path": "host-msvc/host-package/Testing/Temporary/LastTest.log",
+        "bytes": 46200,
+        "expected_sha256": "7a97c0c1a96482f3052d3f506e1d5f135210564b81e391f29e4bb5c87cff7861",
+        "observed_sha256": "7a97c0c1a96482f3052d3f506e1d5f135210564b81e391f29e4bb5c87cff7861",
+        "hash_and_size_match": true
+      }
+    ],
+    "offline_required_executable_count": 11,
+    "executable_discovery_and_pe_imports": [
+      {
+        "executable": "graphics_resident_tests",
+        "artifact_relative_path": "host-msvc/host-package/Debug/graphics_resident_tests.exe",
+        "matching_paths_observed": 1,
+        "command_argv_from_repository_root": [
+          "objdump",
+          "-p",
+          "build/delivery-inputs/artifacts/host-msvc/host-package/Debug/graphics_resident_tests.exe"
+        ],
+        "dll_imports_observed": [
+          "KERNEL32.dll"
+        ],
+        "msvc_runtime_dll_required": false
+      },
+      {
+        "executable": "graphics_codec_tests",
+        "artifact_relative_path": "host-msvc/host-package/Debug/graphics_codec_tests.exe",
+        "matching_paths_observed": 1,
+        "command_argv_from_repository_root": [
+          "objdump",
+          "-p",
+          "build/delivery-inputs/artifacts/host-msvc/host-package/Debug/graphics_codec_tests.exe"
+        ],
+        "dll_imports_observed": [
+          "KERNEL32.dll"
+        ],
+        "msvc_runtime_dll_required": false
+      },
+      {
+        "executable": "graphics_temporal_tests",
+        "artifact_relative_path": "host-msvc/host-package/Debug/graphics_temporal_tests.exe",
+        "matching_paths_observed": 1,
+        "command_argv_from_repository_root": [
+          "objdump",
+          "-p",
+          "build/delivery-inputs/artifacts/host-msvc/host-package/Debug/graphics_temporal_tests.exe"
+        ],
+        "dll_imports_observed": [
+          "KERNEL32.dll"
+        ],
+        "msvc_runtime_dll_required": false
+      },
+      {
+        "executable": "graphics_display_tests",
+        "artifact_relative_path": "host-msvc/host-package/Debug/graphics_display_tests.exe",
+        "matching_paths_observed": 1,
+        "command_argv_from_repository_root": [
+          "objdump",
+          "-p",
+          "build/delivery-inputs/artifacts/host-msvc/host-package/Debug/graphics_display_tests.exe"
+        ],
+        "dll_imports_observed": [
+          "KERNEL32.dll"
+        ],
+        "msvc_runtime_dll_required": false
+      },
+      {
+        "executable": "graphics_kernel_tests",
+        "artifact_relative_path": "host-msvc/host-package/Debug/graphics_kernel_tests.exe",
+        "matching_paths_observed": 1,
+        "command_argv_from_repository_root": [
+          "objdump",
+          "-p",
+          "build/delivery-inputs/artifacts/host-msvc/host-package/Debug/graphics_kernel_tests.exe"
+        ],
+        "dll_imports_observed": [
+          "KERNEL32.dll"
+        ],
+        "msvc_runtime_dll_required": false
+      },
+      {
+        "executable": "graphics_service_tests",
+        "artifact_relative_path": "host-msvc/host-package/Debug/graphics_service_tests.exe",
+        "matching_paths_observed": 1,
+        "command_argv_from_repository_root": [
+          "objdump",
+          "-p",
+          "build/delivery-inputs/artifacts/host-msvc/host-package/Debug/graphics_service_tests.exe"
+        ],
+        "dll_imports_observed": [
+          "KERNEL32.dll"
+        ],
+        "msvc_runtime_dll_required": false
+      },
+      {
+        "executable": "graphics_memory_tests",
+        "artifact_relative_path": "host-msvc/host-package/Debug/graphics_memory_tests.exe",
+        "matching_paths_observed": 1,
+        "command_argv_from_repository_root": [
+          "objdump",
+          "-p",
+          "build/delivery-inputs/artifacts/host-msvc/host-package/Debug/graphics_memory_tests.exe"
+        ],
+        "dll_imports_observed": [
+          "KERNEL32.dll"
+        ],
+        "msvc_runtime_dll_required": false
+      },
+      {
+        "executable": "graphics_flash_bank_tests",
+        "artifact_relative_path": "host-msvc/host-package/Debug/graphics_flash_bank_tests.exe",
+        "matching_paths_observed": 1,
+        "command_argv_from_repository_root": [
+          "objdump",
+          "-p",
+          "build/delivery-inputs/artifacts/host-msvc/host-package/Debug/graphics_flash_bank_tests.exe"
+        ],
+        "dll_imports_observed": [
+          "KERNEL32.dll"
+        ],
+        "msvc_runtime_dll_required": false
+      },
+      {
+        "executable": "graphics_scheduler_tests",
+        "artifact_relative_path": "host-msvc/host-package/Debug/graphics_scheduler_tests.exe",
+        "matching_paths_observed": 1,
+        "command_argv_from_repository_root": [
+          "objdump",
+          "-p",
+          "build/delivery-inputs/artifacts/host-msvc/host-package/Debug/graphics_scheduler_tests.exe"
+        ],
+        "dll_imports_observed": [
+          "KERNEL32.dll"
+        ],
+        "msvc_runtime_dll_required": false
+      },
+      {
+        "executable": "graphics_memory_console_tests",
+        "artifact_relative_path": "host-msvc/host-package/Debug/graphics_memory_console_tests.exe",
+        "matching_paths_observed": 1,
+        "command_argv_from_repository_root": [
+          "objdump",
+          "-p",
+          "build/delivery-inputs/artifacts/host-msvc/host-package/Debug/graphics_memory_console_tests.exe"
+        ],
+        "dll_imports_observed": [
+          "KERNEL32.dll"
+        ],
+        "msvc_runtime_dll_required": false
+      },
+      {
+        "executable": "graphics_native_worker",
+        "artifact_relative_path": "host-msvc/host-package/Debug/graphics_native_worker.exe",
+        "matching_paths_observed": 1,
+        "command_argv_from_repository_root": [
+          "objdump",
+          "-p",
+          "build/delivery-inputs/artifacts/host-msvc/host-package/Debug/graphics_native_worker.exe"
+        ],
+        "dll_imports_observed": [
+          "KERNEL32.dll"
+        ],
+        "msvc_runtime_dll_required": false
+      }
+    ],
+    "hash_method": "For each receipt entry, compare is_file, stat().st_size and hashlib.sha256(read_bytes()).hexdigest() with receipt values.",
+    "discovery_method": "For each offline evaluator TESTS entry plus console and native worker, list artifact_root.rglob(name + \".exe\") and require exactly one path.",
+    "import_method": "Run objdump -p on each required executable and extract every DLL Name line; all eleven returned KERNEL32.dll only. No Windows executable was run on the audit host."
+  },
+  "cinematic_fixtures": [
+    {
+      "profile": "cyd40-cinematic20",
+      "source_commit": "61a714ed597226d3be3168f315a396ae38f89e7b",
+      "build_receipt": {
+        "artifact_relative_path": "cyd40-cinematic20/receipt.json",
+        "sha256": "dcccdfdde98a63ab484c93c24163763814ad716582affb01187fbce863f95fb8"
+      },
+      "fixture_receipt": {
+        "artifact_relative_path": "cyd40-cinematic20/authentic_clip.h.json",
+        "sha256": "f5a274890cadd7568607f79afc36303c236e2cb3d10e60728f9759eb32d8640f"
+      },
+      "artifact_files_verified": [
+        {
+          "artifact_relative_path": "cyd40-cinematic20/espluster_cyd_graphics_playback.bin",
+          "bytes": 987184,
+          "expected_sha256": "bfdcfaacd5eca2c4af48f5135cfa39ebd3a9321307bee8ce903ce659fba88cf7",
+          "observed_sha256": "bfdcfaacd5eca2c4af48f5135cfa39ebd3a9321307bee8ce903ce659fba88cf7",
+          "hash_and_size_match": true
+        },
+        {
+          "artifact_relative_path": "cyd40-cinematic20/espluster_cyd_graphics_playback.elf",
+          "bytes": 4177800,
+          "expected_sha256": "602e62ba9a61d4eb4a1d3f43bad2cbf29071b3e5d4a7f4e892366f3d3e962e4d",
+          "observed_sha256": "602e62ba9a61d4eb4a1d3f43bad2cbf29071b3e5d4a7f4e892366f3d3e962e4d",
+          "hash_and_size_match": true
+        },
+        {
+          "artifact_relative_path": "cyd40-cinematic20/espluster_cyd_graphics_playback.map",
+          "bytes": 2152556,
+          "expected_sha256": "8b103a71e8a6c1b2b92849f364405bc24a1727fa438a6addd1141da1926c6cc2",
+          "observed_sha256": "8b103a71e8a6c1b2b92849f364405bc24a1727fa438a6addd1141da1926c6cc2",
+          "hash_and_size_match": true
+        },
+        {
+          "artifact_relative_path": "cyd40-cinematic20/sdkconfig",
+          "bytes": 66097,
+          "expected_sha256": "aa82f4bfe9b35274dab8d1d773140a486f58d16ebeff6fcd29b7c9d24dedb043",
+          "observed_sha256": "aa82f4bfe9b35274dab8d1d773140a486f58d16ebeff6fcd29b7c9d24dedb043",
+          "hash_and_size_match": true
+        },
+        {
+          "artifact_relative_path": "cyd40-cinematic20/build.log",
+          "bytes": 126869,
+          "expected_sha256": "3ccf2eeb0271b9c98ddb6e6b32a653db3536667f1b611de6b44f979b95337c16",
+          "observed_sha256": "3ccf2eeb0271b9c98ddb6e6b32a653db3536667f1b611de6b44f979b95337c16",
+          "hash_and_size_match": true
+        },
+        {
+          "artifact_relative_path": "cyd40-cinematic20/bootloader/bootloader.bin",
+          "bytes": 18208,
+          "expected_sha256": "fe7764fdaaedda6f1b941034f499c6ed31d006c88c9a94733c62010256fa7d3f",
+          "observed_sha256": "fe7764fdaaedda6f1b941034f499c6ed31d006c88c9a94733c62010256fa7d3f",
+          "hash_and_size_match": true
+        },
+        {
+          "artifact_relative_path": "cyd40-cinematic20/partition_table/partition-table.bin",
+          "bytes": 3072,
+          "expected_sha256": "64b0450eb90ab040cf6ba74f734a47dad4a5b792df61eb6633565eaad7480a8c",
+          "observed_sha256": "64b0450eb90ab040cf6ba74f734a47dad4a5b792df61eb6633565eaad7480a8c",
+          "hash_and_size_match": true
+        },
+        {
+          "artifact_relative_path": "cyd40-cinematic20/authentic_clip.h",
+          "bytes": 4834803,
+          "expected_sha256": "c62ca738e8b3b46d4b491926faa77a8f55c7dd875c09a0a11616e8cbc51ad4f2",
+          "observed_sha256": "c62ca738e8b3b46d4b491926faa77a8f55c7dd875c09a0a11616e8cbc51ad4f2",
+          "hash_and_size_match": true
+        },
+        {
+          "artifact_relative_path": "cyd40-cinematic20/authentic_clip.h.json",
+          "bytes": 34618,
+          "expected_sha256": "f5a274890cadd7568607f79afc36303c236e2cb3d10e60728f9759eb32d8640f",
+          "observed_sha256": "f5a274890cadd7568607f79afc36303c236e2cb3d10e60728f9759eb32d8640f",
+          "hash_and_size_match": true
+        }
+      ],
+      "header_sha256": "c62ca738e8b3b46d4b491926faa77a8f55c7dd875c09a0a11616e8cbc51ad4f2",
+      "header_matches_fixture_receipt": true,
+      "fixture_id": "cinematic20-authentic-index8-lz4-v1",
+      "fixture_manifest_sha256": "fcda51ed5968e6bb779b46ade1a40b9a6eb9705603ddf59f8f116e792e622f81",
+      "format": 2,
+      "codec": "lz4_block",
+      "encoded_payload_bytes": 772530,
+      "encoded_payload_sha256": "dcfcd16ae8894dc260bffccb37dc91f05537a778929ab5f4ff45f6aa47ac6faa",
+      "palette_bytes": 512,
+      "palette_sha256": "6cb761d3e20da4319b9ab86426602f0af972d6cde294d68e07af528e3f92df45",
+      "frame_count": 20,
+      "decoded_display_bytes_verified": 3072000,
+      "ordered_reference_sha256_match": true,
+      "all_reference_crc32_match": true,
+      "all_camera_poses_match": true,
+      "all_intended_timestamps_match": true,
+      "verification_method": "Parse the delivered C header uint8_t payload/palette arrays; match their declared SHA256; decode each recorded LZ4 offset/length with codec_formats.decode; expand_index8; compare native RGB565 SHA256 and CRC32 against the selected screen corpus; compare fixture receipt camera/timestamp fields. This independent audit used Python decoding, separate from the existing CI C-decoder receipt.",
+      "ci_c_decoder_verification_retained_not_rerun": {
+        "receipt_path": "cyd40-cinematic20/authentic_clip.h.json",
+        "status": "PASS",
+        "verified_display_bytes": 3072000,
+        "corruption_negative_controls": 20
+      }
+    },
+    {
+      "profile": "cyd80-cinematic20",
+      "source_commit": "61a714ed597226d3be3168f315a396ae38f89e7b",
+      "build_receipt": {
+        "artifact_relative_path": "cyd80-cinematic20/receipt.json",
+        "sha256": "ed626f4cbce55c1e3944d0fba34b0adfeb291d55a75a35a9e5cc9efdc9d376ea"
+      },
+      "fixture_receipt": {
+        "artifact_relative_path": "cyd80-cinematic20/authentic_clip.h.json",
+        "sha256": "9c2fa4d395dfc9db91bedf10a212fd4cf417202c87ba03f30eee0638c8eaa794"
+      },
+      "artifact_files_verified": [
+        {
+          "artifact_relative_path": "cyd80-cinematic20/espluster_cyd_graphics_playback.bin",
+          "bytes": 987184,
+          "expected_sha256": "37b06c6b48baa6dea0298186d5cfee1338549dc235d621ad9fd71ea2051878c4",
+          "observed_sha256": "37b06c6b48baa6dea0298186d5cfee1338549dc235d621ad9fd71ea2051878c4",
+          "hash_and_size_match": true
+        },
+        {
+          "artifact_relative_path": "cyd80-cinematic20/espluster_cyd_graphics_playback.elf",
+          "bytes": 4177744,
+          "expected_sha256": "a1b85103b71ddb3ab7754bfdaa2509bdda8e7fc5088321cddf379091078b5c7e",
+          "observed_sha256": "a1b85103b71ddb3ab7754bfdaa2509bdda8e7fc5088321cddf379091078b5c7e",
+          "hash_and_size_match": true
+        },
+        {
+          "artifact_relative_path": "cyd80-cinematic20/espluster_cyd_graphics_playback.map",
+          "bytes": 2152634,
+          "expected_sha256": "a2efcba883fdab171225080b025a0574e094fd5ad482fc894e8d60346750bef1",
+          "observed_sha256": "a2efcba883fdab171225080b025a0574e094fd5ad482fc894e8d60346750bef1",
+          "hash_and_size_match": true
+        },
+        {
+          "artifact_relative_path": "cyd80-cinematic20/sdkconfig",
+          "bytes": 66097,
+          "expected_sha256": "aa82f4bfe9b35274dab8d1d773140a486f58d16ebeff6fcd29b7c9d24dedb043",
+          "observed_sha256": "aa82f4bfe9b35274dab8d1d773140a486f58d16ebeff6fcd29b7c9d24dedb043",
+          "hash_and_size_match": true
+        },
+        {
+          "artifact_relative_path": "cyd80-cinematic20/build.log",
+          "bytes": 126868,
+          "expected_sha256": "adc5de64afbad39bb8acc8f1227d676f2a8ebd3fc5967a97b27094d50c81f2c0",
+          "observed_sha256": "adc5de64afbad39bb8acc8f1227d676f2a8ebd3fc5967a97b27094d50c81f2c0",
+          "hash_and_size_match": true
+        },
+        {
+          "artifact_relative_path": "cyd80-cinematic20/bootloader/bootloader.bin",
+          "bytes": 18208,
+          "expected_sha256": "7ca9055e1fc11849f78d33cd811cd4ae4e5e32fc7d201303adf581011f657cb1",
+          "observed_sha256": "7ca9055e1fc11849f78d33cd811cd4ae4e5e32fc7d201303adf581011f657cb1",
+          "hash_and_size_match": true
+        },
+        {
+          "artifact_relative_path": "cyd80-cinematic20/partition_table/partition-table.bin",
+          "bytes": 3072,
+          "expected_sha256": "64b0450eb90ab040cf6ba74f734a47dad4a5b792df61eb6633565eaad7480a8c",
+          "observed_sha256": "64b0450eb90ab040cf6ba74f734a47dad4a5b792df61eb6633565eaad7480a8c",
+          "hash_and_size_match": true
+        },
+        {
+          "artifact_relative_path": "cyd80-cinematic20/authentic_clip.h",
+          "bytes": 4834803,
+          "expected_sha256": "cc3a0ab32a2fe8211bbf2084620945f97cce36b088e55e12c24ca7bbfcaff5d4",
+          "observed_sha256": "cc3a0ab32a2fe8211bbf2084620945f97cce36b088e55e12c24ca7bbfcaff5d4",
+          "hash_and_size_match": true
+        },
+        {
+          "artifact_relative_path": "cyd80-cinematic20/authentic_clip.h.json",
+          "bytes": 34619,
+          "expected_sha256": "9c2fa4d395dfc9db91bedf10a212fd4cf417202c87ba03f30eee0638c8eaa794",
+          "observed_sha256": "9c2fa4d395dfc9db91bedf10a212fd4cf417202c87ba03f30eee0638c8eaa794",
+          "hash_and_size_match": true
+        }
+      ],
+      "header_sha256": "cc3a0ab32a2fe8211bbf2084620945f97cce36b088e55e12c24ca7bbfcaff5d4",
+      "header_matches_fixture_receipt": true,
+      "fixture_id": "cinematic20-authentic-index8-lz4-v1",
+      "fixture_manifest_sha256": "24bf44c55ecd96ce65ad6ae0139eb86d674da0a2968c80808046b3ba90c2e594",
+      "format": 2,
+      "codec": "lz4_block",
+      "encoded_payload_bytes": 772530,
+      "encoded_payload_sha256": "dcfcd16ae8894dc260bffccb37dc91f05537a778929ab5f4ff45f6aa47ac6faa",
+      "palette_bytes": 512,
+      "palette_sha256": "6cb761d3e20da4319b9ab86426602f0af972d6cde294d68e07af528e3f92df45",
+      "frame_count": 20,
+      "decoded_display_bytes_verified": 3072000,
+      "ordered_reference_sha256_match": true,
+      "all_reference_crc32_match": true,
+      "all_camera_poses_match": true,
+      "all_intended_timestamps_match": true,
+      "verification_method": "Parse the delivered C header uint8_t payload/palette arrays; match their declared SHA256; decode each recorded LZ4 offset/length with codec_formats.decode; expand_index8; compare native RGB565 SHA256 and CRC32 against the selected screen corpus; compare fixture receipt camera/timestamp fields. This independent audit used Python decoding, separate from the existing CI C-decoder receipt.",
+      "ci_c_decoder_verification_retained_not_rerun": {
+        "receipt_path": "cyd80-cinematic20/authentic_clip.h.json",
+        "status": "PASS",
+        "verified_display_bytes": 3072000,
+        "corruption_negative_controls": 20
+      }
+    }
+  ],
+  "source_corpus": {
+    "manifest_repository_relative_path": "build/corpus-screen/manifest.json",
+    "manifest_sha256": "f4eb8e91eb5a828835001aa13c05991af062261cf335a44fe8fbfa259b3010a5",
+    "clip_id": "crystal-run-corridor-1s-20fps",
+    "selected_frame_count": 20,
+    "selected_unique_reference_frames": 20,
+    "selected_asset_count": 41,
+    "selected_assets": [
+      {
+        "source_corpus_relative_path": "assets/01615b6d01eae1b21d7d8daa311b3ec78ae84840a526bc77c89640fa95cd0d86.rgb565",
+        "packaged_relative_path": "corpus/assets/01615b6d01eae1b21d7d8daa311b3ec78ae84840a526bc77c89640fa95cd0d86.rgb565",
+        "bytes": 153600,
+        "expected_sha256": "01615b6d01eae1b21d7d8daa311b3ec78ae84840a526bc77c89640fa95cd0d86",
+        "observed_sha256": "01615b6d01eae1b21d7d8daa311b3ec78ae84840a526bc77c89640fa95cd0d86",
+        "hash_and_size_match": true
+      },
+      {
+        "source_corpus_relative_path": "assets/01b02f85285e9572a0a6cb329d136ea21e8b27b183e4189c1aa3fe059551fea8.index8",
+        "packaged_relative_path": "corpus/assets/01b02f85285e9572a0a6cb329d136ea21e8b27b183e4189c1aa3fe059551fea8.index8",
+        "bytes": 76800,
+        "expected_sha256": "01b02f85285e9572a0a6cb329d136ea21e8b27b183e4189c1aa3fe059551fea8",
+        "observed_sha256": "01b02f85285e9572a0a6cb329d136ea21e8b27b183e4189c1aa3fe059551fea8",
+        "hash_and_size_match": true
+      },
+      {
+        "source_corpus_relative_path": "assets/0a1e92cdaacbb47f8daef46ebc1f78d3056a841d532e2a68994ecf991323c686.rgb565",
+        "packaged_relative_path": "corpus/assets/0a1e92cdaacbb47f8daef46ebc1f78d3056a841d532e2a68994ecf991323c686.rgb565",
+        "bytes": 153600,
+        "expected_sha256": "0a1e92cdaacbb47f8daef46ebc1f78d3056a841d532e2a68994ecf991323c686",
+        "observed_sha256": "0a1e92cdaacbb47f8daef46ebc1f78d3056a841d532e2a68994ecf991323c686",
+        "hash_and_size_match": true
+      },
+      {
+        "source_corpus_relative_path": "assets/171d4e695d551de815bfba65a02f3cf305d46b222eaf24dbc110f05e1e27c3cb.index8",
+        "packaged_relative_path": "corpus/assets/171d4e695d551de815bfba65a02f3cf305d46b222eaf24dbc110f05e1e27c3cb.index8",
+        "bytes": 76800,
+        "expected_sha256": "171d4e695d551de815bfba65a02f3cf305d46b222eaf24dbc110f05e1e27c3cb",
+        "observed_sha256": "171d4e695d551de815bfba65a02f3cf305d46b222eaf24dbc110f05e1e27c3cb",
+        "hash_and_size_match": true
+      },
+      {
+        "source_corpus_relative_path": "assets/26f6842ef99b3f316531a5a02d386285668dbadfdfd559a087cd8cfdc0ba1fd9.index8",
+        "packaged_relative_path": "corpus/assets/26f6842ef99b3f316531a5a02d386285668dbadfdfd559a087cd8cfdc0ba1fd9.index8",
+        "bytes": 76800,
+        "expected_sha256": "26f6842ef99b3f316531a5a02d386285668dbadfdfd559a087cd8cfdc0ba1fd9",
+        "observed_sha256": "26f6842ef99b3f316531a5a02d386285668dbadfdfd559a087cd8cfdc0ba1fd9",
+        "hash_and_size_match": true
+      },
+      {
+        "source_corpus_relative_path": "assets/312d3401e0502824fe84728946adac40f333c1455d666c1bb55b48c8093a7b53.index8",
+        "packaged_relative_path": "corpus/assets/312d3401e0502824fe84728946adac40f333c1455d666c1bb55b48c8093a7b53.index8",
+        "bytes": 76800,
+        "expected_sha256": "312d3401e0502824fe84728946adac40f333c1455d666c1bb55b48c8093a7b53",
+        "observed_sha256": "312d3401e0502824fe84728946adac40f333c1455d666c1bb55b48c8093a7b53",
+        "hash_and_size_match": true
+      },
+      {
+        "source_corpus_relative_path": "assets/34b59c450517f3a3d41ffd74e4444b6ee7581105bf145bcc3cd667af104ee24a.index8",
+        "packaged_relative_path": "corpus/assets/34b59c450517f3a3d41ffd74e4444b6ee7581105bf145bcc3cd667af104ee24a.index8",
+        "bytes": 76800,
+        "expected_sha256": "34b59c450517f3a3d41ffd74e4444b6ee7581105bf145bcc3cd667af104ee24a",
+        "observed_sha256": "34b59c450517f3a3d41ffd74e4444b6ee7581105bf145bcc3cd667af104ee24a",
+        "hash_and_size_match": true
+      },
+      {
+        "source_corpus_relative_path": "assets/4936e1c846c590e22c3b4944edd93bbae24c5d3c210e9a3e67a2fa1cbd07a139.rgb565",
+        "packaged_relative_path": "corpus/assets/4936e1c846c590e22c3b4944edd93bbae24c5d3c210e9a3e67a2fa1cbd07a139.rgb565",
+        "bytes": 153600,
+        "expected_sha256": "4936e1c846c590e22c3b4944edd93bbae24c5d3c210e9a3e67a2fa1cbd07a139",
+        "observed_sha256": "4936e1c846c590e22c3b4944edd93bbae24c5d3c210e9a3e67a2fa1cbd07a139",
+        "hash_and_size_match": true
+      },
+      {
+        "source_corpus_relative_path": "assets/4a90bc9269b083446f3aafb7845030cd26d5eedb5e9fd46eaa1c2b662058564e.rgb565",
+        "packaged_relative_path": "corpus/assets/4a90bc9269b083446f3aafb7845030cd26d5eedb5e9fd46eaa1c2b662058564e.rgb565",
+        "bytes": 153600,
+        "expected_sha256": "4a90bc9269b083446f3aafb7845030cd26d5eedb5e9fd46eaa1c2b662058564e",
+        "observed_sha256": "4a90bc9269b083446f3aafb7845030cd26d5eedb5e9fd46eaa1c2b662058564e",
+        "hash_and_size_match": true
+      },
+      {
+        "source_corpus_relative_path": "assets/516ef3097311ac4e1823cf4e723bf956edf72e1771b516acecfd2c63a709ca1a.index8",
+        "packaged_relative_path": "corpus/assets/516ef3097311ac4e1823cf4e723bf956edf72e1771b516acecfd2c63a709ca1a.index8",
+        "bytes": 76800,
+        "expected_sha256": "516ef3097311ac4e1823cf4e723bf956edf72e1771b516acecfd2c63a709ca1a",
+        "observed_sha256": "516ef3097311ac4e1823cf4e723bf956edf72e1771b516acecfd2c63a709ca1a",
+        "hash_and_size_match": true
+      },
+      {
+        "source_corpus_relative_path": "assets/54b15c0e91afcdca18a4c3ce3d94e8ae16021c71cbb7fbaa40db5e8eea1e9091.rgb565",
+        "packaged_relative_path": "corpus/assets/54b15c0e91afcdca18a4c3ce3d94e8ae16021c71cbb7fbaa40db5e8eea1e9091.rgb565",
+        "bytes": 153600,
+        "expected_sha256": "54b15c0e91afcdca18a4c3ce3d94e8ae16021c71cbb7fbaa40db5e8eea1e9091",
+        "observed_sha256": "54b15c0e91afcdca18a4c3ce3d94e8ae16021c71cbb7fbaa40db5e8eea1e9091",
+        "hash_and_size_match": true
+      },
+      {
+        "source_corpus_relative_path": "assets/59ef7351d223e03764d1d535ab4618dca5133d9721e0fa2e1186c47996d21516.rgb565",
+        "packaged_relative_path": "corpus/assets/59ef7351d223e03764d1d535ab4618dca5133d9721e0fa2e1186c47996d21516.rgb565",
+        "bytes": 153600,
+        "expected_sha256": "59ef7351d223e03764d1d535ab4618dca5133d9721e0fa2e1186c47996d21516",
+        "observed_sha256": "59ef7351d223e03764d1d535ab4618dca5133d9721e0fa2e1186c47996d21516",
+        "hash_and_size_match": true
+      },
+      {
+        "source_corpus_relative_path": "assets/5a69e9b9ea30fc7a5beb57a97e5fbe758a4bb8009e745f58a352d79b09c032f5.rgb565",
+        "packaged_relative_path": "corpus/assets/5a69e9b9ea30fc7a5beb57a97e5fbe758a4bb8009e745f58a352d79b09c032f5.rgb565",
+        "bytes": 153600,
+        "expected_sha256": "5a69e9b9ea30fc7a5beb57a97e5fbe758a4bb8009e745f58a352d79b09c032f5",
+        "observed_sha256": "5a69e9b9ea30fc7a5beb57a97e5fbe758a4bb8009e745f58a352d79b09c032f5",
+        "hash_and_size_match": true
+      },
+      {
+        "source_corpus_relative_path": "assets/5cd61caadfe45b6952a2cbcd353f17dc22be149b9538ca7c116e93c637b45cc5.index8",
+        "packaged_relative_path": "corpus/assets/5cd61caadfe45b6952a2cbcd353f17dc22be149b9538ca7c116e93c637b45cc5.index8",
+        "bytes": 76800,
+        "expected_sha256": "5cd61caadfe45b6952a2cbcd353f17dc22be149b9538ca7c116e93c637b45cc5",
+        "observed_sha256": "5cd61caadfe45b6952a2cbcd353f17dc22be149b9538ca7c116e93c637b45cc5",
+        "hash_and_size_match": true
+      },
+      {
+        "source_corpus_relative_path": "assets/5ecda9e493a2878b36e7b7752dfd9a867ff2f593f6763b035abb2c55e994fdd3.rgb565",
+        "packaged_relative_path": "corpus/assets/5ecda9e493a2878b36e7b7752dfd9a867ff2f593f6763b035abb2c55e994fdd3.rgb565",
+        "bytes": 153600,
+        "expected_sha256": "5ecda9e493a2878b36e7b7752dfd9a867ff2f593f6763b035abb2c55e994fdd3",
+        "observed_sha256": "5ecda9e493a2878b36e7b7752dfd9a867ff2f593f6763b035abb2c55e994fdd3",
+        "hash_and_size_match": true
+      },
+      {
+        "source_corpus_relative_path": "assets/5fc9a2ac1df303a7b89e8b4d5092fb13d0eab763cace4c47049258d85bff3bc9.index8",
+        "packaged_relative_path": "corpus/assets/5fc9a2ac1df303a7b89e8b4d5092fb13d0eab763cace4c47049258d85bff3bc9.index8",
+        "bytes": 76800,
+        "expected_sha256": "5fc9a2ac1df303a7b89e8b4d5092fb13d0eab763cace4c47049258d85bff3bc9",
+        "observed_sha256": "5fc9a2ac1df303a7b89e8b4d5092fb13d0eab763cace4c47049258d85bff3bc9",
+        "hash_and_size_match": true
+      },
+      {
+        "source_corpus_relative_path": "assets/60629aeb7c0664d4e4270e4ce49bee2e5d3d5e7cc56c85b4e15493299730ec92.rgb565",
+        "packaged_relative_path": "corpus/assets/60629aeb7c0664d4e4270e4ce49bee2e5d3d5e7cc56c85b4e15493299730ec92.rgb565",
+        "bytes": 153600,
+        "expected_sha256": "60629aeb7c0664d4e4270e4ce49bee2e5d3d5e7cc56c85b4e15493299730ec92",
+        "observed_sha256": "60629aeb7c0664d4e4270e4ce49bee2e5d3d5e7cc56c85b4e15493299730ec92",
+        "hash_and_size_match": true
+      },
+      {
+        "source_corpus_relative_path": "assets/7023313aa9c57ed9d9181383eaab3ea70217a98ef3c768b9544288ce245ee7d3.rgb565",
+        "packaged_relative_path": "corpus/assets/7023313aa9c57ed9d9181383eaab3ea70217a98ef3c768b9544288ce245ee7d3.rgb565",
+        "bytes": 153600,
+        "expected_sha256": "7023313aa9c57ed9d9181383eaab3ea70217a98ef3c768b9544288ce245ee7d3",
+        "observed_sha256": "7023313aa9c57ed9d9181383eaab3ea70217a98ef3c768b9544288ce245ee7d3",
+        "hash_and_size_match": true
+      },
+      {
+        "source_corpus_relative_path": "assets/761f3eca83b48b565fa450d57800312e27c322a0b8641cf947076426f84bd360.index8",
+        "packaged_relative_path": "corpus/assets/761f3eca83b48b565fa450d57800312e27c322a0b8641cf947076426f84bd360.index8",
+        "bytes": 76800,
+        "expected_sha256": "761f3eca83b48b565fa450d57800312e27c322a0b8641cf947076426f84bd360",
+        "observed_sha256": "761f3eca83b48b565fa450d57800312e27c322a0b8641cf947076426f84bd360",
+        "hash_and_size_match": true
+      },
+      {
+        "source_corpus_relative_path": "assets/7798048d23c2afb6381d3b448e124a38667c95d7fbe06342a6aef69ba1e42f40.index8",
+        "packaged_relative_path": "corpus/assets/7798048d23c2afb6381d3b448e124a38667c95d7fbe06342a6aef69ba1e42f40.index8",
+        "bytes": 76800,
+        "expected_sha256": "7798048d23c2afb6381d3b448e124a38667c95d7fbe06342a6aef69ba1e42f40",
+        "observed_sha256": "7798048d23c2afb6381d3b448e124a38667c95d7fbe06342a6aef69ba1e42f40",
+        "hash_and_size_match": true
+      },
+      {
+        "source_corpus_relative_path": "assets/77b4e178248482f699272a3978ed29965da273ae9f6a5d8971df1aa9b57cda3e.rgb565",
+        "packaged_relative_path": "corpus/assets/77b4e178248482f699272a3978ed29965da273ae9f6a5d8971df1aa9b57cda3e.rgb565",
+        "bytes": 153600,
+        "expected_sha256": "77b4e178248482f699272a3978ed29965da273ae9f6a5d8971df1aa9b57cda3e",
+        "observed_sha256": "77b4e178248482f699272a3978ed29965da273ae9f6a5d8971df1aa9b57cda3e",
+        "hash_and_size_match": true
+      },
+      {
+        "source_corpus_relative_path": "assets/7a539dfc6f053558bf379398b431130f29be7976754842f6b9843f3dbcc05437.index8",
+        "packaged_relative_path": "corpus/assets/7a539dfc6f053558bf379398b431130f29be7976754842f6b9843f3dbcc05437.index8",
+        "bytes": 76800,
+        "expected_sha256": "7a539dfc6f053558bf379398b431130f29be7976754842f6b9843f3dbcc05437",
+        "observed_sha256": "7a539dfc6f053558bf379398b431130f29be7976754842f6b9843f3dbcc05437",
+        "hash_and_size_match": true
+      },
+      {
+        "source_corpus_relative_path": "assets/7ffeec287288271f0421556f1249ba80d23928a65c999350eab9f90458cc45ae.rgb565",
+        "packaged_relative_path": "corpus/assets/7ffeec287288271f0421556f1249ba80d23928a65c999350eab9f90458cc45ae.rgb565",
+        "bytes": 153600,
+        "expected_sha256": "7ffeec287288271f0421556f1249ba80d23928a65c999350eab9f90458cc45ae",
+        "observed_sha256": "7ffeec287288271f0421556f1249ba80d23928a65c999350eab9f90458cc45ae",
+        "hash_and_size_match": true
+      },
+      {
+        "source_corpus_relative_path": "assets/843550256de14c415fa582330c41e2faba80372df63811b8872224238665b9d6.rgb565",
+        "packaged_relative_path": "corpus/assets/843550256de14c415fa582330c41e2faba80372df63811b8872224238665b9d6.rgb565",
+        "bytes": 153600,
+        "expected_sha256": "843550256de14c415fa582330c41e2faba80372df63811b8872224238665b9d6",
+        "observed_sha256": "843550256de14c415fa582330c41e2faba80372df63811b8872224238665b9d6",
+        "hash_and_size_match": true
+      },
+      {
+        "source_corpus_relative_path": "assets/854a98525e1059f3116234578142dcfeafe821588ee0608483a233bb85c153dd.rgb565",
+        "packaged_relative_path": "corpus/assets/854a98525e1059f3116234578142dcfeafe821588ee0608483a233bb85c153dd.rgb565",
+        "bytes": 153600,
+        "expected_sha256": "854a98525e1059f3116234578142dcfeafe821588ee0608483a233bb85c153dd",
+        "observed_sha256": "854a98525e1059f3116234578142dcfeafe821588ee0608483a233bb85c153dd",
+        "hash_and_size_match": true
+      },
+      {
+        "source_corpus_relative_path": "assets/8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50.palette565",
+        "packaged_relative_path": "corpus/assets/8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50.palette565",
+        "bytes": 512,
+        "expected_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+        "observed_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50",
+        "hash_and_size_match": true
+      },
+      {
+        "source_corpus_relative_path": "assets/8d081f6e574fbda832306a55dd3ffdc13dc50d5d54cb0fb873f5cf30f90f5aec.rgb565",
+        "packaged_relative_path": "corpus/assets/8d081f6e574fbda832306a55dd3ffdc13dc50d5d54cb0fb873f5cf30f90f5aec.rgb565",
+        "bytes": 153600,
+        "expected_sha256": "8d081f6e574fbda832306a55dd3ffdc13dc50d5d54cb0fb873f5cf30f90f5aec",
+        "observed_sha256": "8d081f6e574fbda832306a55dd3ffdc13dc50d5d54cb0fb873f5cf30f90f5aec",
+        "hash_and_size_match": true
+      },
+      {
+        "source_corpus_relative_path": "assets/a84e52ef16238701e768ae8d13f5dd6b124e170578e06089790fdd4ae877604a.rgb565",
+        "packaged_relative_path": "corpus/assets/a84e52ef16238701e768ae8d13f5dd6b124e170578e06089790fdd4ae877604a.rgb565",
+        "bytes": 153600,
+        "expected_sha256": "a84e52ef16238701e768ae8d13f5dd6b124e170578e06089790fdd4ae877604a",
+        "observed_sha256": "a84e52ef16238701e768ae8d13f5dd6b124e170578e06089790fdd4ae877604a",
+        "hash_and_size_match": true
+      },
+      {
+        "source_corpus_relative_path": "assets/ad5ea26094dcb655a5990de3bb1f356e2ea406076bb468ddb01f8fb350687e66.index8",
+        "packaged_relative_path": "corpus/assets/ad5ea26094dcb655a5990de3bb1f356e2ea406076bb468ddb01f8fb350687e66.index8",
+        "bytes": 76800,
+        "expected_sha256": "ad5ea26094dcb655a5990de3bb1f356e2ea406076bb468ddb01f8fb350687e66",
+        "observed_sha256": "ad5ea26094dcb655a5990de3bb1f356e2ea406076bb468ddb01f8fb350687e66",
+        "hash_and_size_match": true
+      },
+      {
+        "source_corpus_relative_path": "assets/b395751902da1e60be623bd3fa26d1bcad8433e8e8901cb85f332484d409c954.index8",
+        "packaged_relative_path": "corpus/assets/b395751902da1e60be623bd3fa26d1bcad8433e8e8901cb85f332484d409c954.index8",
+        "bytes": 76800,
+        "expected_sha256": "b395751902da1e60be623bd3fa26d1bcad8433e8e8901cb85f332484d409c954",
+        "observed_sha256": "b395751902da1e60be623bd3fa26d1bcad8433e8e8901cb85f332484d409c954",
+        "hash_and_size_match": true
+      },
+      {
+        "source_corpus_relative_path": "assets/c04b5ec659d9b4f1958235438035e29d8240038dcbd67af78260393bd82312bb.rgb565",
+        "packaged_relative_path": "corpus/assets/c04b5ec659d9b4f1958235438035e29d8240038dcbd67af78260393bd82312bb.rgb565",
+        "bytes": 153600,
+        "expected_sha256": "c04b5ec659d9b4f1958235438035e29d8240038dcbd67af78260393bd82312bb",
+        "observed_sha256": "c04b5ec659d9b4f1958235438035e29d8240038dcbd67af78260393bd82312bb",
+        "hash_and_size_match": true
+      },
+      {
+        "source_corpus_relative_path": "assets/c48d9fa45070d1469b8cb998f3732b13dc8bbe610874d68bddb4c7369d6fc57d.index8",
+        "packaged_relative_path": "corpus/assets/c48d9fa45070d1469b8cb998f3732b13dc8bbe610874d68bddb4c7369d6fc57d.index8",
+        "bytes": 76800,
+        "expected_sha256": "c48d9fa45070d1469b8cb998f3732b13dc8bbe610874d68bddb4c7369d6fc57d",
+        "observed_sha256": "c48d9fa45070d1469b8cb998f3732b13dc8bbe610874d68bddb4c7369d6fc57d",
+        "hash_and_size_match": true
+      },
+      {
+        "source_corpus_relative_path": "assets/ca59887b59f46506f4333f180a04896283b6dea0182f1d330f235b3b138300ac.rgb565",
+        "packaged_relative_path": "corpus/assets/ca59887b59f46506f4333f180a04896283b6dea0182f1d330f235b3b138300ac.rgb565",
+        "bytes": 153600,
+        "expected_sha256": "ca59887b59f46506f4333f180a04896283b6dea0182f1d330f235b3b138300ac",
+        "observed_sha256": "ca59887b59f46506f4333f180a04896283b6dea0182f1d330f235b3b138300ac",
+        "hash_and_size_match": true
+      },
+      {
+        "source_corpus_relative_path": "assets/cb00c3d9655a5153708fed9e792d6d3faa6af5a0e5e4681e3444d779ce1b7aba.index8",
+        "packaged_relative_path": "corpus/assets/cb00c3d9655a5153708fed9e792d6d3faa6af5a0e5e4681e3444d779ce1b7aba.index8",
+        "bytes": 76800,
+        "expected_sha256": "cb00c3d9655a5153708fed9e792d6d3faa6af5a0e5e4681e3444d779ce1b7aba",
+        "observed_sha256": "cb00c3d9655a5153708fed9e792d6d3faa6af5a0e5e4681e3444d779ce1b7aba",
+        "hash_and_size_match": true
+      },
+      {
+        "source_corpus_relative_path": "assets/d491350e610aca66fc2f96a7a29a9d2391b3dffeed9c53a65e1e7da97d5316bb.rgb565",
+        "packaged_relative_path": "corpus/assets/d491350e610aca66fc2f96a7a29a9d2391b3dffeed9c53a65e1e7da97d5316bb.rgb565",
+        "bytes": 153600,
+        "expected_sha256": "d491350e610aca66fc2f96a7a29a9d2391b3dffeed9c53a65e1e7da97d5316bb",
+        "observed_sha256": "d491350e610aca66fc2f96a7a29a9d2391b3dffeed9c53a65e1e7da97d5316bb",
+        "hash_and_size_match": true
+      },
+      {
+        "source_corpus_relative_path": "assets/d6c827855d6853d5fd4419691aed8417afe8a57e3537db5e361fe6ea527f6b85.index8",
+        "packaged_relative_path": "corpus/assets/d6c827855d6853d5fd4419691aed8417afe8a57e3537db5e361fe6ea527f6b85.index8",
+        "bytes": 76800,
+        "expected_sha256": "d6c827855d6853d5fd4419691aed8417afe8a57e3537db5e361fe6ea527f6b85",
+        "observed_sha256": "d6c827855d6853d5fd4419691aed8417afe8a57e3537db5e361fe6ea527f6b85",
+        "hash_and_size_match": true
+      },
+      {
+        "source_corpus_relative_path": "assets/dd3390f93eaf285551d1f69c4bb925b3fd657d50e255047383f2e200e4ff400f.index8",
+        "packaged_relative_path": "corpus/assets/dd3390f93eaf285551d1f69c4bb925b3fd657d50e255047383f2e200e4ff400f.index8",
+        "bytes": 76800,
+        "expected_sha256": "dd3390f93eaf285551d1f69c4bb925b3fd657d50e255047383f2e200e4ff400f",
+        "observed_sha256": "dd3390f93eaf285551d1f69c4bb925b3fd657d50e255047383f2e200e4ff400f",
+        "hash_and_size_match": true
+      },
+      {
+        "source_corpus_relative_path": "assets/e1f20005b41e0d0bb6b4516ef8d7b0db5e2016cada4b7640fdbb83b741619307.index8",
+        "packaged_relative_path": "corpus/assets/e1f20005b41e0d0bb6b4516ef8d7b0db5e2016cada4b7640fdbb83b741619307.index8",
+        "bytes": 76800,
+        "expected_sha256": "e1f20005b41e0d0bb6b4516ef8d7b0db5e2016cada4b7640fdbb83b741619307",
+        "observed_sha256": "e1f20005b41e0d0bb6b4516ef8d7b0db5e2016cada4b7640fdbb83b741619307",
+        "hash_and_size_match": true
+      },
+      {
+        "source_corpus_relative_path": "assets/eb50545958df13fce3b8f7b945b18b621479f569a2b095b4a3e9c5c7364e9b7d.index8",
+        "packaged_relative_path": "corpus/assets/eb50545958df13fce3b8f7b945b18b621479f569a2b095b4a3e9c5c7364e9b7d.index8",
+        "bytes": 76800,
+        "expected_sha256": "eb50545958df13fce3b8f7b945b18b621479f569a2b095b4a3e9c5c7364e9b7d",
+        "observed_sha256": "eb50545958df13fce3b8f7b945b18b621479f569a2b095b4a3e9c5c7364e9b7d",
+        "hash_and_size_match": true
+      },
+      {
+        "source_corpus_relative_path": "assets/f5605e868288c7bff5c07730a2c6801c3e47fdc8a090295debbf402842ff1dca.index8",
+        "packaged_relative_path": "corpus/assets/f5605e868288c7bff5c07730a2c6801c3e47fdc8a090295debbf402842ff1dca.index8",
+        "bytes": 76800,
+        "expected_sha256": "f5605e868288c7bff5c07730a2c6801c3e47fdc8a090295debbf402842ff1dca",
+        "observed_sha256": "f5605e868288c7bff5c07730a2c6801c3e47fdc8a090295debbf402842ff1dca",
+        "hash_and_size_match": true
+      },
+      {
+        "source_corpus_relative_path": "assets/fc90c04dbbfea1036dfb74176c3eb1e352a3c87632a559ce9c7eb7f2a5453cc3.rgb565",
+        "packaged_relative_path": "corpus/assets/fc90c04dbbfea1036dfb74176c3eb1e352a3c87632a559ce9c7eb7f2a5453cc3.rgb565",
+        "bytes": 153600,
+        "expected_sha256": "fc90c04dbbfea1036dfb74176c3eb1e352a3c87632a559ce9c7eb7f2a5453cc3",
+        "observed_sha256": "fc90c04dbbfea1036dfb74176c3eb1e352a3c87632a559ce9c7eb7f2a5453cc3",
+        "hash_and_size_match": true
+      }
+    ],
+    "ordered_frame_references": [
+      {
+        "frame_index": 0,
+        "timestamp_us": 0,
+        "sha256": "54b15c0e91afcdca18a4c3ce3d94e8ae16021c71cbb7fbaa40db5e8eea1e9091",
+        "crc32": "ec53d75d",
+        "camera": {
+          "x": 4.5,
+          "y": 1.0,
+          "z": 14.5,
+          "heading": 1.57079637,
+          "pitch": 0.119999997
+        }
+      },
+      {
+        "frame_index": 1,
+        "timestamp_us": 50000,
+        "sha256": "0a1e92cdaacbb47f8daef46ebc1f78d3056a841d532e2a68994ecf991323c686",
+        "crc32": "cf165a52",
+        "camera": {
+          "x": 4.55800009,
+          "y": 1.0,
+          "z": 14.5,
+          "heading": 1.57079637,
+          "pitch": 0.119999997
+        }
+      },
+      {
+        "frame_index": 2,
+        "timestamp_us": 100000,
+        "sha256": "60629aeb7c0664d4e4270e4ce49bee2e5d3d5e7cc56c85b4e15493299730ec92",
+        "crc32": "89fd79a2",
+        "camera": {
+          "x": 4.72399998,
+          "y": 1.0,
+          "z": 14.5,
+          "heading": 1.57079637,
+          "pitch": 0.119999997
+        }
+      },
+      {
+        "frame_index": 3,
+        "timestamp_us": 150000,
+        "sha256": "59ef7351d223e03764d1d535ab4618dca5133d9721e0fa2e1186c47996d21516",
+        "crc32": "b2c6be4c",
+        "camera": {
+          "x": 4.98600006,
+          "y": 1.0,
+          "z": 14.5,
+          "heading": 1.57079637,
+          "pitch": 0.119999997
+        }
+      },
+      {
+        "frame_index": 4,
+        "timestamp_us": 200000,
+        "sha256": "843550256de14c415fa582330c41e2faba80372df63811b8872224238665b9d6",
+        "crc32": "e4cf2524",
+        "camera": {
+          "x": 5.33199978,
+          "y": 1.0,
+          "z": 14.5,
+          "heading": 1.57079637,
+          "pitch": 0.119999997
+        }
+      },
+      {
+        "frame_index": 5,
+        "timestamp_us": 250000,
+        "sha256": "77b4e178248482f699272a3978ed29965da273ae9f6a5d8971df1aa9b57cda3e",
+        "crc32": "9c78e798",
+        "camera": {
+          "x": 5.75,
+          "y": 1.0,
+          "z": 14.5,
+          "heading": 1.57079637,
+          "pitch": 0.119999997
+        }
+      },
+      {
+        "frame_index": 6,
+        "timestamp_us": 300000,
+        "sha256": "5a69e9b9ea30fc7a5beb57a97e5fbe758a4bb8009e745f58a352d79b09c032f5",
+        "crc32": "98a3caa1",
+        "camera": {
+          "x": 6.22800016,
+          "y": 1.0,
+          "z": 14.5,
+          "heading": 1.57079637,
+          "pitch": 0.119999997
+        }
+      },
+      {
+        "frame_index": 7,
+        "timestamp_us": 350000,
+        "sha256": "ca59887b59f46506f4333f180a04896283b6dea0182f1d330f235b3b138300ac",
+        "crc32": "80f4ba97",
+        "camera": {
+          "x": 6.75399971,
+          "y": 1.0,
+          "z": 14.5,
+          "heading": 1.57079637,
+          "pitch": 0.119999997
+        }
+      },
+      {
+        "frame_index": 8,
+        "timestamp_us": 400000,
+        "sha256": "5ecda9e493a2878b36e7b7752dfd9a867ff2f593f6763b035abb2c55e994fdd3",
+        "crc32": "43324c5b",
+        "camera": {
+          "x": 7.31599998,
+          "y": 1.0,
+          "z": 14.5,
+          "heading": 1.57079637,
+          "pitch": 0.119999997
+        }
+      },
+      {
+        "frame_index": 9,
+        "timestamp_us": 450000,
+        "sha256": "7ffeec287288271f0421556f1249ba80d23928a65c999350eab9f90458cc45ae",
+        "crc32": "c27b98d4",
+        "camera": {
+          "x": 7.90199947,
+          "y": 1.0,
+          "z": 14.5,
+          "heading": 1.57079637,
+          "pitch": 0.119999997
+        }
+      },
+      {
+        "frame_index": 10,
+        "timestamp_us": 500000,
+        "sha256": "c04b5ec659d9b4f1958235438035e29d8240038dcbd67af78260393bd82312bb",
+        "crc32": "930e3826",
+        "camera": {
+          "x": 8.5,
+          "y": 1.0,
+          "z": 14.5,
+          "heading": 1.57079637,
+          "pitch": 0.119999997
+        }
+      },
+      {
+        "frame_index": 11,
+        "timestamp_us": 550000,
+        "sha256": "7023313aa9c57ed9d9181383eaab3ea70217a98ef3c768b9544288ce245ee7d3",
+        "crc32": "4a261c18",
+        "camera": {
+          "x": 9.09799957,
+          "y": 1.0,
+          "z": 14.5,
+          "heading": 1.57079637,
+          "pitch": 0.119999997
+        }
+      },
+      {
+        "frame_index": 12,
+        "timestamp_us": 600000,
+        "sha256": "fc90c04dbbfea1036dfb74176c3eb1e352a3c87632a559ce9c7eb7f2a5453cc3",
+        "crc32": "20cd8a40",
+        "camera": {
+          "x": 9.68400002,
+          "y": 1.0,
+          "z": 14.5,
+          "heading": 1.57079637,
+          "pitch": 0.119999997
+        }
+      },
+      {
+        "frame_index": 13,
+        "timestamp_us": 650000,
+        "sha256": "d491350e610aca66fc2f96a7a29a9d2391b3dffeed9c53a65e1e7da97d5316bb",
+        "crc32": "66fa44ab",
+        "camera": {
+          "x": 10.2459993,
+          "y": 1.0,
+          "z": 14.5,
+          "heading": 1.57079637,
+          "pitch": 0.119999997
+        }
+      },
+      {
+        "frame_index": 14,
+        "timestamp_us": 700000,
+        "sha256": "a84e52ef16238701e768ae8d13f5dd6b124e170578e06089790fdd4ae877604a",
+        "crc32": "bc775dfe",
+        "camera": {
+          "x": 10.7719994,
+          "y": 1.0,
+          "z": 14.5,
+          "heading": 1.57079637,
+          "pitch": 0.119999997
+        }
+      },
+      {
+        "frame_index": 15,
+        "timestamp_us": 750000,
+        "sha256": "854a98525e1059f3116234578142dcfeafe821588ee0608483a233bb85c153dd",
+        "crc32": "316bbfcc",
+        "camera": {
+          "x": 11.25,
+          "y": 1.0,
+          "z": 14.5,
+          "heading": 1.57079637,
+          "pitch": 0.119999997
+        }
+      },
+      {
+        "frame_index": 16,
+        "timestamp_us": 800000,
+        "sha256": "8d081f6e574fbda832306a55dd3ffdc13dc50d5d54cb0fb873f5cf30f90f5aec",
+        "crc32": "40fcf8bb",
+        "camera": {
+          "x": 11.6680002,
+          "y": 1.0,
+          "z": 14.5,
+          "heading": 1.57079637,
+          "pitch": 0.119999997
+        }
+      },
+      {
+        "frame_index": 17,
+        "timestamp_us": 850000,
+        "sha256": "01615b6d01eae1b21d7d8daa311b3ec78ae84840a526bc77c89640fa95cd0d86",
+        "crc32": "62428c6d",
+        "camera": {
+          "x": 12.0139999,
+          "y": 1.0,
+          "z": 14.5,
+          "heading": 1.57079637,
+          "pitch": 0.119999997
+        }
+      },
+      {
+        "frame_index": 18,
+        "timestamp_us": 900000,
+        "sha256": "4a90bc9269b083446f3aafb7845030cd26d5eedb5e9fd46eaa1c2b662058564e",
+        "crc32": "24e54bf8",
+        "camera": {
+          "x": 12.2759991,
+          "y": 1.0,
+          "z": 14.5,
+          "heading": 1.57079637,
+          "pitch": 0.119999997
+        }
+      },
+      {
+        "frame_index": 19,
+        "timestamp_us": 950000,
+        "sha256": "4936e1c846c590e22c3b4944edd93bbae24c5d3c210e9a3e67a2fa1cbd07a139",
+        "crc32": "db32f0d0",
+        "camera": {
+          "x": 12.4419994,
+          "y": 1.0,
+          "z": 14.5,
+          "heading": 1.57079637,
+          "pitch": 0.119999997
+        }
+      }
+    ],
+    "source_asset_verification_method": "Check RGB565/INDEX8/palette file lengths and declared SHA256; expand every exact INDEX8 frame through its palette and compare the bytes with the source native RGB565 frame; verify CRC32.",
+    "selected_timestamps_us": [
+      0,
+      50000,
+      100000,
+      150000,
+      200000,
+      250000,
+      300000,
+      350000,
+      400000,
+      450000,
+      500000,
+      550000,
+      600000,
+      650000,
+      700000,
+      750000,
+      800000,
+      850000,
+      900000,
+      950000
+    ]
+  },
+  "source_split_and_subset_review": {
+    "status": "PASS",
+    "recomputed_subset_counts_present": true,
+    "original_manifest_copied_and_hashed": true,
+    "index8_and_palette_hash_checks_present": true,
+    "exact_index8_expansion_check_present": true,
+    "ordered_firmware_reference_comparison_present": true,
+    "runtime_is_archived_from_selected_source": true,
+    "reports_are_archived_from_delivery_commit": true,
+    "producer_content_hash_and_commit_are_recorded": true,
+    "different_cinematic_header_hashes_explained": "The two CI-generated manifest identities include host-specific generation evidence. Both fixtures retain identical encoded payload/palette bytes and all twenty identical ordered native frame references."
+  },
+  "packaged_source_path_checks_completed_in_prior_read_only_pass": {
+    "source_commit": "61a714ed597226d3be3168f315a396ae38f89e7b",
+    "method": "Extract git archive of runtime and research docs into an unrelated temporary package directory; run source/runtime/graphics/tools/test_capture_analysis.py and test_memory_appliance_probe.py there; import those modules and test_fabric_client with only the packaged tools directory added to sys.path.",
+    "archive_command": [
+      "git",
+      "archive",
+      "61a714ed597226d3be3168f315a396ae38f89e7b",
+      "runtime",
+      "docs/graphics-acceleration-cinematic-streaming-001"
+    ],
+    "python_commands_relative_to_temporary_package": [
+      [
+        "python3",
+        "source/runtime/graphics/tools/test_capture_analysis.py"
+      ],
+      [
+        "python3",
+        "source/runtime/graphics/tools/test_memory_appliance_probe.py"
+      ]
+    ],
+    "capture_analysis_tests": 28,
+    "memory_appliance_tests": 11,
+    "returncodes": [
+      0,
+      0
+    ],
+    "protocol_import_success": true,
+    "physical_serial_module_imported": false,
+    "not_rerun_to_write_this_record": true
+  },
+  "launchers": {
+    "paths": [
+      "00-START-HERE.cmd",
+      "01-OFFLINE-CHECKS.cmd",
+      "02-VISUAL-REVIEW.cmd",
+      "03-VERIFY-PACKAGE.cmd"
+    ],
+    "review_method": "Inspect generated .cmd command strings and the offline evaluator job list/call graph. Starts only local file viewers, package hashing and local test/worker processes; hardware probe main functions are not invoked.",
+    "physical_operation_present": false,
+    "visual_reviewer_external_asset_dependency_found": false
+  },
+  "limitations": [
+    "This audit does not claim Windows execution on the audit host; actual Windows qualification is supplied by the separately retained source-matched CI evidence.",
+    "This audit precedes final package ZIP production; it does not supply the final ZIP hash or claim that a ZIP has already passed verification.",
+    "No firmware was booted, flashed or exercised on physical hardware.",
+    "The original full corpus manifest is retained as provenance; only the explicit twenty-frame subset assets are included in the evaluator."
+  ],
+  "concrete_remaining_defects": []
+}

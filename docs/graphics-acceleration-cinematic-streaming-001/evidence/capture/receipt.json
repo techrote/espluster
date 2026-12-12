@@ -1,0 +1,16 @@
+{
+  "schema": "espluster.graphics.host-qualification.v1",
+  "measurement_class": "host-functional-test",
+  "created_utc": "2026-12-12T16:16:46.205557+00:00",
+  "command": "python runtime/graphics/tools/test_capture_analysis.py",
+  "return_code": 0,
+  "test_count": 28,
+  "hardware_access": false,
+  "source_files": {
+    "runtime/graphics/tools/capture_serial.py": "e502a4482c851c491e0994c4b7278bcacca28f3e5e5c911bae0e512d949a9856",
+    "runtime/graphics/tools/aggregate_results.py": "16ac714943a3381a134b1a1776d23f99f69ce56d70f6137bde6bfd576cbff8c8",
+    "runtime/graphics/tools/probe_accelerator.py": "af4ce4dfbf0d43c0f413e52e837dda2cc1143396b4c117385f090f246b943c02",
+    "runtime/graphics/tools/test_capture_analysis.py": "c2ac63284229609941ed5cd2c999158cf9c38de337dc3a5cde07b5a9bc3fe522"
+  },
+  "raw_log_sha256": "31e8103f39c8f8f733061dc664742dee8601dc44fa592efcdfe989efcbe15036"
+}

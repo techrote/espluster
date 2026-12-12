@@ -1,0 +1,51 @@
+{
+  "schema": "espluster.graphics.host-build.v1",
+  "source_commit": "61a714ed597226d3be3168f315a396ae38f89e7b",
+  "source_tree": "61d5893784bd41600562214ed6b52b3017e09bf4",
+  "compiler_label": "gcc",
+  "compiled_worker_identity": {
+    "source_commit": "61a714ed597226d3be3168f315a396ae38f89e7b",
+    "measurement_class": "compiled-host",
+    "protocol": "ESPLv0/RG01",
+    "physical_measurements": false
+  },
+  "measurement_class": "compiled-host-and-host-functional-tests",
+  "physical_measurements": false,
+  "files": [
+    {
+      "path": "independent-protocol.json",
+      "bytes": 317,
+      "sha256": "f924dd8928248d3bace53a1e88eb06b0b4b3633ecc2180d36533abf05ef06ca2"
+    },
+    {
+      "path": "graphics_native_worker",
+      "bytes": 175584,
+      "sha256": "0a674d146dd5c2e33433c7323b1c903db5922c52aa37087effbcc50241760599"
+    },
+    {
+      "path": "graphics_kernel_benchmark",
+      "bytes": 42256,
+      "sha256": "9f4de4663a5252747eee79916b5747b93abd0f40003ec7da38830fb5ac5e3b44"
+    },
+    {
+      "path": "CMakeCache.txt",
+      "bytes": 16280,
+      "sha256": "1c5e86aee9789388d99668deee8cfbb186a490b1ca533f02483b82ed8b8d1811"
+    },
+    {
+      "path": "CMakeFiles/3.31.6/CMakeCCompiler.cmake",
+      "bytes": 2780,
+      "sha256": "afdf8409aa8b40557945939a882604711fcb62996026d6923bff6a304790e87b"
+    },
+    {
+      "path": "CMakeFiles/3.31.6/CMakeCXXCompiler.cmake",
+      "bytes": 6079,
+      "sha256": "aa900fe5bbc8246522edac3e6613853de71408413b7948ac28032ed9c28fa9b1"
+    },
+    {
+      "path": "Testing/Temporary/LastTest.log",
+      "bytes": 46125,
+      "sha256": "33609a0cd14d32ab62af663e3c9c1598ebd1561d2a48f416f87b640ecdbad6e1"
+    }
+  ]
+}

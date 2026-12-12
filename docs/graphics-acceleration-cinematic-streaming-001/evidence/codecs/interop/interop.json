@@ -1,0 +1,32 @@
+{
+  "suite": "gfx-codec-independent-interop",
+  "status": "pass",
+  "measurement_class": "host_functional",
+  "source_cases": 75,
+  "lz4_library": "liblz4.so.1",
+  "lz4_version": "1.10.0",
+  "directions": [
+    "Python encoder -> independent liblz4 decoder",
+    "independent liblz4 encoder -> C decoder and Python decoder",
+    "Python baseline encoders -> C decoder"
+  ],
+  "seed": "1937ab41",
+  "build": {
+    "command": [
+      "/usr/bin/cc",
+      "-std=c11",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-shared",
+      "-fPIC",
+      "/workspace/scratch/947e19ae760a/espluster/runtime/graphics/codecs/gfx_codecs.c",
+      "-o",
+      "build/gfx-codec-interop/build/libgfx_codecs.so"
+    ],
+    "compiler": "cc (Debian 14.2.0-19) 14.2.0",
+    "library_sha256": "667e81e22f6aac1e1e84c0abd99c5d984a63a6e87de2327e0971e092f6d84742",
+    "source_sha256": "1cc786de12a671cc374119480a4fa0d184248d6994bec713fb518ee8a090aca9"
+  }
+}

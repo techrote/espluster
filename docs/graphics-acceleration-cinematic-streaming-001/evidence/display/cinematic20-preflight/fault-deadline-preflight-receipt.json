@@ -1,0 +1,64 @@
+{
+  "schema": "espluster.graphics.display-fault-deadline-preflight.v1",
+  "measurement_class": "compiled_target_observation",
+  "preflight_unqualified": true,
+  "physical_execution": false,
+  "source_macro": "PRECOMMIT-CINEMATIC20-UNQUALIFIED",
+  "profile": "cyd40-cinematic20",
+  "soc": "esp32",
+  "lcd_clock_requested_hz": 40000000,
+  "clock_measured": false,
+  "psram": "none",
+  "sdk_tag": "v5.5.1",
+  "sdk_commit": "fcae32885b0296b32044cb99ecbdc50d98dddb83",
+  "build_command": [
+    "cmake",
+    "--build",
+    "/workspace/scratch/947e19ae760a/build/target-preflight/cyd40-cinematic20",
+    "--parallel",
+    "4"
+  ],
+  "build_result": "PASS",
+  "app_bytes": 987184,
+  "app_partition_bytes": 1310720,
+  "supersedes_preflight_receipt": "cinematic20-preflight-receipt.json",
+  "note": "The preflight app path now contains the fault-deadline correction. This is not the selected clean source-pinned image. Actual firmware fault/drain branches pass 110 host checks and the deadline-renewal negative control is rejected.",
+  "files": {
+    "runtime/graphics/targets/cyd-playback/main/main.c": {
+      "bytes": 43729,
+      "sha256": "3b4f5968da5ca85bec43ea1fbe748eac392e3c038a5bbd1a45c8b42dffa3dcff"
+    },
+    "runtime/graphics/display/tools/test_fault_deadline.py": {
+      "bytes": 13300,
+      "sha256": "9d1d7f8027ff0f73ad6c88462297be79b69ea8ed80a563dd2bd73cb77a78be80"
+    },
+    "runtime/graphics/display/evidence/fault-deadline-host.json": {
+      "bytes": 1233,
+      "sha256": "706ae78d21bb48ce632557783cabe249c12e7b7ae1a263aaa0bc2bb420d108b3"
+    },
+    "sdkconfig": {
+      "bytes": 66097,
+      "sha256": "aa82f4bfe9b35274dab8d1d773140a486f58d16ebeff6fcd29b7c9d24dedb043"
+    },
+    "authentic_clip.h": {
+      "bytes": 4834803,
+      "sha256": "9a1d2b959fbb5f193ba6de6785de6ba3bef3c8f81487d0729ed1da2329225bac"
+    },
+    "authentic_clip.h.json": {
+      "bytes": 34787,
+      "sha256": "a2814750c0722b1fb6963f33179982ce7071327c8750ba9c437b9f55836c245e"
+    },
+    "espluster_cyd_graphics_playback.bin": {
+      "bytes": 987184,
+      "sha256": "fd0c1fe1fef9dcd16899c665e37d18f1856b6fdbe1a3caeebc128dcc1d4ec00a"
+    },
+    "espluster_cyd_graphics_playback.elf": {
+      "bytes": 4242872,
+      "sha256": "006ac613db0c9ec025c66b277752200c4aad10db0b1426a41350aa23b8ab0454"
+    },
+    "fault-deadline-build.log": {
+      "bytes": 1753,
+      "sha256": "202499ceb4a65ac319cc97b452740a2bf8cc96511f0e3af750088ff3e448dda1"
+    }
+  }
+}

@@ -1,0 +1,33 @@
+test_actual_lease_identity_and_expiry_required (__main__.CaptureAnalysis.test_actual_lease_identity_and_expiry_required) ... ok
+test_aggregate_only_is_explicit_in_both_directions (__main__.CaptureAnalysis.test_aggregate_only_is_explicit_in_both_directions) ... ok
+test_attested_capture_requires_matching_identity_and_terminal (__main__.CaptureAnalysis.test_attested_capture_requires_matching_identity_and_terminal) ... ok
+test_benchmark_token_and_bounded_parameters (__main__.CaptureAnalysis.test_benchmark_token_and_bounded_parameters) ... ok
+test_commands_require_exact_admission_and_identity_first (__main__.CaptureAnalysis.test_commands_require_exact_admission_and_identity_first) ... ok
+test_coverage_crc_and_chronology_negative_controls (__main__.CaptureAnalysis.test_coverage_crc_and_chronology_negative_controls) ... ok
+test_display_missing_raw_samples_cannot_false_pass (__main__.CaptureAnalysis.test_display_missing_raw_samples_cannot_false_pass) ... ok
+test_explicit_aggregate_only_has_no_invented_latency (__main__.CaptureAnalysis.test_explicit_aggregate_only_has_no_invented_latency) ... ok
+test_fault_record_variants (__main__.CaptureAnalysis.test_fault_record_variants) ... ok
+test_final_record_loss_and_counter_negative_controls (__main__.CaptureAnalysis.test_final_record_loss_and_counter_negative_controls) ... ok
+test_full_partial_and_zero_transfer_populations_remain_separate (__main__.CaptureAnalysis.test_full_partial_and_zero_transfer_populations_remain_separate) ... ok
+test_identity_type_and_challenge_must_match (__main__.CaptureAnalysis.test_identity_type_and_challenge_must_match) ... ok
+test_kernel_full_matrix_and_integrity_required (__main__.CaptureAnalysis.test_kernel_full_matrix_and_integrity_required) ... ok
+test_memory_corruption_or_missing_terminal_does_not_pass (__main__.CaptureAnalysis.test_memory_corruption_or_missing_terminal_does_not_pass) ... ok
+test_parser_is_strict_about_structured_evidence (__main__.CaptureAnalysis.test_parser_is_strict_about_structured_evidence) ... ok
+test_quantiles_keep_slowest_samples (__main__.CaptureAnalysis.test_quantiles_keep_slowest_samples) ... ok
+test_status_snapshot_cannot_substitute_for_new_workload_final (__main__.CaptureAnalysis.test_status_snapshot_cannot_substitute_for_new_workload_final) ... ok
+test_terminal_token_and_presence_are_not_optional (__main__.CaptureAnalysis.test_terminal_token_and_presence_are_not_optional) ... ok
+test_zero_region_positions_are_not_completed_transfers (__main__.CaptureAnalysis.test_zero_region_positions_are_not_completed_transfers) ... ok
+test_ascii_end_detected_while_waiting_for_binary (__main__.ProbeRecovery.test_ascii_end_detected_while_waiting_for_binary) ... ok
+test_console_partial_line_is_preserved (__main__.ProbeRecovery.test_console_partial_line_is_preserved) ... ok
+test_identity_ready_capacity_and_terminal_counters_are_strict (__main__.ProbeRecovery.test_identity_ready_capacity_and_terminal_counters_are_strict) ... ok
+test_invalid_binary_slot_is_preserved (__main__.ProbeRecovery.test_invalid_binary_slot_is_preserved) ... ok
+test_missing_or_truncated_terminal_is_finite_and_unproven (__main__.ProbeRecovery.test_missing_or_truncated_terminal_is_finite_and_unproven) ... ok
+test_partial_reply_survives_timeout (__main__.ProbeRecovery.test_partial_reply_survives_timeout) ... ok
+test_partial_write_is_unknown_and_not_retried (__main__.ProbeRecovery.test_partial_write_is_unknown_and_not_retried) ... ok
+test_session_deadline_prevents_more_mutations (__main__.ProbeRecovery.test_session_deadline_prevents_more_mutations) ... ok
+test_terminal_after_partial_binary_recovers_without_transmission (__main__.ProbeRecovery.test_terminal_after_partial_binary_recovers_without_transmission) ... ok
+
+----------------------------------------------------------------------
+Ran 28 tests in 0.017s
+
+OK

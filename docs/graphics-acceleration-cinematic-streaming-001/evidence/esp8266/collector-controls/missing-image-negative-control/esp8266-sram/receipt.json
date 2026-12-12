@@ -1,0 +1,315 @@
+{
+  "schema": "espluster.graphics.esp8266-build.v1",
+  "measurement_class": "compiled-target-resource-observation",
+  "disposition": "Experimental / Draft / HOLD",
+  "physical": false,
+  "hardware_operated": false,
+  "source_commit": "7ebfe40e11cf06a52a04b442f73a78e6e041e35f",
+  "environment": "esp8266-sram",
+  "intended_profile": "conditional-esp12e-4m-80cpu-40flash",
+  "board": "esp12e",
+  "actual_owned_board_identified": false,
+  "requested_cpu_mhz": 80,
+  "requested_flash_mhz": 40,
+  "configured_flash_bytes": 4194304,
+  "configured_flash_mode": "dio",
+  "native_psram": false,
+  "role": "sram_bank",
+  "sdk": "Arduino-ESP8266-3.1.2",
+  "expected_packages": {
+    "espressif8266": "4.2.1",
+    "framework-arduinoespressif8266": "3.30102.0",
+    "toolchain-xtensa": "2.100300.220621"
+  },
+  "actual_packages": {
+    "espressif8266": {
+      "name": "espressif8266",
+      "title": "Espressif 8266",
+      "description": "ESP8266 is a cost-effective and highly integrated Wi-Fi MCU with built-in TCP/IP networking software for IoT applications. ESP8266 integrates an enhanced version of Tensilica\u2019s L106 Diamond series 32-bit processor and on-chip SRAM.",
+      "homepage": "https://espressif.com/",
+      "license": "Apache-2.0",
+      "keywords": [
+        "dev-platform",
+        "Wi-Fi",
+        "Xtensa",
+        "106Micro"
+      ],
+      "engines": {
+        "platformio": "^6"
+      },
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/platformio/platform-espressif8266.git"
+      },
+      "version": "4.2.1",
+      "frameworks": {
+        "arduino": {
+          "package": "framework-arduinoespressif8266",
+          "script": "builder/frameworks/arduino.py"
+        },
+        "esp8266-rtos-sdk": {
+          "package": "framework-esp8266-rtos-sdk",
+          "script": "builder/frameworks/esp8266-rtos-sdk.py",
+          "description": "ESP8266 SDK based on FreeRTOS, a truly free professional grade RTOS for microcontrollers",
+          "homepage": "https://github.com/espressif/ESP8266_RTOS_SDK",
+          "title": "ESP8266 RTOS SDK"
+        },
+        "esp8266-nonos-sdk": {
+          "package": "framework-esp8266-nonos-sdk",
+          "script": "builder/frameworks/esp8266-nonos-sdk.py",
+          "description": "The non-OS SDK provides a set of application programming interfaces (APIs) for core ESP8266 functionalities such as data reception/transmission over Wi-Fi, TCP/IP stack functions, hardware interface functions and basic system management functions",
+          "homepage": "https://github.com/espressif/ESP8266_NONOS_SDK",
+          "title": "ESP8266 Non-OS SDK"
+        }
+      },
+      "packages": {
+        "toolchain-xtensa": {
+          "type": "toolchain",
+          "owner": "platformio",
+          "version": "~2.100300.220621",
+          "optionalVersions": [
+            "~1.40802.0"
+          ]
+        },
+        "framework-arduinoespressif8266": {
+          "type": "framework",
+          "optional": true,
+          "owner": "platformio",
+          "version": "~3.30102.0"
+        },
+        "framework-esp8266-rtos-sdk": {
+          "type": "framework",
+          "optional": true,
+          "owner": "platformio",
+          "version": ">=1.5.0-beta"
+        },
+        "framework-esp8266-nonos-sdk": {
+          "type": "framework",
+          "optional": true,
+          "owner": "platformio",
+          "version": ">=2.1.0"
+        },
+        "tool-esptool": {
+          "type": "uploader",
+          "owner": "platformio",
+          "version": "<2"
+        },
+        "tool-esptoolpy": {
+          "type": "uploader",
+          "owner": "platformio",
+          "version": "~1.30000.0"
+        },
+        "tool-mkspiffs": {
+          "type": "uploader",
+          "optional": true,
+          "owner": "platformio",
+          "version": "~1.200.0"
+        },
+        "tool-mklittlefs": {
+          "type": "uploader",
+          "optional": true,
+          "owner": "platformio",
+          "version": "~1.203.0"
+        }
+      }
+    },
+    "framework-arduinoespressif8266": {
+      "name": "framework-arduinoespressif8266",
+      "description": "Arduino Wiring-based Framework (ESP8266 Core)",
+      "url": "https://github.com/esp8266/Arduino",
+      "version": "3.1.2"
+    },
+    "toolchain-xtensa": {
+      "description": "xtensa-gcc",
+      "name": "toolchain-xtensa",
+      "system": [
+        "linux_x86_64"
+      ],
+      "url": "https://github.com/earlephilhower/esp-quick-toolchain",
+      "version": "5.100300.220621"
+    }
+  },
+  "source_inputs": {
+    "runtime/graphics/targets/esp8266-appliance/platformio.ini": {
+      "sha256": "544a176decd97e42d4af35d6213fdfc95f29debec5ada465c5b8b7bb256408f6",
+      "bytes": 687,
+      "matches_source_commit": true
+    },
+    "runtime/graphics/targets/esp8266-appliance/build_sources.py": {
+      "sha256": "36ebfa091a7d786cd80fd5c10dc6e3b58413a68e622b5977221f57eaaecf2ed9",
+      "bytes": 722,
+      "matches_source_commit": true
+    },
+    "runtime/graphics/targets/esp8266-appliance/embed_sequence.py": {
+      "sha256": "beef5aeb4392d8edb9bbdf6d66912a9588c1dc3b59ca6417df564ce308b4c656",
+      "bytes": 3908,
+      "matches_source_commit": false
+    },
+    "runtime/graphics/targets/esp8266-appliance/src/main.cpp": {
+      "sha256": "7f8251583ca019fbb85b816419f6106fb6a9fa6d872ce12204f6829877b546af",
+      "bytes": 8753,
+      "matches_source_commit": false
+    },
+    "runtime/graphics/codecs/codec_formats.py": {
+      "sha256": "8a9f88ad9e829059747ca0ecc0560dba3d77bae4a70f567166e02d59a16c08f0",
+      "bytes": 12596,
+      "matches_source_commit": true
+    },
+    "runtime/fabric/include/fabric.h": {
+      "sha256": "8c2ec365833364cf49b0dd4ab0254eb8c8854f78df82b231b8620f8202cf2f44",
+      "bytes": 10363,
+      "matches_source_commit": true
+    },
+    "runtime/fabric/src/codec.c": {
+      "sha256": "fec3df78df05f4a20ede5c72e02f4c817224afb065ed864ac9664fe0cf7e08b5",
+      "bytes": 2107,
+      "matches_source_commit": true
+    },
+    "runtime/fabric/src/bank.c": {
+      "sha256": "483b347f783f7d031da6c664ad3e59a9aade03bc48d2fcc5b3ea80a2e2e2149e",
+      "bytes": 15823,
+      "matches_source_commit": true
+    },
+    "runtime/graphics/memory/gfx_flash_bank.h": {
+      "sha256": "429f5b62eddebb5e2555a5304095d4690a81bdbd034554d345804f3666f11504",
+      "bytes": 939,
+      "matches_source_commit": true
+    },
+    "runtime/graphics/memory/gfx_flash_bank.c": {
+      "sha256": "3196a6b537704831a93a168a0443e35ed8832fd2b655c3f4d30922aa83d29b83",
+      "bytes": 1793,
+      "matches_source_commit": true
+    }
+  },
+  "compiler": {
+    "path": "/home/agent/.platformio/packages/toolchain-xtensa/bin/xtensa-lx106-elf-gcc",
+    "sha256": "f71204e140ac1a39ed7e213ff2c8d08c3e09f85b8faedca5ce130439551bc692"
+  },
+  "clock_measurements": null,
+  "map_present": false,
+  "checks": {},
+  "expanded_environment": {
+    "build_flags": [
+      "-Wall",
+      "-Wextra",
+      "-DGFX_ESP8266_PROFILE=\\\"conditional-esp12e-4m-80cpu-40flash\\\"",
+      "-I../../../fabric/include",
+      "-I../../memory -DGFX_ESP8266_FLASH_ROLE=0"
+    ],
+    "platform": "espressif8266@4.2.1",
+    "platform_packages": [
+      "platformio/framework-arduinoespressif8266@3.30102.0",
+      "platformio/toolchain-xtensa@2.100300.220621"
+    ],
+    "board": "esp12e",
+    "framework": [
+      "arduino"
+    ],
+    "board_build.f_cpu": "80000000L",
+    "board_build.f_flash": "40000000L",
+    "board_build.flash_mode": "dio",
+    "monitor_speed": 115200,
+    "extra_scripts": [
+      "pre:build_sources.py"
+    ]
+  },
+  "issues": [
+    "actual package differs from pin: framework-arduinoespressif8266",
+    "actual package differs from pin: toolchain-xtensa",
+    "source input differs from commit: runtime/graphics/targets/esp8266-appliance/embed_sequence.py",
+    "source input differs from commit: runtime/graphics/targets/esp8266-appliance/src/main.cpp",
+    "missing artifact/input: /workspace/scratch/947e19ae760a/espluster/runtime/graphics/targets/esp8266-appliance/.pio/build/esp8266-sram/firmware.bin",
+    "missing artifact/input: /workspace/scratch/947e19ae760a/espluster/runtime/graphics/targets/esp8266-appliance/.pio/build/esp8266-sram/firmware.elf"
+  ],
+  "status": "FAILED_OR_INCOMPLETE",
+  "artifacts": {
+    "inputs/runtime/graphics/targets/esp8266-appliance/platformio.ini": {
+      "sha256": "544a176decd97e42d4af35d6213fdfc95f29debec5ada465c5b8b7bb256408f6",
+      "bytes": 687
+    },
+    "inputs/runtime/graphics/targets/esp8266-appliance/build_sources.py": {
+      "sha256": "36ebfa091a7d786cd80fd5c10dc6e3b58413a68e622b5977221f57eaaecf2ed9",
+      "bytes": 722
+    },
+    "inputs/runtime/graphics/targets/esp8266-appliance/embed_sequence.py": {
+      "sha256": "beef5aeb4392d8edb9bbdf6d66912a9588c1dc3b59ca6417df564ce308b4c656",
+      "bytes": 3908
+    },
+    "inputs/runtime/graphics/targets/esp8266-appliance/src/main.cpp": {
+      "sha256": "7f8251583ca019fbb85b816419f6106fb6a9fa6d872ce12204f6829877b546af",
+      "bytes": 8753
+    },
+    "inputs/runtime/graphics/codecs/codec_formats.py": {
+      "sha256": "8a9f88ad9e829059747ca0ecc0560dba3d77bae4a70f567166e02d59a16c08f0",
+      "bytes": 12596
+    },
+    "inputs/runtime/fabric/include/fabric.h": {
+      "sha256": "8c2ec365833364cf49b0dd4ab0254eb8c8854f78df82b231b8620f8202cf2f44",
+      "bytes": 10363
+    },
+    "inputs/runtime/fabric/src/codec.c": {
+      "sha256": "fec3df78df05f4a20ede5c72e02f4c817224afb065ed864ac9664fe0cf7e08b5",
+      "bytes": 2107
+    },
+    "inputs/runtime/fabric/src/bank.c": {
+      "sha256": "483b347f783f7d031da6c664ad3e59a9aade03bc48d2fcc5b3ea80a2e2e2149e",
+      "bytes": 15823
+    },
+    "inputs/runtime/graphics/memory/gfx_flash_bank.h": {
+      "sha256": "429f5b62eddebb5e2555a5304095d4690a81bdbd034554d345804f3666f11504",
+      "bytes": 939
+    },
+    "inputs/runtime/graphics/memory/gfx_flash_bank.c": {
+      "sha256": "3196a6b537704831a93a168a0443e35ed8832fd2b655c3f4d30922aa83d29b83",
+      "bytes": 1793
+    },
+    "toolchain/espressif8266.json": {
+      "sha256": "5068e101674eb68a3a68ce63cb08c5ea75c595b973921551abda36b1d4f14e53",
+      "bytes": 2890
+    },
+    "toolchain/framework-arduinoespressif8266.json": {
+      "sha256": "8fb0fa9f3dea462acbb22072be21fa5f621dc62e11ff9d4fedf38baf84f22092",
+      "bytes": 190
+    },
+    "toolchain/toolchain-xtensa.json": {
+      "sha256": "541fc5eb9fc1950bf64cb894d191fb14335440d1ef9a49898b87ae4ac94d3723",
+      "bytes": 199
+    },
+    "toolchain/core_version.h": {
+      "sha256": "6769884e6c95e9120effb14b37ab91aa589afe048406c317426581219ece6aa4",
+      "bytes": 315
+    },
+    "toolchain/eagle.flash.4m1m.ld": {
+      "sha256": "15b1dd0f3a7b475a55a7da36728a46cc2876bdf9eb8ffeff9609c6bf1b022ecd",
+      "bytes": 932
+    },
+    "toolchain/esp12e.json": {
+      "sha256": "9f48f37c385ecf641281cf2e473ab979e6119a97ea104dd33ad6c5265bd5d09f",
+      "bytes": 767
+    },
+    "toolchain/elf2bin.py": {
+      "sha256": "3e0bc208e0c783eca57a29829eb9b0d30731163154215d97b6c7d79206f367b4",
+      "bytes": 8621
+    },
+    "toolchain/platformio-build.py": {
+      "sha256": "3b2fc7e9d704ae8775c8dc3ce87f752a9d31d2cad486c02113e3d71071dd17ed",
+      "bytes": 13901
+    },
+    "toolchain/eboot.elf": {
+      "sha256": "814875af83e57a794c164a799fb9f08e931e687bc0fb99989ab52ae2aa5e7e99",
+      "bytes": 89068
+    },
+    "toolchain/ARDUINO-LICENSE": {
+      "sha256": "a1a33180d02960ab1c5de36cf20b1a2f0fe9888d83826ad263da5db52f1b183b",
+      "bytes": 26529
+    },
+    "toolchain/PLATFORMIO-PLATFORM-LICENSE": {
+      "sha256": "8e3f23fbc2701d897a1cddca5e72f2636e1711ab3d693c8918aca23468f428d6",
+      "bytes": 9343
+    },
+    "toolchain/EBOOT-LICENSE": {
+      "sha256": "a67833674dbd61a3353ff4b6f31711bab5cac1f5e610ff5f3fa5d6e3b264dae8",
+      "bytes": 1434
+    }
+  }
+}

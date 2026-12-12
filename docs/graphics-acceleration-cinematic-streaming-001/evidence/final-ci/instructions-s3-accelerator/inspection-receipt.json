@@ -1,0 +1,18 @@
+{
+  "schema": "espluster.graphics.instruction-inspection.v1",
+  "source_commit": "61a714ed597226d3be3168f315a396ae38f89e7b",
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "runtime/graphics/kernels/inspect_target.py",
+    "--elf",
+    "/workspace/scratch/947e19ae760a/espluster/build/delivery-inputs/artifacts/s3-accelerator/espluster_s3_graphics_accelerator.elf",
+    "--objdump",
+    "/home/agent/.espressif/tools/xtensa-esp-elf/esp-14.2.0_20241119/xtensa-esp-elf/bin/xtensa-esp32s3-elf-objdump",
+    "--out",
+    "/workspace/scratch/947e19ae760a/espluster/docs/graphics-acceleration-cinematic-streaming-001/evidence/final-ci/instructions-s3-accelerator"
+  ],
+  "exit_code": 0,
+  "wrong_generic_disassembler_retained": "docs/graphics-acceleration-cinematic-streaming-001/evidence/final-ci/adverse/generic-objdump-s3-accelerator",
+  "interpretation": "Use the chip-specific xtensa-esp32s3-elf-objdump frontend. Generic frontend decoded S3 extension bytes as excw; no firmware bytes were changed.",
+  "physical_measurements": false
+}

@@ -1,0 +1,16 @@
+test_actual_hex_roundtrip_keeps_unchanged_slot (__main__.MemoryApplianceProbe.test_actual_hex_roundtrip_keeps_unchanged_slot) ... ok
+test_complete_end_during_pending_reply_is_retained (__main__.MemoryApplianceProbe.test_complete_end_during_pending_reply_is_retained) ... ok
+test_esp_end_needs_stop_integrity_and_reconciled_counters (__main__.MemoryApplianceProbe.test_esp_end_needs_stop_integrity_and_reconciled_counters) ... ok
+test_exact_source_challenge_and_role (__main__.MemoryApplianceProbe.test_exact_source_challenge_and_role) ... ok
+test_flash_end_never_accepts_write_bytes (__main__.MemoryApplianceProbe.test_flash_end_never_accepts_write_bytes) ... ok
+test_flash_payload_catalogue_and_decoded_reference_are_all_verified (__main__.MemoryApplianceProbe.test_flash_payload_catalogue_and_decoded_reference_are_all_verified) ... ok
+test_malformed_or_crc_corrupt_hex_reply_fails (__main__.MemoryApplianceProbe.test_malformed_or_crc_corrupt_hex_reply_fails) ... ok
+test_partial_hex_reply_survives_request_timeout (__main__.MemoryApplianceProbe.test_partial_hex_reply_survives_request_timeout) ... ok
+test_partial_slot_write_and_expired_deadline_are_not_retried (__main__.MemoryApplianceProbe.test_partial_slot_write_and_expired_deadline_are_not_retried) ... ok
+test_role_capabilities_override_generic_hello_features (__main__.MemoryApplianceProbe.test_role_capabilities_override_generic_hello_features) ... ok
+test_s3_result_and_end_are_both_required (__main__.MemoryApplianceProbe.test_s3_result_and_end_are_both_required) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.010s
+
+OK

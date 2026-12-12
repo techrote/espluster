@@ -1,0 +1,62 @@
+
+/workspace/scratch/947e19ae760a/espluster/build/delivery-inputs/artifacts/s3-accelerator-pie/espluster_s3_graphics_accelerator.elf:     file format elf32-xtensa-le
+
+
+Disassembly of section .iram0.vectors:
+
+Disassembly of section .iram0.text:
+
+Disassembly of section .flash.text:
+
+4200e314 <gxk_byteswap16>:
+4200e314:	006136        	entry	a1, 48
+4200e317:	206220        	or	a6, a2, a2
+4200e31a:	c97f81        	l32r	a8, 42000918 <_stext+0x8f8> (100000 <UserFrameTotalSize+0xfff00>)
+4200e31d:	733847        	bltu	a8, a4, 4200e394 <gxk_byteswap16+0x80>
+4200e320:	01a0d2        	movi	a13, 1
+4200e323:	80c440        	add	a12, a4, a4
+4200e326:	03bd      	mov.n	a11, a3
+4200e328:	02ad      	mov.n	a10, a2
+4200e32a:	ffc365        	call8	4200df60 <one>
+4200e32d:	0a2d      	mov.n	a2, a10
+4200e32f:	063a56        	bnez	a10, 4200e396 <gxk_byteswap16+0x82>
+4200e332:	0abd      	mov.n	a11, a10
+4200e334:	000dc6        	j	4200e36f <gxk_byteswap16+0x5b>
+4200e337:	ba0000        	ceil.s	a0, f0, 0
+4200e33a:	0c5b      	addi.n	a0, a12, 5
+4200e33c:	604c      	movi.n	a0, 70
+4200e33e:	90bb      	addi.n	a9, a0, 11
+4200e340:	01ad      	mov.n	a10, a1
+4200e342:	c76381        	l32r	a8, 420000d0 <_stext+0xb0> (400011f4 <memcpy>)
+4200e345:	0008e0        	callx8	a8
+4200e348:	0188      	l32i.n	a8, a1, 0
+4200e34a:	119880        	slli	a9, a8, 8
+4200e34d:	c9b1a1        	l32r	a10, 42000a14 <_stext+0x9f4> (ff00ff00 <_rtc_reserved_end+0x9ef0ff00>)
+4200e350:	1099a0        	and	a9, a9, a10
+4200e353:	418880        	srli	a8, a8, 8
+4200e356:	c9b0a1        	l32r	a10, 42000a18 <_stext+0x9f8> (ff00ff <UserFrameTotalSize+0xfeffff>)
+4200e359:	1088a0        	and	a8, a8, a10
+4200e35c:	208980        	or	a8, a9, a8
+4200e35f:	0189      	s32i.n	a8, a1, 0
+4200e361:	4c0c      	movi.n	a12, 4
+4200e363:	01bd      	mov.n	a11, a1
+4200e365:	a35a      	add.n	a10, a3, a5
+4200e367:	c75a81        	l32r	a8, 420000d0 <_stext+0xb0> (400011f4 <memcpy>)
+4200e36a:	0008e0        	callx8	a8
+4200e36d:	07bd      	mov.n	a11, a7
+4200e36f:	7b2b      	addi.n	a7, a11, 2
+4200e371:	c4b477        	bgeu	a4, a7, 4200e339 <gxk_byteswap16+0x25>
+4200e374:	1ebb47        	bgeu	a11, a4, 4200e396 <gxk_byteswap16+0x82>
+4200e377:	8bba      	add.n	a8, a11, a11
+4200e379:	90bb60        	addx2	a11, a11, a6
+4200e37c:	000ba2        	l8ui	a10, a11, 0
+4200e37f:	981b      	addi.n	a9, a8, 1
+4200e381:	669a      	add.n	a6, a6, a9
+4200e383:	0006b2        	l8ui	a11, a6, 0
+4200e386:	838a      	add.n	a8, a3, a8
+4200e388:	0048b2        	s8i	a11, a8, 0
+4200e38b:	339a      	add.n	a3, a3, a9
+4200e38d:	0043a2        	s8i	a10, a3, 0
+4200e390:	000086        	j	4200e396 <gxk_byteswap16+0x82>
+4200e393:	220c00        	orb	b0, b12, b0
+4200e396:	f01d      	retw.n

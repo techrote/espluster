@@ -1,0 +1,141 @@
+name: Graphics acceleration cinematic laboratory
+on:
+  push:
+    branches: [research/graphics-acceleration-cinematic-streaming-001]
+    paths: ['runtime/graphics/**', 'runtime/compute/**', 'runtime/fabric/**', '.github/workflows/graphics-acceleration-lab.yml']
+  pull_request:
+    branches: [main, development/resident-compute-002]
+    paths: ['runtime/graphics/**', 'runtime/compute/**', 'runtime/fabric/**', '.github/workflows/graphics-acceleration-lab.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: graphics-lab-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+jobs:
+  host:
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: ubuntu-24.04, cc: gcc, sanitize: 'OFF'}
+          - {os: ubuntu-24.04, cc: clang, sanitize: 'ON'}
+          - {os: windows-2025, cc: msvc, sanitize: 'OFF'}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Configure Linux
+        if: runner.os == 'Linux'
+        env:
+          CC: ${{ matrix.cc }}
+          CXX: ${{ matrix.cc == 'clang' && 'clang++' || 'g++' }}
+        run: cmake -S runtime/graphics -B build/host -DCMAKE_BUILD_TYPE=Debug -DGFX_SANITIZE=${{ matrix.sanitize }} -DGFX_SOURCE_SHA=${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Configure Windows
+        if: runner.os == 'Windows'
+        run: cmake -S runtime/graphics -B build/host -DGFX_SANITIZE=OFF -DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreaded -DGFX_SOURCE_SHA=${{ github.event.pull_request.head.sha || github.sha }}
+      - run: cmake --build build/host --config Debug --parallel 4
+      - run: ctest --test-dir build/host -C Debug --output-on-failure -V
+      - name: Collect source-matched host evaluator
+        run: python runtime/graphics/tools/collect_host.py --build build/host --output build/host-package --source "${{ github.event.pull_request.head.sha || github.sha }}" --compiler-label "${{ matrix.cc }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: graphics-host-${{ matrix.cc }}-${{ github.event.pull_request.head.sha || github.sha }}
+          path: |
+            build/host/Testing/Temporary/LastTest.log
+            build/host/independent-protocol.json
+            build/host-package/
+  idf:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        profile: [cyd40, cyd80, cyd40-cinematic20, cyd80-cinematic20, s3-accelerator, s3-accelerator-pie, s3-accelerator-quad40, s3-internal-control, s3-quad40, s3-quad80, s3-quad120-conditional, s3-octal40, s3-octal80, s3-octal120-experimental, s3-stream-quad40]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Prepare authentic cinematic fixture
+        if: contains(matrix.profile, 'cinematic20')
+        run: |
+          git clone https://github.com/techrote/CYD-WANDERER.git build/donor
+          python3 runtime/graphics/corpus/generate.py --donor build/donor --out build/corpus --scenes crystal-run --motions corridor
+      - name: Pinned SDK build only
+        env:
+          PROFILE: ${{ matrix.profile }}
+        run: |
+          docker run --rm -v "$PWD:/work" -w /work -e PROFILE -e SOURCE_SHA="$(git rev-parse HEAD)" espressif/idf:v5.5.1 bash -c '
+            set -euo pipefail
+            git config --global --add safe.directory /work
+            extra=()
+            if [[ "$PROFILE" == *-cinematic20 ]]; then extra+=(--corpus-manifest build/corpus/manifest.json); fi
+            python runtime/graphics/tools/build_idf.py --profile "$PROFILE" --source "$SOURCE_SHA" --build-root build/idf --package-root build/packages "${extra[@]}"
+          '
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: graphics-${{ matrix.profile }}-build-only-${{ github.event.pull_request.head.sha || github.sha }}
+          path: build/packages/${{ matrix.profile }}/
+          if-no-files-found: error
+  rp2350:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - run: sudo apt-get update && sudo apt-get install -y gcc-arm-none-eabi libnewlib-arm-none-eabi libstdc++-arm-none-eabi-newlib ninja-build
+      - name: Pinned stock-board SRAM reference build
+        run: |
+          git clone --depth 1 --branch 2.2.0 https://github.com/raspberrypi/pico-sdk.git "$RUNNER_TEMP/pico-sdk"
+          cmake -S runtime/graphics/targets/rp2350-reference -B build/rp2350 -G Ninja -DPICO_SDK_PATH="$RUNNER_TEMP/pico-sdk" -DPICO_NO_PICOTOOL=1 -DGFX_SOURCE_SHA="$(git rev-parse HEAD)"
+          cmake --build build/rp2350 --parallel 4
+          arm-none-eabi-size build/rp2350/espl_graphics_rp2350_reference.elf > build/rp2350/size.txt
+          git rev-parse HEAD > build/rp2350/source.txt
+          sha256sum build/rp2350/espl_graphics_rp2350_reference.* > build/rp2350/SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: graphics-rp2350-sram-build-only-${{ github.event.pull_request.head.sha || github.sha }}
+          path: |
+            build/rp2350/espl_graphics_rp2350_reference.elf
+            build/rp2350/espl_graphics_rp2350_reference.bin
+            build/rp2350/espl_graphics_rp2350_reference.elf.map
+            build/rp2350/size.txt
+            build/rp2350/source.txt
+            build/rp2350/SHA256SUMS
+  esp8266:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Prepare immutable authentic flash fixture
+        run: |
+          git clone https://github.com/techrote/CYD-WANDERER.git build/donor
+          python3 runtime/graphics/corpus/generate.py --donor build/donor --out build/corpus --scenes crystal-run --motions corridor
+          python3 runtime/graphics/targets/esp8266-appliance/embed_sequence.py build/corpus/manifest.json --frames 16
+      - run: python3 -m pip install platformio==6.1.18
+      - name: Build both appliance roles without device access
+        run: |
+          export GFX_SOURCE_SHA="$(git rev-parse HEAD)"
+          mkdir -p build/esp8266
+          python3 -m platformio run -d runtime/graphics/targets/esp8266-appliance -e esp8266-sram -e esp8266-flash 2>&1 | tee build/esp8266/build.log
+          python3 -m platformio pkg list -d runtime/graphics/targets/esp8266-appliance > build/esp8266/packages.txt
+          git rev-parse HEAD > build/esp8266/source.txt
+          cp runtime/graphics/targets/esp8266-appliance/include/*.json build/esp8266/
+      - name: Collect exact source, image and resource receipts
+        if: always()
+        run: python3 runtime/graphics/tools/collect_esp8266.py --source "$(git rev-parse HEAD)" --package-root build/packages --build-log build/esp8266/build.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: graphics-esp8266-build-only-${{ github.event.pull_request.head.sha || github.sha }}
+          path: |
+            build/packages/esp8266-sram/
+            build/packages/esp8266-flash/

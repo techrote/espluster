@@ -1,0 +1,77 @@
+{
+  "schema": "espluster.graphics.target-build.v1",
+  "measurement_class": "compiled-target-resource-observation",
+  "profile": "s3-accelerator-pie",
+  "intended_hardware_condition": "Individually identified stock S3, compatible 4MiB quad flash and UART0 connector; no PSRAM assumed; optional PIE vector instructions, task context only, board execution unqualified",
+  "sdk_commit": "fcae32885b0296b32044cb99ecbdc50d98dddb83",
+  "sdk_version": "5.5.1",
+  "target": "esp32s3",
+  "source_commit": "61a714ed597226d3be3168f315a396ae38f89e7b",
+  "source_tree": "61d5893784bd41600562214ed6b52b3017e09bf4",
+  "preflight_unqualified": false,
+  "clock_experimental": false,
+  "vector_experimental": true,
+  "memory_mode": "none",
+  "psram_requested_mhz": 0,
+  "flash_requested_mhz": 40,
+  "lcd_requested_hz": 0,
+  "requested_clock_is_measured_clock": false,
+  "embedded_fixture": null,
+  "physical_measurements": false,
+  "physical_admission": false,
+  "commands": [
+    [
+      "/opt/esp/python_env/idf5.5_py3.12_env/bin/python",
+      "/opt/esp/idf/tools/idf.py",
+      "-B",
+      "/work/build/idf/s3-accelerator-pie",
+      "-DIDF_TARGET=esp32s3",
+      "-DSDKCONFIG=/work/build/idf/s3-accelerator-pie/sdkconfig",
+      "-DGFX_SOURCE_SHA=61a714ed597226d3be3168f315a396ae38f89e7b",
+      "-DGFX_ACCEL_PROFILE=s3-accelerator-pie",
+      "-DSDKCONFIG_DEFAULTS=/work/runtime/graphics/targets/s3-accelerator/sdkconfig.defaults;/work/runtime/graphics/targets/s3-accelerator/sdkconfig.pie",
+      "reconfigure"
+    ],
+    [
+      "cmake",
+      "--build",
+      "/work/build/idf/s3-accelerator-pie",
+      "--parallel",
+      "4"
+    ]
+  ],
+  "build_elapsed_ns": 46841753661,
+  "exit_code": 0,
+  "files": {
+    "espluster_s3_graphics_accelerator.bin": {
+      "bytes": 239536,
+      "sha256": "6b437c59298147076f787db0c48274d9d7ef4706032d376ff7b98e148855374d"
+    },
+    "espluster_s3_graphics_accelerator.elf": {
+      "bytes": 3865768,
+      "sha256": "0c85e70a5fe39f07c3dfe61d26a02ac7e5eb827269ced96bbb9bdff7657ad112"
+    },
+    "espluster_s3_graphics_accelerator.map": {
+      "bytes": 3034051,
+      "sha256": "37a942421c203408f34ecfe6b439e9f88143ad2f64c66dd9de07fdda0958106d"
+    },
+    "sdkconfig": {
+      "bytes": 73363,
+      "sha256": "bd14f665d61f6a755f774dc1f88ba17baefacb6dde16959571ac6ff9eddb12ee"
+    },
+    "build.log": {
+      "bytes": 134687,
+      "sha256": "6ab1d95f8cd4a64281605ba52bca730b705aa71bfabbb6a330d619dc98961f73"
+    },
+    "bootloader/bootloader.bin": {
+      "bytes": 21056,
+      "sha256": "035bccafbaa7749e30af15a7985e8ca759cfb4bd7a2e15d32f423aae6547cbc8"
+    },
+    "partition_table/partition-table.bin": {
+      "bytes": 3072,
+      "sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820"
+    }
+  },
+  "compiler": "xtensa-esp-elf-gcc (crosstool-NG esp-14.2.0_20241119) 14.2.0",
+  "size_exit_code": 0
+}

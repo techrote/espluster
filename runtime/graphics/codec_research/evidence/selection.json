@@ -1,0 +1,508 @@
+[
+  {
+    "frame_id": "crystal-run-corridor-1s-20fps-0",
+    "population": "authentic",
+    "reference_sha256": "54b15c0e91afcdca18a4c3ce3d94e8ae16021c71cbb7fbaa40db5e8eea1e9091",
+    "source_frame": {
+      "frame_index": 0,
+      "timestamp_us": 0,
+      "rgb565_be_path": "assets/54b15c0e91afcdca18a4c3ce3d94e8ae16021c71cbb7fbaa40db5e8eea1e9091.rgb565",
+      "sha256": "54b15c0e91afcdca18a4c3ce3d94e8ae16021c71cbb7fbaa40db5e8eea1e9091",
+      "crc32": "ec53d75d",
+      "decoded_bytes": 153600,
+      "distinct_from_previous": true,
+      "render_us_host": 17944.686,
+      "camera": {
+        "x": 4.5,
+        "y": 1.0,
+        "z": 14.5,
+        "heading": 1.57079637,
+        "pitch": 0.119999997
+      },
+      "body_clear": true,
+      "native_samples": 76800,
+      "dda_steps": 1276490,
+      "index8_path": "assets/e1f20005b41e0d0bb6b4516ef8d7b0db5e2016cada4b7640fdbb83b741619307.index8",
+      "index8_sha256": "e1f20005b41e0d0bb6b4516ef8d7b0db5e2016cada4b7640fdbb83b741619307",
+      "palette_path": "assets/8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50.palette565",
+      "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50"
+    },
+    "manifest_dir": "build/corpus-screen"
+  },
+  {
+    "frame_id": "crystal-run-corridor-1s-20fps-9",
+    "population": "authentic",
+    "reference_sha256": "7ffeec287288271f0421556f1249ba80d23928a65c999350eab9f90458cc45ae",
+    "source_frame": {
+      "frame_index": 9,
+      "timestamp_us": 450000,
+      "rgb565_be_path": "assets/7ffeec287288271f0421556f1249ba80d23928a65c999350eab9f90458cc45ae.rgb565",
+      "sha256": "7ffeec287288271f0421556f1249ba80d23928a65c999350eab9f90458cc45ae",
+      "crc32": "c27b98d4",
+      "decoded_bytes": 153600,
+      "distinct_from_previous": true,
+      "render_us_host": 19146.741,
+      "camera": {
+        "x": 7.90199947,
+        "y": 1.0,
+        "z": 14.5,
+        "heading": 1.57079637,
+        "pitch": 0.119999997
+      },
+      "body_clear": true,
+      "native_samples": 76800,
+      "dda_steps": 1396882,
+      "index8_path": "assets/d6c827855d6853d5fd4419691aed8417afe8a57e3537db5e361fe6ea527f6b85.index8",
+      "index8_sha256": "d6c827855d6853d5fd4419691aed8417afe8a57e3537db5e361fe6ea527f6b85",
+      "palette_path": "assets/8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50.palette565",
+      "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50"
+    },
+    "manifest_dir": "build/corpus-screen"
+  },
+  {
+    "frame_id": "crystal-run-corridor-1s-20fps-19",
+    "population": "authentic",
+    "reference_sha256": "4936e1c846c590e22c3b4944edd93bbae24c5d3c210e9a3e67a2fa1cbd07a139",
+    "source_frame": {
+      "frame_index": 19,
+      "timestamp_us": 950000,
+      "rgb565_be_path": "assets/4936e1c846c590e22c3b4944edd93bbae24c5d3c210e9a3e67a2fa1cbd07a139.rgb565",
+      "sha256": "4936e1c846c590e22c3b4944edd93bbae24c5d3c210e9a3e67a2fa1cbd07a139",
+      "crc32": "db32f0d0",
+      "decoded_bytes": 153600,
+      "distinct_from_previous": true,
+      "render_us_host": 17952.898,
+      "camera": {
+        "x": 12.4419994,
+        "y": 1.0,
+        "z": 14.5,
+        "heading": 1.57079637,
+        "pitch": 0.119999997
+      },
+      "body_clear": true,
+      "native_samples": 76800,
+      "dda_steps": 1284699,
+      "index8_path": "assets/5fc9a2ac1df303a7b89e8b4d5092fb13d0eab763cace4c47049258d85bff3bc9.index8",
+      "index8_sha256": "5fc9a2ac1df303a7b89e8b4d5092fb13d0eab763cace4c47049258d85bff3bc9",
+      "palette_path": "assets/8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50.palette565",
+      "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50"
+    },
+    "manifest_dir": "build/corpus-screen"
+  },
+  {
+    "frame_id": "crystal-run-complex-1s-20fps-0",
+    "population": "authentic",
+    "reference_sha256": "70acb160a213090eac1792bb14ac7ede7e9ccb8e24e30e95ec3ff47cfebb9697",
+    "source_frame": {
+      "frame_index": 0,
+      "timestamp_us": 0,
+      "rgb565_be_path": "assets/70acb160a213090eac1792bb14ac7ede7e9ccb8e24e30e95ec3ff47cfebb9697.rgb565",
+      "sha256": "70acb160a213090eac1792bb14ac7ede7e9ccb8e24e30e95ec3ff47cfebb9697",
+      "crc32": "cb2e3acc",
+      "decoded_bytes": 153600,
+      "distinct_from_previous": true,
+      "render_us_host": 18243.309,
+      "camera": {
+        "x": 44.5,
+        "y": 1.0,
+        "z": 5.5,
+        "heading": 1.57079637,
+        "pitch": 0.0700000003
+      },
+      "body_clear": true,
+      "native_samples": 76800,
+      "dda_steps": 1021469,
+      "index8_path": "assets/cfc87a4bce69163db38a5f6009bbd488e7a8a498a8d1db0a8e67920c271243be.index8",
+      "index8_sha256": "cfc87a4bce69163db38a5f6009bbd488e7a8a498a8d1db0a8e67920c271243be",
+      "palette_path": "assets/8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50.palette565",
+      "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50"
+    },
+    "manifest_dir": "build/corpus-screen"
+  },
+  {
+    "frame_id": "crystal-run-complex-1s-20fps-9",
+    "population": "authentic",
+    "reference_sha256": "7cfe6d3baac50f51007996015a74f6908328c2f4d51f86ea98af74db7f518082",
+    "source_frame": {
+      "frame_index": 9,
+      "timestamp_us": 450000,
+      "rgb565_be_path": "assets/7cfe6d3baac50f51007996015a74f6908328c2f4d51f86ea98af74db7f518082.rgb565",
+      "sha256": "7cfe6d3baac50f51007996015a74f6908328c2f4d51f86ea98af74db7f518082",
+      "crc32": "df77a1dd",
+      "decoded_bytes": 153600,
+      "distinct_from_previous": true,
+      "render_us_host": 17364.333,
+      "camera": {
+        "x": 47.9020004,
+        "y": 1.0,
+        "z": 5.5,
+        "heading": 1.57079637,
+        "pitch": 0.0700000003
+      },
+      "body_clear": true,
+      "native_samples": 76800,
+      "dda_steps": 1136403,
+      "index8_path": "assets/bbf99585286432d1b3722aa44c1371ee59a692d9f80b399a26feb01010e3617c.index8",
+      "index8_sha256": "bbf99585286432d1b3722aa44c1371ee59a692d9f80b399a26feb01010e3617c",
+      "palette_path": "assets/8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50.palette565",
+      "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50"
+    },
+    "manifest_dir": "build/corpus-screen"
+  },
+  {
+    "frame_id": "crystal-run-complex-1s-20fps-19",
+    "population": "authentic",
+    "reference_sha256": "7a8f9b50ede312fa4d973e323efd620540f0cd3b259f06fa31d19922d03d0f5e",
+    "source_frame": {
+      "frame_index": 19,
+      "timestamp_us": 950000,
+      "rgb565_be_path": "assets/7a8f9b50ede312fa4d973e323efd620540f0cd3b259f06fa31d19922d03d0f5e.rgb565",
+      "sha256": "7a8f9b50ede312fa4d973e323efd620540f0cd3b259f06fa31d19922d03d0f5e",
+      "crc32": "d937358b",
+      "decoded_bytes": 153600,
+      "distinct_from_previous": true,
+      "render_us_host": 16932.715,
+      "camera": {
+        "x": 52.4420013,
+        "y": 1.0,
+        "z": 5.5,
+        "heading": 1.57079637,
+        "pitch": 0.0700000003
+      },
+      "body_clear": true,
+      "native_samples": 76800,
+      "dda_steps": 1230395,
+      "index8_path": "assets/5071d4572bc6a411ba2fd27c7252e27607ba50e1cec7fe56bc868469813abb8b.index8",
+      "index8_sha256": "5071d4572bc6a411ba2fd27c7252e27607ba50e1cec7fe56bc868469813abb8b",
+      "palette_path": "assets/8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50.palette565",
+      "palette_sha256": "8ae6ea4d974ea956694b36b69cee7b65d979d0ba87e91ef6f6859481774c9c50"
+    },
+    "manifest_dir": "build/corpus-screen"
+  },
+  {
+    "frame_id": "roofed-atlas-stacked-1s-20fps-0",
+    "population": "authentic",
+    "reference_sha256": "825033a3add3b6a9e403872184eab10f28d45093312dada668c3aa6eb1009b23",
+    "source_frame": {
+      "frame_index": 0,
+      "timestamp_us": 0,
+      "rgb565_be_path": "assets/825033a3add3b6a9e403872184eab10f28d45093312dada668c3aa6eb1009b23.rgb565",
+      "sha256": "825033a3add3b6a9e403872184eab10f28d45093312dada668c3aa6eb1009b23",
+      "crc32": "54e811c9",
+      "decoded_bytes": 153600,
+      "distinct_from_previous": true,
+      "render_us_host": 12440.578,
+      "camera": {
+        "x": 5.5,
+        "y": 1.0,
+        "z": 14.5,
+        "heading": 1.57079637,
+        "pitch": -0.200000003
+      },
+      "body_clear": true,
+      "native_samples": 76800,
+      "dda_steps": 872835,
+      "index8_path": "assets/4a219fba9f3a934ccaad968abf2c370fc4b07132968961b84cd69f2ed1e82b1d.index8",
+      "index8_sha256": "4a219fba9f3a934ccaad968abf2c370fc4b07132968961b84cd69f2ed1e82b1d",
+      "palette_path": "assets/a204f53138bfb985b4e1ce753b807a66d043139dc78c5811758370331778f301.palette565",
+      "palette_sha256": "a204f53138bfb985b4e1ce753b807a66d043139dc78c5811758370331778f301"
+    },
+    "manifest_dir": "build/corpus-screen"
+  },
+  {
+    "frame_id": "roofed-atlas-stacked-1s-20fps-9",
+    "population": "authentic",
+    "reference_sha256": "cdec5b5ba782f8151097261f00777eb0f4feab4f448db7b3ca906ed52e128536",
+    "source_frame": {
+      "frame_index": 9,
+      "timestamp_us": 450000,
+      "rgb565_be_path": "assets/cdec5b5ba782f8151097261f00777eb0f4feab4f448db7b3ca906ed52e128536.rgb565",
+      "sha256": "cdec5b5ba782f8151097261f00777eb0f4feab4f448db7b3ca906ed52e128536",
+      "crc32": "ecb9d0cd",
+      "decoded_bytes": 153600,
+      "distinct_from_previous": true,
+      "render_us_host": 16736.671,
+      "camera": {
+        "x": 5.5,
+        "y": 1.0,
+        "z": 14.5,
+        "heading": 2.43917179,
+        "pitch": 0.293844163
+      },
+      "body_clear": true,
+      "native_samples": 76800,
+      "dda_steps": 1236663,
+      "index8_path": "assets/46f68c66febe4d0d5ac195374525051891ed32bca28a0180cb7b1149e6c5a5e7.index8",
+      "index8_sha256": "46f68c66febe4d0d5ac195374525051891ed32bca28a0180cb7b1149e6c5a5e7",
+      "palette_path": "assets/a204f53138bfb985b4e1ce753b807a66d043139dc78c5811758370331778f301.palette565",
+      "palette_sha256": "a204f53138bfb985b4e1ce753b807a66d043139dc78c5811758370331778f301"
+    },
+    "manifest_dir": "build/corpus-screen"
+  },
+  {
+    "frame_id": "roofed-atlas-stacked-1s-20fps-19",
+    "population": "authentic",
+    "reference_sha256": "01ea9269f7edf5b590217a1586497aafe6d5cd8162fc39c66a2982971446c2b3",
+    "source_frame": {
+      "frame_index": 19,
+      "timestamp_us": 950000,
+      "rgb565_be_path": "assets/01ea9269f7edf5b590217a1586497aafe6d5cd8162fc39c66a2982971446c2b3.rgb565",
+      "sha256": "01ea9269f7edf5b590217a1586497aafe6d5cd8162fc39c66a2982971446c2b3",
+      "crc32": "96615e81",
+      "decoded_bytes": 153600,
+      "distinct_from_previous": true,
+      "render_us_host": 12642.38,
+      "camera": {
+        "x": 5.5,
+        "y": 1.0,
+        "z": 14.5,
+        "heading": 3.59802675,
+        "pitch": -0.12178278
+      },
+      "body_clear": true,
+      "native_samples": 76800,
+      "dda_steps": 827459,
+      "index8_path": "assets/33d65d4cda5613a267eba0f619c6a417d364d66efe71c63448cc13025ae204ce.index8",
+      "index8_sha256": "33d65d4cda5613a267eba0f619c6a417d364d66efe71c63448cc13025ae204ce",
+      "palette_path": "assets/a204f53138bfb985b4e1ce753b807a66d043139dc78c5811758370331778f301.palette565",
+      "palette_sha256": "a204f53138bfb985b4e1ce753b807a66d043139dc78c5811758370331778f301"
+    },
+    "manifest_dir": "build/corpus-screen"
+  },
+  {
+    "frame_id": "longwood-forward-1s-20fps-0",
+    "population": "authentic",
+    "reference_sha256": "40af0a5898ae998711df7b9258b8922195fc19e863ef54e67e68b9accc5c31ad",
+    "source_frame": {
+      "frame_index": 0,
+      "timestamp_us": 0,
+      "rgb565_be_path": "assets/40af0a5898ae998711df7b9258b8922195fc19e863ef54e67e68b9accc5c31ad.rgb565",
+      "sha256": "40af0a5898ae998711df7b9258b8922195fc19e863ef54e67e68b9accc5c31ad",
+      "crc32": "c01131e2",
+      "decoded_bytes": 153600,
+      "distinct_from_previous": true,
+      "render_us_host": 13298.926,
+      "camera": {
+        "x": 3.5,
+        "y": 1.0,
+        "z": 16.5,
+        "heading": 1.57079637,
+        "pitch": 0.0299999993
+      },
+      "body_clear": true,
+      "native_samples": 76800,
+      "dda_steps": 937649,
+      "index8_path": "assets/c084237407c931bc7378b0f0b82cc943f3893c2631f2af20d5b7b7a90747d147.index8",
+      "index8_sha256": "c084237407c931bc7378b0f0b82cc943f3893c2631f2af20d5b7b7a90747d147",
+      "palette_path": "assets/47364af8962c1a5c5b5e1f11476d7562a2ca892006595a09a4bade4b07d9c2fd.palette565",
+      "palette_sha256": "47364af8962c1a5c5b5e1f11476d7562a2ca892006595a09a4bade4b07d9c2fd"
+    },
+    "manifest_dir": "build/corpus-screen"
+  },
+  {
+    "frame_id": "longwood-forward-1s-20fps-9",
+    "population": "authentic",
+    "reference_sha256": "a15ed1e75cafa5b9b2e6d4b290b6e3fb44694e8237e3e7cde8dea3089f999973",
+    "source_frame": {
+      "frame_index": 9,
+      "timestamp_us": 450000,
+      "rgb565_be_path": "assets/a15ed1e75cafa5b9b2e6d4b290b6e3fb44694e8237e3e7cde8dea3089f999973.rgb565",
+      "sha256": "a15ed1e75cafa5b9b2e6d4b290b6e3fb44694e8237e3e7cde8dea3089f999973",
+      "crc32": "a36d8837",
+      "decoded_bytes": 153600,
+      "distinct_from_previous": true,
+      "render_us_host": 15553.475,
+      "camera": {
+        "x": 6.05149984,
+        "y": 1.0,
+        "z": 16.5,
+        "heading": 1.57079637,
+        "pitch": 0.0299999993
+      },
+      "body_clear": true,
+      "native_samples": 76800,
+      "dda_steps": 975504,
+      "index8_path": "assets/4feb8a170ff4d1d90040dba4c2df1a83e6e4ddcdad0e9ae3885d2f8f5446fa51.index8",
+      "index8_sha256": "4feb8a170ff4d1d90040dba4c2df1a83e6e4ddcdad0e9ae3885d2f8f5446fa51",
+      "palette_path": "assets/47364af8962c1a5c5b5e1f11476d7562a2ca892006595a09a4bade4b07d9c2fd.palette565",
+      "palette_sha256": "47364af8962c1a5c5b5e1f11476d7562a2ca892006595a09a4bade4b07d9c2fd"
+    },
+    "manifest_dir": "build/corpus-screen"
+  },
+  {
+    "frame_id": "longwood-forward-1s-20fps-19",
+    "population": "authentic",
+    "reference_sha256": "f50f530e3875d151d894127befefe40b04a92539f27e3f5670e84705b2d61f73",
+    "source_frame": {
+      "frame_index": 19,
+      "timestamp_us": 950000,
+      "rgb565_be_path": "assets/f50f530e3875d151d894127befefe40b04a92539f27e3f5670e84705b2d61f73.rgb565",
+      "sha256": "f50f530e3875d151d894127befefe40b04a92539f27e3f5670e84705b2d61f73",
+      "crc32": "9960e245",
+      "decoded_bytes": 153600,
+      "distinct_from_previous": true,
+      "render_us_host": 17373.81,
+      "camera": {
+        "x": 9.45650005,
+        "y": 1.0,
+        "z": 16.5,
+        "heading": 1.57079637,
+        "pitch": 0.0299999993
+      },
+      "body_clear": true,
+      "native_samples": 76800,
+      "dda_steps": 1132914,
+      "index8_path": "assets/72da3922406b50c475a899cfc6367a487db3816e64d25bfc4673c6855fcceb1c.index8",
+      "index8_sha256": "72da3922406b50c475a899cfc6367a487db3816e64d25bfc4673c6855fcceb1c",
+      "palette_path": "assets/47364af8962c1a5c5b5e1f11476d7562a2ca892006595a09a4bade4b07d9c2fd.palette565",
+      "palette_sha256": "47364af8962c1a5c5b5e1f11476d7562a2ca892006595a09a4bade4b07d9c2fd"
+    },
+    "manifest_dir": "build/corpus-screen"
+  },
+  {
+    "frame_id": "synthetic-panels-1s-20fps-0",
+    "population": "interface",
+    "reference_sha256": "1f64612d78c6236c8056548ee5f4f63da6cd3c788c93ed43300f6db1ce9cfc9a",
+    "source_frame": {
+      "frame_index": 0,
+      "timestamp_us": 0,
+      "rgb565_be_path": "assets/1f64612d78c6236c8056548ee5f4f63da6cd3c788c93ed43300f6db1ce9cfc9a.rgb565",
+      "sha256": "1f64612d78c6236c8056548ee5f4f63da6cd3c788c93ed43300f6db1ce9cfc9a",
+      "crc32": "c3e394f8",
+      "decoded_bytes": 153600,
+      "camera": null,
+      "distinct_from_previous": true
+    },
+    "manifest_dir": "build/corpus-screen"
+  },
+  {
+    "frame_id": "synthetic-panels-1s-20fps-19",
+    "population": "interface",
+    "reference_sha256": "25a274d1f359063122da40df8a749563e44bd9c109fe6d14ac961878bf118ebb",
+    "source_frame": {
+      "frame_index": 19,
+      "timestamp_us": 950000,
+      "rgb565_be_path": "assets/25a274d1f359063122da40df8a749563e44bd9c109fe6d14ac961878bf118ebb.rgb565",
+      "sha256": "25a274d1f359063122da40df8a749563e44bd9c109fe6d14ac961878bf118ebb",
+      "crc32": "5f0954c8",
+      "decoded_bytes": 153600,
+      "camera": null,
+      "distinct_from_previous": true
+    },
+    "manifest_dir": "build/corpus-screen"
+  },
+  {
+    "frame_id": "synthetic-entropy-1s-20fps-0",
+    "population": "entropy",
+    "reference_sha256": "b33fe005e341b287f7d5d2f5e7be25df6a8974705c415ec36081ff68b6b33372",
+    "source_frame": {
+      "frame_index": 0,
+      "timestamp_us": 0,
+      "rgb565_be_path": "assets/b33fe005e341b287f7d5d2f5e7be25df6a8974705c415ec36081ff68b6b33372.rgb565",
+      "sha256": "b33fe005e341b287f7d5d2f5e7be25df6a8974705c415ec36081ff68b6b33372",
+      "crc32": "cd7294f6",
+      "decoded_bytes": 153600,
+      "camera": null,
+      "distinct_from_previous": true
+    },
+    "manifest_dir": "build/corpus-screen"
+  },
+  {
+    "frame_id": "synthetic-entropy-1s-20fps-9",
+    "population": "entropy",
+    "reference_sha256": "1e482a731e49f237c18f2602c542fdec66bf0a7c50965d9337b1cc6e47d7220e",
+    "source_frame": {
+      "frame_index": 9,
+      "timestamp_us": 450000,
+      "rgb565_be_path": "assets/1e482a731e49f237c18f2602c542fdec66bf0a7c50965d9337b1cc6e47d7220e.rgb565",
+      "sha256": "1e482a731e49f237c18f2602c542fdec66bf0a7c50965d9337b1cc6e47d7220e",
+      "crc32": "c97a32b3",
+      "decoded_bytes": 153600,
+      "camera": null,
+      "distinct_from_previous": true
+    },
+    "manifest_dir": "build/corpus-screen"
+  },
+  {
+    "frame_id": "synthetic-entropy-1s-20fps-19",
+    "population": "entropy",
+    "reference_sha256": "427a32ca933625a52f625caa9a7db0fe5ffb5ed89de61d0ecbd36e157269f673",
+    "source_frame": {
+      "frame_index": 19,
+      "timestamp_us": 950000,
+      "rgb565_be_path": "assets/427a32ca933625a52f625caa9a7db0fe5ffb5ed89de61d0ecbd36e157269f673.rgb565",
+      "sha256": "427a32ca933625a52f625caa9a7db0fe5ffb5ed89de61d0ecbd36e157269f673",
+      "crc32": "0f7a629d",
+      "decoded_bytes": 153600,
+      "camera": null,
+      "distinct_from_previous": true
+    },
+    "manifest_dir": "build/corpus-screen"
+  },
+  {
+    "frame_id": "nasa-astronaut-pan-1s-20fps-0",
+    "population": "photography",
+    "reference_sha256": "5dec1e4dd99cfec98031f48ca0c83cd183e31d2f0025c91d554fb6f6f5f72723",
+    "source_frame": {
+      "frame_index": 0,
+      "timestamp_us": 0,
+      "rgb565_be_path": "assets/5dec1e4dd99cfec98031f48ca0c83cd183e31d2f0025c91d554fb6f6f5f72723.rgb565",
+      "sha256": "5dec1e4dd99cfec98031f48ca0c83cd183e31d2f0025c91d554fb6f6f5f72723",
+      "crc32": "158c9182",
+      "decoded_bytes": 153600,
+      "distinct_from_previous": true,
+      "camera": null,
+      "source_crop": [
+        0,
+        136,
+        320,
+        240
+      ]
+    },
+    "manifest_dir": "build/corpus-photography"
+  },
+  {
+    "frame_id": "nasa-astronaut-pan-1s-20fps-9",
+    "population": "photography",
+    "reference_sha256": "df3ec35bbdbe997642fc8d11f07d890059e6057270e2710fa5060b775ae82ce0",
+    "source_frame": {
+      "frame_index": 9,
+      "timestamp_us": 450000,
+      "rgb565_be_path": "assets/df3ec35bbdbe997642fc8d11f07d890059e6057270e2710fa5060b775ae82ce0.rgb565",
+      "sha256": "df3ec35bbdbe997642fc8d11f07d890059e6057270e2710fa5060b775ae82ce0",
+      "crc32": "d5cae5d7",
+      "decoded_bytes": 153600,
+      "distinct_from_previous": true,
+      "camera": null,
+      "source_crop": [
+        90,
+        136,
+        320,
+        240
+      ]
+    },
+    "manifest_dir": "build/corpus-photography"
+  },
+  {
+    "frame_id": "nasa-astronaut-pan-1s-20fps-19",
+    "population": "photography",
+    "reference_sha256": "d44b6419ceb1cfe716a61987a085800045e81bdd24c257b15f032ab726c3f324",
+    "source_frame": {
+      "frame_index": 19,
+      "timestamp_us": 950000,
+      "rgb565_be_path": "assets/d44b6419ceb1cfe716a61987a085800045e81bdd24c257b15f032ab726c3f324.rgb565",
+      "sha256": "d44b6419ceb1cfe716a61987a085800045e81bdd24c257b15f032ab726c3f324",
+      "crc32": "ef9f0fc4",
+      "decoded_bytes": 153600,
+      "distinct_from_previous": true,
+      "camera": null,
+      "source_crop": [
+        192,
+        136,
+        320,
+        240
+      ]
+    },
+    "manifest_dir": "build/corpus-photography"
+  }
+]

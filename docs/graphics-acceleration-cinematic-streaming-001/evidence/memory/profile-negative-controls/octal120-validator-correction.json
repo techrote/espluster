@@ -1,0 +1,9 @@
+{
+  "classification": "host_validator_defect_fixed",
+  "cause": "CONFIG_ESPTOOLPY_FLASHFREQ is ROM boot image metadata, not runtime selected clock. ESP-IDF v5.5.1 deliberately maps FLASHFREQ_120M to 80m boot metadata.",
+  "selected_runtime_config": "CONFIG_ESPTOOLPY_FLASHFREQ_120M=y",
+  "expected_boot_header_config": "CONFIG_ESPTOOLPY_FLASHFREQ=\"80m\"",
+  "physical_clock_measured": false,
+  "sdk_commit": "fcae32885b0296b32044cb99ecbdc50d98dddb83",
+  "sdk_kconfig_sha256": "165d9f325d30c9503d96838893498fbbba12e85a79f5f0f01da7abccb9f6e9f6"
+}

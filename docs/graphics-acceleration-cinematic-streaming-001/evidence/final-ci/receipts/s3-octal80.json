@@ -1,0 +1,78 @@
+{
+  "schema": "espluster.graphics.target-build.v1",
+  "measurement_class": "compiled-target-resource-observation",
+  "profile": "s3-octal80",
+  "intended_hardware_condition": "Exact F4R8 board identified with flash and PSRAM rated for requested clocks",
+  "sdk_commit": "fcae32885b0296b32044cb99ecbdc50d98dddb83",
+  "sdk_version": "5.5.1",
+  "target": "esp32s3",
+  "source_commit": "61a714ed597226d3be3168f315a396ae38f89e7b",
+  "source_tree": "61d5893784bd41600562214ed6b52b3017e09bf4",
+  "preflight_unqualified": false,
+  "clock_experimental": false,
+  "vector_experimental": false,
+  "memory_mode": "octal",
+  "psram_requested_mhz": 80,
+  "flash_requested_mhz": 80,
+  "lcd_requested_hz": 0,
+  "requested_clock_is_measured_clock": false,
+  "embedded_fixture": null,
+  "physical_measurements": false,
+  "physical_admission": false,
+  "commands": [
+    [
+      "/opt/esp/python_env/idf5.5_py3.12_env/bin/python",
+      "/opt/esp/idf/tools/idf.py",
+      "-B",
+      "/work/build/idf/s3-octal80",
+      "-DIDF_TARGET=esp32s3",
+      "-DSDKCONFIG=/work/build/idf/s3-octal80/sdkconfig",
+      "-DGFX_SOURCE_SHA=61a714ed597226d3be3168f315a396ae38f89e7b",
+      "-DSDKCONFIG_DEFAULTS=/work/runtime/graphics/targets/s3-memory/sdkconfig.defaults;/work/runtime/graphics/targets/s3-memory/sdkconfig.octal80",
+      "-DGFX_MEMORY_PROFILE=s3-octal80",
+      "-DGFX_MEMORY_ROLE=characterise",
+      "reconfigure"
+    ],
+    [
+      "cmake",
+      "--build",
+      "/work/build/idf/s3-octal80",
+      "--parallel",
+      "4"
+    ]
+  ],
+  "build_elapsed_ns": 62886344755,
+  "exit_code": 0,
+  "files": {
+    "espl_graphics_s3_memory.bin": {
+      "bytes": 227568,
+      "sha256": "daa0e66a924cee95f7db6b591dd4ba4e6e89e7274121ca6e8e4ff8aa7dda08b1"
+    },
+    "espl_graphics_s3_memory.elf": {
+      "bytes": 3678948,
+      "sha256": "a9928d67f6b4024e00ece08fdca113b81769eaa209dabb3eabbc510717d535bd"
+    },
+    "espl_graphics_s3_memory.map": {
+      "bytes": 2975681,
+      "sha256": "1b6147c21ae72953ade63afa1ecd7b3c885a09235ae689075fdd72d038a1e1a3"
+    },
+    "sdkconfig": {
+      "bytes": 74284,
+      "sha256": "f296263f7f869b1e3107874b353b2659239d80adb36c5bea568f1d03c977bfdd"
+    },
+    "build.log": {
+      "bytes": 134841,
+      "sha256": "0642e48c526a5c5a1fc996b5c28b37448c0800c3d4a7da986be39b0866e43aef"
+    },
+    "bootloader/bootloader.bin": {
+      "bytes": 20864,
+      "sha256": "b0dcc773de7f406d3d941025d68cca50f797f998fdbeac82e1084d68ac60cbb5"
+    },
+    "partition_table/partition-table.bin": {
+      "bytes": 3072,
+      "sha256": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820"
+    }
+  },
+  "compiler": "xtensa-esp-elf-gcc (crosstool-NG esp-14.2.0_20241119) 14.2.0",
+  "size_exit_code": 0
+}

@@ -1,0 +1,9 @@
+{
+  "schema": "espluster.graphics.codec-host-extra-controls.v1",
+  "measurement_class": "host_functional",
+  "jpeg_error_longjmp_without_image": "PASS",
+  "return_code": -1,
+  "input_hex": "ffd8ffd9",
+  "library_sha256": "edd65e29480e0aa53d0059c30609caf30014896a7626b67a2a8922462a4e5910",
+  "source_sha256": "49fffa812a80055a5c82160c4c5592088d726da144a0b48958469ab9ea3b58c9"
+}

@@ -1,0 +1,52 @@
+{
+  "source_commit": "61a714ed597226d3be3168f315a396ae38f89e7b",
+  "pull_request": {
+    "workflow_runs": [
+      {
+        "id": 48998974962,
+        "name": "RP2350 fabric runtime",
+        "status": "completed",
+        "conclusion": "success",
+        "run_number": 21,
+        "jobs_url": "https://api.github.com/repos/techrote/espluster/actions/runs/48998974962/jobs",
+        "logs_url": "https://api.github.com/repos/techrote/espluster/actions/runs/48998974962/logs",
+        "workflow_id": 435530735
+      },
+      {
+        "id": 48998974960,
+        "name": "RP2350 MEMTILE qualification candidate",
+        "status": "completed",
+        "conclusion": "success",
+        "run_number": 59,
+        "jobs_url": "https://api.github.com/repos/techrote/espluster/actions/runs/48998974960/jobs",
+        "logs_url": "https://api.github.com/repos/techrote/espluster/actions/runs/48998974960/logs",
+        "workflow_id": 435487860
+      },
+      {
+        "id": 48998974980,
+        "name": "Graphics acceleration cinematic laboratory",
+        "status": "completed",
+        "conclusion": "success",
+        "run_number": 8,
+        "jobs_url": "https://api.github.com/repos/techrote/espluster/actions/runs/48998974980/jobs",
+        "logs_url": "https://api.github.com/repos/techrote/espluster/actions/runs/48998974980/logs",
+        "workflow_id": 451254427
+      }
+    ]
+  },
+  "push": {
+    "workflow_runs": [
+      {
+        "id": 48998967726,
+        "name": "Graphics acceleration cinematic laboratory",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "run_number": 7,
+        "jobs_url": "https://api.github.com/repos/techrote/espluster/actions/runs/48998967726/jobs",
+        "logs_url": "https://api.github.com/repos/techrote/espluster/actions/runs/48998967726/logs",
+        "workflow_id": 451254427
+      }
+    ]
+  }
+}
+

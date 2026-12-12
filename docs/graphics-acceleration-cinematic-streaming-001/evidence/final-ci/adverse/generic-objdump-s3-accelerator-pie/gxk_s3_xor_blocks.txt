@@ -1,0 +1,20 @@
+
+/workspace/scratch/947e19ae760a/espluster/build/delivery-inputs/artifacts/s3-accelerator-pie/espluster_s3_graphics_accelerator.elf:     file format elf32-xtensa-le
+
+
+Disassembly of section .iram0.vectors:
+
+Disassembly of section .iram0.text:
+
+Disassembly of section .flash.text:
+
+4201e7fc <gxk_s3_xor_blocks>:
+4201e7fc:	004136               	entry	a1, 32
+4201e7ff:	f58c                	beqz.n	a5, 4201e812 <gxk_s3_xor_blocks+0x16>
+4201e801:	830124               	excw
+4201e804:	838134               	excw
+4201e807:	dd3124               	excw
+4201e80a:	9a0144               	excw
+4201e80d:	550b                	addi.n	a5, a5, -1
+4201e80f:	fee556               	bnez	a5, 4201e801 <gxk_s3_xor_blocks+0x5>
+4201e812:	f01d                	retw.n

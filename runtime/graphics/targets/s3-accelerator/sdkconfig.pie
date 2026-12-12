@@ -1,0 +1,3 @@
+# Isolated ISA experiment. Explicitly append after sdkconfig.defaults.
+# Compiled code only until GFX-P6 owner-authorised physical qualification.
+CONFIG_GFX_ENABLE_S3_PIE=y

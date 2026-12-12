@@ -1,0 +1,89 @@
+{
+  "schema": "espluster.graphics.display-host-tests.v1",
+  "measurement_class": "host_functional",
+  "physical_measurements": false,
+  "source_sha": "uncommitted-preflight-see-exact-input-hashes",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "limitations": [
+    "Default LeakSanitizer is unavailable under the executor ptrace environment; retained failed execution below. AddressSanitizer and UBSan completed with leak detection explicitly disabled. No leak-check claim."
+  ],
+  "inputs": {
+    "runtime/graphics/display/gfx_display.c": "594fecea063b491f578d67a745c0ca13e5d9b28a7bd93f2bf6bbcdaae0c428c7",
+    "runtime/graphics/display/dirty_regions.c": "de1368f2255a64b34374c4e030652b7854e7a9bd0136242a1890a13626d9645b",
+    "runtime/graphics/display/test_display.c": "3d5240875188cfdd244ee0348bd6fe58f60eb4fbd7eb3efd05310c3b81938bb2",
+    "runtime/graphics/display/gfx_display.h": "c6b104db9e37310de60c41f170cd510bdaa40dfa73255f90e0edcb8092bf0857"
+  },
+  "runs": [
+    {
+      "configuration": "strict",
+      "compile": [
+        "gcc",
+        "-std=c11",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Werror",
+        "-O2",
+        "runtime/graphics/display/gfx_display.c",
+        "runtime/graphics/display/dirty_regions.c",
+        "runtime/graphics/display/test_display.c",
+        "-o",
+        "/workspace/scratch/947e19ae760a/espluster/build/display-test-strict"
+      ],
+      "environment_override": {},
+      "returncode": 0,
+      "stdout": "{\"suite\":\"display-functional-fault\",\"measurement_class\":\"host_functional\",\"checks\":1488671,\"status\":\"PASS\",\"physical_measurements\":0}\n",
+      "stderr": ""
+    },
+    {
+      "configuration": "asan-ubsan-default",
+      "compile": [
+        "gcc",
+        "-std=c11",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Werror",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-omit-frame-pointer",
+        "runtime/graphics/display/gfx_display.c",
+        "runtime/graphics/display/dirty_regions.c",
+        "runtime/graphics/display/test_display.c",
+        "-o",
+        "/workspace/scratch/947e19ae760a/espluster/build/display-test-asan-ubsan-default"
+      ],
+      "environment_override": {},
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "==25==LeakSanitizer has encountered a fatal error.\n==25==HINT: For debugging, try setting environment variable LSAN_OPTIONS=verbosity=1:log_threads=1\n==25==HINT: LeakSanitizer does not work under ptrace (strace, gdb, etc)\n"
+    },
+    {
+      "configuration": "asan-ubsan-no-lsan",
+      "compile": [
+        "gcc",
+        "-std=c11",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Werror",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-omit-frame-pointer",
+        "runtime/graphics/display/gfx_display.c",
+        "runtime/graphics/display/dirty_regions.c",
+        "runtime/graphics/display/test_display.c",
+        "-o",
+        "/workspace/scratch/947e19ae760a/espluster/build/display-test-asan-ubsan-no-lsan"
+      ],
+      "environment_override": {
+        "ASAN_OPTIONS": "detect_leaks=0"
+      },
+      "returncode": 0,
+      "stdout": "{\"suite\":\"display-functional-fault\",\"measurement_class\":\"host_functional\",\"checks\":1488671,\"status\":\"PASS\",\"physical_measurements\":0}\n",
+      "stderr": ""
+    }
+  ]
+}
