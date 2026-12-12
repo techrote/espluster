@@ -79,7 +79,9 @@ reviewer. No device operation is authorized by opening this package.
 
 ## Start here on Windows
 
-1. Extract the complete ZIP to a normal local directory.
+1. Extract the complete ZIP directly into a short local directory such as
+   `C:/GFX001`. Some retained evidence paths are184 characters long; a short
+   extraction root avoids depending on Windows long-path settings.
 2. Run `03-VERIFY-PACKAGE.cmd` to check every supplied file hash.
 3. Run `01-OFFLINE-CHECKS.cmd` with Python3.10+ installed. These checks use only
    local child processes and files. They do not enumerate/open serial ports.
@@ -112,9 +114,9 @@ inside the qualified runtime snapshot is retained unchanged for source fidelity.
 ''',encoding='utf-8')
  commands={
  '00-START-HERE.cmd':'@echo off\r\nstart "" "%~dp0README-START-HERE.md"\r\n',
- '01-OFFLINE-CHECKS.cmd':'@echo off\r\npy -3 "%~dp0source\\runtime\\graphics\\tools\\offline_evaluate.py" --package "%~dp0."\r\npause\r\n',
+ '01-OFFLINE-CHECKS.cmd':'@echo off\r\npy -3 "%~dp0source\\runtime\\graphics\\tools\\offline_evaluate.py" --package "%~dp0."\r\nset "gfx_exit=%errorlevel%"\r\npause\r\nexit /b %gfx_exit%\r\n',
  '02-VISUAL-REVIEW.cmd':'@echo off\r\nstart "" "%~dp0visual-review.html"\r\n',
- '03-VERIFY-PACKAGE.cmd':'@echo off\r\npy -3 "%~dp0source\\runtime\\graphics\\tools\\offline_evaluate.py" --package "%~dp0." --verify-only\r\npause\r\n'}
+ '03-VERIFY-PACKAGE.cmd':'@echo off\r\npy -3 "%~dp0source\\runtime\\graphics\\tools\\offline_evaluate.py" --package "%~dp0." --verify-only\r\nset "gfx_exit=%errorlevel%"\r\npause\r\nexit /b %gfx_exit%\r\n'}
  for name,value in commands.items():(out/name).write_bytes(value.encode('ascii'))
  paths=sorted(x for x in out.rglob('*') if x.is_file())
  (out/'SHA256SUMS').write_text(''.join(sha(x)+'  '+x.relative_to(out).as_posix()+'\n' for x in paths))

@@ -82,7 +82,10 @@ No firmware bytes were changed to resolve a disassembler-selection issue.
 
 ## Windows offline evaluator
 
-Extract the complete ZIP, then use:
+Extract the complete ZIP directly into a short directory such as `C:/GFX001`,
+then use the launchers below. The longest retained relative path is184
+characters; using a short extraction root avoids depending on Windows long-path
+configuration. Test/hash launchers preserve the Python exit code after pausing.
 
 - `00-START-HERE.cmd` to open the guide.
 - `03-VERIFY-PACKAGE.cmd` to verify the package's SHA256SUMS.
