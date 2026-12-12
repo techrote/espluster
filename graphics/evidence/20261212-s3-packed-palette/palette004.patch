@@ -1,0 +1,108 @@
+--- preroll/src/main.cpp
++++ palette/src/main.cpp
+@@ -8,12 +8,16 @@
+ #include "gfx_codecs.h"
+ #include "authentic_clip.h"
+ static constexpr uint32_t npx=76800, cap=800;
+-static constexpr char id[]="ESPL-S3-LZ4-PREROLL-003";
++static constexpr char id[]="ESPL-S3-LZ4-PALETTE-004";
+ struct Work { unsigned frame,slot; };
+ struct Done { Work job; uint32_t copyUs,decodeUs; bool exact; };
+ struct Config { unsigned psSource,stageInput,intOutput,romCrc; };
+ static Config c{};
+-static uint8_t *cached{}, *staged{}, *out[2]{}, *wire{};
++static uint8_t *cached{}, *staged{}, *out[2]{};
++alignas(4) static uint32_t wireWords[256];
++alignas(4) static uint16_t pal16[256];
++static unsigned paletteMode{};
++static bool paletteOK{};
+ static QueueHandle_t jq{}, dq{};
+ static uint32_t table[256], workTail[cap], readyInterval[cap], lateList[cap];
+ static unsigned serialRun{};
+@@ -55,14 +59,59 @@
+     }
+     vTaskDelete(nullptr);
+ }
++// High byte then low byte per RGB565 pixel on the wire.
++static uint8_t *wireBytes(){return reinterpret_cast<uint8_t *>(wireWords);}
++static void expandScalar(const uint8_t *p){
++    auto *w=wireBytes();
++    for(unsigned j=0;j<512;j++){
++        unsigned off=2u*p[j];w[2*j]=clip.palette_rgb565_be[off];w[2*j+1]=clip.palette_rgb565_be[off+1];
++    }
++}
++static void expandLut(const uint8_t *p){
++    auto *w=wireBytes();
++    for(unsigned j=0;j<512;j++){
++        auto v=pal16[p[j]];
++        w[2*j]=(uint8_t)v;w[2*j+1]=(uint8_t)(v>>8);
++    }
++}
++static inline uint32_t pair16(const uint8_t *p){
++    return (uint32_t)pal16[p[0]] | ((uint32_t)pal16[p[1]]<<16);
++}
++static void expandPacked(const uint8_t *p){
++#if __BYTE_ORDER__ != __ORDER_LITTLE_ENDIAN__
++#error Packed RGB565 byte path requires a little-endian target
++#endif
++    for(unsigned j=0;j<512;j+=8){
++        wireWords[j/2]=pair16(p+j);
++        wireWords[j/2+1]=pair16(p+j+2);
++        wireWords[j/2+2]=pair16(p+j+4);
++        wireWords[j/2+3]=pair16(p+j+6);
++    }
++}
++static bool verifyPaletteExpansions(){
++    uint8_t p[512], gold[1024];
++    for(unsigned k=0;k<256;k++){
++        unsigned off=2*k;
++        pal16[k]=(uint16_t)clip.palette_rgb565_be[off] | ((uint16_t)clip.palette_rgb565_be[off+1]<<8);
++    }
++    for(unsigned pattern=0;pattern<3;pattern++){
++        for(unsigned i=0;i<512;i++)p[i]=(uint8_t)(pattern==0?i:pattern==1?i*121u+(i/256u)*27u:255u-i);
++        expandScalar(p); memcpy(gold,wireBytes(),sizeof gold);
++        expandLut(p); if(memcmp(gold,wireBytes(),sizeof gold))return false;
++        expandPacked(p); if(memcmp(gold,wireBytes(),sizeof gold))return false;
++    }
++    return true;
++}
+ static bool consume(Done d,uint32_t &us){
+     if(!d.exact)return false;
+     auto t=now();
+     const auto p=out[d.job.slot];
+     uint32_t ix=crc(0,p,npx), rgb=0;
+     for(unsigned i=0;i<npx;i+=512){
+-      for(unsigned j=0;j<512;j++){unsigned off=2u*p[i+j];wire[2*j]=clip.palette_rgb565_be[off];wire[2*j+1]=clip.palette_rgb565_be[off+1];}
+-      rgb=crc(rgb,wire,1024);
++      if(paletteMode==2)expandPacked(p+i);
++      else if(paletteMode==1)expandLut(p+i);
++      else expandScalar(p+i);
++      rgb=crc(rgb,wireBytes(),sizeof wireWords);
+     }
+     us=(uint32_t)(now()-t);
+     return ix==clip.decoded_crc32[d.job.frame] && rgb==clip.reference_crc32[d.job.frame];
+@@ -152,10 +201,10 @@
+     size_t m=0;
+     for(unsigned i=0;i<clip.frame_count;i++)m=std::max(m,(size_t)clip.lengths[i]);
+     staged=(uint8_t*)heap_caps_malloc(m,MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT);
+-    wire=(uint8_t*)heap_caps_malloc(1024,MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT);
++    paletteOK=verifyPaletteExpansions();
+     jq=xQueueCreate(1,sizeof(Work));dq=xQueueCreate(1,sizeof(Done));
+     TaskHandle_t h{};
+-    hold=!staged||!wire||!jq||!dq||xTaskCreatePinnedToCore(producer,"s3-decode",6144,nullptr,2,&h,0)!=pdPASS;
++    hold=!staged||!paletteOK||!jq||!dq||xTaskCreatePinnedToCore(producer,"s3-decode",6144,nullptr,2,&h,0)!=pdPASS;
+ }
+ void loop(){
+     static char line[84];static unsigned n=0;
+@@ -164,6 +213,11 @@
+     if(ch!='\n'){if(ch>=32&&ch<127&&n+1<sizeof line)line[n++]=ch;return;}
+     line[n]=0;n=0;unsigned a,b,c,d;
+     if(!strcmp(line,"id")){identity();return;}
++    if(sscanf(line,"pal %u",&a)==1&&a<=2){
++      paletteMode=a;
++      emit("{\"k\":\"pal\",\"m\":%u,\"selftest\":%u}\n",paletteMode,paletteOK);
++      return;
++    }
+     if(sscanf(line,"cfg %u %u %u %u",&a,&b,&c,&d)==4&&a<=1&&b<=1&&c<=1&&d<=1){config({a,b,c,d});return;}
+     if(sscanf(line,"bench %u %u %u %u",&a,&b,&c,&d)==4&&(a==1||a==2)&&b<=100&&c>0&&c<=cap&&d<clip.frame_count){bench(a,b,c,d,false);return;}
+     if(sscanf(line,"arm %u %u %u %u",&a,&b,&c,&d)==4&&(a==1||a==2)&&b<=100&&c>0&&c<=cap&&d<clip.frame_count){bench(a,b,c,d,true);return;}
