@@ -1,0 +1,88 @@
+{
+  "schema": "espluster.graphics-source-pins.v1",
+  "intake_date_utc": "2026-12-12",
+  "disposition": "EXPERIMENTAL_DRAFT_HOLD",
+  "branch": "research/graphics-acceleration-cinematic-streaming-001",
+  "base": {
+    "repository": "techrote/espluster",
+    "commit": "a10f71d661c7e0d7a5c7518700438345ec3dd106",
+    "tree": "5392553d674d312b3681534fc022df41020bccfc",
+    "role": "selected resident-compute implementation; PR18"
+  },
+  "main": {
+    "repository": "techrote/espluster",
+    "commit": "c4ffbe84244d3787b6529f89552de3c972cd8ba2"
+  },
+  "espluster_donors": [
+    {
+      "pr": 18,
+      "head_ref": "development/resident-compute-002",
+      "observed_head": "a10f71d661c7e0d7a5c7518700438345ec3dd106",
+      "url": "https://github.com/techrote/espluster/pull/18",
+      "selection": "IMPLEMENTATION_BASE",
+      "disposition": "DRAFT_HOLD"
+    },
+    {
+      "pr": 25,
+      "head_ref": "research/multi-host-memory-fabric-001",
+      "observed_head": "6657a55c2d59aeca9849bb3abc08b567edd5dd3d",
+      "url": "https://github.com/techrote/espluster/pull/25",
+      "selection": "READ_ONLY_REFERENCE",
+      "disposition": "DRAFT_HOLD"
+    },
+    {
+      "pr": 16,
+      "head_ref": "hardware/rp2350-dual-cordwood-001",
+      "observed_head": "501ce8f34a75a1dc9f31a027c6c105bd82f009db",
+      "url": "https://github.com/techrote/espluster/pull/16",
+      "selection": "READ_ONLY_REFERENCE",
+      "disposition": "DRAFT_HOLD"
+    },
+    {
+      "pr": 10,
+      "head_ref": "hardware/rp2350-memtile-001",
+      "observed_head": "f92a19e56fceb3dea9dac7ce6e36e0fce4627938",
+      "url": "https://github.com/techrote/espluster/pull/10",
+      "selection": "READ_ONLY_REFERENCE",
+      "disposition": "DRAFT_HOLD"
+    },
+    {
+      "pr": 24,
+      "head_ref": "hardware/native-qmi-reset-and-transaction-interlock-005b",
+      "observed_head": "b047ece16c20b72552b0b843057a53743ba6db50",
+      "url": "https://github.com/techrote/espluster/pull/24",
+      "selection": "READ_ONLY_REFERENCE",
+      "disposition": "DRAFT_HOLD"
+    },
+    {
+      "pr": 27,
+      "head_ref": "hardware/pio-memory-tile-production-closure-005d",
+      "observed_head": "8eb886792fd088b8e7a6a7d0184c3feba0f32cb7",
+      "url": "https://github.com/techrote/espluster/pull/27",
+      "selection": "READ_ONLY_REFERENCE",
+      "disposition": "DRAFT_HOLD"
+    },
+    {
+      "pr": 28,
+      "head_ref": "prototype/cyd-s3-portrait-p4clear",
+      "observed_head": "1fe9faa7500eb86bd65c3b465f96d4de12972c39",
+      "url": "https://github.com/techrote/espluster/pull/28",
+      "selection": "READ_ONLY_REFERENCE",
+      "disposition": "DRAFT_HOLD"
+    }
+  ],
+  "wanderer": {
+    "repository": "techrote/CYD-WANDERER",
+    "observed_pr19_head": "b75554a0a11b0d45aa09970bfb2fad7ed494d162",
+    "selected_report": "7573580ba0296506f0e0ddccf39cabaf5da3944b",
+    "selected_scalar_renderer": "1e579c617395fd44cb869ee819696d10527cc40b",
+    "selected_wire_palette_reference": "e0533435150362255e721330062f19efa1e47e6b",
+    "donor_mutation": false
+  },
+  "physical_register": {
+    "url": "https://github.com/techrote/espluster/issues/29",
+    "state_at_intake": "open",
+    "comments_at_intake": 0,
+    "execution_authorization": false
+  }
+}

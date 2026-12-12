@@ -1,0 +1,9 @@
+/build/
+__pycache__/
+*.pyc
+runtime/graphics/targets/*/build/
+runtime/graphics/targets/*/sdkconfig
+runtime/graphics/targets/*/sdkconfig.old
+runtime/graphics/targets/*/.pio/
+runtime/graphics/targets/esp8266-appliance/include/generated_sequence.h
+

@@ -1,4 +1,5 @@
 #include "cm_service.h"
+#include "../../graphics/kernels/include/gfx_kernels.h"
 #include <float.h>
 #include <limits.h>
 #include <math.h>
@@ -26,7 +27,7 @@ static void sync_epoch(cm_service *s){
    uint32_t gen=j->generation;memset(j,0,sizeof *j);j->generation=gen;
   }
  }
- if(reset){s->armed=false;s->bank_epoch=s->bank->epoch;memset(s->resident_client_epoch,0,sizeof s->resident_client_epoch);}
+ if(reset){s->armed=false;s->bank_epoch=s->bank->epoch;memset(s->resident_client_epoch,0,sizeof s->resident_client_epoch);memset(s->graphics_client_epoch,0,sizeof s->graphics_client_epoch);}
 }
 void cm_submission_encode(uint8_t out[CM_SUBMIT_BYTES],const cm_submission *q){
  memset(out,0,CM_SUBMIT_BYTES);fr_put16(out,q->kernel);fr_put16(out+2,q->flags);
@@ -49,7 +50,7 @@ static enum fr_status check_span(cm_service *s,uint16_t owner,fr_handle h,uint32
  return n&&off<=size&&n<=size-off?FR_OK:FR_BOUNDS;
 }
 static enum fr_status validate(cm_service *s,uint16_t owner,const cm_submission *q){
- if(q->kernel>=CM_RESIDENT_KERNEL_COUNT||q->state_offset||!q->count||q->count>CM_MAX_UNITS||
+ if(q->kernel>=CM_GRAPHICS_KERNEL_COUNT||q->state_offset||!q->count||q->count>CM_MAX_UNITS||
     ((q->kernel==CM_CA_WORLD||q->kernel==CM_DIFFUSION_WORLD)?q->flags>CM_WORLD_CLAMP:
      (q->kernel==CM_FIELD_OBSERVE?q->flags>1:q->flags!=0))||
     !q->deadline_us||q->deadline_us>CM_MAX_DEADLINE_US||s->now>UINT64_MAX-q->deadline_us)return FR_BAD_REQUEST;
@@ -100,6 +101,34 @@ static enum fr_status validate(cm_service *s,uint16_t owner,const cm_submission 
   uint32_t oh=q->param1>CM_OBSERVE_EDGE?CM_OBSERVE_EDGE:q->param1;
   in=q->count*(q->flags?2u:1u);out=ow*oh;break;
  }
+ case CM_GFX_PALETTE_EXPAND:
+  if(q->param0||q->param1)return FR_BAD_REQUEST;
+  in=q->count;out=q->count*2u;aux=512;break;
+ case CM_GFX_BYTESWAP:
+  if(q->param0||q->param1)return FR_BAD_REQUEST;
+  in=out=q->count*2u;break;
+ case CM_GFX_XOR:
+  if(q->param0||q->param1)return FR_BAD_REQUEST;
+  in=out=aux=q->count;break;
+ case CM_GFX_BLEND:
+  if(q->param0>255u||q->param1)return FR_BAD_REQUEST;
+  in=out=aux=q->count*2u;break;
+ case CM_GFX_SCALE_NEAREST:{
+  uint32_t sw=q->param0&65535u,sh=q->param0>>16,w=q->param1&65535u,h=q->param1>>16;
+  if(!sw||sw>CM_GRAPHICS_SCALE_SOURCE_WIDTH||!sh||sh>1024u||!w||w>1024u||!h||h>1024u||q->count!=w*h)return FR_BAD_REQUEST;
+  in=sw*sh*2u;out=w*h*2u;break;
+ }
+ case CM_GFX_COMPARE:
+  if(q->param0||q->param1)return FR_BAD_REQUEST;
+  in=aux=q->count;out=0;break;
+ case CM_GFX_PUBLISH:{
+  uint32_t size=0;
+  if(q->source_offset||q->param1)return FR_BAD_REQUEST;
+  enum fr_status e=fr_bank_local_info(s->bank,owner,s->bank_epoch,q->source,&size);
+  if(e!=FR_OK)return e;
+  if(size!=q->count)return FR_BOUNDS;
+  in=q->count;out=0;break;
+ }
  case CM_FFT:
   if(q->count<2||q->count>128||(q->count&(q->count-1))||q->param0||q->param1>1)return FR_BAD_REQUEST;
   in=out=q->count*8;break;
@@ -107,8 +136,12 @@ static enum fr_status validate(cm_service *s,uint16_t owner,const cm_submission 
  }
  uint32_t sizes[4]={in,out,state,aux},offsets[4]={q->source_offset,q->destination_offset,0,0};
  for(unsigned i=0;i<4;i++){
-  if(sizes[i]){enum fr_status e=check_span(s,owner,hs[i],offsets[i],sizes[i]);if(e!=FR_OK)return e;}
-  else if(present(hs[i])||offsets[i])return FR_BAD_REQUEST;
+  if(sizes[i]){
+   /* Reject writes to an already published/borrowed object at admission. A
+    * rejected request must never later drop someone else's immutable output. */
+   if(i==1||i==2){uint32_t capacity=0;enum fr_status e=fr_bank_local_writable(s->bank,owner,s->bank_epoch,hs[i],&capacity);if(e!=FR_OK)return e;}
+   enum fr_status e=check_span(s,owner,hs[i],offsets[i],sizes[i]);if(e!=FR_OK)return e;
+  }else if(present(hs[i])||offsets[i])return FR_BAD_REQUEST;
  }
  return FR_OK;
 }
@@ -158,12 +191,13 @@ static enum fr_status admission(void *ctx,const fr_frame *f){
 static enum fr_status extension(void *ctx,const fr_frame *f,uint8_t *out,uint16_t *bytes){
  cm_service *s=ctx;sync_epoch(s);const uint8_t *p=f->payload+4;uint16_t n=(uint16_t)(f->len-4);*bytes=0;
  if(f->type==CM_CAPS){
-  bool resident=n==4&&fr_get32(p)==CM_RESIDENT_SELECTOR;
+  bool graphics=n==4&&fr_get32(p)==CM_GRAPHICS_SELECTOR;
+  bool resident=graphics||(n==4&&fr_get32(p)==CM_RESIDENT_SELECTOR);
   if(n&&!resident)return FR_BAD_REQUEST;
-  if(resident)for(unsigned i=0;i<FR_PEERS;i++)if(s->bank->peers[i].id==f->src)s->resident_client_epoch[i]=f->epoch;
-  memset(out,0,CM_CAPS_BYTES);fr_put16(out,resident?CM_RESIDENT_VERSION:CM_VERSION);
+  if(resident)for(unsigned i=0;i<FR_PEERS;i++)if(s->bank->peers[i].id==f->src){s->resident_client_epoch[i]=f->epoch;if(graphics)s->graphics_client_epoch[i]=f->epoch;}
+  memset(out,0,CM_CAPS_BYTES);fr_put16(out,graphics?CM_GRAPHICS_VERSION:resident?CM_RESIDENT_VERSION:CM_VERSION);
   fr_put16(out+2,(uint16_t)((s->armed?CM_CAP_ARMED:0)|(!s->bank->io_failed?CM_CAP_STORAGE_HEALTHY:0)));
-  fr_put32(out+4,(1u<<(resident?CM_RESIDENT_KERNEL_COUNT:CM_KERNEL_COUNT))-1);fr_put16(out+8,CM_JOBS);fr_put16(out+10,CM_CHUNK_SAMPLES);
+  fr_put32(out+4,(1u<<(graphics?CM_GRAPHICS_KERNEL_COUNT:resident?CM_RESIDENT_KERNEL_COUNT:CM_KERNEL_COUNT))-1);fr_put16(out+8,CM_JOBS);fr_put16(out+10,CM_CHUNK_SAMPLES);
   fr_put32(out+12,CM_MAX_UNITS);fr_put32(out+16,s->bank_epoch);fr_put16(out+20,s->bank->id);
   fr_put16(out+22,CM_SUBMIT_BYTES);fr_put32(out+24,(uint32_t)sizeof *s);*bytes=CM_CAPS_BYTES;return FR_OK;
  }
@@ -173,6 +207,11 @@ static enum fr_status extension(void *ctx,const fr_frame *f,uint8_t *out,uint16_
   if(q.kernel>=CM_KERNEL_COUNT&&q.kernel<CM_RESIDENT_KERNEL_COUNT){
    bool admitted=false;
    for(unsigned i=0;i<FR_PEERS;i++)if(s->bank->peers[i].id==f->src&&s->resident_client_epoch[i]==f->epoch)admitted=true;
+   if(!admitted)return FR_UNSUPPORTED;
+  }
+  if(q.kernel>=CM_RESIDENT_KERNEL_COUNT&&q.kernel<CM_GRAPHICS_KERNEL_COUNT){
+   bool admitted=false;
+   for(unsigned i=0;i<FR_PEERS;i++)if(s->bank->peers[i].id==f->src&&s->graphics_client_epoch[i]==f->epoch)admitted=true;
    if(!admitted)return FR_UNSUPPORTED;
   }
   enum fr_status e=validate(s,f->src,&q);if(e!=FR_OK)return e;
@@ -256,7 +295,7 @@ static enum fr_status prepare(cm_service *s,cm_job *j){
    j->delay_cursor=fr_get32(s->bytes+8);
   }
  }
- if(q->kernel==CM_FIELD_OBSERVE)j->result=0;
+ if(q->kernel==CM_FIELD_OBSERVE||q->kernel==CM_GFX_COMPARE)j->result=0;
  j->prepared=true;return FR_OK;
 }
 /* A complete job is the publication transaction. The original source is never
@@ -432,11 +471,76 @@ static enum fr_status observe_quantum(cm_service *s,cm_job *j){
  }
  j->progress+=w;return FR_OK;
 }
+static void graphics_crc(cm_job *j,const uint8_t *p,uint32_t n){
+ for(uint32_t i=0;i<n;i++){
+  j->result^=p[i];for(unsigned b=0;b<8;b++)j->result=(j->result>>1)^(UINT32_C(0xedb88320)&(0u-(j->result&1u)));
+ }
+ j->metrics.scalar_ops+=(uint64_t)n*8u;
+}
+/* Serialized near-memory graphics. All byte buffers use explicit wire order.
+ * At most 240 pixels / 512 bytes per quantum. Source and palette stay resident;
+ * no encoded command or temporary buffer pointer is retained after the call. */
+static enum fr_status graphics_quantum(cm_service *s,cm_job *j){
+ cm_submission *q=&j->request;uint32_t n=q->count-j->progress,output_bytes=0;
+ uint32_t unit=(q->kernel==CM_GFX_XOR||q->kernel==CM_GFX_COMPARE||q->kernel==CM_GFX_PUBLISH)?1u:2u;
+ uint32_t limit=unit==1?512u:CM_GRAPHICS_QUANTUM_PIXELS;
+ if(n>limit)n=limit;
+ uint8_t *out=s->bytes+1024;enum fr_status e;gxk_status k=GXK_OK;
+ switch(q->kernel){
+ case CM_GFX_PALETTE_EXPAND:
+  e=load_bytes(s,j,q->auxiliary,0,s->bytes,512);if(e!=FR_OK)return e;
+  e=load_bytes(s,j,q->source,q->source_offset+j->progress,s->bytes+512,n);if(e!=FR_OK)return e;
+  k=gxk_palette_expand(s->bytes+512,s->bytes,out,n);output_bytes=n*2u;break;
+ case CM_GFX_BYTESWAP:
+  e=load_bytes(s,j,q->source,q->source_offset+j->progress*2u,s->bytes,n*2u);if(e!=FR_OK)return e;
+  k=gxk_byteswap16(s->bytes,out,n);output_bytes=n*2u;break;
+ case CM_GFX_XOR:
+  e=load_bytes(s,j,q->source,q->source_offset+j->progress,s->bytes,n);if(e!=FR_OK)return e;
+  e=load_bytes(s,j,q->auxiliary,j->progress,s->bytes+512,n);if(e!=FR_OK)return e;
+  k=gxk_xor(s->bytes,s->bytes+512,out,n);output_bytes=n;break;
+ case CM_GFX_BLEND:
+  e=load_bytes(s,j,q->source,q->source_offset+j->progress*2u,s->bytes,n*2u);if(e!=FR_OK)return e;
+  e=load_bytes(s,j,q->auxiliary,j->progress*2u,s->bytes+512,n*2u);if(e!=FR_OK)return e;
+  k=gxk_blend565(s->bytes,s->bytes+512,out,n,(uint8_t)q->param0);output_bytes=n*2u;break;
+ case CM_GFX_SCALE_NEAREST:{
+  uint32_t sw=q->param0&65535u,sh=q->param0>>16,w=q->param1&65535u,h=q->param1>>16;
+  uint32_t row=j->progress/w,x=j->progress%w;
+  if(n>w-x)n=w-x;
+  e=load_bytes(s,j,q->source,q->source_offset+(row*sh/h)*sw*2u,s->bytes,sw*2u);if(e!=FR_OK)return e;
+  for(uint32_t i=0;i<n;i++){uint32_t at=(x+i)*sw/w;out[2*i]=s->bytes[2*at];out[2*i+1]=s->bytes[2*at+1];}
+  output_bytes=n*2u;break;
+ }
+ case CM_GFX_COMPARE:{
+  uint32_t differences=0;
+  e=load_bytes(s,j,q->source,q->source_offset+j->progress,s->bytes,n);if(e!=FR_OK)return e;
+  e=load_bytes(s,j,q->auxiliary,j->progress,s->bytes+512,n);if(e!=FR_OK)return e;
+  k=gxk_compare(s->bytes,s->bytes+512,n,&differences);j->result+=differences;break;
+ }
+ case CM_GFX_PUBLISH:
+  e=load_bytes(s,j,q->source,j->progress,s->bytes,n);if(e!=FR_OK)return e;
+  graphics_crc(j,s->bytes,n);
+  if(j->progress+n==q->count){
+   if((~j->result)!=q->param0)return FR_BAD_REQUEST;
+   e=fr_bank_local_seal(s->bank,j->owner,j->bank_epoch,q->source);if(e!=FR_OK)return e;
+  }
+  break;
+ default:return FR_UNSUPPORTED;
+ }
+ if(k!=GXK_OK)return FR_BAD_REQUEST;
+ if(output_bytes){
+  e=save_bytes(s,j,q->destination,q->destination_offset+j->progress*unit,out,output_bytes);if(e!=FR_OK)return e;
+  graphics_crc(j,out,output_bytes);
+ }
+ j->progress+=n;return FR_OK;
+}
 static enum fr_status quantum(cm_service *s,cm_job *j){
  cm_submission *q=&j->request;uint32_t left=q->count-j->progress;
  uint32_t n=left>FR_BLOCK?FR_BLOCK:left;enum fr_status e;ec_status k;
  if(!j->prepared){e=prepare(s,j);if(e!=FR_OK)return e;}
  switch(q->kernel){
+ case CM_GFX_PALETTE_EXPAND:case CM_GFX_BYTESWAP:case CM_GFX_XOR:
+ case CM_GFX_BLEND:case CM_GFX_SCALE_NEAREST:case CM_GFX_COMPARE:case CM_GFX_PUBLISH:
+  return graphics_quantum(s,j);
  case CM_CA_WORLD:case CM_DIFFUSION_WORLD:return world_quantum(s,j);
  case CM_SPECTRUM256:return spectrum_quantum(s,j);
  case CM_FIR_DECIMATE:return decimate_quantum(s,j);
@@ -520,8 +624,9 @@ bool cm_service_step(cm_service *s,uint64_t now){
   j->state=CM_RUNNING;enum fr_status e=quantum(s,j);
   if(e!=FR_OK){fail_job(s,j,e==FR_IO_ERROR?CM_FAILURE_STORAGE:CM_FAILURE_KERNEL);return true;}
   if(j->progress==j->request.count){
-   if(j->request.kernel==CM_CRC||j->request.kernel==CM_CA_WORLD||j->request.kernel==CM_DIFFUSION_WORLD)j->result=~j->result;
-   else if(j->request.kernel!=CM_SPECTRUM256&&j->request.kernel!=CM_FIR_DECIMATE&&j->request.kernel!=CM_FIELD_OBSERVE)j->result=0;
+   if(j->request.kernel==CM_CRC||j->request.kernel==CM_CA_WORLD||j->request.kernel==CM_DIFFUSION_WORLD||
+      (j->request.kernel>=CM_GFX_PALETTE_EXPAND&&j->request.kernel<=CM_GFX_SCALE_NEAREST)||j->request.kernel==CM_GFX_PUBLISH)j->result=~j->result;
+   else if(j->request.kernel!=CM_SPECTRUM256&&j->request.kernel!=CM_FIR_DECIMATE&&j->request.kernel!=CM_FIELD_OBSERVE&&j->request.kernel!=CM_GFX_COMPARE)j->result=0;
    j->state=CM_DONE;j->flags=CM_OUTPUT_VALID;s->stats.completed++;
   }
   return true;
@@ -545,9 +650,10 @@ bool cm_client_accept(fr_client *c,const uint8_t *r,size_t n,fr_frame *f){
  }
  if(f->len!=expected)return false;
  if(expected==4+CM_CAPS_BYTES){
-  bool resident=q.len==8&&fr_get32(q.payload+4)==CM_RESIDENT_SELECTOR;
-  if(fr_get16(f->payload+4)!=(resident?CM_RESIDENT_VERSION:CM_VERSION)||fr_get16(f->payload+6)>3||
-     fr_get32(f->payload+8)!=((1u<<(resident?CM_RESIDENT_KERNEL_COUNT:CM_KERNEL_COUNT))-1)||fr_get16(f->payload+12)!=CM_JOBS||
+  bool graphics=q.len==8&&fr_get32(q.payload+4)==CM_GRAPHICS_SELECTOR;
+  bool resident=graphics||(q.len==8&&fr_get32(q.payload+4)==CM_RESIDENT_SELECTOR);
+  if(fr_get16(f->payload+4)!=(graphics?CM_GRAPHICS_VERSION:resident?CM_RESIDENT_VERSION:CM_VERSION)||fr_get16(f->payload+6)>3||
+     fr_get32(f->payload+8)!=((1u<<(graphics?CM_GRAPHICS_KERNEL_COUNT:resident?CM_RESIDENT_KERNEL_COUNT:CM_KERNEL_COUNT))-1)||fr_get16(f->payload+12)!=CM_JOBS||
      fr_get16(f->payload+14)!=CM_CHUNK_SAMPLES||fr_get32(f->payload+16)!=CM_MAX_UNITS||
      fr_get32(f->payload+20)!=c->bank_epoch||fr_get16(f->payload+24)!=c->bank||
      fr_get16(f->payload+26)!=CM_SUBMIT_BYTES||fr_get32(f->payload+32))return false;

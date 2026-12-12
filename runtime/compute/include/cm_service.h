@@ -8,9 +8,16 @@ enum cm_kernel { CM_FILL=0, CM_COPY=1, CM_CRC=2, CM_FIR_Q15=3, CM_DELAY_Q15=4,
                  CM_CA_STEP=5, CM_DIFFUSION=6, CM_FFT=7, CM_KERNEL_COUNT=8,
                  CM_CA_WORLD=8, CM_DIFFUSION_WORLD=9, CM_SPECTRUM256=10,
                  CM_FIR_DECIMATE=11, CM_SYNTH_DELAY_Q15=12, CM_FIELD_OBSERVE=13,
-                 CM_RESIDENT_KERNEL_COUNT=14 };
+                 CM_RESIDENT_KERNEL_COUNT=14,
+                 CM_GFX_PALETTE_EXPAND=14, CM_GFX_BYTESWAP=15, CM_GFX_XOR=16,
+                 CM_GFX_BLEND=17, CM_GFX_SCALE_NEAREST=18, CM_GFX_COMPARE=19,
+                 CM_GFX_PUBLISH=20, CM_GRAPHICS_KERNEL_COUNT=21 };
 /* Nonempty CM_CAPS query selects the additive resident ABI; empty retains v1. */
 #define CM_RESIDENT_SELECTOR UINT32_C(0x32304352)
+/* RG01 is an additive capability selector; no new ESPL wire frame types. */
+#define CM_GRAPHICS_SELECTOR UINT32_C(0x31304752)
+enum { CM_GRAPHICS_VERSION=3, CM_GRAPHICS_QUANTUM_PIXELS=240,
+       CM_GRAPHICS_SCALE_SOURCE_WIDTH=512 };
 enum { CM_RESIDENT_VERSION=2, CM_WORLD_ZERO=0, CM_WORLD_PERIODIC=1,
  CM_WORLD_CLAMP=2, CM_SPECTRUM_STATE_BYTES=1032, CM_DECIMATE_STATE_BYTES=140,
  CM_SPECTRUM_BANDS=16, CM_SPECTRUM_MAX_FRAMES=64,
@@ -56,6 +63,7 @@ typedef struct {
  uint8_t cursor;
  bool armed;
  uint32_t resident_client_epoch[FR_PEERS];
+ uint32_t graphics_client_epoch[FR_PEERS];
  cm_job jobs[CM_JOBS];
  cm_service_stats stats;
  /* One foreground owner; no concurrent use of this shared SRAM staging. */

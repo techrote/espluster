@@ -1,0 +1,18 @@
+menu "ESPluster experimental graphics accelerator"
+config GFX_ENABLE_S3_PIE
+    bool "EXPERIMENTAL: aligned ESP32-S3 PIE XOR/copy candidate"
+    depends on IDF_TARGET_ESP32S3
+    default n
+    help
+        Requires ESP-IDF 5.5.1's coprocessor task context machinery. Task use
+        only, never from an ISR. Compiled ISA evidence is not physical
+        qualification or proof of speedup. The ordinary profile stays portable.
+config GFX_BANK_BYTES
+    int "Resident bank bytes (admitted only if allocation succeeds)"
+    range 65536 2097152
+    default 65536
+config GFX_BANK_PSRAM
+    bool "Allocate resident bank in selected board's PSRAM"
+    depends on SPIRAM
+    default n
+endmenu

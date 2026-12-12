@@ -36,6 +36,8 @@ bool fr_bank_bind(fr_bank *b,uint16_t id,uint32_t epoch){
     if(p){
         if(epoch<p->epoch)return false;
         if(epoch==p->epoch)return true; /* never reset sequence on same epoch */
+        for(unsigned i=0;i<FR_OBJECTS;i++)
+            if(b->objects[i].live&&b->objects[i].owner==id&&b->objects[i].borrows)return false;
         for(unsigned i=0;i<FR_OBJECTS;i++)if(b->objects[i].live&&b->objects[i].owner==id)
             release(b,&b->objects[i]);
     }else{
@@ -46,6 +48,7 @@ bool fr_bank_bind(fr_bank *b,uint16_t id,uint32_t epoch){
 }
 bool fr_bank_reset(fr_bank *b,uint32_t epoch){
     if(!b||epoch<=b->epoch)return false;
+    for(unsigned i=0;i<FR_OBJECTS;i++)if(b->objects[i].live&&b->objects[i].borrows)return false;
     memset(b->objects,0,sizeof b->objects);memset(b->initialized,0,sizeof b->initialized);
     for(unsigned i=0;i<FR_PEERS;i++){
         b->peers[i].last=0;
@@ -130,7 +133,41 @@ enum fr_status fr_bank_local_drop(fr_bank *b,uint16_t owner,uint32_t epoch,fr_ha
     uint8_t key[8];fr_put32(key,h.id);fr_put32(key+4,h.generation);
     enum fr_status err=FR_OK;fr_object *o=lookup(b,owner,key,&err);
     if(!o)return err;
+    if(o->borrows)return FR_DENIED;
     release(b,o);return FR_OK;
+}
+enum fr_status fr_bank_local_writable(fr_bank *b,uint16_t owner,uint32_t epoch,
+                                     fr_handle h,uint32_t *size){
+    enum fr_status err=FR_OK;
+    if(!size)return FR_BAD_REQUEST;
+    fr_object *o=local_object(b,owner,epoch,h,&err);
+    if(!o)return err;
+    if(o->sealed||o->borrows)return FR_DENIED;
+    *size=o->size;return FR_OK;
+}
+enum fr_status fr_bank_local_seal(fr_bank *b,uint16_t owner,uint32_t epoch,fr_handle h){
+    enum fr_status err=FR_OK;
+    fr_object *o=local_object(b,owner,epoch,h,&err);
+    if(!o)return err;
+    if(o->borrows)return FR_DENIED;
+    o->sealed=true;return FR_OK;
+}
+enum fr_status fr_bank_local_acquire(fr_bank *b,uint16_t owner,uint32_t epoch,fr_handle h){
+    enum fr_status err=FR_OK;
+    fr_object *o=local_object(b,owner,epoch,h,&err);
+    if(!o)return err;
+    if(!o->sealed||o->borrows==UINT32_MAX)return FR_DENIED;
+    o->borrows++;return FR_OK;
+}
+enum fr_status fr_bank_local_retire(fr_bank *b,uint16_t owner,uint32_t epoch,fr_handle h){
+    /* A quarantined backend can still retire a proven external borrow. */
+    if(!b||!owner||!epoch)return FR_BAD_REQUEST;
+    if(epoch!=b->epoch||!peer(b,owner))return FR_DENIED;
+    uint8_t key[8];fr_put32(key,h.id);fr_put32(key+4,h.generation);
+    enum fr_status err=FR_OK;fr_object *o=lookup(b,owner,key,&err);
+    if(!o)return err;
+    if(!o->borrows)return FR_DENIED;
+    o->borrows--;return FR_OK;
 }
 enum fr_status fr_bank_local_read(fr_bank *b,uint16_t owner,uint32_t epoch,
                                   fr_handle h,uint32_t off,uint8_t *out,uint32_t n){
@@ -150,6 +187,7 @@ enum fr_status fr_bank_local_write(fr_bank *b,uint16_t owner,uint32_t epoch,
     if(!in)return FR_BAD_REQUEST;
     fr_object *o=local_object(b,owner,epoch,h,&err);
     if(!o)return err;
+    if(o->sealed||o->borrows)return FR_DENIED;
     if(!span(o,off,n))return FR_BOUNDS;
     if(!write_bytes(b,o->base+off,in,n))return FR_IO_ERROR;
     b->stats.write_bytes+=n;return FR_OK;
@@ -174,10 +212,20 @@ static enum fr_status allocate(fr_bank *b,uint16_t owner,uint32_t size,uint32_t 
         if(advance!=pos){pos=advance;continue;}
         fr_object *o=&b->objects[slot];
         o->base=pos;o->size=size;o->pages=pages;o->generation++;o->owner=owner;o->live=true;
+        o->sealed=false;o->borrows=0;
         uninit(b,pos,pages);b->stats.used_pages+=pages;b->stats.live_objects++;
         fr_put32(out,slot+1);fr_put32(out+4,o->generation);fr_put32(out+8,size);return FR_OK;
     }
     return FR_NO_SPACE;
+}
+enum fr_status fr_bank_local_alloc(fr_bank *b,uint16_t owner,uint32_t epoch,
+                                  uint32_t size,uint32_t align,fr_handle *out){
+    if(!b||!out||!owner||!epoch)return FR_BAD_REQUEST;
+    if(epoch!=b->epoch||!peer(b,owner))return FR_DENIED;
+    if(b->io_failed)return FR_IO_ERROR;
+    uint8_t result[12];enum fr_status err=allocate(b,owner,size,align,result);
+    if(err==FR_OK){out->id=fr_get32(result);out->generation=fr_get32(result+4);}
+    return err;
 }
 static enum fr_status execute(fr_bank *b,const fr_frame *f,uint8_t *out,uint16_t *n){
     /* 4-byte destination epoch checked before entry. Output excludes status. */
@@ -199,6 +247,7 @@ static enum fr_status execute(fr_bank *b,const fr_frame *f,uint8_t *out,uint16_t
     case FR_FREE:
         if(len!=8)return FR_BAD_REQUEST;
         a=lookup(b,f->src,p,&err);if(!a)return err;
+        if(a->borrows)return FR_DENIED;
         release(b,a);return FR_OK;
     case FR_STATUS:
         if(len)return FR_BAD_REQUEST;
@@ -220,6 +269,7 @@ static enum fr_status execute(fr_bank *b,const fr_frame *f,uint8_t *out,uint16_t
             if(!read_bytes(b,a->base+off,b->scratch,count))return FR_IO_ERROR;
             fr_put32(out,fr_crc32(b->scratch,count));*n=4;b->stats.read_bytes+=count;
         }else{
+            if(a->sealed||a->borrows)return FR_DENIED;
             const uint8_t *data=p+16;
             if(f->type==FR_FILL){memset(b->scratch,p[16],count);data=b->scratch;}
             if(!write_bytes(b,a->base+off,data,count))return FR_IO_ERROR;
@@ -230,6 +280,7 @@ static enum fr_status execute(fr_bank *b,const fr_frame *f,uint8_t *out,uint16_t
         off=fr_get32(p+8);to=fr_get32(p+20);count=fr_get32(p+24);
         a=lookup(b,f->src,p,&err);if(!a)return err;
         z=lookup(b,f->src,p+12,&err);if(!z)return err;
+        if(z->sealed||z->borrows)return FR_DENIED;
         if(!span(a,off,count)||!span(z,to,count))return FR_BOUNDS;
         /* Snapshot before write gives overlap-safe within-bank copy. */
         if(!read_bytes(b,a->base+off,b->scratch,count)||

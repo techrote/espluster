@@ -43,6 +43,10 @@ typedef struct {
     uint32_t base,size,pages,generation;
     uint16_t owner;
     bool live;
+    /* Optional resident-graphics protection. Existing objects start mutable.
+     * A borrow is a real consumer ownership obligation, never a timeout lease. */
+    bool sealed;
+    uint32_t borrows;
 } fr_object;
 typedef struct {
     uint16_t id;
@@ -108,6 +112,20 @@ enum fr_status fr_bank_local_read(fr_bank *b,uint16_t owner,uint32_t bank_epoch,
 enum fr_status fr_bank_local_write(fr_bank *b,uint16_t owner,uint32_t bank_epoch,
                                    fr_handle handle,uint32_t offset,
                                    const uint8_t *in,uint32_t count);
+/* Trusted serialized coordinator helpers; no additional wire opcode.
+ * Sealed objects reject all writes, including legacy wire WRITE/FILL/COPY.
+ * Acquired objects cannot be freed, rebound or reset until matching retire.
+ * Only a caller with proof of actual DMA retirement may retire its borrow. */
+enum fr_status fr_bank_local_alloc(fr_bank *b,uint16_t owner,uint32_t bank_epoch,
+                                  uint32_t size,uint32_t alignment,fr_handle *out);
+enum fr_status fr_bank_local_writable(fr_bank *b,uint16_t owner,uint32_t bank_epoch,
+                                     fr_handle handle,uint32_t *size);
+enum fr_status fr_bank_local_seal(fr_bank *b,uint16_t owner,uint32_t bank_epoch,
+                                 fr_handle handle);
+enum fr_status fr_bank_local_acquire(fr_bank *b,uint16_t owner,uint32_t bank_epoch,
+                                    fr_handle handle);
+enum fr_status fr_bank_local_retire(fr_bank *b,uint16_t owner,uint32_t bank_epoch,
+                                   fr_handle handle);
 
 /* Stop-and-wait client. No silent abandonment or sequence reuse. Call
  * init only with a newly authorized client epoch or new bank epoch. */

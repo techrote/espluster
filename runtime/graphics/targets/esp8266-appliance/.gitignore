@@ -1,0 +1,4 @@
+.pio/
+include/generated_flash_sequence.h
+include/flash-sequence.bin
+include/flash-sequence.json
