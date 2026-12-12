@@ -54,6 +54,7 @@ typedef struct {
     uint16_t strip_rows;
     uint8_t buffers;
     gd_update_mode update_mode;
+    gd_address_mode address_mode;
     unsigned clip;
     uint8_t storage; /* 0 immutable flash, 1 internal SRAM, 2 explicit PSRAM */
     bool instrument, verify_each_frame, blocking_reference;
@@ -67,11 +68,12 @@ typedef struct {
     uint64_t epoch_us, end_us, drain_deadline_us, frame_prepare_start_us;
     uint64_t preparation_us, decode_us, verify_us, copy_us, plan_us;
     uint64_t startup_us;
-    uint32_t frame_spi_transactions;
+    uint32_t frame_spi_transactions, frame_command_bytes;
     size_t next_region, region_count;
     gd_rect regions[GD_MAX_REGIONS];
     gd_rect planned[GD_MAX_REGIONS];
     gd_dirty_report dirty;
+    gd_window_sequence window;
     gd_frame frame;
     gd_metrics metrics;
     gd_pool pool;
@@ -143,12 +145,19 @@ static void emit(const char *format, ...) {
 }
 
 static void fault(const char *reason, int detail) {
-    if (!app.faulted) emit("{\"type\":\"gfx_fault\",\"measurement_class\":\"physical_board\","
-                          "\"source_sha\":\"%s\",\"run_id\":%" PRIu32 ",\"reason\":\"%s\",\"detail\":%d}",
-                          GFX_SOURCE_SHA, app.run_id, reason, detail);
-    app.faulted = true; app.running = false; app.draining = true;
-    app.drain_deadline_us = now_us() + GD_DRAIN_TIMEOUT_US;
-    app.summary_pending = true;
+    if (!app.faulted) {
+        emit("{\"type\":\"gfx_fault\",\"measurement_class\":\"physical_board\","
+             "\"source_sha\":\"%s\",\"run_id\":%" PRIu32 ",\"reason\":\"%s\",\"detail\":%d}",
+             GFX_SOURCE_SHA, app.run_id, reason, detail);
+        /* Preserve an earlier cancellation deadline. Repeated driver errors
+         * must neither extend this absolute bound nor reopen a completed HOLD. */
+        if (!app.draining) {
+            app.draining = true;
+            app.drain_deadline_us = now_us() + GD_DRAIN_TIMEOUT_US;
+        }
+        app.summary_pending = true;
+    }
+    app.faulted = true; app.running = false;
     gd_frame_fail(&app.frame, &app.metrics);
     for (uint8_t i = 0; i < app.pool.count; ++i) {
         gd_buffer *b = &app.pool.slots[i];
@@ -464,12 +473,15 @@ static void report_config(void) {
          "\"manifest_sha256\":\"%s\",\"fps_target\":%" PRIu32 ",\"duration_s\":%" PRIu32 ","
          "\"requested_spi_hz\":%" PRIu32 ",\"driver_spi_khz\":%d,\"electrical_clock_measured\":false,"
          "\"strip_rows\":%u,\"buffers\":%u,\"blocking_reference\":%s,\"update_mode\":%u,"
+         "\"address_mode\":%u,\"frame_stream_physical_hold\":%s,"
          "\"storage\":%u,\"format\":%u,\"codec\":%u,\"instrument\":%s,\"verify_each_frame\":%s,"
          "\"optical_verified\":false,\"core\":%d,\"startup_us\":%" PRIu64 ",\"log_drop_count\":%" PRIu32 "}",
          GFX_SOURCE_SHA, esp_get_idf_version(), GFX_DISPLAY_PROFILE, app.run_id, c->id, c->manifest_sha256,
          app.config.fps, app.config.duration_s, app.config.requested_hz, app.driver_khz,
          app.config.strip_rows, app.config.buffers, app.config.blocking_reference ? "true" : "false",
-         (unsigned)app.config.update_mode, app.config.storage, c->pixel_format, c->codec,
+         (unsigned)app.config.update_mode, (unsigned)app.config.address_mode,
+         app.config.address_mode == GD_ADDRESS_FRAME_STREAM ? "true" : "false",
+         app.config.storage, c->pixel_format, c->codec,
          app.config.instrument ? "true" : "false", app.config.verify_each_frame ? "true" : "false",
          xPortGetCoreID(), app.startup_us, app.log_drop_count);
     emit("{\"type\":\"gfx_timing_origin\",\"run_id\":%" PRIu32 ",\"epoch_us\":%" PRIu64 ","
@@ -499,6 +511,9 @@ static void report_summary(void) {
 
 static bool start_run(void) {
     if (app.running || app.draining || app.faulted || !resources_retired()) return false;
+    if (app.config.address_mode == GD_ADDRESS_FRAME_STREAM && app.config.update_mode != GD_UPDATE_FULL) {
+        emit("{\"type\":\"gfx_refused\",\"reason\":\"frame_stream_requires_full_updates\"}"); return false;
+    }
     const uint64_t started = now_us();
     free_assets();
     if (!allocate_buffers() || !prepare_assets() || !verify_assets() || !panel_initialize()) return false;
@@ -538,7 +553,7 @@ static bool split_regions(void) {
 
 static bool prepare_frame(void) {
     app.frame_prepare_start_us = now_us(); app.decode_us = app.verify_us = app.copy_us = app.plan_us = 0;
-    app.frame_spi_transactions = 0;
+    app.frame_spi_transactions = app.frame_command_bytes = 0;
     const uint32_t index = app.frame_index % clip()->frame_count;
     if (clip()->codec != GFX_CODEC_RAW && app.config.update_mode != GD_UPDATE_FULL) app.decode_slot ^= 1u;
     if (!frame_view(index, app.decode_slot, &app.current_view) ||
@@ -567,6 +582,10 @@ static bool prepare_frame(void) {
         app.dirty.fell_back_full = true;
         if (!split_regions()) { fault("region_capacity", 0); return false; }
     }
+    if (gd_window_begin(&app.window, app.config.address_mode, app.config.update_mode,
+                        GFX_NATIVE_WIDTH, GFX_NATIVE_HEIGHT, (uint16_t)app.region_count) != GD_OK) {
+        fault("address_mode_contract", 0); return false;
+    }
     uint64_t start, deadline;
     if (gd_schedule(app.epoch_us, app.frame_index, app.config.fps, &start, &deadline) != GD_OK) {
         fault("schedule_range", 0); return false;
@@ -588,14 +607,21 @@ static bool queue_region(size_t index) {
     const uint64_t copy_start = now_us(); expand_region(&app.current_view, r, app.buffers[lease.slot]);
     app.copy_us += now_us() - copy_start;
     if (gd_publish(&app.pool, lease, bytes) != GD_OK) { fault("strip_publish", 0); return false; }
-    const uint8_t xdata[] = {(uint8_t)(r.x >> 8), (uint8_t)r.x,
-        (uint8_t)((r.x + r.w - 1u) >> 8), (uint8_t)(r.x + r.w - 1u)};
-    const uint8_t ydata[] = {(uint8_t)(r.y >> 8), (uint8_t)r.y,
-        (uint8_t)((r.y + r.h - 1u) >> 8), (uint8_t)(r.y + r.h - 1u)};
-    const uint8_t caset = 0x2a, raset = 0x2b, ramwr = 0x2c;
-    if (!packet_add(packet, false, &caset, 1, true) || !packet_add(packet, true, xdata, 4, true) ||
-        !packet_add(packet, false, &raset, 1, true) || !packet_add(packet, true, ydata, 4, true) ||
-        !packet_add(packet, false, &ramwr, 1, true)) { fault("address_descriptors", 0); return false; }
+    gd_window_plan address;
+    if (gd_window_next(&app.window, (uint16_t)index, r, &address) != GD_OK) {
+        fault("address_order_or_extent", 0); return false;
+    }
+    if (address.send_address) {
+        const gd_rect w = address.window;
+        const uint8_t xdata[] = {(uint8_t)(w.x >> 8), (uint8_t)w.x,
+            (uint8_t)((w.x + w.w - 1u) >> 8), (uint8_t)(w.x + w.w - 1u)};
+        const uint8_t ydata[] = {(uint8_t)(w.y >> 8), (uint8_t)w.y,
+            (uint8_t)((w.y + w.h - 1u) >> 8), (uint8_t)(w.y + w.h - 1u)};
+        const uint8_t caset = 0x2a, raset = 0x2b, ramwr = 0x2c;
+        if (!packet_add(packet, false, &caset, 1, true) || !packet_add(packet, true, xdata, 4, true) ||
+            !packet_add(packet, false, &raset, 1, true) || !packet_add(packet, true, ydata, 4, true) ||
+            !packet_add(packet, false, &ramwr, 1, true)) { fault("address_descriptors", 0); return false; }
+    }
     for (size_t offset = 0; offset < bytes; offset += GD_SPI_CHUNK) {
         const size_t count = bytes - offset < GD_SPI_CHUNK ? bytes - offset : GD_SPI_CHUNK;
         if (!packet_add(packet, true, app.buffers[lease.slot] + offset, count, false)) {
@@ -605,6 +631,7 @@ static bool queue_region(size_t index) {
     const uint64_t submit_time = now_us();
     if (!submit_packet(packet)) return false;
     app.frame_spi_transactions += packet->transaction_count;
+    if (address.send_address) app.frame_command_bytes += 11u;
     if (gd_frame_submit(&app.frame, (uint16_t)index, r, GFX_NATIVE_WIDTH, GFX_NATIVE_HEIGHT, submit_time) != GD_OK) {
         fault("frame_region_submit", 0); return false;
     }
@@ -612,6 +639,7 @@ static bool queue_region(size_t index) {
 }
 
 static void finish_frame(void) {
+    if (!gd_window_complete(&app.window)) { fault("address_sequence_incomplete", 0); return; }
     const gd_metrics before = app.metrics;
     const gd_result result = gd_frame_commit(&app.frame, &app.metrics);
     if (result != GD_OK) { fault("frame_commit", result); return; }
@@ -623,7 +651,7 @@ static void finish_frame(void) {
              "\"decode_us\":%" PRIu64 ",\"verification_us\":%" PRIu64 ",\"copy_us\":%" PRIu64 ",\"dirty_plan_us\":%" PRIu64 ","
              "\"first_submit_us\":%" PRIu64 ",\"last_retire_us\":%" PRIu64 ",\"display_transfer_us\":%" PRIu64 ","
              "\"frame_total_us\":%" PRIu64 ",\"changed_pixels\":%" PRIu32 ",\"transmitted_pixels\":%" PRIu32 ","
-             "\"regions\":%u,\"spi_transactions\":%" PRIu32 ",\"command_bytes\":%u,"
+             "\"regions\":%u,\"spi_transactions\":%" PRIu32 ",\"command_bytes\":%" PRIu32 ",\"address_mode\":%u,"
              "\"deadline_missed\":%s,\"repeated\":%s,\"dropped\":%" PRIu64 ","
              "\"requested_spi_hz\":%" PRIu32 ",\"driver_spi_khz\":%d,\"optical_verified\":false,\"log_drop_count\":%" PRIu32 "}",
              GFX_SOURCE_SHA, GFX_DISPLAY_PROFILE, app.run_id, app.frame_index, app.frame_index % clip()->frame_count,
@@ -631,7 +659,7 @@ static void finish_frame(void) {
              app.verify_us, app.copy_us, app.plan_us, app.frame.first_submit_us, app.frame.last_retire_us,
              app.frame.expected_regions ? app.frame.last_retire_us - app.frame.first_submit_us : 0,
              finished - app.frame_prepare_start_us, app.dirty.changed_pixels, app.frame.transmitted_pixels,
-             app.frame.expected_regions, app.frame_spi_transactions, app.frame.expected_regions * 11u,
+             app.frame.expected_regions, app.frame_spi_transactions, app.frame_command_bytes, (unsigned)app.config.address_mode,
              app.metrics.missed_deadlines != before.missed_deadlines ? "true" : "false",
              app.metrics.repeated_frames != before.repeated_frames ? "true" : "false",
              app.metrics.dropped_frames - before.dropped_frames, app.config.requested_hz, app.driver_khz,
@@ -647,6 +675,7 @@ static void help(void) {
     emit("ESPluster graphics lab Draft/HOLD. No automatic benchmark. UART 921600 8N1.");
     emit("Commands while idle: clips; clip N; fps 0|15|20|25|30|40|50|60; duration SECONDS;");
     emit("strip 1|2|4|8|16|32|60|120|240; buffers 1|2|3; transfer async|blocking;");
+    emit("address region|frame-stream; frame-stream requires update full and remains PHYSICAL_HOLD.");
     emit("update full|scanlines|tiles|merged|bounds; storage flash|sram|psram; clock HZ;");
     emit("instrument 0|1; verify 0|1; run; check; status; export; stop; clear; help.");
     emit("verify0 validates immutable assets before timing; frame-time memory corruption is then unverified.");
@@ -708,8 +737,14 @@ static void command(char *line) {
         if (!strcmp(argument, "async")) app.config.blocking_reference = false;
         else if (!strcmp(argument, "blocking")) app.config.blocking_reference = true;
         else accepted = false;
+    } else if (!strcmp(line, "address") && argument) {
+        if (!strcmp(argument, "region")) app.config.address_mode = GD_ADDRESS_REGION;
+        else if (!strcmp(argument, "frame-stream") && app.config.update_mode == GD_UPDATE_FULL)
+            app.config.address_mode = GD_ADDRESS_FRAME_STREAM;
+        else accepted = false;
     } else if (!strcmp(line, "update") && argument) {
-        if (!strcmp(argument, "full")) app.config.update_mode = GD_UPDATE_FULL;
+        if (app.config.address_mode == GD_ADDRESS_FRAME_STREAM && strcmp(argument, "full")) accepted = false;
+        else if (!strcmp(argument, "full")) app.config.update_mode = GD_UPDATE_FULL;
         else if (!strcmp(argument, "scanlines")) app.config.update_mode = GD_UPDATE_SCANLINES;
         else if (!strcmp(argument, "tiles")) app.config.update_mode = GD_UPDATE_TILES;
         else if (!strcmp(argument, "merged")) app.config.update_mode = GD_UPDATE_MERGED_TILES;
@@ -742,7 +777,7 @@ static void receive_commands(void) {
 
 void app_main(void) {
     memset(&app, 0, sizeof(app));
-    app.config = (gd_settings){20, 60, GFX_LCD_HZ, 16, 2, GD_UPDATE_FULL, 0, 0, true, true, false};
+    app.config = (gd_settings){20, 60, GFX_LCD_HZ, 16, 2, GD_UPDATE_FULL, GD_ADDRESS_REGION, 0, 0, true, true, false};
     app.driver_khz = -1;
     /* Boot configured the UART0 clocks and pins. Use bounded LL register/FIFO
      * operations only; no UART driver task, mutex, reset loop or RX ISR. */

@@ -6,6 +6,9 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#ifndef GFX_SOURCE_SHA
+#define GFX_SOURCE_SHA "unverified-host-build"
+#endif
 #if defined(_WIN32)
 #include <fcntl.h>
 #include <io.h>
@@ -17,6 +20,9 @@ static int number(const char *p,unsigned long low,unsigned long high,unsigned lo
  char *end=NULL;errno=0;unsigned long v=strtoul(p,&end,10);if(errno||!p[0]||*end||v<low||v>high)return 0;*out=v;return 1;
 }
 int main(int argc,char **argv){
+ if(argc==2&&!strcmp(argv[1],"--build-identity")){
+  printf("{\"source_commit\":\"%s\",\"measurement_class\":\"compiled-host\",\"protocol\":\"ESPLv0/RG01\",\"physical_measurements\":false}\n",GFX_SOURCE_SHA);return 0;
+ }
  unsigned long bank_id=101,owner=1,client_epoch=1,bank_epoch=1,capacity=2u*1024u*1024u;
  for(int i=1;i<argc;i+=2){
   unsigned long *destination=NULL,low=1,high=UINT32_MAX;

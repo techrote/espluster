@@ -73,6 +73,26 @@ typedef enum {
     GD_UPDATE_ROW_BOUNDS = 4
 } gd_update_mode;
 
+typedef enum { GD_ADDRESS_REGION = 0, GD_ADDRESS_FRAME_STREAM = 1 } gd_address_mode;
+typedef struct {
+    gd_address_mode mode;
+    uint16_t width, height, expected_regions, next_region, next_y;
+} gd_window_sequence;
+typedef struct { bool send_address; gd_rect window; } gd_window_plan;
+
+/* FRAME_STREAM is an experimental full-update-only LCD RAMWR progression.
+ * Every payload must be a full-width strip, in exact increasing y order.
+ * Only the first plan carries CASET/RASET/RAMWR for the complete frame.
+ * This validates command geometry, not the panel's behavior across CS gaps.
+ * On any invalid plan the sequence is unchanged; after a driver failure the
+ * caller must stop and drain, then begin a new sequence with a fresh window. */
+gd_result gd_window_begin(gd_window_sequence *sequence, gd_address_mode mode,
+                          gd_update_mode update, uint16_t width, uint16_t height,
+                          uint16_t regions);
+gd_result gd_window_next(gd_window_sequence *sequence, uint16_t region,
+                         gd_rect payload, gd_window_plan *plan);
+bool gd_window_complete(const gd_window_sequence *sequence);
+
 typedef struct {
     uint16_t width, height;
     uint16_t tile_width, tile_height;

@@ -1,0 +1,20 @@
+{
+  "schema": "espluster.graphics.host-qualification.v1",
+  "measurement_class": "host-functional-test",
+  "command": "python runtime/graphics/tools/test_memory_appliance_probe.py",
+  "test_count": 11,
+  "return_code": 0,
+  "hardware_access": false,
+  "actual_generated_flash_reference": {
+    "catalogue_sha256": "9101250f9144aee309549edf0df6f1196cac3dbdb1990b82479062a39c390f08",
+    "payload_sha256": "15cdc35526da7dbe7475a67cbc4e41f7fddbc10a8917da5600f05f65c3880b77",
+    "payload_bytes": 612762,
+    "clip_id": "crystal-run-corridor-1s-20fps",
+    "frames": 16
+  },
+  "source_files": {
+    "runtime/graphics/tools/probe_memory_appliance.py": "dd5bd6774bb70c54de4342b034104d00446e46813455bcbb98c8c937ef5c8e17",
+    "runtime/graphics/tools/test_memory_appliance_probe.py": "1e40b1e76d46a122d4f8a3812e65029df10a844c47971cb126afd450d9628f44"
+  },
+  "raw_log_sha256": "3e3425944b4f9099bbd91e05a949947c3b7b0688d8d63b1cb7d5ee2f95b2f1c3"
+}

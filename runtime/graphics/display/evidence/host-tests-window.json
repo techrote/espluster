@@ -1,0 +1,65 @@
+{
+  "schema": "espluster.graphics.display-host-tests.v1",
+  "measurement_class": "host_functional",
+  "physical_measurements": false,
+  "source_sha": "uncommitted-preflight-see-exact-input-hashes",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "inputs": {
+    "runtime/graphics/display/gfx_display.c": "04f63dd68263831446ced969d2f3df08246d5010fa95dfd71fac6ad359caba5a",
+    "runtime/graphics/display/dirty_regions.c": "de1368f2255a64b34374c4e030652b7854e7a9bd0136242a1890a13626d9645b",
+    "runtime/graphics/display/test_display.c": "c07aa14856022ca4f27adabb276cc9f936ace52c2ee74fa132442616b526f955",
+    "runtime/graphics/display/gfx_display.h": "92b4eb8611062baf9e0e8b4975bf6a47f607615951917122e16e1ebe3b29dd71"
+  },
+  "limitations": [
+    "LeakSanitizer unavailable under executor ptrace; prior failed default run retained in host-tests.json; address/undefined sanitizers use detect_leaks=0."
+  ],
+  "runs": [
+    {
+      "configuration": "strict",
+      "compile": [
+        "gcc",
+        "-std=c11",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Werror",
+        "-O2",
+        "runtime/graphics/display/gfx_display.c",
+        "runtime/graphics/display/dirty_regions.c",
+        "runtime/graphics/display/test_display.c",
+        "-o",
+        "build/display-test-window-strict"
+      ],
+      "environment_override": {},
+      "returncode": 0,
+      "stdout": "{\"suite\":\"display-functional-fault\",\"measurement_class\":\"host_functional\",\"checks\":5652171,\"status\":\"PASS\",\"physical_measurements\":0}\n",
+      "stderr": ""
+    },
+    {
+      "configuration": "asan-ubsan-no-lsan",
+      "compile": [
+        "gcc",
+        "-std=c11",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Werror",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-fno-omit-frame-pointer",
+        "runtime/graphics/display/gfx_display.c",
+        "runtime/graphics/display/dirty_regions.c",
+        "runtime/graphics/display/test_display.c",
+        "-o",
+        "build/display-test-window-asan-ubsan-no-lsan"
+      ],
+      "environment_override": {
+        "ASAN_OPTIONS": "detect_leaks=0"
+      },
+      "returncode": 0,
+      "stdout": "{\"suite\":\"display-functional-fault\",\"measurement_class\":\"host_functional\",\"checks\":5652171,\"status\":\"PASS\",\"physical_measurements\":0}\n",
+      "stderr": ""
+    }
+  ]
+}

@@ -95,11 +95,20 @@ sequence. The full native corpus remains independently regenerable on desktop.
 
 ## Resident publication and limits
 
-The local frame store uses existing fabric handles with generations, owner and
-bank epochs. Uploads are append-only with exact duplicate-block acceptance.
+The local frame store's `gr_frame_handle` explicitly carries the existing fabric
+object ID/generation, bank ID/epoch and owner/client epoch. Bare fabric handles
+remain scoped by the wire envelope and are not accepted as local frame handles.
+Borrow tickets additionally retain their frame identity; sequence tickets retain
+their first frame's identity. Reinitialising a store therefore cannot make an
+old completion, read or free apply to a new frame with coincidentally reused
+object/ticket counters. Uploads are append-only with exact duplicate-block acceptance.
 Publication seals a complete object, checks its stored CRC in bounded960-byte
 quanta and exposes it only after success. The encoded RG01 service independently
 provides whole-object CRC publication as operation20.
+
+For compressed or indexed storage, this publication proves the stored bytes'
+integrity and immutability. The decoder/palette expansion must separately check
+the normative RGB565 display reference before claiming exact displayed output.
 
 The inherited bank has32 live objects. The initial local sequence wrapper has
 four sequence slots and at most32 frame handles per sequence, eight display

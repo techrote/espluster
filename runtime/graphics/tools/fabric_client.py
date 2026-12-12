@@ -57,7 +57,14 @@ class ProcessLink:
         self.reader=threading.Thread(target=reader,daemon=True);self.reader.start()
     def send(self,raw):
         if self.dead or len(raw)!=SLOT:raise ProtocolError("closed link or invalid slot")
-        self.process.stdin.write(raw);self.process.stdin.flush()
+        try:
+            written=self.process.stdin.write(raw)
+            if written!=len(raw):raise ProtocolError("partial worker request; outcome unknown")
+            self.process.stdin.flush()
+        except OSError as error:
+            # Windows may report EINVAL after worker termination; POSIX usually
+            # reports EPIPE. Both retain the identical unresolved request.
+            raise ProtocolError("worker request pipe failed; outcome unknown") from error
     def receive(self,timeout):
         try: value=self.incoming.get(timeout=timeout)
         except queue.Empty:raise TimeoutError("worker reply deadline") from None

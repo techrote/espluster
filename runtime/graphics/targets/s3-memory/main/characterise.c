@@ -83,7 +83,7 @@ static bool benchmark_pair(const char *token,const char *label,uint32_t caps,siz
     }
     for(unsigned repeat=0;repeat<repeats&&ok&&gfx_console_ok();++repeat) {
         /* Alternating read/copy order avoids assigning all warm samples to one operation. */
-        for(unsigned order=0;order<2;++order) {
+        for(unsigned order=0;order<2&&ok;++order) {
             bool copy=((order+repeat)&1u)!=0;
             uint64_t began=now(); uint32_t sum=0;
             if(copy) memcpy(b,a,n); else sum=read_sum(a,n);
@@ -92,6 +92,8 @@ static bool benchmark_pair(const char *token,const char *label,uint32_t caps,siz
             sample(token,label,copy?"memcpy":"sequential_read",n,offset,repeat,elapsed,sum,ok);
             vTaskDelay(1);
         }
+        /* A later successful write must never erase an earlier corruption. */
+        if(!ok) break;
         uint64_t began=now(); memset(b,(int)(0x31u+repeat),n); uint64_t elapsed=now()-began;
         ok=check_equal(b,n,(uint8_t)(0x31u+repeat));
         sample(token,label,"memset_write",n,offset,repeat,elapsed,gfx_codec_crc32(b,n),ok);
@@ -233,5 +235,6 @@ bool gfx_memory_run(const char *token,unsigned repeats,uint32_t max_bytes) {
         if(ok) { ring_capacity(token,MALLOC_CAP_SPIRAM|MALLOC_CAP_8BIT,153600);ring_capacity(token,MALLOC_CAP_SPIRAM|MALLOC_CAP_8BIT,76800); }
     }
     if(temperature) { if(temperature_ready)temperature_sensor_disable(temperature);temperature_sensor_uninstall(temperature);temperature=NULL;temperature_ready=false; }
+    if(!ok) quarantined=true;
     gfx_console_flush();return ok&&gfx_console_ok();
 }

@@ -79,6 +79,7 @@ the same colour representation.
 | What are the byte and sequence contracts? | [FRAME-FORMAT.md](FRAME-FORMAT.md) |
 | How are existing resident operations extended? | [RESIDENT-GRAPHICS-PROTOCOL.md](RESIDENT-GRAPHICS-PROTOCOL.md) |
 | Which codecs preserve the display reference? | [CODEC-COMPARISON.md](CODEC-COMPARISON.md) |
+| What did QOI, Heatshrink and JPEG add? | [ADDITIONAL-CODEC-STUDY.md](ADDITIONAL-CODEC-STUDY.md) |
 | Which PSRAM clocks are supported and built? | [PSRAM-CHARACTERISATION.md](PSRAM-CHARACTERISATION.md) |
 | What limits display transfer and dirty updates? | [DISPLAY-TRANSPORT.md](DISPLAY-TRANSPORT.md) |
 | What runs on an S3 accelerator? | [ACCELERATION-KERNELS.md](ACCELERATION-KERNELS.md) |
@@ -104,6 +105,32 @@ The current SDK is ESP-IDF5.5.1, commit
 `fcae32885b0296b32044cb99ecbdc50d98dddb83`. Do not substitute a newer SDK and
 assume its DMA or PSRAM capabilities apply to these images. The80 MHz LCD and
 120 MHz PSRAM candidates are separately labelled experimental profiles.
+
+`cyd40-cinematic20` and `cyd80-cinematic20` additionally require
+`--corpus-manifest build/corpus-screen/manifest.json`. They embed twenty exact,
+independently rendered frames rather than the small default diagnostic loops.
+Every generated frame is checked by the firmware C decoder before compilation.
+The end-to-start traversal loop has an intentional camera discontinuity; it is
+not advertised as a seamlessly looping animation.
+
+## Capture and analysis tools
+
+The physical helpers are inactive until an actual owner-issued lease, identified
+article/connector, exact installed image and admitted command plan are supplied.
+Their `--validate-only` modes use no serial port. After separate authorization,
+`capture_serial.py` captures display, memory or kernel experiments;
+`probe_accelerator.py` exercises encoded S3 transformations; and
+`probe_memory_appliance.py` verifies the ESP8266/S3 resident storage roles.
+All preserve raw records and require explicit terminal evidence. Serial helpers
+need `pyserial==3.5`; offline tests and aggregation need only Python3.10+.
+
+```text
+py -3 runtime/graphics/tools/aggregate_results.py results/p1-run1/records.jsonl --capture-receipt results/p1-run1/capture-receipt.json --output results/p1-run1/analysis.json
+```
+
+An instrumentation-off run has aggregate-only evidence, with no invented raw
+latency distribution. Source counters establish neither panel optical refresh
+nor absence of visible tearing.
 
 ## Physical handoff
 

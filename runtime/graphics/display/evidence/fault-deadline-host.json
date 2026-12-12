@@ -1,0 +1,41 @@
+{
+  "schema": "espluster.graphics.display-fault-deadline.v1",
+  "measurement_class": "host_functional_test",
+  "target_execution": false,
+  "source_sha256": "3b4f5968da5ca85bec43ea1fbe748eac392e3c038a5bbd1a45c8b42dffa3dcff",
+  "pool_source_sha256": "04f63dd68263831446ced969d2f3df08246d5010fa95dfd71fac6ad359caba5a",
+  "compiler": "cc (Debian 14.2.0-19) 14.2.0",
+  "controls": [
+    {
+      "mutation": false,
+      "harness_sha256": "8b27e02892a47ebdd5eeabb835ac2a13fd1c110df75078545dd6fe75f90382cd",
+      "compile_flags": [
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror"
+      ],
+      "returncode": 0,
+      "stdout": "PASS 110 checks; actual source branches, host clock and portable ownership pool\n",
+      "stderr": "",
+      "expected_result_observed": true
+    },
+    {
+      "mutation": true,
+      "harness_sha256": "007fabd0c67c1038e8f1c312a58c1992803bf61b243f4484cbcb2c14ee2a9722",
+      "compile_flags": [
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror"
+      ],
+      "returncode": 2,
+      "stdout": "",
+      "stderr": "FAIL: absolute drain deadline changed\n",
+      "expected_result_observed": true
+    }
+  ],
+  "status": "PASS"
+}

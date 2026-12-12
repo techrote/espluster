@@ -1,0 +1,81 @@
+{
+  "sampling": "one midpoint frame per clip",
+  "entries": [
+    {
+      "clip_id": "nasa-astronaut-pan-1s-20fps",
+      "frame_index": 10,
+      "reference_sha256": "8544ee876bbebb9486afb5e73028b488fb4a76f33d67a2863a8f1f7d0f0b5614",
+      "candidate_sha256": "427589485b0e2a6141691703d30c7c26c60d7b9648ac9d6ecf2d7c925d5fdcdf",
+      "representation": "RGB332",
+      "encoded_bytes": 76800,
+      "palette_bytes": 0,
+      "candidate_path": "lossy/nasa-astronaut-pan-1s-20fps/RGB332.rgb565",
+      "visual_error": {
+        "changed_pixels": 68521,
+        "pixels": 76800,
+        "mean_absolute_rgb8": 13.773346354166666,
+        "mean_squared_rgb8": 398.00951822916664,
+        "max_absolute_rgb8": 58
+      },
+      "target_decoder_qualified": false,
+      "measurement_class": "host_functional"
+    },
+    {
+      "clip_id": "nasa-astronaut-pan-1s-20fps",
+      "frame_index": 10,
+      "reference_sha256": "8544ee876bbebb9486afb5e73028b488fb4a76f33d67a2863a8f1f7d0f0b5614",
+      "candidate_sha256": "29e3ea4878e30a4c326978af89a90daba6d6d7b0429da8797784812de107e99c",
+      "representation": "INDEX4_RGB121",
+      "encoded_bytes": 38400,
+      "palette_bytes": 32,
+      "candidate_path": "lossy/nasa-astronaut-pan-1s-20fps/INDEX4_RGB121.rgb565",
+      "visual_error": {
+        "changed_pixels": 68595,
+        "pixels": 76800,
+        "mean_absolute_rgb8": 37.91791232638889,
+        "mean_squared_rgb8": 2489.3145008680553,
+        "max_absolute_rgb8": 123
+      },
+      "target_decoder_qualified": false,
+      "measurement_class": "host_functional"
+    },
+    {
+      "clip_id": "nasa-astronaut-pan-1s-20fps",
+      "frame_index": 10,
+      "reference_sha256": "8544ee876bbebb9486afb5e73028b488fb4a76f33d67a2863a8f1f7d0f0b5614",
+      "candidate_sha256": "3722997858d9bd75f28b53e0f32c5e979a507ecf9b035c51aaa31bfe7ac41c87",
+      "representation": "INDEX4_RGB121_ordered_dither",
+      "encoded_bytes": 38400,
+      "palette_bytes": 32,
+      "candidate_path": "lossy/nasa-astronaut-pan-1s-20fps/INDEX4_RGB121_ordered_dither.rgb565",
+      "visual_error": {
+        "changed_pixels": 68595,
+        "pixels": 76800,
+        "mean_absolute_rgb8": 52.956957465277775,
+        "mean_squared_rgb8": 6004.255603298611,
+        "max_absolute_rgb8": 247
+      },
+      "target_decoder_qualified": false,
+      "measurement_class": "host_functional"
+    },
+    {
+      "clip_id": "nasa-astronaut-pan-1s-20fps",
+      "frame_index": 10,
+      "reference_sha256": "8544ee876bbebb9486afb5e73028b488fb4a76f33d67a2863a8f1f7d0f0b5614",
+      "candidate_sha256": "4808d089e758cd0e5f34f4fe37be9789eb385cf489e989d13a8e76d402308f46",
+      "representation": "half_resolution_nearest",
+      "encoded_bytes": 38400,
+      "palette_bytes": 0,
+      "candidate_path": "lossy/nasa-astronaut-pan-1s-20fps/half_resolution_nearest.rgb565",
+      "visual_error": {
+        "changed_pixels": 44237,
+        "pixels": 76800,
+        "mean_absolute_rgb8": 6.965933159722222,
+        "mean_squared_rgb8": 291.0688845486111,
+        "max_absolute_rgb8": 243
+      },
+      "target_decoder_qualified": false,
+      "measurement_class": "host_functional"
+    }
+  ]
+}

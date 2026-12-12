@@ -217,8 +217,85 @@ static void indexed_dirty(void) {
     CHECK(gd_dirty_plan_views(&config, &a, &b, rects, 4, &report) == GD_BOUNDS);
 }
 
+static void window_sequences(void) {
+    static uint32_t lcd[320 * 240];
+    const uint16_t strip_sizes[] = {1,2,4,8,16,32,60,120,240};
+    for (unsigned dimensions = 0; dimensions < 2; ++dimensions) {
+        const uint16_t width = dimensions ? 17 : 320, height = dimensions ? 13 : 240;
+        for (unsigned mode = 0; mode < 2; ++mode) {
+            for (size_t sh = 0; sh < sizeof(strip_sizes)/sizeof(strip_sizes[0]); ++sh) {
+                const uint16_t rows = strip_sizes[sh];
+                const uint16_t count = (uint16_t)((height + rows - 1u) / rows);
+                gd_window_sequence sequence;
+                CHECK(gd_window_begin(&sequence, (gd_address_mode)mode, GD_UPDATE_FULL,
+                                       width, height, count) == GD_OK);
+                CHECK(!gd_window_complete(&sequence));
+                gd_frame frame; gd_metrics metrics = {0};
+                CHECK(gd_frame_begin(&frame, 1, 0, 7, count, (uint32_t)width * height, 0, true) == GD_OK);
+                memset(lcd, 0, sizeof(lcd));
+                gd_rect window = {0}; uint32_t cursor = 0, address_bytes = 0, payload_pixels = 0;
+                for (uint16_t n = 0, y = 0; n < count; ++n) {
+                    const uint16_t h = height - y < rows ? height - y : rows;
+                    const gd_rect payload = {0, y, width, h}; gd_window_plan plan;
+                    CHECK(gd_window_next(&sequence, n, payload, &plan) == GD_OK);
+                    CHECK(plan.send_address == (!mode || !n));
+                    if (plan.send_address) { window = plan.window; cursor = 0; address_bytes += 11; }
+                    /* Independent LCD address-counter model. Reference is an
+                     * absolute source-pixel identity, not a copied rectangle. */
+                    for (uint32_t p = 0; p < (uint32_t)width * h; ++p) {
+                        const uint32_t xout = window.x + cursor % window.w;
+                        const uint32_t yout = window.y + cursor / window.w;
+                        CHECK(cursor < (uint32_t)window.w * window.h && xout < width && yout < height);
+                        CHECK(lcd[yout * width + xout] == 0);
+                        lcd[yout * width + xout] = (uint32_t)y * width + p + 1u;
+                        ++cursor; ++payload_pixels;
+                    }
+                    CHECK(gd_frame_submit(&frame, n, payload, width, height, 1u + n * 2u) == GD_OK);
+                    CHECK(gd_frame_retire(&frame, n, 2u + n * 2u, true) == GD_OK);
+                    y = (uint16_t)(y + h);
+                }
+                CHECK(gd_window_complete(&sequence));
+                CHECK(address_bytes == (mode ? 11u : (uint32_t)count * 11u));
+                CHECK(payload_pixels == (uint32_t)width * height);
+                for (uint32_t p = 0; p < payload_pixels; ++p) CHECK(lcd[p] == p + 1u);
+                CHECK(gd_frame_commit(&frame, &metrics) == GD_OK && metrics.completed_full_frames == 1);
+            }
+        }
+    }
+    gd_window_sequence s = {0}; gd_window_plan p;
+    CHECK(!gd_window_complete(&s));
+    CHECK(gd_window_begin(&s, GD_ADDRESS_FRAME_STREAM, GD_UPDATE_TILES, 320,240,15) == GD_INVALID);
+    CHECK(gd_window_begin(&s, GD_ADDRESS_FRAME_STREAM, GD_UPDATE_FULL, 320,240,0) == GD_INVALID);
+    CHECK(gd_window_begin(&s, GD_ADDRESS_FRAME_STREAM, GD_UPDATE_FULL, 320,240,241) == GD_INVALID);
+    CHECK(gd_window_begin(&s, GD_ADDRESS_FRAME_STREAM, GD_UPDATE_FULL, 320,240,2) == GD_OK);
+    const gd_window_sequence unchanged = s;
+    CHECK(gd_window_next(&s, 1, (gd_rect){0,120,320,120}, &p) == GD_STALE);
+    CHECK(gd_window_next(&s, 0, (gd_rect){0,0,319,120}, &p) == GD_INVALID);
+    CHECK(gd_window_next(&s, 0, (gd_rect){0,1,320,120}, &p) == GD_INVALID);
+    CHECK(gd_window_next(&s, 0, (gd_rect){0,0,320,240}, &p) == GD_INVALID);
+    CHECK(gd_window_next(&s, 0, (gd_rect){1,0,320,120}, &p) == GD_BOUNDS);
+    CHECK(memcmp(&s, &unchanged, sizeof(s)) == 0);
+    CHECK(gd_window_next(&s, 0, (gd_rect){0,0,320,120}, &p) == GD_OK && p.send_address);
+    CHECK(p.window.x == 0 && p.window.y == 0 && p.window.w == 320 && p.window.h == 240);
+    CHECK(gd_window_next(&s, 0, (gd_rect){0,0,320,120}, &p) == GD_STALE);
+    CHECK(gd_window_next(&s, 1, (gd_rect){0,119,320,120}, &p) == GD_INVALID);
+    CHECK(gd_window_next(&s, 1, (gd_rect){0,120,320,119}, &p) == GD_INVALID);
+    CHECK(!gd_window_complete(&s));
+    CHECK(gd_window_next(&s, 1, (gd_rect){0,120,320,120}, &p) == GD_OK && !p.send_address);
+    CHECK(gd_window_complete(&s));
+    CHECK(gd_window_next(&s, 2, (gd_rect){0,0,320,240}, &p) == GD_STALE);
+    /* A fresh full frame and a partial update both restart the LCD window;
+     * no stale RAMWR cursor is inherited across a canceled/finished frame. */
+    CHECK(gd_window_begin(&s, GD_ADDRESS_FRAME_STREAM, GD_UPDATE_FULL,320,240,1) == GD_OK);
+    CHECK(gd_window_next(&s,0,(gd_rect){0,0,320,240},&p) == GD_OK && p.send_address);
+    CHECK(gd_window_begin(&s, GD_ADDRESS_REGION, GD_UPDATE_TILES,320,240,1) == GD_OK);
+    CHECK(gd_window_next(&s,0,(gd_rect){7,9,11,13},&p) == GD_OK && p.send_address);
+    CHECK(p.window.x == 7 && p.window.y == 9 && p.window.w == 11 && p.window.h == 13);
+    CHECK(gd_window_complete(&s));
+}
+
 int main(void) {
-    ownership(); frame_accounting(); dirty_oracle(); pacing(); indexed_dirty();
+    ownership(); frame_accounting(); dirty_oracle(); pacing(); indexed_dirty(); window_sequences();
     printf("{\"suite\":\"display-functional-fault\",\"measurement_class\":\"host_functional\","
            "\"checks\":%u,\"status\":\"PASS\",\"physical_measurements\":0}\n", checks);
     return 0;

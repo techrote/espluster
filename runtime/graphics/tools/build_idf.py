@@ -29,18 +29,24 @@ def main():
         if output(['git','status','--porcelain','--untracked-files=normal'],ROOT):p.error('final build requires a clean checkout')
     memory=json.loads((GFX/'targets/s3-memory/profiles.json').read_text())
     found=next((x for x in memory['profiles'] if x['id']==a.profile),None)
-    flags=[];condition='';experimental=False;memory_mode='none';psram_mhz=0;flash_mhz=40
-    if a.profile in ('cyd40','cyd80'):
+    flags=[];condition='';experimental=False;memory_mode='none';psram_mhz=0;flash_mhz=40;lcd=0
+    cinematic=a.profile in ('cyd40-cinematic20','cyd80-cinematic20')
+    if a.profile in ('cyd40','cyd80','cyd40-cinematic20','cyd80-cinematic20'):
         target='esp32';folder=GFX/'targets/cyd-playback';project='espluster_cyd_graphics_playback'
-        lcd=40000000 if a.profile=='cyd40' else 80000000;experimental=lcd>40000000
+        lcd=40000000 if a.profile.startswith('cyd40') else 80000000;experimental=lcd>40000000
         flags += ['-DGFX_LCD_HZ='+str(lcd),'-DGFX_ALLOW_EXPERIMENTAL_80MHZ='+('ON' if experimental else 'OFF')]
         condition='Identified classic ESP32 CYD with ILI9341_2 panel; donor pin map verified, partition compatibility checked locally'
-    elif a.profile in ('s3-accelerator','s3-accelerator-pie'):
+    elif a.profile in ('s3-accelerator','s3-accelerator-pie','s3-accelerator-quad40'):
         target='esp32s3';folder=GFX/'targets/s3-accelerator';project='espluster_s3_graphics_accelerator'
+        flags.append('-DGFX_ACCEL_PROFILE='+a.profile)
         condition='Individually identified stock S3, compatible 4MiB quad flash and UART0 connector; no PSRAM assumed'
         if a.profile.endswith('-pie'):
             flags.append('-DSDKCONFIG_DEFAULTS='+str(folder/'sdkconfig.defaults')+';'+str(folder/'sdkconfig.pie'))
             condition += '; optional PIE vector instructions, task context only, board execution unqualified'
+        if a.profile.endswith('-quad40'):
+            flags.append('-DSDKCONFIG_DEFAULTS='+str(folder/'sdkconfig.defaults')+';'+str(folder/'sdkconfig.quad40'))
+            condition='Individually identified FH4R2/RH2 quad-PSRAM S3 with verified UART0 connector; 1MiB resident bank'
+            memory_mode='quad';psram_mhz=40
     elif found or a.profile=='s3-stream-quad40':
         target='esp32s3';folder=GFX/'targets/s3-memory';project='espl_graphics_s3_memory'
         found=found or next(x for x in memory['profiles'] if x['id']=='s3-quad40')
@@ -53,23 +59,34 @@ def main():
     else:p.error('unknown profile')
     b=a.build_root.resolve()/a.profile;package=a.package_root.resolve()/a.profile
     b.mkdir(parents=True,exist_ok=True);package.mkdir(parents=True,exist_ok=True)
+    if cinematic and not a.corpus_manifest:p.error('cinematic20 requires the authenticated corpus manifest')
+    fixture=None
     if a.corpus_manifest:
-        if a.profile not in ('cyd40','cyd80'):p.error('embedded display corpus only applies to CYD')
+        if a.profile not in ('cyd40','cyd80','cyd40-cinematic20','cyd80-cinematic20'):p.error('embedded display corpus only applies to CYD')
         header=b/'authentic_clip.h'
-        subprocess.run([sys.executable,str(GFX/'display/tools/embed_clip.py'),'--manifest',str(a.corpus_manifest.resolve()),
-            '--clip','crystal-run-corridor-1s-20fps','--frames','3','--format','index8','--codec','raw','--codec','lz4_block','--output',str(header)],check=True)
+        if cinematic:
+            subprocess.run([sys.executable,str(folder/'embed_corpus.py'),'--manifest',str(a.corpus_manifest.resolve()),
+                '--output',str(header)],check=True)
+        else:
+            subprocess.run([sys.executable,str(GFX/'display/tools/embed_clip.py'),'--manifest',str(a.corpus_manifest.resolve()),
+                '--clip','crystal-run-corridor-1s-20fps','--frames','3','--format','index8','--codec','raw','--codec','lz4_block','--output',str(header)],check=True)
+        fixture={'preset':'cinematic20-authentic-index8-lz4-v1' if cinematic else 'three-frame-raw-and-lz4-subset',
+                 'manifest_sha256':sha(a.corpus_manifest),'header_sha256':sha(header)}
         flags.append('-DGFX_EMBEDDED_CLIP_HEADER='+str(header))
     command=[sys.executable,str(sdk/'tools/idf.py'),'-B',str(b),'-DIDF_TARGET='+target,'-DSDKCONFIG='+str(b/'sdkconfig'),
-             '-DGFX_SOURCE_SHA='+a.source,*flags,'build']
+             '-DGFX_SOURCE_SHA='+a.source,*flags,'reconfigure']
+    compile_command=['cmake','--build',str(b),'--parallel',str(a.jobs)]
     started=time.time_ns()
     with (b/'build.log').open('w') as f:
         result=subprocess.run(command,cwd=folder,stdout=f,stderr=subprocess.STDOUT)
+        if result.returncode==0:result=subprocess.run(compile_command,cwd=folder,stdout=f,stderr=subprocess.STDOUT)
     receipt={'schema':'espluster.graphics.target-build.v1','measurement_class':'compiled-target-resource-observation',
         'profile':a.profile,'intended_hardware_condition':condition,'sdk_commit':sdk_sha,'sdk_version':'5.5.1','target':target,
         'source_commit':a.source,'source_tree':output(['git','rev-parse','HEAD^{tree}'],ROOT),
         'preflight_unqualified':a.preflight,'clock_experimental':experimental,'vector_experimental':a.profile.endswith('-pie'),'memory_mode':memory_mode,
-        'psram_requested_mhz':psram_mhz,'flash_requested_mhz':flash_mhz,'requested_clock_is_measured_clock':False,
-        'physical_measurements':False,'physical_admission':False,'command':command,'build_elapsed_ns':time.time_ns()-started,
+        'psram_requested_mhz':psram_mhz,'flash_requested_mhz':flash_mhz,'lcd_requested_hz':lcd,
+        'requested_clock_is_measured_clock':False,'embedded_fixture':fixture,
+        'physical_measurements':False,'physical_admission':False,'commands':[command,compile_command],'build_elapsed_ns':time.time_ns()-started,
         'exit_code':result.returncode,'files':{}}
     if result.returncode:
         (package/'receipt.json').write_text(json.dumps(receipt,indent=2)+'\n')
@@ -80,6 +97,7 @@ def main():
     if found:
         subprocess.run([sys.executable,str(folder/'verify_profile.py'),found['id'],str(b/'sdkconfig'),'--output',str(package/'configuration-check.json')],check=True,stdout=subprocess.DEVNULL)
     selected=[b/(project+ext) for ext in ('.bin','.elf','.map')]+[b/'sdkconfig',b/'build.log',b/'bootloader/bootloader.bin',b/'partition_table/partition-table.bin']
+    if fixture:selected += [b/'authentic_clip.h',b/'authentic_clip.h.json']
     for item in selected:
         if not item.exists():raise RuntimeError('missing target artifact: '+str(item))
         destination=package/item.relative_to(b);destination.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(item,destination)

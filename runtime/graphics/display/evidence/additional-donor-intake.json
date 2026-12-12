@@ -1,0 +1,171 @@
+{
+  "schema": "espluster.graphics.additional-donor-intake.v1",
+  "date": "2026-12-12",
+  "disposition": "Experimental / Draft / HOLD",
+  "scope": "Read-only source and historical-evidence review. No donor code imported and no physical operation performed.",
+  "discoveries": [
+    {
+      "repository": "techrote/CYD-VISI0NS",
+      "refreshed_main": "53b7f511257d3439579fb5b3e0dfa832752caf0e",
+      "reviewed_research_head": "7ef683d33c76ad155d4369bd24be71c4c85c3fe0",
+      "licence": "Original repository source has no blanket public licence; component licences remain separate. Read-only architectural research, no original donor source copied.",
+      "licence_url": "https://github.com/techrote/CYD-VISI0NS/blob/7ef683d33c76ad155d4369bd24be71c4c85c3fe0/LICENSE_STATUS.md",
+      "retro_transport": {
+        "measurement_class": "historical_physical_board_service_cadence",
+        "evidence_ref": "7ef683d33c76ad155d4369bd24be71c4c85c3fe0",
+        "source_capsule_url": "https://github.com/techrote/CYD-VISI0NS/blob/7ef683d33c76ad155d4369bd24be71c4c85c3fe0/experiments/physical-envelope-001/evidence/retro-catalog-candidate-002/source-snapshot.zip",
+        "source_capsule_git_blob": "e2d2b75ba9f782a00ac3d58385d3d2cb0509d3e4",
+        "source_capsule_sha256": "d6c37e81c0a0f9366bf5825d2dad8bec467aed72b650a7812f89fc86f0b3c864",
+        "source_capsule_bytes": 163224,
+        "source_digest_algorithm": "SHA256 over ordered path UTF8 + NUL + exact file bytes: platformio.ini, sorted src/*, tools/identity.py",
+        "source_digest_inputs": 54,
+        "source_digest_recomputed": "6ff500db40d3b4e62cc4a42cbd60146606fd905acca4945bd820a24c4563403d",
+        "exact_packaged_main_sha256": "b360736061fc0bb88edf474a9445cb35e628f2d7264871bdbb0e29bd82f100ce",
+        "base_commit_only": "584aab1cd13b0e44ab7a5eb80b516c3358ff2c23",
+        "base_commit_is_not_claimed_as_exact_built_tree": true,
+        "app_sha256": "9b9bfb77c28b168262cbb149680138cb45eeecaada358bb8e5ecd84d560ead6c",
+        "app_bytes": 407152,
+        "manifest_url": "https://github.com/techrote/CYD-VISI0NS/blob/7ef683d33c76ad155d4369bd24be71c4c85c3fe0/experiments/physical-envelope-001/evidence/retro-catalog-candidate-002/build-manifest.json",
+        "receipt_url": "https://github.com/techrote/CYD-VISI0NS/blob/7ef683d33c76ad155d4369bd24be71c4c85c3fe0/experiments/physical-envelope-001/evidence/retro-catalog-candidate-002/physical-bench140-stream-rows16-pipe1-001/receipt.json",
+        "raw_serial_url": "https://github.com/techrote/CYD-VISI0NS/blob/7ef683d33c76ad155d4369bd24be71c4c85c3fe0/experiments/physical-envelope-001/evidence/retro-catalog-candidate-002/physical-bench140-stream-rows16-pipe1-001/serial-rx.bin",
+        "raw_serial_git_blob": "977aff0f7b0fe8b1dd12d2be7716b7208158314e",
+        "raw_serial_sha256_recomputed": "f0cb43d75eb6d43c73d915cabbdfac26a262cdad18fa8e1deed9e186d272300e",
+        "raw_serial_bytes": 44240,
+        "source_and_raw_hashes_independently_recomputed": true,
+        "sdk": "PlatformIO espressif32 7.1.3 / Arduino ESP32 2.0.17 / IDF v4.4.7-dirty / Xtensa GCC 8.4 / LovyanGFX1.2.32",
+        "board": {
+          "identity": "historical specimen b8:bb:11:82:b2:24",
+          "mcu": "ESP32-D0WD-V3 rev3",
+          "cpu_mhz": 240,
+          "flash_bytes": 4194304,
+          "psram_bytes": 0,
+          "lcd": "ILI9341 320x240 RGB565",
+          "spi_write_requested_hz": 40000000,
+          "spi_clock_electrically_measured": false
+        },
+        "method": {
+          "rows": 16,
+          "buffer_count": 2,
+          "staging_bytes": 20480,
+          "address_windows_per_frame": 1,
+          "cross_frame_overlap": true,
+          "scenes": 140,
+          "samples_per_repetition": 40,
+          "repetitions": 3,
+          "warmups_per_repetition": 3,
+          "calculated_timed_iterations": 16800,
+          "raw_scene_aggregate_rows_checked": 140,
+          "begin_timing_marker": "render_plus_dma_submit_pipelined",
+          "max_scene_p95_interval_us": 30774,
+          "all_scene_p95_target_checks": true,
+          "individual_timer_samples_in_serial": false
+        },
+        "timing_caveat": "Exact packaged renderDisplayedFrameFast returns with the current final DMA still in flight when PIPE1 is enabled. benchGroup timestamps that return then cooperative yield; the next frame waits for the preceding final DMA. Final drain occurs outside each scene's timed sample loop. This is steady-state pipelined service/submission cadence, not per-frame retirement or optical timestamp evidence. No distinct-content verification per timed frame; p95 pass does not prove every deadline.",
+        "evidence_corrections": [
+          "TRANSPORT-QUALIFICATION-001.md calls these completed-frame intervals more strongly than exact source permits.",
+          "The report's app SHA is truncated to63 hex characters; the build manifest and capture receipt agree on the64-character SHA retained here.",
+          "Build manifest/README retain earlier physical-pending status; later raw capture and report are separate evidence, not a mutation of the old build status."
+        ],
+        "additional_reported_evidence": {
+          "repeat_32fps_scenes": 36,
+          "repeat_worst_p95_us": 30776,
+          "gram_endpoint_exact_matches": 3,
+          "gram_pixels_per_endpoint": 76800,
+          "stability_hold_seconds": 120.118,
+          "independent_repeat_gram_reanalysis_this_mission": false
+        },
+        "report_url": "https://github.com/techrote/CYD-VISI0NS/blob/7ef683d33c76ad155d4369bd24be71c4c85c3fe0/experiments/physical-envelope-001/evidence/retro-catalog-candidate-002/TRANSPORT-QUALIFICATION-001.md",
+        "reusable_findings": [
+          "One frame-wide CASET/RASET/RAMWR removes per-strip address setup.",
+          "Prepare wire-order bytes in a free peer while previous DMA is active.",
+          "Cross-frame preparation hides first-strip work but must preserve separate final-retirement timestamps and ownership.",
+          "Unbounded donor Lovyan waits are unsuitable for transplant; the new lab retains finite queue/result handling."
+        ]
+      },
+      "renaissance": {
+        "source_commit": "35301f769b7a2e2fcb0d79c7258ab7f19a53b6b6",
+        "app_sha256": "93bab76b81eeb796d82806794565c748a73e19eaf5fc71631db6f95d2b594342",
+        "app_bytes": 692944,
+        "report_url": "https://github.com/techrote/CYD-VISI0NS/blob/67c1aa1503be06db2ad32af1e926a64a63bef644/experiments/voxel-worlds-001/evidence/native-rendering-renaissance-001/final-physical-campaign-002/PHYSICAL-QUALIFICATION.md",
+        "cohorts": 48,
+        "frames": 4608,
+        "pooled_interval_p50_us": 48220,
+        "max_interval_us": 55169,
+        "classification": "Historical physical firmware render/submit/transfer service intervals; no optical or GRAM observation. Four scene families only.",
+        "independent_raw_reanalysis_this_mission": false
+      },
+      "finite_async_source": {
+        "evidence_ref": "7ef683d33c76ad155d4369bd24be71c4c85c3fe0",
+        "source_urls": [
+          "https://github.com/techrote/CYD-VISI0NS/blob/7ef683d33c76ad155d4369bd24be71c4c85c3fe0/experiments/voxel-worlds-003/prototype-async-display-001/src/finite.cpp",
+          "https://github.com/techrote/CYD-VISI0NS/blob/7ef683d33c76ad155d4369bd24be71c4c85c3fe0/experiments/voxel-worlds-003/prototype-async-display-001/src/session.cpp",
+          "https://github.com/techrote/CYD-VISI0NS/blob/7ef683d33c76ad155d4369bd24be71c4c85c3fe0/src/display/byte_order.cpp"
+        ],
+        "reviewed": "Copied jobs and palette, disjoint front/back/strip checks, exclusive display owner, promote only after last real wait, stop failure quarantine. Finite1..128 presentations. Donor waits still need underlying bound audit.",
+        "qualification": "Host/controller and compiler prior evidence; displayed physical overlap not qualified. No source imported."
+      },
+      "radiance": {
+        "evidence_head": "3e421b287d07fcf4fbac6575c4233b4d7c53262a",
+        "selected_source": "0b630a1f5b3614f489b61b36ed2f841cf809f811",
+        "combined_app_sha256": "2203c13334caeb5328282ed577c32ba798d5d1550c914b6d849f0e00f121e27d",
+        "combined_app_bytes": 986816,
+        "report_url": "https://github.com/techrote/CYD-VISI0NS/blob/3e421b287d07fcf4fbac6575c4233b4d7c53262a/experiments/voxel-worlds-003/evidence/radiance-exact-physical-20261208-001/analysis/abba-fixed-n1-001/final-report.md",
+        "cohorts": 51,
+        "frames": 4896,
+        "max_interval_us": 93081,
+        "misses_12fps": 4404,
+        "misses_10fps": 0,
+        "scope": "Exact renderer optimization; cache column rays and classify visible depth once, plus optional reconstruction coordinate map. Useful future kernel ideas; unchanged full-frame SPI traffic. No speed multiplication with prior images.",
+        "independent_raw_reanalysis_this_mission": false
+      },
+      "inventory": {
+        "source_url": "https://github.com/techrote/CYD-VISI0NS/blob/3e421b287d07fcf4fbac6575c4233b4d7c53262a/docs/CURRENT-STATE.md",
+        "records": [
+          {
+            "date": "2026-12-02",
+            "historical_mac": "b8:bb:11:82:b2:24",
+            "model": "classic ESP32-D0WD-V3 rev3,4MiB flash,noPSRAM",
+            "recorded_port": "COM28"
+          },
+          {
+            "date": "2026-12-08",
+            "historical_mac": "b4:a6:4a:7a:fd:a8",
+            "model": "separately identified classic ESP32-D0WD-V3 rev3.1,4MiB flash,noPSRAM",
+            "recorded_port": "COM28"
+          }
+        ],
+        "caveat": "Same COM name identifies different historical specimens. Neither record proves current attachment, lease or hardware authorization."
+      }
+    },
+    {
+      "repository": "techrote/FM-1-VIBEWARE",
+      "refreshed_main": "5a44f5acb5e03730023e5c35a061e754efc79c77",
+      "licence": "No blanket project licence asserted. Combined DinghyGPL3/original-source distribution remains HOLD; emulatorMIT and individually MIT-marked companion endpoint remain component-specific. No source copied.",
+      "licence_url": "https://github.com/techrote/FM-1-VIBEWARE/blob/5a44f5acb5e03730023e5c35a061e754efc79c77/README.md",
+      "actual_sources_reviewed": [
+        "https://github.com/techrote/FM-1-VIBEWARE/blob/5a44f5acb5e03730023e5c35a061e754efc79c77/platform/emulator/chrono_app.c",
+        "https://github.com/techrote/FM-1-VIBEWARE/blob/5a44f5acb5e03730023e5c35a061e754efc79c77/platform/emulator/chrono_panel_events.h",
+        "https://github.com/techrote/FM-1-VIBEWARE/blob/5a44f5acb5e03730023e5c35a061e754efc79c77/platform/emulator/chrono_runtime.h",
+        "https://github.com/techrote/FM-1-VIBEWARE/blob/5a44f5acb5e03730023e5c35a061e754efc79c77/platform/companion/cyd_endpoint.c"
+      ],
+      "findings": [
+        "Chronomorph display draws text boxes only after acknowledged local state changes; redraw occurs outside IRQ exclusion.",
+        "Bounded eight-event queue and non-droppable HOME panic barrier; local applied-state rendering and transport admission are distinct.",
+        "Companion endpoint validates framed length, session and sequence before dispatch; accepted queue request is not an applied-state receipt.",
+        "Useful interface/ownership ideas and synthetic panel workload inspiration, not an ESP32 LCD bandwidth benchmark."
+      ],
+      "historical_evidence": {
+        "source": "7e9c2a0c2b231be44ee9b3528929111771e17dac",
+        "run_url": "https://github.com/techrote/FM-1-VIBEWARE/actions/runs/47510857070",
+        "qa_url": "https://github.com/techrote/FM-1-VIBEWARE/issues/7#issuecomment-7439133682",
+        "reported": "Four standalone target identities,40sharedWAVs equal across Linux/Windows,four native fm1-live benchmark audio captures,eight panel images.",
+        "measurement_class": "reported_host_virtual_and_native_host_benchmark",
+        "direct_archives_downloaded_this_mission": false,
+        "scope": "Not physical LCD streaming, optical display, paired USB or target accelerator timing.",
+        "source_report_url": "https://github.com/techrote/FM-1-VIBEWARE/blob/5a44f5acb5e03730023e5c35a061e754efc79c77/platform/emulator/README.md"
+      },
+      "relevant_companion_pointer": "https://github.com/techrote/FM-1-CYDaux",
+      "companion_followup": "Identified from authoritative runtime README; deeper companion intake deferred, not copied or treated as a qualified dependency."
+    }
+  ]
+}

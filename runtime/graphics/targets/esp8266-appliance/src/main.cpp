@@ -24,10 +24,11 @@ extern "C" {
 #endif
 
 /* Fallback: eight tiny deterministic 16x16 INDEX8 diagnostic frames. Each frame
- * contains two128-byte PackBits runs; this boot control is
+ * contains two 128-byte PackBits runs; this boot control is
  * explicitly synthetic, not evidence for authentic cinematic compression.
  * Native authentic corpora remain reproducible in the host corpus/package tools.
  */
+#if GFX_ESP8266_FLASH_ROLE
 #if __has_include("generated_flash_sequence.h")
 #include "generated_flash_sequence.h"
 #define GFX_FLASH_CORPUS_LABEL "generated-native-authentic-sequence"
@@ -37,6 +38,10 @@ static const uint8_t flash_data[] PROGMEM={
     129,0x18,129,0x28,129,0x38,129,0x48,129,0x58,129,0x68,129,0x78,129,0x88};
 #define GFX_FLASH_CORPUS_LABEL "synthetic-16x16-smoke-only"
 #define GFX_FLASH_CORPUS_SHA "unverified-smoke-control"
+#endif
+#define GFX_FLASH_PAYLOAD_BYTES ((unsigned)sizeof flash_data)
+#else
+#define GFX_FLASH_PAYLOAD_BYTES 0u
 #endif
 static fr_bank bank_state;
 static uint8_t request_slot[FR_SLOT],reply_slot[FR_SLOT];
@@ -98,7 +103,9 @@ static void identify(void) {
         token,GFX_SOURCE_SHA,GFX_ESP8266_PROFILE,GFX_ESP8266_FLASH_ROLE?"immutable_flash":"sram_bank",
         (unsigned)ESP.getCpuFreqMHz(),(unsigned)ESP.getFlashChipRealSize(),(unsigned)ESP.getFlashChipSize(),
         (unsigned)ESP.getFreeHeap(),(unsigned)ESP.getMaxFreeBlockSize(),(unsigned)sizeof bank_state);
-    log_line("GFX_ESP8266_CORPUS {\"label\":\"%s\",\"sha256\":\"%s\",\"bytes\":%u}",GFX_FLASH_CORPUS_LABEL,GFX_FLASH_CORPUS_SHA,(unsigned)sizeof flash_data);
+#if GFX_ESP8266_FLASH_ROLE
+    log_line("GFX_ESP8266_CORPUS {\"label\":\"%s\",\"sha256\":\"%s\",\"bytes\":%u}",GFX_FLASH_CORPUS_LABEL,GFX_FLASH_CORPUS_SHA,GFX_FLASH_PAYLOAD_BYTES);
+#endif
 }
 static void end_session(const char *reason) {
     log_line("GFX_ESP8266_END {\"token\":\"%s\",\"reason\":\"%s\",\"exchanges\":%u,\"rejected\":%u,\"read_bytes\":%llu,\"write_bytes\":%llu,\"telemetry_ok\":%s}",
@@ -130,7 +137,7 @@ static void process_line(void) {
         if(!ok){log_line("GFX_ESP8266_REFUSED allocation_or_initialization");finished=true;return;}
         owner_id=(uint16_t)v[0];armed=true;session_start=millis();
         log_line("GFX_ESP8266_ARMED {\"token\":\"%s\",\"capacity\":%u,\"flash_object_bytes\":%u,\"flash_handle\":[%u,%u],\"role_features\":%u,\"write_permitted\":%s,\"transport\":\"uart115200_hex_espl_v0\",\"max_block\":960,\"duration_limit_s\":600}",
-            token,(unsigned)bank_state.capacity,GFX_ESP8266_FLASH_ROLE?(unsigned)sizeof flash_data:0u,
+            token,(unsigned)bank_state.capacity,GFX_FLASH_PAYLOAD_BYTES,
             (unsigned)flash_handle.id,(unsigned)flash_handle.generation,
             (unsigned)(GFX_ESP8266_FLASH_ROLE?GFX_FLASH_ROLE_FEATURES:FR_FEATURES),GFX_ESP8266_FLASH_ROLE?"false":"true");return;
     }

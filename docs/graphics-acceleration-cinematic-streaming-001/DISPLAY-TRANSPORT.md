@@ -13,6 +13,7 @@ The working candidate is a standalone classic-CYD ESP-IDF application with immut
 | Exact INDEX8 | Sequence palette is 256 two-byte RGB565_BE entries; expansion writes DMA staging directly |
 | RLE8, PackBits and LZ4 blocks | Real C decoders integrated into prepared clip selection; decoded size/CRC checked |
 | Reference blocking / asynchronous pipeline | Implemented using the same finite queue/result API; blocking mode drains each strip |
+| Full-frame RAMWR window | Optional `address frame-stream`, full updates only; ordered strips validated, panel continuation physically unqualified |
 | One/two/three buffers | Explicit allocations, generation-fenced leases and capacity refusal |
 | Strip rows 1,2,4,8,16,32,60,120,240 | Menu choices; large combinations can be refused by real heap admission |
 | 20/26.666667/40/80 MHz request | 80 MHz requires a separate experimental build; SDK-reported divider result retained |
@@ -47,6 +48,18 @@ The previously quoted 27.5/47.7 rates are authenticated as **short historical GR
 | 80 MHz | 21,164; 20,966; 20,966 µs | 20.966 ms | 47.6963 transfer-equivalent FPS |
 
 Recorded readback mismatches were zero for the three patterns at each clock. The median includes approximately 5.63/5.61 ms beyond the ideal pixel payload time. This is a useful hypothesis for investigating fixed driver/command cost; it is **not** an attribution of the entire excess to one known mechanism. The historical record does not establish electrical clock observation, optical refresh, moving FPS or endurance. Its full-native interactive comparison was invalid after touch-queue high-water 31 and 17 dropped events. The record and adverse status are preserved in [`historical-spi-intake.json`](../../runtime/graphics/display/evidence/historical-spi-intake.json).
+
+### A closer-to-ceiling historical pipeline, with a timing caveat
+
+CYD-VISI0NS's separate retro candidate 002 used one frame-wide LCD window, two 16-row wire-order strips and preparation across the frame boundary. Its retained serial capture reports 140 scene aggregates, each derived from 40 samples × 3 repetitions after 3 warmups per repetition. The worst scene p95 was 30.774 ms at requested 40 MHz, a reciprocal p95 equivalent of 32.49 FPS. This establishes a useful historical transport hypothesis. It does not establish a maximum all-frame deadline rate.
+
+This mission independently fetched the exact packaged source ZIP and raw serial bytes, reproduced their SHA256 hashes and recomputed the running image's 54-input source digest `6ff500db40d3b4e62cc4a42cbd60146606fd905acca4945bd820a24c4563403d`. The full app hash from the manifest and receipt is `9b9bfb77c28b168262cbb149680138cb45eeecaada358bb8e5ecd84d560ead6c`; the donor prose omits its final character. The source ZIP at immutable evidence ref `7ef683d33c76ad155d4369bd24be71c4c85c3fe0` is the exact source identity, rather than its older base-commit field. See the [donor report](https://github.com/techrote/CYD-VISI0NS/blob/7ef683d33c76ad155d4369bd24be71c4c85c3fe0/experiments/physical-envelope-001/evidence/retro-catalog-candidate-002/TRANSPORT-QUALIFICATION-001.md) and this lab's [source/evidence intake](../../runtime/graphics/display/evidence/additional-donor-intake.json).
+
+**The exact source narrows the report's wording:** with `PIPE 1`, `renderDisplayedFrameFast` returns while the current frame's final DMA remains active; `benchGroup` timestamps that return plus cooperative yield. The next frame waits for the preceding final transfer, and the scene ends with an untimed drain. The raw marker correctly says `render_plus_dma_submit_pipelined`. Treat 30.774 ms as a physical steady-state service/submission cadence, not independently timestamped per-frame retirement. The retained raw serial contains scene aggregates, not all 16,800 individual timer samples. Three separately captured GRAM endpoints matched host references; this is not optical scanout or per-timed-frame uniqueness proof.
+
+The new lab already prepares canonical wire-order pixels into free internal DMA strips and can overlap strip filling with queued transfers. Its default still addresses each strip independently. The optional `address frame-stream` mode now isolates the full-window mechanism: 15 native 16-row regions send 11 rather than 165 address bytes, and 20 rather than 90 SPI descriptors, while transmitting the same 153,600 pixel bytes. The portable validator rejects partial mode, out-of-order strips, overlaps, gaps and incomplete terminal coverage. Actual controller continuation across chip-select gaps remains **PHYSICAL_HOLD**. Every frame starts a fresh window, and real final retirement is still required before next-frame preparation; the donor's cross-frame preparation is a separate future experiment.
+
+The same intake records later CYD-VISI0NS exact-renderer/async ownership findings and FM-1-VIBEWARE's bounded panel queues and applied-state redraws. Neither original repository declares a blanket public licence; no original donor implementation was copied. VIBEWARE's retained virtual/audio evidence does not supply an ESP32 display-throughput comparator. Its companion repository is identified for a later focused intake.
 
 The earlier physical renderer comparison, 435.140→418.676 ms, is likewise distinct from host rendering ratios. This display target consumes prepared frames and does not assume that a renderer optimization converts directly to display FPS.
 
@@ -100,6 +113,8 @@ These values exclude the SDK, queues, descriptors, logging, decoder and source d
 ## Evidence and remaining qualification
 
 The portable suite includes randomized out-of-order descriptor retirement, stale/duplicate completions, partial queue failure, generation exhaustion, timeout/cancellation, schedule arithmetic, incorrect full-frame claims and exact dirty reconstruction. Deliberately corrupted output fails the generated-asset verifier. Strict C11 and sanitizer runs are recorded separately from actual ESP32 compilation.
+
+The added address-stream suite models the LCD's row-major address counter independently of the strip generator. It reconstructs complete frames across both address modes, all requested strip heights, native and awkward dimensions; checks command counts; and rejects duplicate, skipped, overlapping or undersized strips. Strict and ASan/UBSan runs pass 5,652,171 assertions, recorded in [`host-tests-window.json`](../../runtime/graphics/display/evidence/host-tests-window.json). The prior suite and the executor's retained LeakSanitizer failure remain in `host-tests.json`; leak detection is explicitly disabled for the successful ASan/UBSan run because the executor uses ptrace.
 
 Firmware compilation establishes app-slot fit and selected configuration. It does not establish a successful boot, free heap on the running board, sustainable cadence, LCD controller state, optical correctness or thermal stability. Earlier oversized fixture exploration is a resource-admission finding; only the final source-pinned app and receipt are eligible for a later package.
 

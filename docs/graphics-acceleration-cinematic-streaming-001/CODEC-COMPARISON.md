@@ -65,18 +65,18 @@ Corpus-wide averages can hide workload differences. The retained JSON contains o
 
 ### Photographic supplement
 
-A separate20-frame photographic pan from the pinned NASA astronaut asset was subsequently compared without changing the360-frame screen population. Its references contain more than256 exact colours, so the tool correctly refused exact INDEX8. The supplement passed120 exact codec variants with360 raw host timing samples. It is retained under `build/gfx-codec-photography` with a distinct manifest hash.
+A separate 20-frame photographic pan from the pinned NASA astronaut asset was subsequently compared without changing the 360-frame screen population. Its references contain more than 256 exact colours, so the tool correctly refused exact INDEX8. The supplement passed 120 exact codec variants with 360 raw host timing samples. It is retained under `build/gfx-codec-photography` with a distinct manifest hash.
 
 | Photographic RGB565_BE codec | Mean bytes/frame | Ratio against raw display bytes |
 |---|---:|---:|
-| Raw |153,600.00 |1.000× |
-| RLE8 |273,241.30 |0.562× |
-| RLE16 |174,335.10 |0.881× |
-| PackBits |139,394.80 |1.102× |
-| LZ4 block |107,400.85 |1.430× |
-| XOR/PackBits with raw keyframes |144,365.55 |1.064× |
+| Raw | 153,600.00 | 1.000× |
+| RLE8 | 273,241.30 | 0.562× |
+| RLE16 | 174,335.10 | 0.881× |
+| PackBits | 139,394.80 | 1.102× |
+| LZ4 block | 107,400.85 | 1.430× |
+| XOR/PackBits with raw keyframes | 144,365.55 | 1.064× |
 
-This changes the engineering conclusion: the4.889× exact storage result depends on an authentic palette-based renderer. It does not transfer to photographic imagery. Even word RLE expands this supplement. LZ4 remains useful for storage here, but the gain is much smaller; physical decoder cost could consume the saved read time on a fast local memory path. Both the uncompressed control and a raw fallback must remain available.
+This changes the engineering conclusion: the 4.889× exact storage result depends on an authentic palette-based renderer. It does not transfer to photographic imagery. Even word RLE expands this supplement. LZ4 remains useful for storage here, but the gain is much smaller; physical decoder cost could consume the saved read time on a fast local memory path. Both the uncompressed control and a raw fallback must remain available.
 
 At 20 FPS, the selected authentic INDEX8/LZ4 payload average corresponds analytically to 628,310 bytes/s of compressed storage reads. That calculation is not observed streaming throughput, and a deadline budget must use individual large/slow frames, not only the mean. LCD output remains 3,072,000 bytes/s at 20 FPS for full native refresh.
 
@@ -88,7 +88,7 @@ At 20 FPS, the selected authentic INDEX8/LZ4 payload average corresponds analyti
 | Independent interoperability | 75 source populations passed | Python encoder→liblz4 decoder; liblz4 encoder→C and Python decoders; Python baseline encoders→C decoder |
 | Selected corpus | 3,760 exact decode variants passed | 360 frames; native RGB565 and admitted exact INDEX8 variants |
 | Raw decoder samples | 11,280 retained | C block decode via Python FFI, host only |
-| Photographic supplement |120 exact variants and360 raw samples passed |20 native frames; no exact INDEX8 admitted |
+| Photographic supplement | 120 exact variants and 360 raw samples passed | 20 native frames; no exact INDEX8 admitted |
 | Temporal fault tests | Passed | Wrong CRC, poisoned chain, changed cancellation/scene/palette generation, missing frame and keyframe recovery |
 
 The native host compiler was GCC 14.2.0 and the independent LZ4 library reported 1.10.0. Full compiler commands, library/source hashes, host metadata and corpus manifest hash are in the receipts. LeakSanitizer could not run under this execution environment's ptrace constraints; it was explicitly disabled while AddressSanitizer and UndefinedBehaviorSanitizer remained active. The codec uses no allocation, and the test harness frees its own buffers. This limitation is retained, not presented as a LeakSanitizer pass.

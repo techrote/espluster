@@ -3,6 +3,43 @@
 #include <limits.h>
 #include <string.h>
 
+gd_result gd_window_begin(gd_window_sequence *s, gd_address_mode mode,
+                          gd_update_mode update, uint16_t w, uint16_t h,
+                          uint16_t regions) {
+    if (!s || !w || !h || regions > GD_MAX_REGIONS ||
+        (mode != GD_ADDRESS_REGION && mode != GD_ADDRESS_FRAME_STREAM) ||
+        update < GD_UPDATE_FULL || update > GD_UPDATE_ROW_BOUNDS ||
+        (mode == GD_ADDRESS_FRAME_STREAM &&
+         (update != GD_UPDATE_FULL || !regions || regions > h))) return GD_INVALID;
+    *s = (gd_window_sequence){mode, w, h, regions, 0, 0};
+    return GD_OK;
+}
+
+gd_result gd_window_next(gd_window_sequence *s, uint16_t region,
+                         gd_rect p, gd_window_plan *plan) {
+    if (!s || !plan || !s->width || !s->height ||
+        (s->mode != GD_ADDRESS_REGION && s->mode != GD_ADDRESS_FRAME_STREAM)) return GD_INVALID;
+    if (region != s->next_region || region >= s->expected_regions) return GD_STALE;
+    if (!p.w || !p.h || (uint32_t)p.x + p.w > s->width ||
+        (uint32_t)p.y + p.h > s->height) return GD_BOUNDS;
+    const uint32_t end = (uint32_t)p.y + p.h;
+    if (s->mode == GD_ADDRESS_FRAME_STREAM &&
+        (p.x || p.w != s->width || p.y != s->next_y ||
+         ((region + 1u == s->expected_regions) != (end == s->height)))) return GD_INVALID;
+    *plan = (gd_window_plan){s->mode == GD_ADDRESS_REGION || region == 0,
+        s->mode == GD_ADDRESS_FRAME_STREAM ? (gd_rect){0, 0, s->width, s->height} : p};
+    ++s->next_region;
+    if (s->mode == GD_ADDRESS_FRAME_STREAM) s->next_y = (uint16_t)end;
+    return GD_OK;
+}
+
+bool gd_window_complete(const gd_window_sequence *s) {
+    return s && s->width && s->height &&
+        (s->mode == GD_ADDRESS_REGION || s->mode == GD_ADDRESS_FRAME_STREAM) &&
+        s->next_region == s->expected_regions &&
+        (s->mode != GD_ADDRESS_FRAME_STREAM || s->next_y == s->height);
+}
+
 static gd_buffer *lookup(gd_pool *p, gd_lease l) {
     if (!p || l.slot >= p->count) return NULL;
     gd_buffer *b = &p->slots[l.slot];

@@ -1,0 +1,17 @@
+{
+  "build-receipt.json": "c09d2f18563525b37d59be49e40da446d40112f90e4ba5add09bc0dd0802ed28",
+  "raw-samples.csv": "3e04fb94f562fc75832ee4737c52c94d2bff36abb9cfd00076e069da4d70fe61",
+  "entropy-comparison.png": "d6d559b061f4a67c0f4daaa8a3f1ad38f43b9d9de69074352faee224166cb52d",
+  "summary.json": "06e73855344a4667f3a8b62285e6d46300c84c87d8fbda10e1c74f557bcb1dab",
+  "negative-controls.json": "67119d9a6fb64330f16d3e842be73bc263cfc5f7e95bfa834bfcd8fa3a12ca6b",
+  "build.log": "709ae560a5d71067ec5b6051615354a317789e58553f8aa4f35c9ac60a081631",
+  "error-recovery-control.json": "7070a464eb2cf160bf4297b156bdf8867d690dce53c755026eeadbfdc5a35b72",
+  "selection.json": "253a49fb571ef4f3405b3d0d63f361ecc95af3bcf8be0fd195f4963876c493a6",
+  "photography-comparison.png": "f45565da2fa8e64b890f1a223e46da039b3d1782b002a700a69ba0a8b32cf8f3",
+  "interface-comparison.png": "460f09853fd30624edfa773837bfc25d1d44696be9008b8379dcfe95f912acab",
+  "authentic-comparison.png": "7013dcde99978593726d0d4d3bf15ceeff54fb015fb5d41470bfaee2e9bdeec4",
+  "preliminary-o3/build-receipt.json": "9b9865aaaa05bc9c6ab7f744c8e714b3f001692f42c8d73374cc16512733d47d",
+  "preliminary-o3/raw-samples.csv": "4679fdf8d997a46117f24a5ad984c2b0cd80da6dea51f0d8d2c2563012ae17bc",
+  "preliminary-o3/summary.json": "361e465a5eda595b67a47e64868262ee80db654545dda7191f53049d1157c334",
+  "preliminary-o3/negative-controls.json": "a5c9d5702be8610650b2d3f9d6778b7f5aca07724dacefc2e98864a6abe1437d"
+}

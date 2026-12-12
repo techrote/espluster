@@ -1,0 +1,72 @@
+{
+  "measurement_class": "host-build",
+  "optimization": "matched gcc -O2",
+  "compiler": "gcc (Debian 14.2.0-19) 14.2.0",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "source_commit": "7ebfe40e11cf06a52a04b442f73a78e6e041e35f",
+  "source_has_uncommitted_changes": true,
+  "commands": [
+    [
+      "gcc",
+      "-std=c11",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Wpedantic",
+      "-Werror",
+      "-Iruntime/graphics/kernels/include",
+      "runtime/graphics/kernels/benchmark.c",
+      "runtime/graphics/kernels/src/gfx_kernels.c",
+      "-o",
+      "/workspace/scratch/947e19ae760a/espluster/build/crossover-bin/graphics_kernel_benchmark"
+    ],
+    [
+      "gcc",
+      "-std=c11",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Wpedantic",
+      "-Werror",
+      "-Iruntime/graphics/kernels/include",
+      "-Iruntime/compute/include",
+      "-Iruntime/compute/kernels",
+      "-Iruntime/fabric/include",
+      "runtime/graphics/targets/native-worker.c",
+      "runtime/compute/src/service.c",
+      "runtime/compute/kernels/audio.c",
+      "runtime/compute/kernels/fields.c",
+      "runtime/compute/kernels/fft.c",
+      "runtime/fabric/src/bank.c",
+      "runtime/fabric/src/client.c",
+      "runtime/fabric/src/codec.c",
+      "runtime/graphics/kernels/src/gfx_kernels.c",
+      "-lm",
+      "-o",
+      "/workspace/scratch/947e19ae760a/espluster/build/crossover-bin/graphics_native_worker"
+    ]
+  ],
+  "files": {
+    "graphics_kernel_benchmark": "0139cb55ecff0083d100332a47636687933bc8f2be83da8a7d3f75846d073f56",
+    "graphics_native_worker": "defafb4e348066a051011760aa487f3d212a8c26dd153a9c79b3d1c57e024364"
+  },
+  "source_sha256": {
+    "runtime/compute/kernels/audio.c": "8c3cf2757c73cf5ef9e0e900c02d03cbd667a497bba04a0a7a03b82c73adade6",
+    "runtime/compute/kernels/fft.c": "148b05a642bdae05784d1c49dda2066894bcabc9b10ef6f0790f1e7f2a5c6adc",
+    "runtime/compute/kernels/fields.c": "db1e069168ee618b05d05e9d5890b11861bdf9ca19280ceb40c31f2e6ffc7812",
+    "runtime/compute/src/service.c": "2abc0d448c5c5ef0ab85de080041f065828392f9384ee332eba3c98b20649a2f",
+    "runtime/fabric/src/bank.c": "483b347f783f7d031da6c664ad3e59a9aade03bc48d2fcc5b3ea80a2e2e2149e",
+    "runtime/fabric/src/client.c": "8754f816f8807f7642560c3ae5a29c099657f1d99df9fb551d219c8b69cc5892",
+    "runtime/fabric/src/codec.c": "fec3df78df05f4a20ede5c72e02f4c817224afb065ed864ac9664fe0cf7e08b5",
+    "runtime/graphics/kernels/benchmark.c": "6f788cbac17f05eed9d80bc11989da139dd754b597e2bafda9c15429af4b117c",
+    "runtime/graphics/kernels/src/gfx_kernels.c": "a38053046455d7aee18bf53c77252006cb6f40753a091b45b44d6b467d51f1e7",
+    "runtime/graphics/targets/native-worker.c": "a082019eb202cc200e84291e5536a8834936791879c92f569c9b081fa746540e",
+    "runtime/graphics/kernels/include/gfx_kernels.h": "2a54e1651cd591696c40b9a5347ed0e82e8776be84fe0e1dd3360da18ccf516e",
+    "runtime/compute/include/cm_service.h": "e2e4dd84aef8fc4886d40d3bf04a64e675897dfed88e4c3f3e1c72324d77e579",
+    "runtime/compute/include/cm_transport.h": "72b7660378372ee7e2f1f37acad08122fcdd540699a55f2316727f970204cc80",
+    "runtime/compute/kernels/espl_kernels.h": "0e8b04a7443fcd0e0fd535c369f5e988608bb152273e9ff0ba5808e2de820eab",
+    "runtime/compute/kernels/kernel_internal.h": "9621ff3084b6a4d0dded60281defb080a1cb01755cdeece0c41d6664c0a1e05e",
+    "runtime/compute/kernels/sine_table.h": "c52a6d873073313059b11e24a4bbc33c1cf9de9ef74ebb515aeaa6ab4aa1c950",
+    "runtime/fabric/include/fabric.h": "8c2ec365833364cf49b0dd4ab0254eb8c8854f78df82b231b8620f8202cf2f44"
+  }
+}

@@ -25,7 +25,11 @@ def check(profile, text):
         expect("CONFIG_SPIRAM_MODE_"+("QUAD" if profile["mode"]=="quad" else "OCT"),"y")
         expect("CONFIG_SPIRAM_SPEED",profile["psram_mhz"])
         expect("CONFIG_SPIRAM_MEMTEST","y")
-    expect("CONFIG_ESPTOOLPY_FLASHFREQ",str(profile["flash_mhz"])+"m")
+    expect("CONFIG_ESPTOOLPY_FLASHFREQ_"+str(profile["flash_mhz"])+"M","y")
+    # v5.5.1 esptool_py/Kconfig.projbuild deliberately stores an 80 MHz ROM
+    # boot header for the 120 MHz runtime selection. Validate both identities.
+    boot_mhz=min(profile["flash_mhz"],80)
+    expect("CONFIG_ESPTOOLPY_FLASHFREQ",str(boot_mhz)+"m")
     if profile.get("idf_experimental_required"):expect("CONFIG_IDF_EXPERIMENTAL_FEATURES","y")
     if profile.get("temperature_tuning_required"):expect("CONFIG_SPIRAM_TIMING_TUNING_POINT_VIA_TEMPERATURE_SENSOR","y")
     if config.get("CONFIG_ESPTOOLPY_OCT_FLASH")=="y":errors.append("These profiles require quad flash; octal flash is a distinct hardware profile")
@@ -46,6 +50,7 @@ def main():
     data=args.sdkconfig.read_bytes();errors=check(profile,data.decode())
     result={"profile":profile,"sdkconfig_sha256":hashlib.sha256(data).hexdigest(),
         "status":"fail" if errors else "pass","errors":errors,"measurement_class":"compiled_target_configuration",
+        "flash_runtime_requested_mhz":profile["flash_mhz"],"flash_boot_header_mhz":min(profile["flash_mhz"],80),
         "requested_clock_is_measured_clock":False,"physical_qualification":False}
     text=json.dumps(result,indent=2)+"\n"
     if args.output:args.output.write_text(text)

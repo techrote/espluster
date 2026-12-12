@@ -54,6 +54,48 @@ Then build this target with `-D GFX_EMBEDDED_CLIP_HEADER=<absolute path to cryst
 
 The default generator and authentic subset header are independently checked by `display/verify_rom_clip.c`, using the same portable C decoder that is linked into firmware. Its bit-flipped output control must fail the reference CRC. These are host functional checks, not a board test.
 
+### Separate authentic cinematic20 fixture
+
+`embed_corpus.py` adds the separately identified `cinematic20-authentic-index8-lz4-v1` preset. It embeds the entire `crystal-run-corridor-1s-20fps` clip: **20 distinct native frames over one second at an intended 20 FPS**, stored as exact INDEX8 and independent LZ4 blocks. It contains one selectable clip (`clip 0`). The normal six synthetic control variants and the older generic subset invocation above remain unchanged.
+
+The strict helper requires scalar source `1e579c617395fd44cb869ee819696d10527cc40b` and native-adapter source `7573580ba0296506f0e0ddccf39cabaf5da3944b`, authentic scene classification, native dimensions, no permitted quality loss, exact timestamps `0,50000,...,950000` microseconds and 20 different reference hashes. It refuses a mismatched source or optional expected-manifest hash. `--clip` may select another authenticated clip that satisfies the same contract. The source sequence is not a seamless loop; repeated benchmark playback includes the end-to-start camera discontinuity.
+
+From the repository root, with a host C11 compiler available:
+
+```powershell
+python runtime/graphics/targets/cyd-playback/embed_corpus.py --manifest build/corpus-screen/manifest.json --output build/cyd40-cinematic20/authentic_clip.h
+$gfxHeader = (Resolve-Path build/cyd40-cinematic20/authentic_clip.h).Path
+$gfxSource = (git rev-parse HEAD).Trim()
+Push-Location runtime/graphics/targets/cyd-playback
+idf.py -B build-cinematic20 -D "SDKCONFIG=build-cinematic20/sdkconfig" -D "GFX_SOURCE_SHA=$gfxSource" -D GFX_LCD_HZ=40000000 -D GFX_ALLOW_EXPERIMENTAL_80MHZ=OFF -D "GFX_EMBEDDED_CLIP_HEADER=$gfxHeader" build
+Pop-Location
+```
+
+The helper uses the actual emitted C header and the unchanged firmware C decoder, expands its palette, and compares **all 3,072,000 display bytes** to the original 20 RGB565 assets. It also exercises 20 bit-corruption controls. The sibling `authentic_clip.h.json` records every source frame, camera state, timestamp, SHA256, CRC32, encoded extent, compiler identity and decoder hash. The host compile is mandatory; use `--cc` to select a compatible C compiler. Linux verification is executed; native Windows handling is provided but remains unqualified. The generic Python-only generator remains available independently.
+
+The retained 40 MHz preflight compiled successfully with ESP-IDF 5.5.1 at `fcae32885b0296b32044cb99ecbdc50d98dddb83`. Its application is **987,184 bytes** (`0xf1030`) and leaves **323,536 bytes** in the `0x140000` app slot. The encoded frames occupy 772,530 bytes plus one 512-byte sequence palette. Compiled DRAM is 61,164 bytes and IRAM 55,063 bytes; these link observations do not establish runtime allocation success or frame rate. The image carries `PRECOMMIT-CINEMATIC20-UNQUALIFIED`, so the final package must be rebuilt from its frozen source. No board execution is claimed.
+
+| Preflight identity | Value |
+|---|---|
+| Corpus manifest SHA256 | `f4eb8e91eb5a828835001aa13c05991af062261cf335a44fe8fbfa259b3010a5` |
+| Embedded header SHA256 | `9a1d2b959fbb5f193ba6de6785de6ba3bef3c8f81487d0729ed1da2329225bac` |
+| PRECOMMIT app SHA256 | `c1af420dab15f1db6f14dd168f09f24630fe9c8b0aa281813dc6418564725ec5` |
+
+All reference CRC32 values below cover the complete RGB565_BE display bytes. Each was independently reproduced by the C decoder and followed by byte-for-byte source comparison.
+
+| Frame | Intended time, µs | Display CRC32 | Frame | Intended time, µs | Display CRC32 |
+|---:|---:|---|---:|---:|---|
+|0|0|`ec53d75d`|10|500000|`930e3826`|
+|1|50000|`cf165a52`|11|550000|`4a261c18`|
+|2|100000|`89fd79a2`|12|600000|`20cd8a40`|
+|3|150000|`b2c6be4c`|13|650000|`66fa44ab`|
+|4|200000|`e4cf2524`|14|700000|`bc775dfe`|
+|5|250000|`9c78e798`|15|750000|`316bbfcc`|
+|6|300000|`98a3caa1`|16|800000|`40fcf8bb`|
+|7|350000|`80f4ba97`|17|850000|`62428c6d`|
+|8|400000|`43324c5b`|18|900000|`24e54bf8`|
+|9|450000|`c27b98d4`|19|950000|`db32f0d0`|
+
 ## Serial operation for a separately authorized campaign
 
 The lab uses UART0 at **921600 baud, 8N1**, with no flow control and no automatic benchmark. Configure the capture program without toggling DTR/RTS; opening a serial port with reset behavior is a physical action and is outside this cloud mission.
@@ -71,6 +113,8 @@ The menu is serial, with live JSONL metrics. An on-panel control menu/touch UI i
 | `buffers 1`, `2`, `3` | Number of internal DMA-capable staging allocations |
 | `transfer async` | Overlap filling another strip with queued DMA |
 | `transfer blocking` | Drain each strip before submitting another, still with finite waits |
+| `address region` | Default reference: independent CASET/RASET/RAMWR for every strip/region |
+| `address frame-stream` | Experimental full-update-only mode: one full-screen window, then ordered payload strips; physical HOLD |
 | `update full` | Complete native frame refresh; offline changed-pixel counts |
 | `update scanlines`, `tiles`, `merged`, `bounds` | Exact dirty regions; full-frame fallback when fragmentation loses |
 | `storage flash`, `sram`, `psram` | Immutable flash or a full resident copy of encoded clip payload |
@@ -121,6 +165,14 @@ The final-retirement deadline is `epoch + floor((frame_index + 1) × 1000000 / f
 `display_transfer_us` spans first accepted region submission to last actual driver retirement. It includes gaps from overlap and scheduling; it is not isolated wire-active time. `preparation_us` includes decode, verification, dirty planning and strip copies but excludes time waiting for DMA. `spi_transactions`, `command_bytes`, changed pixels and transmitted pixels expose fragmentation and expansion overhead. Driver retirement confirms completed SPI transfer, not LCD optical refresh, coherent scanout, tearing absence, or input-to-photon latency.
 
 Every run exposes heap minima/largest block and stack high-water. Allocation failure is a refused configuration. Full-screen double/triple staging is not promised to fit classic ESP32 SRAM. A failed configuration remains evidence; select a smaller strip or fewer buffers before a new run.
+
+### Experimental full-frame address window
+
+Select `update full` before `address frame-stream`. The portable sequence validator requires full-width strips in increasing row order, rejects duplicate/skipped strips and gaps, and requires the final strip to end at row 240. The first strip queues CASET/RASET/RAMWR for the entire 320×240 frame; later strips queue pixel bytes only. Each strip retains its own descriptor retirement and buffer lease. At 16 rows this changes 15 address windows / 165 command bytes to one window / 11 command bytes and, for the current 10,240-byte strips, 90 SPI descriptors to 20. Payload remains 153,600 bytes.
+
+The mode is explicit and reports `address_mode=1` plus `frame_stream_physical_hold=true`. Panel address-counter continuation across chip-select gaps is unmeasured and requires exact GRAM/reference or equivalent visual qualification. This mode does not retain chip select across transactions. A new frame always establishes a fresh full-screen window. Partial-update modes require `address region`; even their full-frame fallback resets the address window for each region. A transfer fault stops submission and preserves existing quarantine rules. There is no cross-frame queueing: the final retirement still precedes preparation of the next frame.
+
+Use matched `address region` and `address frame-stream` runs with the same clip, strip count, verification and instrumentation. A lower command count is a structural observation, not a measured speedup.
 
 `verify 0` is an explicitly weaker clean-throughput mode: the compiled/preloaded assets are checked before timing, but runtime memory corruption after verification is not rechecked per frame. Do not pool its samples with `verify 1` or describe it as sustained memory-integrity evidence.
 

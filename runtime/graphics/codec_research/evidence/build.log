@@ -1,0 +1,214 @@
+$ ['cmake', '-S', '/workspace/scratch/947e19ae760a/build/codec-upstream/libjpeg-turbo', '-B', '/workspace/scratch/947e19ae760a/build/codec-upstream/jpeg-build', '-DCMAKE_BUILD_TYPE=Release', '-DCMAKE_C_FLAGS_RELEASE=-O2 -DNDEBUG', '-DWITH_SIMD=OFF', '-DENABLE_SHARED=OFF', '-DENABLE_STATIC=ON', '-DWITH_TURBOJPEG=OFF', '-DCMAKE_POSITION_INDEPENDENT_CODE=ON']
+-- CMAKE_BUILD_TYPE = Release
+-- VERSION = 3.2.0, BUILD = 20261212
+-- 64-bit build (x86_64)
+-- CMAKE_INSTALL_PREFIX = /opt/libjpeg-turbo
+-- CMAKE_INSTALL_BINDIR = bin (/opt/libjpeg-turbo/bin)
+-- CMAKE_INSTALL_DATAROOTDIR =  (/opt/libjpeg-turbo)
+-- CMAKE_INSTALL_DOCDIR = doc (/opt/libjpeg-turbo/doc)
+-- CMAKE_INSTALL_INCLUDEDIR = include (/opt/libjpeg-turbo/include)
+-- CMAKE_INSTALL_LIBDIR = lib64 (/opt/libjpeg-turbo/lib64)
+-- CMAKE_INSTALL_MANDIR = man (/opt/libjpeg-turbo/man)
+-- Shared libraries disabled (ENABLE_SHARED = 0)
+-- Static libraries enabled (ENABLE_STATIC = 1)
+-- Arithmetic decoding support enabled (WITH_ARITH_DEC = 1)
+-- Arithmetic encoding support enabled (WITH_ARITH_ENC = 1)
+-- TurboJPEG API library disabled (WITH_TURBOJPEG = 0)
+-- TurboJPEG Java Native Access interfaces (TurboJPEG/JNA) disabled
+   (WITH_JNA = )
+-- Command-line tools enabled (WITH_TOOLS = 1)
+-- Regression tests enabled (WITH_TESTS = 1)
+-- Emulating libjpeg API/ABI v6.2 (WITH_JPEG7 = 0, WITH_JPEG8 = 0)
+-- libjpeg API shared library version = 62.4.0
+-- Compiler flags =  -O2 -DNDEBUG
+-- Linker flags =  
+CMake Warning (policy) at CMakeLists.txt:523 (check_c_source_runs):
+  Policy CMP0219 is not set: Macro invocations preserve backslashes in
+  arguments.  Run "cmake --help-policy CMP0219" for policy details.  Use the
+  cmake_policy command to set the policy and suppress this warning.
+
+  Command "CHECK_C_SOURCE_RUNS" called with arguments containing backslashes.
+
+  Since the policy is not set, backslashes in the arguments:
+
+   "
+        #include <stdio.h>
+        #include <stdlib.h>
+        static int is_shifting_signed (long arg) {
+          long res = arg >> 4;
+          if (res == -0x7F7E80CL)
+            return 1; /* right shift is signed */
+          /* see if unsigned-shift hack will fix it. */
+          /* we can't just test exact value since it depends on width of long... */
+          res |= 0xFFFFFFFFL << (32-4);
+          if (res == -0x7F7E80CL)
+            return 0; /* right shift is unsigned */
+          printf("Right shift isn't acting as I expect it to.\\n");
+          printf("I fear the JPEG software will not work at all.\\n\\n");
+          return 0; /* try it with unsigned anyway */
+        }
+        int main (void) {
+          exit(is_shifting_signed(-0x7F7E80B1L));
+        }"
+
+  will be interpreted as escape sequences for compatibility.
+
+  Set the policy to NEW to instead pass
+
+   "
+        #include <stdio.h>
+        #include <stdlib.h>
+        static int is_shifting_signed (long arg) {
+          long res = arg >> 4;
+          if (res == -0x7F7E80CL)
+            return 1; /* right shift is signed */
+          /* see if unsigned-shift hack will fix it. */
+          /* we can't just test exact value since it depends on width of long... */
+          res |= 0xFFFFFFFFL << (32-4);
+          if (res == -0x7F7E80CL)
+            return 0; /* right shift is unsigned */
+          printf("Right shift isn't acting as I expect it to.\\\\n");
+          printf("I fear the JPEG software will not work at all.\\\\n\\\\n");
+          return 0; /* try it with unsigned anyway */
+        }
+        int main (void) {
+          exit(is_shifting_signed(-0x7F7E80B1L));
+        }"
+
+  so that argument parsing will preserve the original values.
+This warning is for project developers.  Use -Wno-author or -Wno-policy to
+suppress it.
+
+-- HIDDEN = __attribute__((visibility("hidden")))
+-- INLINE = __inline__ __attribute__((always_inline)) (FORCE_INLINE = 1)
+-- THREAD_LOCAL = __thread
+-- Linker supports GNU-style version scripts
+-- CMAKE_EXECUTABLE_SUFFIX = 
+-- SIMD extensions: None (WITH_SIMD = 0)
+-- System-supplied libspng disabled (WITH_SYSTEM_SPNG = 0)
+-- System-supplied zlib disabled (WITH_SYSTEM_ZLIB = 0)
+-- FLOATTEST8 = no-fp-contract
+-- FLOATTEST12 = no-fp-contract
+-- RPM architecture = x86_64, DEB architecture = amd64
+-- Configuring done (0.0s)
+-- Generating done (0.0s)
+-- Build files have been written to: /workspace/scratch/947e19ae760a/build/codec-upstream/jpeg-build
+$ ['cmake', '--build', '/workspace/scratch/947e19ae760a/build/codec-upstream/jpeg-build', '--target', 'jpeg-static', '--parallel', '4']
+[1/102] Building C object CMakeFiles/jpeg-static.dir/src/wrapper/jcapistd-12.c.o
+[2/102] Building C object CMakeFiles/jpeg-static.dir/src/wrapper/jcapistd-8.c.o
+[3/102] Building C object CMakeFiles/jpeg-static.dir/src/wrapper/jcapistd-16.c.o
+[4/102] Building C object CMakeFiles/jpeg-static.dir/src/jcapimin.c.o
+[5/102] Building C object CMakeFiles/jpeg-static.dir/src/wrapper/jccoefct-8.c.o
+[6/102] Building C object CMakeFiles/jpeg-static.dir/src/wrapper/jccoefct-12.c.o
+[7/102] Building C object CMakeFiles/jpeg-static.dir/src/wrapper/jcdctmgr-8.c.o
+[8/102] Building C object CMakeFiles/jpeg-static.dir/src/wrapper/jccolor-16.c.o
+[9/102] Building C object CMakeFiles/jpeg-static.dir/src/wrapper/jcdctmgr-12.c.o
+[10/102] Building C object CMakeFiles/jpeg-static.dir/src/wrapper/jccolor-8.c.o
+[11/102] Building C object CMakeFiles/jpeg-static.dir/src/wrapper/jcdiffct-8.c.o
+[12/102] Building C object CMakeFiles/jpeg-static.dir/src/wrapper/jccolor-12.c.o
+[13/102] Building C object CMakeFiles/jpeg-static.dir/src/jcicc.c.o
+[14/102] Building C object CMakeFiles/jpeg-static.dir/src/wrapper/jcdiffct-16.c.o
+[15/102] Building C object CMakeFiles/jpeg-static.dir/src/wrapper/jcdiffct-12.c.o
+[16/102] Building C object CMakeFiles/jpeg-static.dir/src/jcinit.c.o
+[17/102] Building C object CMakeFiles/jpeg-static.dir/src/wrapper/jclossls-8.c.o
+[18/102] Building C object CMakeFiles/jpeg-static.dir/src/wrapper/jclossls-12.c.o
+[19/102] Building C object CMakeFiles/jpeg-static.dir/src/jclhuff.c.o
+[20/102] Building C object CMakeFiles/jpeg-static.dir/src/wrapper/jcmainct-8.c.o
+[21/102] Building C object CMakeFiles/jpeg-static.dir/src/wrapper/jcmainct-12.c.o
+[22/102] Building C object CMakeFiles/jpeg-static.dir/src/wrapper/jclossls-16.c.o
+[23/102] Building C object CMakeFiles/jpeg-static.dir/src/wrapper/jcmainct-16.c.o
+[24/102] Building C object CMakeFiles/jpeg-static.dir/src/jcomapi.c.o
+[25/102] Building C object CMakeFiles/jpeg-static.dir/src/jcmarker.c.o
+[26/102] Building C object CMakeFiles/jpeg-static.dir/src/jcmaster.c.o
+[27/102] Building C object CMakeFiles/jpeg-static.dir/src/jcparam.c.o
+[28/102] Building C object CMakeFiles/jpeg-static.dir/src/jcphuff.c.o
+[29/102] Building C object CMakeFiles/jpeg-static.dir/src/wrapper/jcprepct-8.c.o
+[30/102] Building C object CMakeFiles/jpeg-static.dir/src/wrapper/jcprepct-12.c.o
+[31/102] Building C object CMakeFiles/jpeg-static.dir/src/wrapper/jcprepct-16.c.o
+[32/102] Building C object CMakeFiles/jpeg-static.dir/src/wrapper/jcsample-8.c.o
+[33/102] Building C object CMakeFiles/jpeg-static.dir/src/wrapper/jcsample-12.c.o
+[34/102] Building C object CMakeFiles/jpeg-static.dir/src/wrapper/jcsample-16.c.o
+[35/102] Building C object CMakeFiles/jpeg-static.dir/src/jdapimin.c.o
+[36/102] Building C object CMakeFiles/jpeg-static.dir/src/jctrans.c.o
+[37/102] Building C object CMakeFiles/jpeg-static.dir/src/wrapper/jdapistd-16.c.o
+[38/102] Building C object CMakeFiles/jpeg-static.dir/src/jdatadst.c.o
+[39/102] Building C object CMakeFiles/jpeg-static.dir/src/wrapper/jdapistd-8.c.o
+[40/102] Building C object CMakeFiles/jpeg-static.dir/src/wrapper/jdapistd-12.c.o
+[41/102] Building C object CMakeFiles/jpeg-static.dir/src/jdatasrc.c.o
+[42/102] Building C object CMakeFiles/jpeg-static.dir/src/wrapper/jdcoefct-8.c.o
+[43/102] Building C object CMakeFiles/jpeg-static.dir/src/wrapper/jdcoefct-12.c.o
+[44/102] Building C object CMakeFiles/jpeg-static.dir/src/wrapper/jdcolor-8.c.o
+[45/102] Building C object CMakeFiles/jpeg-static.dir/src/wrapper/jdcolor-16.c.o
+[46/102] Building C object CMakeFiles/jpeg-static.dir/src/wrapper/jddctmgr-8.c.o
+[47/102] Building C object CMakeFiles/jpeg-static.dir/src/wrapper/jddctmgr-12.c.o
+[48/102] Building C object CMakeFiles/jpeg-static.dir/src/wrapper/jddiffct-8.c.o
+[49/102] Building C object CMakeFiles/jpeg-static.dir/src/wrapper/jdcolor-12.c.o
+[50/102] Building C object CMakeFiles/jpeg-static.dir/src/wrapper/jddiffct-12.c.o
+[51/102] Building C object CMakeFiles/jpeg-static.dir/src/wrapper/jddiffct-16.c.o
+[52/102] Building C object CMakeFiles/jpeg-static.dir/src/jdicc.c.o
+[53/102] Building C object CMakeFiles/jpeg-static.dir/src/jdlhuff.c.o
+[54/102] Building C object CMakeFiles/jpeg-static.dir/src/jdinput.c.o
+[55/102] Building C object CMakeFiles/jpeg-static.dir/src/wrapper/jdlossls-12.c.o
+[56/102] Building C object CMakeFiles/jpeg-static.dir/src/wrapper/jdlossls-8.c.o
+[57/102] Building C object CMakeFiles/jpeg-static.dir/src/jdhuff.c.o
+[58/102] Building C object CMakeFiles/jpeg-static.dir/src/wrapper/jdlossls-16.c.o
+[59/102] Building C object CMakeFiles/jpeg-static.dir/src/wrapper/jdmainct-8.c.o
+[60/102] Building C object CMakeFiles/jpeg-static.dir/src/wrapper/jdmainct-16.c.o
+[61/102] Building C object CMakeFiles/jpeg-static.dir/src/wrapper/jdmainct-12.c.o
+[62/102] Building C object CMakeFiles/jpeg-static.dir/src/jdmaster.c.o
+[63/102] Building C object CMakeFiles/jpeg-static.dir/src/jdmarker.c.o
+[64/102] Building C object CMakeFiles/jpeg-static.dir/src/jdphuff.c.o
+[65/102] Building C object CMakeFiles/jpeg-static.dir/src/wrapper/jdmerge-8.c.o
+[66/102] Building C object CMakeFiles/jpeg-static.dir/src/wrapper/jdpostct-8.c.o
+[67/102] Building C object CMakeFiles/jpeg-static.dir/src/wrapper/jdpostct-12.c.o
+[68/102] Building C object CMakeFiles/jpeg-static.dir/src/wrapper/jdpostct-16.c.o
+[69/102] Building C object CMakeFiles/jpeg-static.dir/src/wrapper/jdmerge-12.c.o
+[70/102] Building C object CMakeFiles/jpeg-static.dir/src/wrapper/jdsample-12.c.o
+[71/102] Building C object CMakeFiles/jpeg-static.dir/src/wrapper/jdsample-8.c.o
+[72/102] Building C object CMakeFiles/jpeg-static.dir/src/jdtrans.c.o
+[73/102] Building C object CMakeFiles/jpeg-static.dir/src/wrapper/jdsample-16.c.o
+[74/102] Building C object CMakeFiles/jpeg-static.dir/src/jerror.c.o
+[75/102] Building C object CMakeFiles/jpeg-static.dir/src/wrapper/jfdctfst-8.c.o
+[76/102] Building C object CMakeFiles/jpeg-static.dir/src/jfdctflt.c.o
+[77/102] Building C object CMakeFiles/jpeg-static.dir/src/wrapper/jfdctfst-12.c.o
+[78/102] Building C object CMakeFiles/jpeg-static.dir/src/wrapper/jfdctint-8.c.o
+[79/102] Building C object CMakeFiles/jpeg-static.dir/src/wrapper/jfdctint-12.c.o
+[80/102] Building C object CMakeFiles/jpeg-static.dir/src/wrapper/jidctflt-8.c.o
+[81/102] Building C object CMakeFiles/jpeg-static.dir/src/wrapper/jidctflt-12.c.o
+[82/102] Building C object CMakeFiles/jpeg-static.dir/src/wrapper/jidctfst-8.c.o
+[83/102] Building C object CMakeFiles/jpeg-static.dir/src/wrapper/jidctfst-12.c.o
+[84/102] Building C object CMakeFiles/jpeg-static.dir/src/wrapper/jidctred-8.c.o
+[85/102] Building C object CMakeFiles/jpeg-static.dir/src/wrapper/jidctred-12.c.o
+[86/102] Building C object CMakeFiles/jpeg-static.dir/src/jmemmgr.c.o
+[87/102] Building C object CMakeFiles/jpeg-static.dir/src/jmemnobs.c.o
+[88/102] Building C object CMakeFiles/jpeg-static.dir/src/jchuff.c.o
+[89/102] Building C object CMakeFiles/jpeg-static.dir/src/wrapper/jidctint-12.c.o
+[90/102] Building C object CMakeFiles/jpeg-static.dir/src/wrapper/jidctint-8.c.o
+[91/102] Building C object CMakeFiles/jpeg-static.dir/src/jpeg_nbits.c.o
+[92/102] Building C object CMakeFiles/jpeg-static.dir/src/wrapper/jquant1-8.c.o
+[93/102] Building C object CMakeFiles/jpeg-static.dir/src/wrapper/jquant1-12.c.o
+[94/102] Building C object CMakeFiles/jpeg-static.dir/src/wrapper/jutils-8.c.o
+[95/102] Building C object CMakeFiles/jpeg-static.dir/src/wrapper/jutils-12.c.o
+[96/102] Building C object CMakeFiles/jpeg-static.dir/src/jaricom.c.o
+[97/102] Building C object CMakeFiles/jpeg-static.dir/src/wrapper/jutils-16.c.o
+[98/102] Building C object CMakeFiles/jpeg-static.dir/src/wrapper/jquant2-8.c.o
+[99/102] Building C object CMakeFiles/jpeg-static.dir/src/wrapper/jquant2-12.c.o
+[100/102] Building C object CMakeFiles/jpeg-static.dir/src/jcarith.c.o
+[101/102] Building C object CMakeFiles/jpeg-static.dir/src/jdarith.c.o
+[102/102] Linking C static library libjpeg.a
+$ ['cc', '-std=c11', '-O2', '-fPIC', '-shared', '-Wall', '-Wextra', '-Werror', '-Wno-error=implicit-fallthrough', '-I/workspace/scratch/947e19ae760a/espluster/runtime/graphics/codec_research/vendor/qoi', '-I/workspace/scratch/947e19ae760a/espluster/runtime/graphics/codec_research/vendor/heatshrink', '-I/workspace/scratch/947e19ae760a/build/codec-upstream/libjpeg-turbo/src', '-I/workspace/scratch/947e19ae760a/build/codec-upstream/jpeg-build', '-DHEATSHRINK_CONFIG_H', '-DHEATSHRINK_DYNAMIC_ALLOC=0', '-DHEATSHRINK_STATIC_INPUT_BUFFER_SIZE=32', '-DHEATSHRINK_STATIC_WINDOW_BITS=8', '-DHEATSHRINK_STATIC_LOOKAHEAD_BITS=4', '-DHEATSHRINK_DEBUGGING_LOGS=0', '-DHEATSHRINK_USE_INDEX=1', '/workspace/scratch/947e19ae760a/espluster/runtime/graphics/codec_research/codec_host.c', '/workspace/scratch/947e19ae760a/espluster/runtime/graphics/codec_research/vendor/heatshrink/heatshrink_encoder.c', '/workspace/scratch/947e19ae760a/espluster/runtime/graphics/codec_research/vendor/heatshrink/heatshrink_decoder.c', '/workspace/scratch/947e19ae760a/espluster/runtime/graphics/codecs/gfx_codecs.c', '/workspace/scratch/947e19ae760a/build/codec-upstream/jpeg-build/libjpeg.a', '-lm', '-o', '/workspace/scratch/947e19ae760a/espluster/build/additional-codecs/libcodec-w8.so']
+/workspace/scratch/947e19ae760a/espluster/runtime/graphics/codec_research/vendor/heatshrink/heatshrink_encoder.c: In function ‘heatshrink_encoder_poll’:
+/workspace/scratch/947e19ae760a/espluster/runtime/graphics/codec_research/vendor/heatshrink/heatshrink_encoder.c:237:24: warning: this statement may fall through [-Wimplicit-fallthrough=]
+  237 |             hse->state = st_flush_bit_buffer(hse, &oi);
+      |             ~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/947e19ae760a/espluster/runtime/graphics/codec_research/vendor/heatshrink/heatshrink_encoder.c:238:9: note: here
+  238 |         case HSES_DONE:
+      |         ^~~~
+$ ['cc', '-std=c11', '-O2', '-fPIC', '-shared', '-Wall', '-Wextra', '-Werror', '-Wno-error=implicit-fallthrough', '-I/workspace/scratch/947e19ae760a/espluster/runtime/graphics/codec_research/vendor/qoi', '-I/workspace/scratch/947e19ae760a/espluster/runtime/graphics/codec_research/vendor/heatshrink', '-I/workspace/scratch/947e19ae760a/build/codec-upstream/libjpeg-turbo/src', '-I/workspace/scratch/947e19ae760a/build/codec-upstream/jpeg-build', '-DHEATSHRINK_CONFIG_H', '-DHEATSHRINK_DYNAMIC_ALLOC=0', '-DHEATSHRINK_STATIC_INPUT_BUFFER_SIZE=32', '-DHEATSHRINK_STATIC_WINDOW_BITS=11', '-DHEATSHRINK_STATIC_LOOKAHEAD_BITS=4', '-DHEATSHRINK_DEBUGGING_LOGS=0', '-DHEATSHRINK_USE_INDEX=1', '/workspace/scratch/947e19ae760a/espluster/runtime/graphics/codec_research/codec_host.c', '/workspace/scratch/947e19ae760a/espluster/runtime/graphics/codec_research/vendor/heatshrink/heatshrink_encoder.c', '/workspace/scratch/947e19ae760a/espluster/runtime/graphics/codec_research/vendor/heatshrink/heatshrink_decoder.c', '/workspace/scratch/947e19ae760a/espluster/runtime/graphics/codecs/gfx_codecs.c', '/workspace/scratch/947e19ae760a/build/codec-upstream/jpeg-build/libjpeg.a', '-lm', '-o', '/workspace/scratch/947e19ae760a/espluster/build/additional-codecs/libcodec-w11.so']
+/workspace/scratch/947e19ae760a/espluster/runtime/graphics/codec_research/vendor/heatshrink/heatshrink_encoder.c: In function ‘heatshrink_encoder_poll’:
+/workspace/scratch/947e19ae760a/espluster/runtime/graphics/codec_research/vendor/heatshrink/heatshrink_encoder.c:237:24: warning: this statement may fall through [-Wimplicit-fallthrough=]
+  237 |             hse->state = st_flush_bit_buffer(hse, &oi);
+      |             ~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/workspace/scratch/947e19ae760a/espluster/runtime/graphics/codec_research/vendor/heatshrink/heatshrink_encoder.c:238:9: note: here
+  238 |         case HSES_DONE:
+      |         ^~~~

@@ -11,6 +11,23 @@
 #ifndef GFX_SOURCE_SHA
 #define GFX_SOURCE_SHA "unverified-local-build"
 #endif
+#ifndef GFX_ACCEL_PROFILE
+#define GFX_ACCEL_PROFILE "conditional-s3-uart0-custom-build"
+#endif
+#if CONFIG_GFX_BANK_PSRAM
+#if CONFIG_SPIRAM_MODE_OCT
+#define GFX_BANK_MEMORY_MODE "octal-psram"
+#else
+#define GFX_BANK_MEMORY_MODE "quad-psram"
+#endif
+#else
+#define GFX_BANK_MEMORY_MODE "internal-sram"
+#endif
+#if CONFIG_SPIRAM
+#define GFX_PSRAM_REQUESTED_MHZ CONFIG_SPIRAM_SPEED
+#else
+#define GFX_PSRAM_REQUESTED_MHZ 0
+#endif
 static fr_bank bank;static cm_service service;
 static uint8_t request[FR_SLOT],reply[FR_SLOT];static char token[17],text_buffer[768];
 static uint32_t dropped_telemetry;
@@ -36,7 +53,7 @@ static bool command(const char *line,const char *verb,uint32_t *values,unsigned 
  for(unsigned i=0;i<count;i++){if(i&&*p++!=' ')return false;if(!number(&p,&values[i]))return false;}return !*p;
 }
 static void identify(void){
- say("GFX_ID {\"source\":\"%s\",\"token\":\"%s\",\"chip\":\"esp32s3\",\"board_profile\":\"conditional-uart0-dio4m\",\"sdk\":\"5.5.1\",\"clock_cpu_mhz\":240,\"console_baud\":115200,\"bank_bytes_requested\":%u,\"heap_free_internal\":%u,\"heap_largest_internal\":%u,\"psram_free\":%u,\"experimental_pie_compiled\":%s,\"physical_admission\":false}\n",GFX_SOURCE_SHA,token,(unsigned)CONFIG_GFX_BANK_BYTES,(unsigned)heap_caps_get_free_size(MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT),(unsigned)heap_caps_get_largest_free_block(MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT),(unsigned)heap_caps_get_free_size(MALLOC_CAP_SPIRAM),gxk_get_capabilities().has_target_simd?"true":"false");
+ say("GFX_ID {\"source\":\"%s\",\"token\":\"%s\",\"chip\":\"esp32s3\",\"board_profile\":\"%s\",\"sdk\":\"5.5.1\",\"clock_cpu_mhz\":240,\"console_baud\":115200,\"bank_memory_mode\":\"%s\",\"bank_bytes_requested\":%u,\"heap_free_internal\":%u,\"heap_largest_internal\":%u,\"psram_allocatable_total\":%u,\"psram_free\":%u,\"psram_requested_mhz\":%u,\"experimental_pie_compiled\":%s,\"physical_admission\":false}\n",GFX_SOURCE_SHA,token,GFX_ACCEL_PROFILE,GFX_BANK_MEMORY_MODE,(unsigned)CONFIG_GFX_BANK_BYTES,(unsigned)heap_caps_get_free_size(MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT),(unsigned)heap_caps_get_largest_free_block(MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT),(unsigned)heap_caps_get_total_size(MALLOC_CAP_SPIRAM),(unsigned)heap_caps_get_free_size(MALLOC_CAP_SPIRAM),(unsigned)GFX_PSRAM_REQUESTED_MHZ,gxk_get_capabilities().has_target_simd?"true":"false");
 }
 static bool kernel_selftest(void){
  if(kernels_checked)return true;
@@ -62,6 +79,9 @@ static bool kernel_selftest(void){
  kernels_checked=okay&&reported;return kernels_checked;
 }
 static void bench(unsigned repeats){
+ /* Each independent benchmark capture carries a fresh finite self-test record.
+  * A successful earlier session is not telemetry for this command. */
+ kernels_checked=false;
  if(!kernel_selftest()){say("GFX_REFUSED selftest-or-telemetry\n");return;}
  enum{N=4096};uint8_t *memory=heap_caps_aligned_alloc(16,N*2u*5u+512u,MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT);
  if(!memory){say("GFX_REFUSED allocation\n");return;}

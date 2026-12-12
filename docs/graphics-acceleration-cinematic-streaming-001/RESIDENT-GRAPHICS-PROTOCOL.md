@@ -64,9 +64,22 @@ lower-level mutation path that would otherwise invalidate a published frame.
 
 Only trusted single-owner adapters may call local seal/acquire/retire helpers.
 Remote clients cannot release another consumer's DMA loan. Initialising a store
-or bank over live ownership is prohibited by its lifecycle contract. A clock
+or bank over live ownership is prohibited by its lifecycle contract. A `gr_store`
+must be zero-initialised before first use; reinit refuses the same current
+bank/client identity, outstanding loans/sequences and existing owner objects in
+the selected bank. A fresh bank/client epoch can retire old wrappers only after
+the bank's own retirement requirements have been met. A clock
 timeout does not establish retirement. The frame layer marks uncertain loans
 quarantined and requires positive driver retirement before decrementing them.
+
+Local frame handles include bank ID/epoch and owner/client epoch alongside the
+fabric object ID/generation. Borrow and sequence tickets capture those frame
+identities as well as their own generations. A review reproduced an earlier ABA
+defect in which an old retirement ticket released a new borrow after store/bank
+reset. The repaired boundary rejects old frame operations and deferred tickets
+after epoch change, and also rejects old tickets presented to a different fresh
+store on the same bank when frame generations differ. Regression and adverse
+evidence are retained under `runtime/graphics/resident/evidence/`.
 
 Creating a local sequence verifies every frame is published, unique and ordered,
 with matching scene/palette/cancellation generations, dimensions and format,

@@ -1,0 +1,10 @@
+{
+  "measurement_class": "host-functional",
+  "physical_measurements": false,
+  "worker": "/workspace/scratch/947e19ae760a/espluster/build/final-source-precommit/gcc/graphics_native_worker",
+  "worker_sha256": "da595fa95d4130209c422270d765f5da22cc9f62c89735d608c9d8f5075d8756",
+  "tests": 7,
+  "failures": 0,
+  "errors": 0,
+  "passed": true
+}

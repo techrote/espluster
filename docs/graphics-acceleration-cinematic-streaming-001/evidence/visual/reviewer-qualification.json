@@ -1,0 +1,15 @@
+{
+  "measurement_class": "host-functional-and-visual-review",
+  "physical_measurements": false,
+  "html_sha256": "a7626bb4fdaceee84c43007b0514f5608e7738ff36e8c90840288a58961b06e6",
+  "html_bytes": 3257881,
+  "javascript_syntax": "PASS (node --check on extracted executable script)",
+  "reference_frames": 90,
+  "clips": 18,
+  "browser_runtime": "NOT_RUN: installed chromium launcher points to missing /usr/lib/chromium/chromium; bundled Playwright browser absent",
+  "registered_comparison_png_sha256": "17562dd2a6b0d7a12a4c2ba8fba9671d38bbbfc9df7a03bc900bc49b6b858bc9",
+  "registered_comparison_png_visually_reviewed": true,
+  "registered_candidate_source": "build/gfx-codec-comparison/lossy-comparison.json",
+  "registered_candidates_sha256_checked": true,
+  "scope": "Generated offline HTML; native reference and actual codec reconstructions are integrity-checked; no claim of browser optical timing or target performance."
+}

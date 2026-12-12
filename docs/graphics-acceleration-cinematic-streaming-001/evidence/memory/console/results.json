@@ -1,0 +1,42 @@
+{
+  "measurement_class": "host-functional-fault-model",
+  "actual_target_execution": false,
+  "tests": [
+    {
+      "scenario": "success",
+      "exit_code": 0,
+      "output": "PASS: host console fault model\n",
+      "stderr": ""
+    },
+    {
+      "scenario": "blocked-write",
+      "exit_code": 0,
+      "output": "PASS: host console fault model\n",
+      "stderr": ""
+    },
+    {
+      "scenario": "blocked-retirement",
+      "exit_code": 0,
+      "output": "PASS: host console fault model\n",
+      "stderr": ""
+    },
+    {
+      "scenario": "format-overflow",
+      "exit_code": 0,
+      "output": "PASS: host console fault model\n",
+      "stderr": ""
+    },
+    {
+      "scenario": "owned",
+      "exit_code": 0,
+      "output": "PASS: host console fault model\n",
+      "stderr": ""
+    },
+    {
+      "scenario": "install-failure",
+      "exit_code": 0,
+      "output": "PASS: host console fault model\n",
+      "stderr": ""
+    }
+  ]
+}

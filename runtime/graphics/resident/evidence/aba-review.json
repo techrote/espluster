@@ -1,0 +1,39 @@
+{
+  "schema": "espluster.graphics.adverse-evidence.v1",
+  "measurement_class": "host-functional",
+  "physical_measurements": false,
+  "issue": "Local resident frame and deferred-ticket ABA across store reinitialization",
+  "pre_fix_source_commit": "7ebfe40e11cf06a52a04b442f73a78e6e041e35f",
+  "pre_fix_reproduction": {
+    "steps": [
+      "Create bank epoch7/client epoch9; initialize store",
+      "Publish frame, acquire ticket(1,1), retire ticket and free frame",
+      "Reset bank to epoch8 and reinitialize store",
+      "Publish new frame and acquire new ticket(1,1)",
+      "Deliver duplicate old retirement ticket with driver_retired=true"
+    ],
+    "raw_stdout": "old=(1,1) new=(1,1) borrows_before=1\nstale-retire-status=0 borrows_after=0\n",
+    "process_exit_code": 1,
+    "interpretation": "Old completion incorrectly retired the new borrow; output memory could then be reused before actual new DMA retirement."
+  },
+  "fix": [
+    "Local gr_frame_handle carries object identity, bank ID/epoch and owner/client epoch",
+    "Borrow tickets retain complete frame identity; sequence tickets retain first-frame identity",
+    "Store first use requires zero initialization; same-current-identity reinit and live-ownership adoption are rejected",
+    "Idempotent publish checks that the underlying bank object still exists"
+  ],
+  "regression": {
+    "source": "runtime/graphics/resident/test_resident.c",
+    "cases": [
+      "epoch_aba_regression",
+      "wire_drop_stale_publication"
+    ],
+    "suite_checks_after_fix": 353,
+    "host_strict_build": "PASS",
+    "address_and_undefined_sanitizers": "PASS with ASAN_OPTIONS=detect_leaks=0; LeakSanitizer cannot run under this execution host's ptrace environment",
+    "old_retirement_after_bank_reset": "GR_STALE; new borrow count unchanged",
+    "old_local_frame_after_bank_or_client_epoch_change": "GR_STALE",
+    "old_ticket_in_new_store_same_bank_epoch": "GR_HANDLE; frame object generation differs"
+  },
+  "scope": "Trusted local wrapper only; ESPL wire framing and ordinary mutable bank object behavior are unchanged."
+}

@@ -1,0 +1,42 @@
+{
+  "measurement_class": "host-functional-config-verification",
+  "sdkconfig_sha256": "a4427daab86116fb338f8a1ff3b5862b7ebbb434cc9a0e9b4eb6999199f53014",
+  "tests": [
+    {
+      "requested_profile": "s3-quad40",
+      "actual_config_profile": "s3-quad40",
+      "expected_success": true,
+      "exit_code": 0,
+      "output": "{\n  \"profile\": {\n    \"id\": \"s3-quad40\",\n    \"overlay\": \"sdkconfig.quad40\",\n    \"mode\": \"quad\",\n    \"psram_mhz\": 40,\n    \"flash_mhz\": 40,\n    \"hardware_condition\": \"Exact F4R4 board identified; FH4R2 Matrix and RH2/R2 GEEK candidates\"\n  },\n  \"sdkconfig_sha256\": \"a4427daab86116fb338f8a1ff3b5862b7ebbb434cc9a0e9b4eb6999199f53014\",\n  \"status\": \"pass\",\n  \"errors\": [],\n  \"measurement_class\": \"compiled_target_configuration\",\n  \"flash_runtime_requested_mhz\": 40,\n  \"flash_boot_header_mhz\": 40,\n  \"requested_clock_is_measured_clock\": false,\n  \"physical_qualification\": false\n}\n",
+      "stderr": "",
+      "pass": true
+    },
+    {
+      "requested_profile": "s3-quad80",
+      "actual_config_profile": "s3-quad40",
+      "expected_success": false,
+      "exit_code": 1,
+      "output": "{\n  \"profile\": {\n    \"id\": \"s3-quad80\",\n    \"overlay\": \"sdkconfig.quad80\",\n    \"mode\": \"quad\",\n    \"psram_mhz\": 80,\n    \"flash_mhz\": 80,\n    \"hardware_condition\": \"Exact F4R4 board identified with flash and PSRAM rated for requested clocks\"\n  },\n  \"sdkconfig_sha256\": \"a4427daab86116fb338f8a1ff3b5862b7ebbb434cc9a0e9b4eb6999199f53014\",\n  \"status\": \"fail\",\n  \"errors\": [\n    \"CONFIG_SPIRAM_SPEED: expected 80, observed '40'\",\n    \"CONFIG_ESPTOOLPY_FLASHFREQ_80M: expected y, observed None\",\n    \"CONFIG_ESPTOOLPY_FLASHFREQ: expected 80m, observed '40m'\"\n  ],\n  \"measurement_class\": \"compiled_target_configuration\",\n  \"flash_runtime_requested_mhz\": 80,\n  \"flash_boot_header_mhz\": 80,\n  \"requested_clock_is_measured_clock\": false,\n  \"physical_qualification\": false\n}\n",
+      "stderr": "",
+      "pass": true
+    },
+    {
+      "requested_profile": "s3-octal40",
+      "actual_config_profile": "s3-quad40",
+      "expected_success": false,
+      "exit_code": 1,
+      "output": "{\n  \"profile\": {\n    \"id\": \"s3-octal40\",\n    \"overlay\": \"sdkconfig.octal40\",\n    \"mode\": \"octal\",\n    \"psram_mhz\": 40,\n    \"flash_mhz\": 40,\n    \"hardware_condition\": \"Exact F4R8 board identified, matching voltage and octal PSRAM arrangement\"\n  },\n  \"sdkconfig_sha256\": \"a4427daab86116fb338f8a1ff3b5862b7ebbb434cc9a0e9b4eb6999199f53014\",\n  \"status\": \"fail\",\n  \"errors\": [\n    \"CONFIG_SPIRAM_MODE_OCT: expected y, observed None\"\n  ],\n  \"measurement_class\": \"compiled_target_configuration\",\n  \"flash_runtime_requested_mhz\": 40,\n  \"flash_boot_header_mhz\": 40,\n  \"requested_clock_is_measured_clock\": false,\n  \"physical_qualification\": false\n}\n",
+      "stderr": "",
+      "pass": true
+    },
+    {
+      "requested_profile": "s3-internal-control",
+      "actual_config_profile": "s3-quad40",
+      "expected_success": false,
+      "exit_code": 1,
+      "output": "{\n  \"profile\": {\n    \"id\": \"s3-internal-control\",\n    \"overlay\": null,\n    \"mode\": \"none\",\n    \"psram_mhz\": 0,\n    \"flash_mhz\": 40,\n    \"hardware_condition\": \"Any individually identified stock ESP32-S3 with compatible quad flash; no PSRAM presumed\"\n  },\n  \"sdkconfig_sha256\": \"a4427daab86116fb338f8a1ff3b5862b7ebbb434cc9a0e9b4eb6999199f53014\",\n  \"status\": \"fail\",\n  \"errors\": [\n    \"control unexpectedly enables PSRAM\"\n  ],\n  \"measurement_class\": \"compiled_target_configuration\",\n  \"flash_runtime_requested_mhz\": 40,\n  \"flash_boot_header_mhz\": 40,\n  \"requested_clock_is_measured_clock\": false,\n  \"physical_qualification\": false\n}\n",
+      "stderr": "",
+      "pass": true
+    }
+  ]
+}

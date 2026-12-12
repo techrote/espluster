@@ -1,0 +1,40 @@
+Executing action: size
+Running ninja in directory /workspace/scratch/947e19ae760a/build/target-preflight/cyd40-cinematic20
+Executing "ninja all"...
+[1/4] cd /workspace/scratch/947e19ae760a/build/target-preflight/cyd40-cinematic20/esp-idf/esptool_py && /home/agent/.espressif/python_env/idf5.5_py3.12_env/bin/python /workspace/scratch/947e19ae760a/toolchains/esp-idf-v5.5.1/components/partition_table/check_sizes.py --offset 0x8000 partition --type app /workspace/scratch/947e19ae760a/build/target-preflight/cyd40-cinematic20/partition_table/partition-table.bin /workspace/scratch/947e19ae760a/build/target-preflight/cyd40-cinematic20/espluster_cyd_graphics_playback.bin
+espluster_cyd_graphics_playback.bin binary size 0xf1030 bytes. Smallest app partition is 0x140000 bytes. 0x4efd0 bytes (25%) free.
+[2/4] Performing build step for 'bootloader'
+[1/1] cd /workspace/scratch/947e19ae760a/build/target-preflight/cyd40-cinematic20/bootloader/esp-idf/esptool_py && /home/agent/.espressif/python_env/idf5.5_py3.12_env/bin/python /workspace/scratch/947e19ae760a/toolchains/esp-idf-v5.5.1/components/partition_table/check_sizes.py --offset 0x8000 bootloader 0x1000 /workspace/scratch/947e19ae760a/build/target-preflight/cyd40-cinematic20/bootloader/bootloader.bin
+Bootloader binary size 0x4720 bytes. 0x28e0 bytes (36%) free.
+[3/4] No install step for 'bootloader'
+[4/4] Completed 'bootloader'
+Running ninja in directory /workspace/scratch/947e19ae760a/build/target-preflight/cyd40-cinematic20
+Executing "ninja size"...
+[0/1] cd /workspace/scratch/947e19ae760a/build/target-preflight/cyd40-cinematic20 && /home/agent/.local/lib/python3.12/site-packages/cmake/data/bin/cmake -D "IDF_SIZE_TOOL=/home/agent/.espressif/python_env/idf5.5_py3.12_env/bin/python;-m;esp_idf_size" -D MAP_FILE=/workspace/scratch/947e19ae760a/build/target-preflight/cyd40-cinematic20/espluster_cyd_graphics_playback.map -D OUTPUT_JSON= -P /workspace/scratch/947e19ae760a/toolchains/esp-idf-v5.5.1/tools/cmake/run_size_tool.cmake
+                           Memory Type Usage Summary                            
+┏━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┓
+┃ Memory            ┃              ┃          ┃                ┃               ┃
+┃ Type/Section      ┃ Used [bytes] ┃ Used [%] ┃ Remain [bytes] ┃ Total [bytes] ┃
+┡━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━┩
+│ Flash Data        │       813264 │          │                │               │
+│    .rodata        │       813008 │          │                │               │
+│    .appdesc       │          256 │          │                │               │
+│ Flash Code        │       110132 │          │                │               │
+│    .text          │       110132 │          │                │               │
+│ DRAM              │        61164 │    33.84 │         119572 │        180736 │
+│    .bss           │        52584 │    29.09 │                │               │
+│    .data          │         8580 │     4.75 │                │               │
+│ IRAM              │        55063 │    42.01 │          76009 │        131072 │
+│    .text          │        54035 │    41.23 │                │               │
+│    .vectors       │         1028 │     0.78 │                │               │
+│ RTC SLOW          │           56 │     0.68 │           8136 │          8192 │
+│    .force_slow    │           32 │     0.39 │                │               │
+│    .rtc_slow_rese │           24 │     0.29 │                │               │
+│ rved              │              │          │                │               │
+└───────────────────┴──────────────┴──────────┴────────────────┴───────────────┘
+Total image size: 987071 bytes (.bin may be padded larger)
+Note: The reported total sizes may be smaller than those in the technical 
+reference manual due to reserved memory and application configuration. The total
+flash size available for the application is not included by default, as it 
+cannot be reliably determined due to the presence of other data like the 
+bootloader, partition table, and application partition size.

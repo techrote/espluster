@@ -1,0 +1,565 @@
+﻿2026-12-12T15:45:38.7626919Z Current runner version: '2.338.2'
+2026-12-12T15:45:38.7652371Z ##[group]Runner Image Provisioner
+2026-12-12T15:45:38.7653322Z Hosted Compute Agent
+2026-12-12T15:45:38.7653882Z Version: 20261111.635
+2026-12-12T15:45:38.7654632Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-12T15:45:38.7655469Z Build Date: 2026-11-11T01:49:01Z
+2026-12-12T15:45:38.7656174Z Worker ID: {82de366b-7819-43c5-b890-95a383a7c70e}
+2026-12-12T15:45:38.7656886Z Region: southcentralus
+2026-12-12T15:45:38.7657451Z Cloud: Azure
+2026-12-12T15:45:38.7657993Z ##[endgroup]
+2026-12-12T15:45:38.7659891Z ##[group]Operating System
+2026-12-12T15:45:38.7660563Z Ubuntu
+2026-12-12T15:45:38.7661091Z 24.04.5
+2026-12-12T15:45:38.7661596Z LTS
+2026-12-12T15:45:38.7662128Z ##[endgroup]
+2026-12-12T15:45:38.7662702Z ##[group]Runner Image
+2026-12-12T15:45:38.7663267Z Image: ubuntu-24.04
+2026-12-12T15:45:38.7663847Z Version: 20261129.29.1
+2026-12-12T15:45:38.7665057Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-12T15:45:38.7666594Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-12T15:45:38.7667514Z ##[endgroup]
+2026-12-12T15:45:38.7668806Z ##[group]GITHUB_TOKEN Permissions
+2026-12-12T15:45:38.7670890Z Contents: read
+2026-12-12T15:45:38.7671535Z Metadata: read
+2026-12-12T15:45:38.7672085Z ##[endgroup]
+2026-12-12T15:45:38.7674152Z Secret source: Actions
+2026-12-12T15:45:38.7675082Z Cache mode: write
+2026-12-12T15:45:38.7675761Z Prepare workflow directory
+2026-12-12T15:45:38.8014478Z Prepare all required actions
+2026-12-12T15:45:38.8065737Z Getting action download info
+2026-12-12T15:45:39.1800675Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-12T15:45:39.3043153Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-12T15:45:39.5488869Z Complete job name: esp8266
+2026-12-12T15:45:39.6356930Z ##[group]Run actions/checkout@v4
+2026-12-12T15:45:39.6357884Z with:
+2026-12-12T15:45:39.6358720Z   ref: 7ebfe40e11cf06a52a04b442f73a78e6e041e35f
+2026-12-12T15:45:39.6359595Z   repository: techrote/espluster
+2026-12-12T15:45:39.6364457Z   token: ***
+2026-12-12T15:45:39.6365070Z   ssh-strict: true
+2026-12-12T15:45:39.6365646Z   ssh-user: git
+2026-12-12T15:45:39.6366203Z   persist-credentials: true
+2026-12-12T15:45:39.6366882Z   clean: true
+2026-12-12T15:45:39.6367459Z   sparse-checkout-cone-mode: true
+2026-12-12T15:45:39.6368134Z   fetch-depth: 1
+2026-12-12T15:45:39.6369254Z   fetch-tags: false
+2026-12-12T15:45:39.6369838Z   show-progress: true
+2026-12-12T15:45:39.6370481Z   lfs: false
+2026-12-12T15:45:39.6371026Z   submodules: false
+2026-12-12T15:45:39.6371625Z   set-safe-directory: true
+2026-12-12T15:45:39.6372278Z   allow-unsafe-pr-checkout: false
+2026-12-12T15:45:39.6373188Z ##[endgroup]
+2026-12-12T15:45:40.0310501Z Syncing repository: techrote/espluster
+2026-12-12T15:45:40.0313531Z ##[group]Getting Git version info
+2026-12-12T15:45:40.0314632Z Working directory is '/home/runner/work/espluster/espluster'
+2026-12-12T15:45:40.0316203Z [command]/usr/bin/git version
+2026-12-12T15:45:40.0545660Z git version 2.56.1
+2026-12-12T15:45:40.0565993Z ##[endgroup]
+2026-12-12T15:45:40.0582357Z Temporarily overriding HOME='/home/runner/work/_temp/4a7f1631-eb5f-437e-8a4d-05d6b89529f8' before making global git config changes
+2026-12-12T15:45:40.0584998Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-12T15:45:40.0589823Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/espluster/espluster
+2026-12-12T15:45:40.0644113Z Deleting the contents of '/home/runner/work/espluster/espluster'
+2026-12-12T15:45:40.0648744Z ##[group]Initializing the repository
+2026-12-12T15:45:40.0652563Z [command]/usr/bin/git init /home/runner/work/espluster/espluster
+2026-12-12T15:45:40.0789073Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-12T15:45:40.0790567Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-12T15:45:40.0792046Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-12T15:45:40.0792970Z hint: call:
+2026-12-12T15:45:40.0793531Z hint:
+2026-12-12T15:45:40.0794201Z hint: 	git config --global init.defaultBranch <name>
+2026-12-12T15:45:40.0795035Z hint:
+2026-12-12T15:45:40.0795766Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-12T15:45:40.0796853Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-12T15:45:40.0797753Z hint:
+2026-12-12T15:45:40.0798487Z hint: 	git branch -m <name>
+2026-12-12T15:45:40.0799316Z hint:
+2026-12-12T15:45:40.0800132Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-12T15:45:40.0830269Z Initialized empty Git repository in /home/runner/work/espluster/espluster/.git/
+2026-12-12T15:45:40.0844475Z [command]/usr/bin/git remote add origin https://github.com/techrote/espluster
+2026-12-12T15:45:40.0915249Z ##[endgroup]
+2026-12-12T15:45:40.0918507Z ##[group]Disabling automatic garbage collection
+2026-12-12T15:45:40.0920578Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-12T15:45:40.0958921Z ##[endgroup]
+2026-12-12T15:45:40.0960461Z ##[group]Setting up auth
+2026-12-12T15:45:40.0966390Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-12T15:45:40.1005447Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-12T15:45:40.1424232Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-12T15:45:40.1476674Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-12T15:45:40.1685639Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-12T15:45:40.1722046Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-12T15:45:40.1919162Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-12T15:45:40.1969208Z ##[endgroup]
+2026-12-12T15:45:40.1970858Z ##[group]Fetching the repository
+2026-12-12T15:45:40.1984322Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 7ebfe40e11cf06a52a04b442f73a78e6e041e35f
+2026-12-12T15:45:40.8060855Z From https://github.com/techrote/espluster
+2026-12-12T15:45:40.8064192Z  * branch            7ebfe40e11cf06a52a04b442f73a78e6e041e35f -> FETCH_HEAD
+2026-12-12T15:45:40.8070276Z ##[endgroup]
+2026-12-12T15:45:40.8072593Z ##[group]Determining the checkout info
+2026-12-12T15:45:40.8075649Z ##[endgroup]
+2026-12-12T15:45:40.8077227Z [command]/usr/bin/git sparse-checkout disable
+2026-12-12T15:45:40.8154001Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-12T15:45:40.8189848Z ##[group]Checking out the ref
+2026-12-12T15:45:40.8192322Z [command]/usr/bin/git checkout --progress --force 7ebfe40e11cf06a52a04b442f73a78e6e041e35f
+2026-12-12T15:45:40.8456353Z Note: switching to '7ebfe40e11cf06a52a04b442f73a78e6e041e35f'.
+2026-12-12T15:45:40.8457688Z 
+2026-12-12T15:45:40.8458795Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-12T15:45:40.8461606Z changes and commit them, and you can discard any commits you make in this
+2026-12-12T15:45:40.8463716Z state without impacting any branches by switching back to a branch.
+2026-12-12T15:45:40.8465257Z 
+2026-12-12T15:45:40.8466178Z If you want to create a new branch to retain commits you create, you may
+2026-12-12T15:45:40.8468538Z do so (now or later) by using -c with the switch command. Example:
+2026-12-12T15:45:40.8469732Z 
+2026-12-12T15:45:40.8470797Z   git switch -c <new-branch-name>
+2026-12-12T15:45:40.8471679Z 
+2026-12-12T15:45:40.8472424Z Or undo this operation with:
+2026-12-12T15:45:40.8473406Z 
+2026-12-12T15:45:40.8473969Z   git switch -
+2026-12-12T15:45:40.8474704Z 
+2026-12-12T15:45:40.8475741Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-12T15:45:40.8477268Z 
+2026-12-12T15:45:40.8479039Z HEAD is now at 7ebfe40 Establish draft graphics streaming and resident acceleration laboratory
+2026-12-12T15:45:40.8484227Z ##[endgroup]
+2026-12-12T15:45:40.8513065Z [command]/usr/bin/git log -1 --format=%H
+2026-12-12T15:45:40.8540339Z 7ebfe40e11cf06a52a04b442f73a78e6e041e35f
+2026-12-12T15:45:40.8828137Z ##[group]Run git clone https://github.com/techrote/CYD-WANDERER.git build/donor
+2026-12-12T15:45:40.8831132Z [36;1mgit clone https://github.com/techrote/CYD-WANDERER.git build/donor[0m
+2026-12-12T15:45:40.8834505Z [36;1mpython3 runtime/graphics/corpus/generate.py --donor build/donor --out build/corpus --scenes crystal-run --motions corridor[0m
+2026-12-12T15:45:40.8838880Z [36;1mpython3 runtime/graphics/targets/esp8266-appliance/embed_sequence.py build/corpus/manifest.json --frames 20[0m
+2026-12-12T15:45:40.8878925Z shell: /usr/bin/bash -e {0}
+2026-12-12T15:45:40.8880258Z ##[endgroup]
+2026-12-12T15:45:40.8986779Z Cloning into 'build/donor'...
+2026-12-12T15:45:46.4623671Z scene=crystal-run motion=corridor frames=20 native_pixels_per_frame=76800 physical=false
+2026-12-12T15:45:46.6907992Z {"manifest": "/home/runner/work/espluster/espluster/build/corpus/manifest.json", "frames": 20, "unique_reference_assets": 20, "physical": false}
+2026-12-12T15:45:47.5793824Z {"bytes": 773042, "frames": 20, "sha256": "c273ca2569af5abbdb481fc3ce63effaabc864439e52caaa316c140e5d42b603", "output": "/home/runner/work/espluster/espluster/runtime/graphics/targets/esp8266-appliance/include"}
+2026-12-12T15:45:47.5923387Z ##[group]Run python3 -m pip install platformio==6.1.18
+2026-12-12T15:45:47.5923953Z [36;1mpython3 -m pip install platformio==6.1.18[0m
+2026-12-12T15:45:47.5952458Z shell: /usr/bin/bash -e {0}
+2026-12-12T15:45:47.5952874Z ##[endgroup]
+2026-12-12T15:45:48.0348133Z Defaulting to user installation because normal site-packages is not writeable
+2026-12-12T15:45:48.4813724Z Collecting platformio==6.1.18
+2026-12-12T15:45:48.5538118Z   Downloading platformio-6.1.18-py3-none-any.whl.metadata (7.1 kB)
+2026-12-12T15:45:48.5962177Z Collecting bottle==0.13.* (from platformio==6.1.18)
+2026-12-12T15:45:48.6102795Z   Downloading bottle-0.13.5-py2.py3-none-any.whl.metadata (1.6 kB)
+2026-12-12T15:45:48.6257602Z Requirement already satisfied: click<8.1.8,>=8.0.4 in /usr/lib/python3/dist-packages (from platformio==6.1.18) (8.1.6)
+2026-12-12T15:45:48.6267165Z Requirement already satisfied: colorama in /usr/lib/python3/dist-packages (from platformio==6.1.18) (0.4.6)
+2026-12-12T15:45:48.6946374Z Collecting marshmallow==3.* (from platformio==6.1.18)
+2026-12-12T15:45:48.7083164Z   Downloading marshmallow-3.26.2-py3-none-any.whl.metadata (7.3 kB)
+2026-12-12T15:45:48.7369745Z Collecting pyelftools<1,>=0.27 (from platformio==6.1.18)
+2026-12-12T15:45:48.7508805Z   Downloading pyelftools-0.33-py3-none-any.whl.metadata (1.0 kB)
+2026-12-12T15:45:48.7556911Z Requirement already satisfied: pyserial==3.5.* in /usr/lib/python3/dist-packages (from platformio==6.1.18) (3.5)
+2026-12-12T15:45:48.7566594Z Requirement already satisfied: requests==2.* in /usr/lib/python3/dist-packages (from platformio==6.1.18) (2.31.0)
+2026-12-12T15:45:48.7840466Z Collecting semantic_version==2.10.* (from platformio==6.1.18)
+2026-12-12T15:45:48.7983296Z   Downloading semantic_version-2.10.0-py2.py3-none-any.whl.metadata (9.7 kB)
+2026-12-12T15:45:48.8286818Z Collecting tabulate==0.* (from platformio==6.1.18)
+2026-12-12T15:45:48.8424019Z   Downloading tabulate-0.10.0-py3-none-any.whl.metadata (40 kB)
+2026-12-12T15:45:48.8567638Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 40.8/40.8 kB 3.1 MB/s eta 0:00:00
+2026-12-12T15:45:48.8841792Z Collecting ajsonrpc==1.2.* (from platformio==6.1.18)
+2026-12-12T15:45:48.8980303Z   Downloading ajsonrpc-1.2.0-py3-none-any.whl.metadata (6.9 kB)
+2026-12-12T15:45:48.9577714Z Collecting starlette<0.47,>=0.19 (from platformio==6.1.18)
+2026-12-12T15:45:48.9717590Z   Downloading starlette-0.46.2-py3-none-any.whl.metadata (6.2 kB)
+2026-12-12T15:45:49.0253967Z Collecting uvicorn<0.35,>=0.16 (from platformio==6.1.18)
+2026-12-12T15:45:49.0392676Z   Downloading uvicorn-0.34.3-py3-none-any.whl.metadata (6.5 kB)
+2026-12-12T15:45:49.0700300Z Collecting wsproto==1.* (from platformio==6.1.18)
+2026-12-12T15:45:49.0840755Z   Downloading wsproto-1.3.2-py3-none-any.whl.metadata (5.2 kB)
+2026-12-12T15:45:49.0983119Z Requirement already satisfied: packaging>=17.0 in /usr/lib/python3/dist-packages (from marshmallow==3.*->platformio==6.1.18) (24.0)
+2026-12-12T15:45:49.1414751Z Collecting h11<1,>=0.16.0 (from wsproto==1.*->platformio==6.1.18)
+2026-12-12T15:45:49.1552380Z   Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+2026-12-12T15:45:49.2068835Z Collecting anyio<5,>=3.6.2 (from starlette<0.47,>=0.19->platformio==6.1.18)
+2026-12-12T15:45:49.2206104Z   Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+2026-12-12T15:45:49.2407690Z Requirement already satisfied: idna>=2.8 in /usr/lib/python3/dist-packages (from anyio<5,>=3.6.2->starlette<0.47,>=0.19->platformio==6.1.18) (3.6)
+2026-12-12T15:45:49.2739717Z Collecting typing_extensions>=4.16.0 (from anyio<5,>=3.6.2->starlette<0.47,>=0.19->platformio==6.1.18)
+2026-12-12T15:45:49.2879314Z   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+2026-12-12T15:45:49.3134015Z Downloading platformio-6.1.18-py3-none-any.whl (420 kB)
+2026-12-12T15:45:49.3455136Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 420.1/420.1 kB 13.7 MB/s eta 0:00:00
+2026-12-12T15:45:49.3593719Z Downloading ajsonrpc-1.2.0-py3-none-any.whl (22 kB)
+2026-12-12T15:45:49.3759958Z Downloading bottle-0.13.5-py2.py3-none-any.whl (104 kB)
+2026-12-12T15:45:49.3804293Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 104.8/104.8 kB 35.9 MB/s eta 0:00:00
+2026-12-12T15:45:49.3942517Z Downloading marshmallow-3.26.2-py3-none-any.whl (50 kB)
+2026-12-12T15:45:49.3985259Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 51.0/51.0 kB 16.4 MB/s eta 0:00:00
+2026-12-12T15:45:49.4128081Z Downloading semantic_version-2.10.0-py2.py3-none-any.whl (15 kB)
+2026-12-12T15:45:49.4288427Z Downloading tabulate-0.10.0-py3-none-any.whl (39 kB)
+2026-12-12T15:45:49.4451335Z Downloading wsproto-1.3.2-py3-none-any.whl (24 kB)
+2026-12-12T15:45:49.4611135Z Downloading pyelftools-0.33-py3-none-any.whl (201 kB)
+2026-12-12T15:45:49.4666268Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 201.2/201.2 kB 54.0 MB/s eta 0:00:00
+2026-12-12T15:45:49.4801888Z Downloading starlette-0.46.2-py3-none-any.whl (72 kB)
+2026-12-12T15:45:49.4850784Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 72.0/72.0 kB 20.7 MB/s eta 0:00:00
+2026-12-12T15:45:49.4993343Z Downloading uvicorn-0.34.3-py3-none-any.whl (62 kB)
+2026-12-12T15:45:49.5039131Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 62.4/62.4 kB 19.2 MB/s eta 0:00:00
+2026-12-12T15:45:49.5179986Z Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+2026-12-12T15:45:49.5229437Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 134.5/134.5 kB 43.5 MB/s eta 0:00:00
+2026-12-12T15:45:49.5365734Z Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+2026-12-12T15:45:49.5563314Z Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+2026-12-12T15:45:49.5607816Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 45.6/45.6 kB 13.7 MB/s eta 0:00:00
+2026-12-12T15:45:49.8422428Z Installing collected packages: bottle, typing_extensions, tabulate, semantic_version, pyelftools, marshmallow, h11, ajsonrpc, wsproto, uvicorn, anyio, starlette, platformio
+2026-12-12T15:45:50.6509596Z Successfully installed ajsonrpc-1.2.0 anyio-4.16.0 bottle-0.13.5 h11-0.16.0 marshmallow-3.26.2 platformio-6.1.18 pyelftools-0.33 semantic_version-2.10.0 starlette-0.46.2 tabulate-0.10.0 typing_extensions-4.16.0 uvicorn-0.34.3 wsproto-1.3.2
+2026-12-12T15:45:50.7402302Z ##[group]Run export GFX_SOURCE_SHA="$(git rev-parse HEAD)"
+2026-12-12T15:45:50.7403072Z [36;1mexport GFX_SOURCE_SHA="$(git rev-parse HEAD)"[0m
+2026-12-12T15:45:50.7403721Z [36;1mpython3 -m platformio run -d runtime/graphics/targets/esp8266-appliance -e esp8266-sram -e esp8266-flash[0m
+2026-12-12T15:45:50.7404359Z [36;1mmkdir -p build/esp8266[0m
+2026-12-12T15:45:50.7404927Z [36;1mpython3 -m platformio pkg list -d runtime/graphics/targets/esp8266-appliance > build/esp8266/packages.txt[0m
+2026-12-12T15:45:50.7405527Z [36;1mgit rev-parse HEAD > build/esp8266/source.txt[0m
+2026-12-12T15:45:50.7406116Z [36;1mcp runtime/graphics/targets/esp8266-appliance/include/*.json build/esp8266/[0m
+2026-12-12T15:45:50.7434029Z shell: /usr/bin/bash -e {0}
+2026-12-12T15:45:50.7434458Z ##[endgroup]
+2026-12-12T15:45:51.0770243Z ********************************************************************************
+2026-12-12T15:45:51.0771424Z If you like PlatformIO, please:
+2026-12-12T15:45:51.0772498Z - star it on GitHub > https://github.com/platformio/platformio-core
+2026-12-12T15:45:51.0773549Z - follow us on LinkedIn to stay up-to-date on the latest project news > https://www.linkedin.com/company/platformio/
+2026-12-12T15:45:51.0774632Z - try PlatformIO IDE for embedded development > https://platformio.org/platformio-ide
+2026-12-12T15:45:51.0775183Z ********************************************************************************
+2026-12-12T15:45:51.0775600Z 
+2026-12-12T15:45:51.0806456Z Processing esp8266-sram (platform: espressif8266@4.2.1; board: esp12e; framework: arduino)
+2026-12-12T15:45:51.0807516Z --------------------------------------------------------------------------------
+2026-12-12T15:45:51.0814265Z Platform Manager: Installing espressif8266 @ 4.2.1
+2026-12-12T15:45:53.5885664Z Downloading 0% 10% 20% 30% 40%
+2026-12-12T15:45:53.6053362Z Unpacking 0% 10% 20% 30% 40% 50% 60% 70% 80% 90% 100%
+2026-12-12T15:45:53.6132290Z Platform Manager: espressif8266@4.2.1 has been installed!
+2026-12-12T15:45:53.6159496Z Tool Manager: Installing platformio/toolchain-xtensa @ 2.100300.220621
+2026-12-12T15:45:55.8396199Z Downloading 0% 10% 20% 30% 40% 50% 60% 70% 80% 90% 100%
+2026-12-12T15:45:58.7125958Z Unpacking 0% 10% 20% 30% 40% 50% 60% 70% 80% 90% 100%
+2026-12-12T15:45:58.8940319Z Tool Manager: toolchain-xtensa@2.100300.220621 has been installed!
+2026-12-12T15:45:58.8948957Z Tool Manager: Installing platformio/framework-arduinoespressif8266 @ 3.30102.0
+2026-12-12T15:46:01.0489663Z Downloading 0% 10% 20% 30% 40% 50% 60% 70% 80% 90% 100%
+2026-12-12T15:46:02.6211075Z Unpacking 0% 10% 20% 30% 40% 50% 60% 70% 80% 90% 100%
+2026-12-12T15:46:02.8127980Z Tool Manager: framework-arduinoespressif8266@3.30102.0 has been installed!
+2026-12-12T15:46:02.8138703Z Tool Manager: Installing platformio/tool-esptool @ <2
+2026-12-12T15:46:04.7712406Z Downloading 0% 10% 20%
+2026-12-12T15:46:04.7752054Z Unpacking 0% 10% 20%
+2026-12-12T15:46:04.7762866Z Tool Manager: tool-esptool@1.413.0 has been installed!
+2026-12-12T15:46:04.7772454Z Tool Manager: Installing platformio/tool-esptoolpy @ ~1.30000.0
+2026-12-12T15:46:06.8387850Z Downloading 0% 10% 20% 30% 40% 50% 60% 70% 80% 90% 100%
+2026-12-12T15:46:07.1273455Z Unpacking 0% 10% 20% 30% 40% 50% 60% 70% 80% 90% 100%
+2026-12-12T15:46:07.1442377Z Tool Manager: tool-esptoolpy@1.30000.201119 has been installed!
+2026-12-12T15:46:07.1476203Z Tool Manager: Installing platformio/tool-scons @ ~4.40801.0
+2026-12-12T15:46:09.0463766Z Downloading 0% 10% 20% 30% 40% 50% 60% 70% 80% 90% 100%
+2026-12-12T15:46:09.0981371Z Unpacking 0% 10% 20% 30% 40% 50% 60% 70% 80% 90% 100%
+2026-12-12T15:46:09.1123073Z Tool Manager: tool-scons@4.40801.0 has been installed!
+2026-12-12T15:46:09.5148847Z Verbose mode can be enabled via `-v, --verbose` option
+2026-12-12T15:46:09.5269330Z CONFIGURATION: https://docs.platformio.org/page/boards/espressif8266/esp12e.html
+2026-12-12T15:46:09.5270390Z PLATFORM: Espressif 8266 (4.2.1) > Espressif ESP8266 ESP-12E
+2026-12-12T15:46:09.5271569Z HARDWARE: ESP8266 80MHz, 80KB RAM, 4MB Flash
+2026-12-12T15:46:09.5272109Z PACKAGES: 
+2026-12-12T15:46:09.5272558Z  - framework-arduinoespressif8266 @ 3.30102.0 (3.1.2) 
+2026-12-12T15:46:09.5273347Z  - tool-esptool @ 1.413.0 (4.13) 
+2026-12-12T15:46:09.5273898Z  - tool-esptoolpy @ 1.30000.201119 (3.0.0) 
+2026-12-12T15:46:09.5274425Z  - toolchain-xtensa @ 2.100300.220621 (10.3.0)
+2026-12-12T15:46:09.5470783Z LDF: Library Dependency Finder -> https://bit.ly/configure-pio-ldf
+2026-12-12T15:46:09.5471640Z LDF Modes: Finder ~ chain, Compatibility ~ soft
+2026-12-12T15:46:09.5828497Z Found 37 compatible libraries
+2026-12-12T15:46:09.5828958Z Scanning dependencies...
+2026-12-12T15:46:09.6289289Z Dependency Graph
+2026-12-12T15:46:09.6289750Z |-- ESP8266WiFi @ 1.0
+2026-12-12T15:46:09.6332602Z Building in release mode
+2026-12-12T15:46:09.6508743Z Compiling .pio/build/esp8266-sram/fabric/bank.o
+2026-12-12T15:46:09.6699221Z Compiling .pio/build/esp8266-sram/fabric/codec.o
+2026-12-12T15:46:09.6759802Z Compiling .pio/build/esp8266-sram/memory/gfx_flash_bank.o
+2026-12-12T15:46:09.7344168Z Compiling .pio/build/esp8266-sram/src/main.cpp.o
+2026-12-12T15:46:09.7391941Z Generating LD script .pio/build/esp8266-sram/ld/local.eagle.app.v6.common.ld
+2026-12-12T15:46:09.7506920Z Compiling .pio/build/esp8266-sram/lib9e9/ESP8266WiFi/BearSSLHelpers.cpp.o
+2026-12-12T15:46:09.7567409Z Compiling .pio/build/esp8266-sram/lib9e9/ESP8266WiFi/CertStoreBearSSL.cpp.o
+2026-12-12T15:46:09.9389723Z Compiling .pio/build/esp8266-sram/lib9e9/ESP8266WiFi/ESP8266WiFi.cpp.o
+2026-12-12T15:46:10.3760058Z Compiling .pio/build/esp8266-sram/lib9e9/ESP8266WiFi/ESP8266WiFiAP.cpp.o
+2026-12-12T15:46:10.6089666Z Compiling .pio/build/esp8266-sram/lib9e9/ESP8266WiFi/ESP8266WiFiGeneric.cpp.o
+2026-12-12T15:46:10.7650289Z Compiling .pio/build/esp8266-sram/lib9e9/ESP8266WiFi/ESP8266WiFiGratuitous.cpp.o
+2026-12-12T15:46:11.0409988Z Compiling .pio/build/esp8266-sram/lib9e9/ESP8266WiFi/ESP8266WiFiMulti.cpp.o
+2026-12-12T15:46:11.1291055Z Compiling .pio/build/esp8266-sram/lib9e9/ESP8266WiFi/ESP8266WiFiSTA-WPS.cpp.o
+2026-12-12T15:46:11.7660811Z Compiling .pio/build/esp8266-sram/lib9e9/ESP8266WiFi/ESP8266WiFiSTA.cpp.o
+2026-12-12T15:46:11.7804473Z Compiling .pio/build/esp8266-sram/lib9e9/ESP8266WiFi/ESP8266WiFiScan.cpp.o
+2026-12-12T15:46:11.8929878Z Compiling .pio/build/esp8266-sram/lib9e9/ESP8266WiFi/WiFiClient.cpp.o
+2026-12-12T15:46:11.9230070Z Compiling .pio/build/esp8266-sram/lib9e9/ESP8266WiFi/WiFiClientSecureBearSSL.cpp.o
+2026-12-12T15:46:12.5170081Z Compiling .pio/build/esp8266-sram/lib9e9/ESP8266WiFi/WiFiServer.cpp.o
+2026-12-12T15:46:12.5230584Z Compiling .pio/build/esp8266-sram/lib9e9/ESP8266WiFi/WiFiServerSecureBearSSL.cpp.o
+2026-12-12T15:46:12.8620156Z Compiling .pio/build/esp8266-sram/lib9e9/ESP8266WiFi/WiFiUdp.cpp.o
+2026-12-12T15:46:13.2483125Z Compiling .pio/build/esp8266-sram/lib9e9/ESP8266WiFi/enable_wifi_at_boot_time.cpp.o
+2026-12-12T15:46:13.3048486Z Archiving .pio/build/esp8266-sram/libFrameworkArduinoVariant.a
+2026-12-12T15:46:13.3107703Z Indexing .pio/build/esp8266-sram/libFrameworkArduinoVariant.a
+2026-12-12T15:46:13.3167748Z Compiling .pio/build/esp8266-sram/FrameworkArduino/Crypto.cpp.o
+2026-12-12T15:46:13.3253168Z Compiling .pio/build/esp8266-sram/FrameworkArduino/Esp-frag.cpp.o
+2026-12-12T15:46:13.6826915Z Compiling .pio/build/esp8266-sram/FrameworkArduino/Esp-version.cpp.o
+2026-12-12T15:46:13.7879916Z Compiling .pio/build/esp8266-sram/FrameworkArduino/Esp.cpp.o
+2026-12-12T15:46:13.8940122Z Archiving .pio/build/esp8266-sram/lib9e9/libESP8266WiFi.a
+2026-12-12T15:46:13.9059998Z Indexing .pio/build/esp8266-sram/lib9e9/libESP8266WiFi.a
+2026-12-12T15:46:13.9209803Z Compiling .pio/build/esp8266-sram/FrameworkArduino/FS.cpp.o
+2026-12-12T15:46:13.9610507Z Compiling .pio/build/esp8266-sram/FrameworkArduino/FSnoop.cpp.o
+2026-12-12T15:46:14.1692266Z Compiling .pio/build/esp8266-sram/FrameworkArduino/FunctionalInterrupt.cpp.o
+2026-12-12T15:46:14.5009694Z Compiling .pio/build/esp8266-sram/FrameworkArduino/HardwareSerial.cpp.o
+2026-12-12T15:46:14.5310423Z Compiling .pio/build/esp8266-sram/FrameworkArduino/IPAddress.cpp.o
+2026-12-12T15:46:14.7104284Z Compiling .pio/build/esp8266-sram/FrameworkArduino/LwipDhcpServer-NonOS.cpp.o
+2026-12-12T15:46:14.7325238Z Compiling .pio/build/esp8266-sram/FrameworkArduino/LwipDhcpServer.cpp.o
+2026-12-12T15:46:14.8509842Z Compiling .pio/build/esp8266-sram/FrameworkArduino/LwipIntf.cpp.o
+2026-12-12T15:46:15.0209996Z Compiling .pio/build/esp8266-sram/FrameworkArduino/LwipIntfCB.cpp.o
+2026-12-12T15:46:15.0379147Z Compiling .pio/build/esp8266-sram/FrameworkArduino/MD5Builder.cpp.o
+2026-12-12T15:46:15.1069596Z Compiling .pio/build/esp8266-sram/FrameworkArduino/Print.cpp.o
+2026-12-12T15:46:15.2271013Z Compiling .pio/build/esp8266-sram/FrameworkArduino/Schedule.cpp.o
+2026-12-12T15:46:15.4469713Z Compiling .pio/build/esp8266-sram/FrameworkArduino/StackThunk.cpp.o
+2026-12-12T15:46:15.5249844Z Compiling .pio/build/esp8266-sram/FrameworkArduino/Stream.cpp.o
+2026-12-12T15:46:15.6069947Z Compiling .pio/build/esp8266-sram/FrameworkArduino/StreamSend.cpp.o
+2026-12-12T15:46:15.6850021Z Compiling .pio/build/esp8266-sram/FrameworkArduino/Tone.cpp.o
+2026-12-12T15:46:15.8019411Z Compiling .pio/build/esp8266-sram/FrameworkArduino/TypeConversion.cpp.o
+2026-12-12T15:46:16.0751121Z Compiling .pio/build/esp8266-sram/FrameworkArduino/Updater.cpp.o
+2026-12-12T15:46:16.1699955Z Compiling .pio/build/esp8266-sram/FrameworkArduino/WMath.cpp.o
+2026-12-12T15:46:16.2380231Z Compiling .pio/build/esp8266-sram/FrameworkArduino/WString.cpp.o
+2026-12-12T15:46:16.3021158Z Compiling .pio/build/esp8266-sram/FrameworkArduino/abi.cpp.o
+2026-12-12T15:46:16.6519351Z Compiling .pio/build/esp8266-sram/FrameworkArduino/aes_unwrap.cpp.o
+2026-12-12T15:46:16.7119773Z Compiling .pio/build/esp8266-sram/FrameworkArduino/base64.cpp.o
+2026-12-12T15:46:16.7962174Z Compiling .pio/build/esp8266-sram/FrameworkArduino/cbuf.cpp.o
+2026-12-12T15:46:16.8035657Z Compiling .pio/build/esp8266-sram/FrameworkArduino/cont.S.o
+2026-12-12T15:46:16.8260355Z Compiling .pio/build/esp8266-sram/FrameworkArduino/cont_util.cpp.o
+2026-12-12T15:46:16.8769867Z Compiling .pio/build/esp8266-sram/FrameworkArduino/core_esp8266_app_entry_noextra4k.cpp.o
+2026-12-12T15:46:16.9009900Z Compiling .pio/build/esp8266-sram/FrameworkArduino/core_esp8266_eboot_command.cpp.o
+2026-12-12T15:46:17.1119877Z Compiling .pio/build/esp8266-sram/FrameworkArduino/core_esp8266_features.cpp.o
+2026-12-12T15:46:17.1480017Z Compiling .pio/build/esp8266-sram/FrameworkArduino/core_esp8266_flash_quirks.cpp.o
+2026-12-12T15:46:17.1840799Z Compiling .pio/build/esp8266-sram/FrameworkArduino/core_esp8266_flash_utils.cpp.o
+2026-12-12T15:46:17.1953389Z Compiling .pio/build/esp8266-sram/FrameworkArduino/core_esp8266_i2s.cpp.o
+2026-12-12T15:46:17.2051151Z Compiling .pio/build/esp8266-sram/FrameworkArduino/core_esp8266_main.cpp.o
+2026-12-12T15:46:17.2188754Z Compiling .pio/build/esp8266-sram/FrameworkArduino/core_esp8266_non32xfer.cpp.o
+2026-12-12T15:46:17.2233028Z Compiling .pio/build/esp8266-sram/FrameworkArduino/core_esp8266_noniso.cpp.o
+2026-12-12T15:46:17.4340513Z Compiling .pio/build/esp8266-sram/FrameworkArduino/core_esp8266_phy.cpp.o
+2026-12-12T15:46:17.5120009Z Compiling .pio/build/esp8266-sram/FrameworkArduino/core_esp8266_postmortem.cpp.o
+2026-12-12T15:46:17.6870198Z Compiling .pio/build/esp8266-sram/FrameworkArduino/core_esp8266_si2c.cpp.o
+2026-12-12T15:46:17.7320023Z Compiling .pio/build/esp8266-sram/FrameworkArduino/core_esp8266_sigma_delta.cpp.o
+2026-12-12T15:46:17.7985139Z Compiling .pio/build/esp8266-sram/FrameworkArduino/core_esp8266_spi_utils.cpp.o
+2026-12-12T15:46:17.8679807Z Compiling .pio/build/esp8266-sram/FrameworkArduino/core_esp8266_timer.cpp.o
+2026-12-12T15:46:17.9039728Z Compiling .pio/build/esp8266-sram/FrameworkArduino/core_esp8266_vm.cpp.o
+2026-12-12T15:46:17.9239963Z Compiling .pio/build/esp8266-sram/FrameworkArduino/core_esp8266_waveform_phase.cpp.o
+2026-12-12T15:46:18.2210167Z Compiling .pio/build/esp8266-sram/FrameworkArduino/core_esp8266_waveform_pwm.cpp.o
+2026-12-12T15:46:18.3229981Z Compiling .pio/build/esp8266-sram/FrameworkArduino/core_esp8266_wiring.cpp.o
+2026-12-12T15:46:18.3480052Z Compiling .pio/build/esp8266-sram/FrameworkArduino/core_esp8266_wiring_analog.cpp.o
+2026-12-12T15:46:18.5269262Z Compiling .pio/build/esp8266-sram/FrameworkArduino/core_esp8266_wiring_digital.cpp.o
+2026-12-12T15:46:18.8190239Z Compiling .pio/build/esp8266-sram/FrameworkArduino/core_esp8266_wiring_pulse.cpp.o
+2026-12-12T15:46:18.8269821Z Compiling .pio/build/esp8266-sram/FrameworkArduino/core_esp8266_wiring_pwm.cpp.o
+2026-12-12T15:46:18.8359847Z Compiling .pio/build/esp8266-sram/FrameworkArduino/core_esp8266_wiring_shift.cpp.o
+2026-12-12T15:46:19.0974542Z Compiling .pio/build/esp8266-sram/FrameworkArduino/crc32.cpp.o
+2026-12-12T15:46:19.2899868Z Compiling .pio/build/esp8266-sram/FrameworkArduino/debug.cpp.o
+2026-12-12T15:46:19.3065957Z Compiling .pio/build/esp8266-sram/FrameworkArduino/exc-c-wrapper-handler.S.o
+2026-12-12T15:46:19.3198794Z Compiling .pio/build/esp8266-sram/FrameworkArduino/exc-sethandler.cpp.o
+2026-12-12T15:46:19.3292823Z Compiling .pio/build/esp8266-sram/FrameworkArduino/flash_hal.cpp.o
+2026-12-12T15:46:19.3739780Z Compiling .pio/build/esp8266-sram/FrameworkArduino/gdb_hooks.cpp.o
+2026-12-12T15:46:19.4029723Z Compiling .pio/build/esp8266-sram/FrameworkArduino/heap.cpp.o
+2026-12-12T15:46:19.4240392Z Compiling .pio/build/esp8266-sram/FrameworkArduino/hwdt_app_entry.cpp.o
+2026-12-12T15:46:19.4449442Z Compiling .pio/build/esp8266-sram/FrameworkArduino/libb64/cdecode.cpp.o
+2026-12-12T15:46:19.4946697Z Compiling .pio/build/esp8266-sram/FrameworkArduino/libb64/cencode.cpp.o
+2026-12-12T15:46:19.5114734Z Compiling .pio/build/esp8266-sram/FrameworkArduino/libc_replacements.cpp.o
+2026-12-12T15:46:19.5519600Z Compiling .pio/build/esp8266-sram/FrameworkArduino/mmu_iram.cpp.o
+2026-12-12T15:46:19.7367193Z Compiling .pio/build/esp8266-sram/FrameworkArduino/reboot_uart_dwnld.cpp.o
+2026-12-12T15:46:19.7609742Z Compiling .pio/build/esp8266-sram/FrameworkArduino/spiffs/spiffs_cache.cpp.o
+2026-12-12T15:46:19.7879767Z Compiling .pio/build/esp8266-sram/FrameworkArduino/spiffs/spiffs_check.cpp.o
+2026-12-12T15:46:19.8120004Z Compiling .pio/build/esp8266-sram/FrameworkArduino/spiffs/spiffs_gc.cpp.o
+2026-12-12T15:46:19.8881993Z Compiling .pio/build/esp8266-sram/FrameworkArduino/spiffs/spiffs_hydrogen.cpp.o
+2026-12-12T15:46:20.0313295Z Compiling .pio/build/esp8266-sram/FrameworkArduino/spiffs/spiffs_nucleus.cpp.o
+2026-12-12T15:46:20.0410193Z Compiling .pio/build/esp8266-sram/FrameworkArduino/spiffs_api.cpp.o
+2026-12-12T15:46:20.1099703Z Compiling .pio/build/esp8266-sram/FrameworkArduino/sqrt32.cpp.o
+2026-12-12T15:46:20.2596740Z Compiling .pio/build/esp8266-sram/FrameworkArduino/stdlib_noniso.cpp.o
+2026-12-12T15:46:20.3020341Z Compiling .pio/build/esp8266-sram/FrameworkArduino/time.cpp.o
+2026-12-12T15:46:20.4229943Z Compiling .pio/build/esp8266-sram/FrameworkArduino/uart.cpp.o
+2026-12-12T15:46:20.7329588Z Compiling .pio/build/esp8266-sram/FrameworkArduino/umm_malloc/umm_info.c.o
+2026-12-12T15:46:20.7551135Z Compiling .pio/build/esp8266-sram/FrameworkArduino/umm_malloc/umm_integrity.c.o
+2026-12-12T15:46:20.7745403Z Compiling .pio/build/esp8266-sram/FrameworkArduino/umm_malloc/umm_local.c.o
+2026-12-12T15:46:20.8003345Z Compiling .pio/build/esp8266-sram/FrameworkArduino/umm_malloc/umm_malloc.cpp.o
+2026-12-12T15:46:20.9029711Z Compiling .pio/build/esp8266-sram/FrameworkArduino/umm_malloc/umm_poison.c.o
+2026-12-12T15:46:20.9264998Z Compiling .pio/build/esp8266-sram/FrameworkArduino/wpa2_eap_patch.cpp.o
+2026-12-12T15:46:21.1906214Z Archiving .pio/build/esp8266-sram/libFrameworkArduino.a
+2026-12-12T15:46:21.2033203Z Indexing .pio/build/esp8266-sram/libFrameworkArduino.a
+2026-12-12T15:46:21.2933974Z Linking .pio/build/esp8266-sram/firmware.elf
+2026-12-12T15:46:21.6651542Z Retrieving maximum program size .pio/build/esp8266-sram/firmware.elf
+2026-12-12T15:46:21.6653257Z Checking size .pio/build/esp8266-sram/firmware.elf
+2026-12-12T15:46:21.6677694Z Advanced Memory Usage is available via "PlatformIO Home > Project Inspect"
+2026-12-12T15:46:21.6678615Z RAM:   [========  ]  79.8% (used 65336 bytes from 81920 bytes)
+2026-12-12T15:46:21.6679353Z Flash: [===       ]  26.5% (used 276663 bytes from 1044464 bytes)
+2026-12-12T15:46:21.6890933Z Building .pio/build/esp8266-sram/firmware.bin
+2026-12-12T15:46:21.7086356Z /home/runner/.platformio/packages/framework-arduinoespressif8266/tools/elf2bin.py:54: SyntaxWarning: invalid escape sequence '\s'
+2026-12-12T15:46:21.7087085Z   words = re.split('\s+', line)
+2026-12-12T15:46:21.7087845Z /home/runner/.platformio/packages/framework-arduinoespressif8266/tools/elf2bin.py:73: SyntaxWarning: invalid escape sequence '\s'
+2026-12-12T15:46:21.7088894Z   words = re.split('\s+', line)
+2026-12-12T15:46:22.1783946Z Creating BIN file ".pio/build/esp8266-sram/firmware.bin" using "/home/runner/.platformio/packages/framework-arduinoespressif8266/bootloaders/eboot/eboot.elf" and ".pio/build/esp8266-sram/firmware.elf"
+2026-12-12T15:46:22.2755591Z ========================= [SUCCESS] Took 31.19 seconds =========================
+2026-12-12T15:46:22.2756145Z 
+2026-12-12T15:46:22.2779956Z Processing esp8266-flash (platform: espressif8266@4.2.1; board: esp12e; framework: arduino)
+2026-12-12T15:46:22.2780633Z --------------------------------------------------------------------------------
+2026-12-12T15:46:22.5222724Z Verbose mode can be enabled via `-v, --verbose` option
+2026-12-12T15:46:22.5337946Z CONFIGURATION: https://docs.platformio.org/page/boards/espressif8266/esp12e.html
+2026-12-12T15:46:22.5339345Z PLATFORM: Espressif 8266 (4.2.1) > Espressif ESP8266 ESP-12E
+2026-12-12T15:46:22.5340078Z HARDWARE: ESP8266 80MHz, 80KB RAM, 4MB Flash
+2026-12-12T15:46:22.5340653Z PACKAGES: 
+2026-12-12T15:46:22.5341203Z  - framework-arduinoespressif8266 @ 3.30102.0 (3.1.2) 
+2026-12-12T15:46:22.5341902Z  - tool-esptool @ 1.413.0 (4.13) 
+2026-12-12T15:46:22.5342422Z  - tool-esptoolpy @ 1.30000.201119 (3.0.0) 
+2026-12-12T15:46:22.5343077Z  - toolchain-xtensa @ 2.100300.220621 (10.3.0)
+2026-12-12T15:46:22.5544614Z LDF: Library Dependency Finder -> https://bit.ly/configure-pio-ldf
+2026-12-12T15:46:22.5545788Z LDF Modes: Finder ~ chain, Compatibility ~ soft
+2026-12-12T15:46:22.5882571Z Found 37 compatible libraries
+2026-12-12T15:46:22.5883217Z Scanning dependencies...
+2026-12-12T15:46:22.6481652Z Dependency Graph
+2026-12-12T15:46:22.6482439Z |-- ESP8266WiFi @ 1.0
+2026-12-12T15:46:22.6522792Z Building in release mode
+2026-12-12T15:46:22.6659122Z Compiling .pio/build/esp8266-flash/fabric/bank.o
+2026-12-12T15:46:22.6699205Z Compiling .pio/build/esp8266-flash/fabric/codec.o
+2026-12-12T15:46:22.6743602Z Compiling .pio/build/esp8266-flash/memory/gfx_flash_bank.o
+2026-12-12T15:46:22.7351628Z Compiling .pio/build/esp8266-flash/src/main.cpp.o
+2026-12-12T15:46:22.7388638Z Generating LD script .pio/build/esp8266-flash/ld/local.eagle.app.v6.common.ld
+2026-12-12T15:46:22.7520004Z Compiling .pio/build/esp8266-flash/lib9e9/ESP8266WiFi/BearSSLHelpers.cpp.o
+2026-12-12T15:46:22.7567439Z Compiling .pio/build/esp8266-flash/lib9e9/ESP8266WiFi/CertStoreBearSSL.cpp.o
+2026-12-12T15:46:22.9419765Z Compiling .pio/build/esp8266-flash/lib9e9/ESP8266WiFi/ESP8266WiFi.cpp.o
+2026-12-12T15:46:23.3678020Z Compiling .pio/build/esp8266-flash/lib9e9/ESP8266WiFi/ESP8266WiFiAP.cpp.o
+2026-12-12T15:46:23.6209849Z Compiling .pio/build/esp8266-flash/lib9e9/ESP8266WiFi/ESP8266WiFiGeneric.cpp.o
+2026-12-12T15:46:23.7390039Z Compiling .pio/build/esp8266-flash/lib9e9/ESP8266WiFi/ESP8266WiFiGratuitous.cpp.o
+2026-12-12T15:46:24.0259923Z Compiling .pio/build/esp8266-flash/lib9e9/ESP8266WiFi/ESP8266WiFiMulti.cpp.o
+2026-12-12T15:46:24.1130196Z Compiling .pio/build/esp8266-flash/lib9e9/ESP8266WiFi/ESP8266WiFiSTA-WPS.cpp.o
+2026-12-12T15:46:24.7470007Z Compiling .pio/build/esp8266-flash/lib9e9/ESP8266WiFi/ESP8266WiFiSTA.cpp.o
+2026-12-12T15:46:24.7759817Z Compiling .pio/build/esp8266-flash/lib9e9/ESP8266WiFi/ESP8266WiFiScan.cpp.o
+2026-12-12T15:46:24.9002253Z Compiling .pio/build/esp8266-flash/lib9e9/ESP8266WiFi/WiFiClient.cpp.o
+2026-12-12T15:46:25.0799861Z Compiling .pio/build/esp8266-flash/lib9e9/ESP8266WiFi/WiFiClientSecureBearSSL.cpp.o
+2026-12-12T15:46:25.4833873Z Compiling .pio/build/esp8266-flash/lib9e9/ESP8266WiFi/WiFiServer.cpp.o
+2026-12-12T15:46:25.4970199Z Compiling .pio/build/esp8266-flash/lib9e9/ESP8266WiFi/WiFiServerSecureBearSSL.cpp.o
+2026-12-12T15:46:25.8750274Z Compiling .pio/build/esp8266-flash/lib9e9/ESP8266WiFi/WiFiUdp.cpp.o
+2026-12-12T15:46:26.2179792Z Compiling .pio/build/esp8266-flash/lib9e9/ESP8266WiFi/enable_wifi_at_boot_time.cpp.o
+2026-12-12T15:46:26.2742234Z Archiving .pio/build/esp8266-flash/libFrameworkArduinoVariant.a
+2026-12-12T15:46:26.2784586Z Indexing .pio/build/esp8266-flash/libFrameworkArduinoVariant.a
+2026-12-12T15:46:26.2942305Z Compiling .pio/build/esp8266-flash/FrameworkArduino/Crypto.cpp.o
+2026-12-12T15:46:26.4759100Z Compiling .pio/build/esp8266-flash/FrameworkArduino/Esp-frag.cpp.o
+2026-12-12T15:46:26.6899734Z Compiling .pio/build/esp8266-flash/FrameworkArduino/Esp-version.cpp.o
+2026-12-12T15:46:26.8685458Z Archiving .pio/build/esp8266-flash/lib9e9/libESP8266WiFi.a
+2026-12-12T15:46:26.8830405Z Indexing .pio/build/esp8266-flash/lib9e9/libESP8266WiFi.a
+2026-12-12T15:46:26.8979694Z Compiling .pio/build/esp8266-flash/FrameworkArduino/Esp.cpp.o
+2026-12-12T15:46:26.9630332Z Compiling .pio/build/esp8266-flash/FrameworkArduino/FS.cpp.o
+2026-12-12T15:46:26.9692959Z Compiling .pio/build/esp8266-flash/FrameworkArduino/FSnoop.cpp.o
+2026-12-12T15:46:27.1689986Z Compiling .pio/build/esp8266-flash/FrameworkArduino/FunctionalInterrupt.cpp.o
+2026-12-12T15:46:27.4999079Z Compiling .pio/build/esp8266-flash/FrameworkArduino/HardwareSerial.cpp.o
+2026-12-12T15:46:27.6470003Z Compiling .pio/build/esp8266-flash/FrameworkArduino/IPAddress.cpp.o
+2026-12-12T15:46:27.7169875Z Compiling .pio/build/esp8266-flash/FrameworkArduino/LwipDhcpServer-NonOS.cpp.o
+2026-12-12T15:46:27.7469975Z Compiling .pio/build/esp8266-flash/FrameworkArduino/LwipDhcpServer.cpp.o
+2026-12-12T15:46:27.8530141Z Compiling .pio/build/esp8266-flash/FrameworkArduino/LwipIntf.cpp.o
+2026-12-12T15:46:28.0380113Z Compiling .pio/build/esp8266-flash/FrameworkArduino/LwipIntfCB.cpp.o
+2026-12-12T15:46:28.0454101Z Compiling .pio/build/esp8266-flash/FrameworkArduino/MD5Builder.cpp.o
+2026-12-12T15:46:28.2260131Z Compiling .pio/build/esp8266-flash/FrameworkArduino/Print.cpp.o
+2026-12-12T15:46:28.2317934Z Compiling .pio/build/esp8266-flash/FrameworkArduino/Schedule.cpp.o
+2026-12-12T15:46:28.4567249Z Compiling .pio/build/esp8266-flash/FrameworkArduino/StackThunk.cpp.o
+2026-12-12T15:46:28.5386347Z Compiling .pio/build/esp8266-flash/FrameworkArduino/Stream.cpp.o
+2026-12-12T15:46:28.6154820Z Compiling .pio/build/esp8266-flash/FrameworkArduino/StreamSend.cpp.o
+2026-12-12T15:46:28.7800854Z Compiling .pio/build/esp8266-flash/FrameworkArduino/Tone.cpp.o
+2026-12-12T15:46:28.8184221Z Compiling .pio/build/esp8266-flash/FrameworkArduino/TypeConversion.cpp.o
+2026-12-12T15:46:29.1069945Z Compiling .pio/build/esp8266-flash/FrameworkArduino/Updater.cpp.o
+2026-12-12T15:46:29.2436269Z Compiling .pio/build/esp8266-flash/FrameworkArduino/WMath.cpp.o
+2026-12-12T15:46:29.2809632Z Compiling .pio/build/esp8266-flash/FrameworkArduino/WString.cpp.o
+2026-12-12T15:46:29.3142611Z Compiling .pio/build/esp8266-flash/FrameworkArduino/abi.cpp.o
+2026-12-12T15:46:29.7229966Z Compiling .pio/build/esp8266-flash/FrameworkArduino/aes_unwrap.cpp.o
+2026-12-12T15:46:29.7860243Z Compiling .pio/build/esp8266-flash/FrameworkArduino/base64.cpp.o
+2026-12-12T15:46:29.8052444Z Compiling .pio/build/esp8266-flash/FrameworkArduino/cbuf.cpp.o
+2026-12-12T15:46:29.8180143Z Compiling .pio/build/esp8266-flash/FrameworkArduino/cont.S.o
+2026-12-12T15:46:29.8419792Z Compiling .pio/build/esp8266-flash/FrameworkArduino/cont_util.cpp.o
+2026-12-12T15:46:29.8976001Z Compiling .pio/build/esp8266-flash/FrameworkArduino/core_esp8266_app_entry_noextra4k.cpp.o
+2026-12-12T15:46:29.9173561Z Compiling .pio/build/esp8266-flash/FrameworkArduino/core_esp8266_eboot_command.cpp.o
+2026-12-12T15:46:30.1519955Z Compiling .pio/build/esp8266-flash/FrameworkArduino/core_esp8266_features.cpp.o
+2026-12-12T15:46:30.1850056Z Compiling .pio/build/esp8266-flash/FrameworkArduino/core_esp8266_flash_quirks.cpp.o
+2026-12-12T15:46:30.2220387Z Compiling .pio/build/esp8266-flash/FrameworkArduino/core_esp8266_flash_utils.cpp.o
+2026-12-12T15:46:30.2309762Z Compiling .pio/build/esp8266-flash/FrameworkArduino/core_esp8266_i2s.cpp.o
+2026-12-12T15:46:30.2473213Z Compiling .pio/build/esp8266-flash/FrameworkArduino/core_esp8266_main.cpp.o
+2026-12-12T15:46:30.2549787Z Compiling .pio/build/esp8266-flash/FrameworkArduino/core_esp8266_non32xfer.cpp.o
+2026-12-12T15:46:30.2619913Z Compiling .pio/build/esp8266-flash/FrameworkArduino/core_esp8266_noniso.cpp.o
+2026-12-12T15:46:30.4779955Z Compiling .pio/build/esp8266-flash/FrameworkArduino/core_esp8266_phy.cpp.o
+2026-12-12T15:46:30.5530114Z Compiling .pio/build/esp8266-flash/FrameworkArduino/core_esp8266_postmortem.cpp.o
+2026-12-12T15:46:30.7299520Z Compiling .pio/build/esp8266-flash/FrameworkArduino/core_esp8266_si2c.cpp.o
+2026-12-12T15:46:30.7846791Z Compiling .pio/build/esp8266-flash/FrameworkArduino/core_esp8266_sigma_delta.cpp.o
+2026-12-12T15:46:30.8389917Z Compiling .pio/build/esp8266-flash/FrameworkArduino/core_esp8266_spi_utils.cpp.o
+2026-12-12T15:46:30.9069738Z Compiling .pio/build/esp8266-flash/FrameworkArduino/core_esp8266_timer.cpp.o
+2026-12-12T15:46:30.9505773Z Compiling .pio/build/esp8266-flash/FrameworkArduino/core_esp8266_vm.cpp.o
+2026-12-12T15:46:30.9729905Z Compiling .pio/build/esp8266-flash/FrameworkArduino/core_esp8266_waveform_phase.cpp.o
+2026-12-12T15:46:31.2689958Z Compiling .pio/build/esp8266-flash/FrameworkArduino/core_esp8266_waveform_pwm.cpp.o
+2026-12-12T15:46:31.3904717Z Compiling .pio/build/esp8266-flash/FrameworkArduino/core_esp8266_wiring.cpp.o
+2026-12-12T15:46:31.3990188Z Compiling .pio/build/esp8266-flash/FrameworkArduino/core_esp8266_wiring_analog.cpp.o
+2026-12-12T15:46:31.5710002Z Compiling .pio/build/esp8266-flash/FrameworkArduino/core_esp8266_wiring_digital.cpp.o
+2026-12-12T15:46:31.8796800Z Compiling .pio/build/esp8266-flash/FrameworkArduino/core_esp8266_wiring_pulse.cpp.o
+2026-12-12T15:46:31.8880011Z Compiling .pio/build/esp8266-flash/FrameworkArduino/core_esp8266_wiring_pwm.cpp.o
+2026-12-12T15:46:31.8959963Z Compiling .pio/build/esp8266-flash/FrameworkArduino/core_esp8266_wiring_shift.cpp.o
+2026-12-12T15:46:32.1485722Z Compiling .pio/build/esp8266-flash/FrameworkArduino/crc32.cpp.o
+2026-12-12T15:46:32.3547247Z Compiling .pio/build/esp8266-flash/FrameworkArduino/debug.cpp.o
+2026-12-12T15:46:32.3758985Z Compiling .pio/build/esp8266-flash/FrameworkArduino/exc-c-wrapper-handler.S.o
+2026-12-12T15:46:32.3823936Z Compiling .pio/build/esp8266-flash/FrameworkArduino/exc-sethandler.cpp.o
+2026-12-12T15:46:32.3995881Z Compiling .pio/build/esp8266-flash/FrameworkArduino/flash_hal.cpp.o
+2026-12-12T15:46:32.4380196Z Compiling .pio/build/esp8266-flash/FrameworkArduino/gdb_hooks.cpp.o
+2026-12-12T15:46:32.4692312Z Compiling .pio/build/esp8266-flash/FrameworkArduino/heap.cpp.o
+2026-12-12T15:46:32.4779854Z Compiling .pio/build/esp8266-flash/FrameworkArduino/hwdt_app_entry.cpp.o
+2026-12-12T15:46:32.5007019Z Compiling .pio/build/esp8266-flash/FrameworkArduino/libb64/cdecode.cpp.o
+2026-12-12T15:46:32.5589476Z Compiling .pio/build/esp8266-flash/FrameworkArduino/libb64/cencode.cpp.o
+2026-12-12T15:46:32.5679841Z Compiling .pio/build/esp8266-flash/FrameworkArduino/libc_replacements.cpp.o
+2026-12-12T15:46:32.6110440Z Compiling .pio/build/esp8266-flash/FrameworkArduino/mmu_iram.cpp.o
+2026-12-12T15:46:32.7969935Z Compiling .pio/build/esp8266-flash/FrameworkArduino/reboot_uart_dwnld.cpp.o
+2026-12-12T15:46:32.8260009Z Compiling .pio/build/esp8266-flash/FrameworkArduino/spiffs/spiffs_cache.cpp.o
+2026-12-12T15:46:32.8640097Z Compiling .pio/build/esp8266-flash/FrameworkArduino/spiffs/spiffs_check.cpp.o
+2026-12-12T15:46:32.8689738Z Compiling .pio/build/esp8266-flash/FrameworkArduino/spiffs/spiffs_gc.cpp.o
+2026-12-12T15:46:32.9519959Z Compiling .pio/build/esp8266-flash/FrameworkArduino/spiffs/spiffs_hydrogen.cpp.o
+2026-12-12T15:46:33.1219988Z Compiling .pio/build/esp8266-flash/FrameworkArduino/spiffs/spiffs_nucleus.cpp.o
+2026-12-12T15:46:33.1807275Z Compiling .pio/build/esp8266-flash/FrameworkArduino/spiffs_api.cpp.o
+2026-12-12T15:46:33.2323734Z Compiling .pio/build/esp8266-flash/FrameworkArduino/sqrt32.cpp.o
+2026-12-12T15:46:33.5287155Z Compiling .pio/build/esp8266-flash/FrameworkArduino/stdlib_noniso.cpp.o
+2026-12-12T15:46:33.5907146Z Compiling .pio/build/esp8266-flash/FrameworkArduino/time.cpp.o
+2026-12-12T15:46:33.6821128Z Compiling .pio/build/esp8266-flash/FrameworkArduino/uart.cpp.o
+2026-12-12T15:46:33.7473222Z Compiling .pio/build/esp8266-flash/FrameworkArduino/umm_malloc/umm_info.c.o
+2026-12-12T15:46:33.7749537Z Compiling .pio/build/esp8266-flash/FrameworkArduino/umm_malloc/umm_integrity.c.o
+2026-12-12T15:46:33.7991285Z Compiling .pio/build/esp8266-flash/FrameworkArduino/umm_malloc/umm_local.c.o
+2026-12-12T15:46:33.8827093Z Compiling .pio/build/esp8266-flash/FrameworkArduino/umm_malloc/umm_malloc.cpp.o
+2026-12-12T15:46:33.9341228Z Compiling .pio/build/esp8266-flash/FrameworkArduino/umm_malloc/umm_poison.c.o
+2026-12-12T15:46:34.0711287Z Compiling .pio/build/esp8266-flash/FrameworkArduino/wpa2_eap_patch.cpp.o
+2026-12-12T15:46:34.4971765Z Archiving .pio/build/esp8266-flash/libFrameworkArduino.a
+2026-12-12T15:46:34.5543730Z Indexing .pio/build/esp8266-flash/libFrameworkArduino.a
+2026-12-12T15:46:34.7267613Z Linking .pio/build/esp8266-flash/firmware.elf
+2026-12-12T15:46:35.1078069Z Retrieving maximum program size .pio/build/esp8266-flash/firmware.elf
+2026-12-12T15:46:35.1080629Z Checking size .pio/build/esp8266-flash/firmware.elf
+2026-12-12T15:46:35.1103211Z Advanced Memory Usage is available via "PlatformIO Home > Project Inspect"
+2026-12-12T15:46:35.1104187Z RAM:   [=======   ]  69.8% (used 57172 bytes from 81920 bytes)
+2026-12-12T15:46:35.1105118Z Flash: [==========]  100.6% (used 1050483 bytes from 1044464 bytes)
+2026-12-12T15:46:35.1106043Z Error: The program size (1050483 bytes) is greater than maximum allowed (1044464 bytes)
+2026-12-12T15:46:35.1106801Z *** [checkprogsize] Explicit exit, status 1
+2026-12-12T15:46:35.2015868Z ========================= [FAILED] Took 12.93 seconds =========================
+2026-12-12T15:46:35.2016221Z 
+2026-12-12T15:46:35.2020310Z Environment    Status    Duration
+2026-12-12T15:46:35.2020722Z -------------  --------  ------------
+2026-12-12T15:46:35.2021233Z esp8266-sram   SUCCESS   00:00:31.195
+2026-12-12T15:46:35.2021722Z esp8266-flash  FAILED    00:00:12.926
+2026-12-12T15:46:35.2022230Z ==================== 1 failed, 1 succeeded in 00:00:44.120 ====================
+2026-12-12T15:46:35.2377209Z ##[error]Process completed with exit code 1.
+2026-12-12T15:46:35.2491531Z ##[group]Run actions/upload-artifact@v4
+2026-12-12T15:46:35.2491905Z with:
+2026-12-12T15:46:35.2492446Z   name: graphics-esp8266-build-only-8f22ebe5eebeaf4821d29b8f533f201fa98240b4
+2026-12-12T15:46:35.2493549Z   path: runtime/graphics/targets/esp8266-appliance/.pio/build/*/firmware.bin
+runtime/graphics/targets/esp8266-appliance/.pio/build/*/firmware.elf
+runtime/graphics/targets/esp8266-appliance/.pio/build/*/firmware.map
+build/esp8266/
+
+2026-12-12T15:46:35.2494598Z   if-no-files-found: warn
+2026-12-12T15:46:35.2494945Z   compression-level: 6
+2026-12-12T15:46:35.2495251Z   overwrite: false
+2026-12-12T15:46:35.2495632Z   include-hidden-files: false
+2026-12-12T15:46:35.2495996Z ##[endgroup]
+2026-12-12T15:46:35.4235429Z (node:3243) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-12T15:46:35.4236492Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-12T15:46:35.4349997Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-12-12T15:46:35.4352164Z The least common ancestor is /home/runner/work/espluster/espluster. This will be the root directory of the artifact
+2026-12-12T15:46:35.4353290Z With the provided path, there will be 3 files uploaded
+2026-12-12T15:46:35.4358308Z Artifact name is valid!
+2026-12-12T15:46:35.4360178Z Root directory input is valid!
+2026-12-12T15:46:35.7316695Z Beginning upload of artifact content to blob storage
+2026-12-12T15:46:35.9131973Z (node:3243) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-12T15:46:36.3155645Z Uploaded bytes 1721985
+2026-12-12T15:46:36.3649572Z Finished uploading artifact content to blob storage!
+2026-12-12T15:46:36.3650659Z SHA256 digest of uploaded artifact zip is cb205e14f980c48d3a5ff0d03ab03a18dc484c527a7f9d48db324bbacb5a2bc5
+2026-12-12T15:46:36.3652050Z Finalizing artifact upload
+2026-12-12T15:46:36.7002805Z Artifact graphics-esp8266-build-only-8f22ebe5eebeaf4821d29b8f533f201fa98240b4.zip successfully finalized. Artifact ID 16625120486
+2026-12-12T15:46:36.7004288Z Artifact graphics-esp8266-build-only-8f22ebe5eebeaf4821d29b8f533f201fa98240b4 has been successfully uploaded! Final size is 1721985 bytes. Artifact ID is 16625120486
+2026-12-12T15:46:36.7008317Z Artifact download URL: https://github.com/techrote/espluster/actions/runs/48993358611/artifacts/16625120486
+2026-12-12T15:46:36.7247327Z Post job cleanup.
+2026-12-12T15:46:36.8136364Z [command]/usr/bin/git version
+2026-12-12T15:46:36.8185311Z git version 2.56.1
+2026-12-12T15:46:36.8229955Z Temporarily overriding HOME='/home/runner/work/_temp/98f8a411-09df-4f46-ad8c-3d0db8e013b5' before making global git config changes
+2026-12-12T15:46:36.8231540Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-12T15:46:36.8236753Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/espluster/espluster
+2026-12-12T15:46:36.8285764Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-12T15:46:36.8323784Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-12T15:46:36.8557618Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-12T15:46:36.8585132Z http.https://github.com/.extraheader
+2026-12-12T15:46:36.8598279Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-12T15:46:36.8644690Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-12T15:46:36.8893370Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-12T15:46:36.8930202Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-12T15:46:36.9332205Z Cleaning up orphan processes
+2026-12-12T15:46:36.9690783Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
