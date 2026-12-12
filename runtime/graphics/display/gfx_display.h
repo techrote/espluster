@@ -183,6 +183,11 @@ typedef struct {
     bool have_previous;
 } gd_metrics;
 
+/* Zero-initialize a frame before its first use (for example gd_frame f = {0}).
+ * begin reads active and returns GD_BUSY without changing an active frame;
+ * it is not an initializer for indeterminate automatic storage. Commit/fail
+ * closes frame accounting, but caller-owned DMA loans still require their
+ * independent retirement proof before any borrowed buffer can be reused. */
 gd_result gd_frame_begin(gd_frame *frame, uint32_t generation,
                          uint32_t index, uint32_t crc32,
                          uint16_t regions, uint32_t pixels,

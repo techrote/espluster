@@ -1,0 +1,26 @@
+{
+  "measurement_class": "host_functional_test",
+  "adverse_source": "eb7d3525a549d29957ad4706c95a7be7b77c7308",
+  "actual_msvc_run": 48998354649,
+  "actual_msvc_job": 150708920289,
+  "test_source_sha256": "c07aa14856022ca4f27adabb276cc9f936ace52c2ee74fa132442616b526f955",
+  "command": [
+    "cc",
+    "-std=c11",
+    "-O0",
+    "-g",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-ftrivial-auto-var-init=pattern",
+    "-Iruntime/graphics/display",
+    "/workspace/scratch/947e19ae760a/espluster/runtime/graphics/display/test_display.c",
+    "/workspace/scratch/947e19ae760a/espluster/runtime/graphics/display/gfx_display.c",
+    "/workspace/scratch/947e19ae760a/espluster/runtime/graphics/display/dirty_regions.c",
+    "-o",
+    "/workspace/scratch/947e19ae760a/build/display-msvc-init-review/display-before-pattern"
+  ],
+  "returncode": 1,
+  "stdout": "",
+  "stderr": "FAIL /workspace/scratch/947e19ae760a/espluster/runtime/graphics/display/test_display.c:234: gd_frame_begin(&frame, 1, 0, 7, count, (uint32_t)width * height, 0, true) == GD_OK\n"
+}

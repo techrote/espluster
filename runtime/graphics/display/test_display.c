@@ -86,6 +86,12 @@ static void frame_accounting(void) {
     gd_frame f = {0}; gd_metrics m = {0};
     CHECK(gd_frame_begin(&f, 1, 0, 42, 2, 76800, 50000, true) == GD_OK);
     CHECK(gd_frame_submit(&f, 0, (gd_rect){0,0,320,120}, 320,240,1) == GD_OK);
+    /* A valid initialized active frame retains its identity and outstanding
+     * region accounting when a caller attempts to begin another frame. */
+    unsigned char active_snapshot[sizeof(f)];
+    memcpy(active_snapshot, &f, sizeof(f));
+    CHECK(gd_frame_begin(&f, 2, 99, 100, 1, 76800, 60000, true) == GD_BUSY);
+    CHECK(memcmp(&f, active_snapshot, sizeof(f)) == 0);
     CHECK(gd_frame_submit(&f, 1, (gd_rect){0,0,320,120}, 320,240,2) == GD_BOUNDS);
     CHECK(gd_frame_submit(&f, 1, (gd_rect){0,120,320,120}, 320,240,2) == GD_OK);
     CHECK(gd_frame_commit(&f, &m) == GD_INCOMPLETE);
@@ -230,7 +236,7 @@ static void window_sequences(void) {
                 CHECK(gd_window_begin(&sequence, (gd_address_mode)mode, GD_UPDATE_FULL,
                                        width, height, count) == GD_OK);
                 CHECK(!gd_window_complete(&sequence));
-                gd_frame frame; gd_metrics metrics = {0};
+                gd_frame frame = {0}; gd_metrics metrics = {0};
                 CHECK(gd_frame_begin(&frame, 1, 0, 7, count, (uint32_t)width * height, 0, true) == GD_OK);
                 memset(lcd, 0, sizeof(lcd));
                 gd_rect window = {0}; uint32_t cursor = 0, address_bytes = 0, payload_pixels = 0;
