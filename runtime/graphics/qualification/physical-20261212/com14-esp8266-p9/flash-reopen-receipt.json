@@ -1,0 +1,44 @@
+{
+  "identity_before_close": {
+    "token": "c22bc3c04251328a",
+    "source": "61a714ed597226d3be3168f315a396ae38f89e7b",
+    "profile": "conditional-esp12e-4m-80cpu-40flash",
+    "sdk": "Arduino-ESP8266-3.1.2",
+    "role": "immutable_flash",
+    "cpu_mhz": 80,
+    "flash_detected_bytes": 4194304,
+    "flash_configured_bytes": 4194304,
+    "free_heap": 23296,
+    "largest_free_block": 23296,
+    "bank_metadata_bytes": 22408,
+    "native_psram": false,
+    "physical_admission": false
+  },
+  "armed_after_reopening_without_reident": {
+    "token": "c22bc3c04251328a",
+    "capacity": 612864,
+    "flash_object_bytes": 612762,
+    "flash_handle": [
+      1,
+      1
+    ],
+    "role_features": 178,
+    "write_permitted": false,
+    "transport": "uart115200_hex_espl_v0",
+    "max_block": 960,
+    "duration_limit_s": 600
+  },
+  "end": {
+    "token": "c22bc3c04251328a",
+    "reason": "owner_stop",
+    "exchanges": 0,
+    "rejected": 0,
+    "read_bytes": 0,
+    "write_bytes": 0,
+    "telemetry_ok": true
+  },
+  "probe_epochs": [
+    3617690225,
+    3617690226
+  ]
+}

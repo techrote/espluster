@@ -1,0 +1,8 @@
+# P9: D1 Mini on COM14
+Physical bench, USB UART only. ESP8266EX, 80 MHz CPU, 26 MHz crystal, 4 MiB DIO flash at 40 MHz, no PSRAM; radio disabled. Exact app-only installations at 0x0 were verified by esptool. Source 61a714ed597226d3be3168f315a396ae38f89e7b; [CI run 48998974980](https://github.com/techrote/espluster/actions/runs/48998974980), artifact 16626294419. Both roles also passed a no-reset serial reopen/token survival check.
+
+- SRAM: verified all 8,192 B, both written and read, in 7.196 s over 21 exchanges. No retries or rejections.
+- Immutable flash: read and byte-compared the complete pinned 612,762 B, 16-frame Crystal Run fixture in 230.520 s, about 2.66 kB/s effective. 640 exchanges; zero retries, rejected requests or payload writes. Readback SHA-256 `15cdc35526da7dbe7475a67cbc4e41f7fddbc10a8917da5600f05f65c3880b77`.
+- Read-size sweep: 48 reads at four offsets, three rounds per size; 21,120 B all exact, no payload writes or retries. Median times for 64/256/480/960 B: 358.98/358.98/359.06/359.98 ms. Corresponding rates: 178/713/1,337/2,667 B/s. The nearly fixed exchange time makes the largest tested request the useful default on this transport.
+
+The terminal STOP records confirm that each lease-bound session ended normally. Final module state is immutable-flash bench, idle. These are fixed-fixture, stock-clock device results for this board and serial protocol only, not optical playback, radio transport, net usable free flash, real-time graphics streaming or product admission. Preserve raw serial SHA-256s in individual receipts; no device MAC or programmer logs included.

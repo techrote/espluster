@@ -1,0 +1,11 @@
+{
+  "port": "COM14",
+  "role": "esp8266-flash",
+  "chip": "ESP8266EX",
+  "flash_id": "c4:6016",
+  "flash_bytes": 4194304,
+  "app_bytes": 894352,
+  "image_sha256": "936ad089113bd571090fbaa81e7ba67044bed8e872f8e4fde06ce11973b587e6",
+  "offset": 0,
+  "device_verify_passed": true
+}

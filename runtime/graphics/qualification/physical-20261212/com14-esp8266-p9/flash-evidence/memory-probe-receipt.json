@@ -1,0 +1,120 @@
+{
+  "schema": "espluster.graphics.memory-appliance-probe.v1",
+  "measurement_class": "physical-board-probe",
+  "source_commit": "61a714ed597226d3be3168f315a396ae38f89e7b",
+  "image_sha256": "936ad089113bd571090fbaa81e7ba67044bed8e872f8e4fde06ce11973b587e6",
+  "lease_id": "P9-4e8e06c4bc48473c81f17d69e603e138",
+  "lease_sha256": "5834d32812c8ee9a0895585b87158ad0bfd41676ca615d1e632faeb79584c567",
+  "board_alias": "owner-d1-mini",
+  "role": "esp8266-flash",
+  "client_epoch": 3617690568,
+  "bank_epoch": 3617690569,
+  "owner": 1,
+  "bank": 101,
+  "token": "1b469e17da341444",
+  "reference": {
+    "catalogue_sha256": "7015fb95e58b4d52b5428c93edaaf5cae4a1bb92113d0f404d9529a52ec7da31",
+    "payload_sha256": "15cdc35526da7dbe7475a67cbc4e41f7fddbc10a8917da5600f05f65c3880b77",
+    "payload_bytes": 612762,
+    "clip_id": "crystal-run-corridor-1s-20fps",
+    "frames": 16
+  },
+  "reference_sha256": "15cdc35526da7dbe7475a67cbc4e41f7fddbc10a8917da5600f05f65c3880b77",
+  "bytes": 612762,
+  "passed": true,
+  "physical_admission": false,
+  "optical_verified": false,
+  "remote_session_retired": true,
+  "lease_release_requires_owner_procedure": true,
+  "console": [
+    "GFX_ESP8266_ID {\"token\":\"1b469e17da341444\",\"source\":\"61a714ed597226d3be3168f315a396ae38f89e7b\",\"profile\":\"conditional-esp12e-4m-80cpu-40flash\",\"sdk\":\"Arduino-ESP8266-3.1.2\",\"role\":\"immutable_flash\",\"cpu_mhz\":80,\"flash_detected_bytes\":4194304,\"flash_configured_bytes\":4194304,\"free_heap\":23296,\"largest_free_block\":23296,\"bank_metadata_bytes\":22408,\"native_psram\":false,\"physical_admission\":false}",
+    "GFX_ESP8266_CORPUS {\"label\":\"generated-native-authentic-sequence\",\"sha256\":\"15cdc35526da7dbe7475a67cbc4e41f7fddbc10a8917da5600f05f65c3880b77\",\"bytes\":612762}",
+    "GFX_ESP8266_ARMED {\"token\":\"1b469e17da341444\",\"capacity\":612864,\"flash_object_bytes\":612762,\"flash_handle\":[1,1],\"role_features\":178,\"write_permitted\":false,\"transport\":\"uart115200_hex_espl_v0\",\"max_block\":960,\"duration_limit_s\":600}",
+    "GFX_ESP8266_END {\"token\":\"1b469e17da341444\",\"reason\":\"owner_stop\",\"exchanges\":640,\"rejected\":0,\"read_bytes\":612762,\"write_bytes\":0,\"telemetry_ok\":true}"
+  ],
+  "identification": {
+    "token": "1b469e17da341444",
+    "source": "61a714ed597226d3be3168f315a396ae38f89e7b",
+    "profile": "conditional-esp12e-4m-80cpu-40flash",
+    "sdk": "Arduino-ESP8266-3.1.2",
+    "role": "immutable_flash",
+    "cpu_mhz": 80,
+    "flash_detected_bytes": 4194304,
+    "flash_configured_bytes": 4194304,
+    "free_heap": 23296,
+    "largest_free_block": 23296,
+    "bank_metadata_bytes": 22408,
+    "native_psram": false,
+    "physical_admission": false,
+    "type": "GFX_ESP8266_ID"
+  },
+  "corpus": {
+    "label": "generated-native-authentic-sequence",
+    "sha256": "15cdc35526da7dbe7475a67cbc4e41f7fddbc10a8917da5600f05f65c3880b77",
+    "bytes": 612762,
+    "type": "GFX_ESP8266_CORPUS"
+  },
+  "armed": {
+    "token": "1b469e17da341444",
+    "capacity": 612864,
+    "flash_object_bytes": 612762,
+    "flash_handle": [
+      1,
+      1
+    ],
+    "role_features": 178,
+    "write_permitted": false,
+    "transport": "uart115200_hex_espl_v0",
+    "max_block": 960,
+    "duration_limit_s": 600,
+    "type": "GFX_ESP8266_ARMED"
+  },
+  "verified_transfer_ns": 230519617100,
+  "result_sha256": "15cdc35526da7dbe7475a67cbc4e41f7fddbc10a8917da5600f05f65c3880b77",
+  "calls": 640,
+  "retries": 0,
+  "wire_tx_bytes": 655360,
+  "wire_rx_bytes": 655360,
+  "request_outcome_pending": false,
+  "stop_sent": true,
+  "terminal": {
+    "token": "1b469e17da341444",
+    "reason": "owner_stop",
+    "exchanges": 640,
+    "rejected": 0,
+    "read_bytes": 612762,
+    "write_bytes": 0,
+    "telemetry_ok": true,
+    "type": "GFX_ESP8266_END"
+  },
+  "events": [
+    {
+      "token": "1b469e17da341444",
+      "capacity": 612864,
+      "flash_object_bytes": 612762,
+      "flash_handle": [
+        1,
+        1
+      ],
+      "role_features": 178,
+      "write_permitted": false,
+      "transport": "uart115200_hex_espl_v0",
+      "max_block": 960,
+      "duration_limit_s": 600,
+      "type": "GFX_ESP8266_ARMED"
+    },
+    {
+      "token": "1b469e17da341444",
+      "reason": "owner_stop",
+      "exchanges": 640,
+      "rejected": 0,
+      "read_bytes": 612762,
+      "write_bytes": 0,
+      "telemetry_ok": true,
+      "type": "GFX_ESP8266_END"
+    }
+  ],
+  "host_elapsed_seconds": 230.98725700000068,
+  "raw_rx_sha256": "d66ee1fc30f0b2262e479be8e6fbec3f7d338ff6a68e8d39029e1cbc2b33f36a",
+  "raw_tx_sha256": "c304eb2c2fda10e71165b679fbb84a2dd46ca0ce392faacdf18717d967ae920f"
+}
