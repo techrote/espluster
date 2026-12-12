@@ -1,0 +1,34 @@
+port,case,mode,clock_mhz,target_fps,seconds,actual_distinct_fps,frames,deadline_misses,repeats,drops,verify_p95_us,frame_p95_us,gram_pixels,gram_rgb_mismatches
+COM13,control-40-whole,whole-frame prepass,40.0,20,3,15.6365,47,47,0,0,19776,63126,76800,0
+COM13,control-40-strip,strip CRC before DMA,40.0,20,3,19.9881,60,0,0,0,14524,48995,76800,0
+COM13,pace20-whole,whole-frame prepass,80.0,20,3,19.9881,60,0,0,0,19776,47995,76800,0
+COM13,pace20-strip,strip CRC before DMA,80.0,20,3,19.9881,60,0,0,0,14534,33995,76800,0
+COM13,pace0-whole,whole-frame prepass,80.0,0,3,20.9989,64,0,0,0,,,0,
+COM13,pace0-strip,strip CRC before DMA,80.0,0,3,29.6194,89,0,0,0,,,0,
+COM13,pace0-startup,startup only,80.0,0,3,35.8829,108,0,0,0,,,0,
+COM13,pace25-whole,whole-frame prepass,80.0,25,3,20.9989,64,64,0,0,,,0,
+COM13,pace25-strip,strip CRC before DMA,80.0,25,3,24.9851,75,0,0,0,,,76800,0
+COM13,pace25-startup,startup only,80.0,25,3,24.9851,75,0,0,0,,,0,
+COM13,pace30-whole,whole-frame prepass,80.0,30,3,20.9989,64,64,0,0,,,0,
+COM13,pace30-strip,strip CRC before DMA,80.0,30,3,29.5898,89,89,0,0,,,0,
+COM13,pace30-startup,startup only,80.0,30,3,29.9821,90,0,0,0,,,0,
+COM13,return-80-strip,strip CRC before DMA,80.0,20,3,19.9881,60,0,0,0,14535,33995,76800,0
+COM13,return-80-whole,whole-frame prepass,80.0,20,3,19.9881,60,0,0,0,19776,47995,76800,0
+COM14,control-40-strip,strip CRC before DMA,40.0,20,3,19.9881,60,0,0,0,14527,48995,76800,0
+COM14,control-40-whole,whole-frame prepass,40.0,20,3,15.6365,47,47,0,0,19776,63125,76800,0
+COM14,pace20-strip,strip CRC before DMA,80.0,20,3,19.9881,60,0,0,0,14536,33995,76800,0
+COM14,pace20-whole,whole-frame prepass,80.0,20,3,19.9881,60,0,0,0,19776,47995,76800,0
+COM14,pace0-strip,strip CRC before DMA,80.0,0,3,29.5997,89,0,0,0,,,0,
+COM14,pace0-whole,whole-frame prepass,80.0,0,3,20.9989,64,0,0,0,,,0,
+COM14,pace0-startup,startup only,80.0,0,3,35.8829,108,0,0,0,,,0,
+COM14,pace25-strip,strip CRC before DMA,80.0,25,3,24.9851,75,0,0,0,,,76800,0
+COM14,pace25-whole,whole-frame prepass,80.0,25,3,20.9989,64,64,0,0,,,0,
+COM14,pace25-startup,startup only,80.0,25,3,24.9851,75,0,0,0,,,0,
+COM14,pace30-strip,strip CRC before DMA,80.0,30,3,29.6095,89,89,0,0,,,0,
+COM14,pace30-whole,whole-frame prepass,80.0,30,3,20.9989,64,64,0,0,,,0,
+COM14,pace30-startup,startup only,80.0,30,3,29.9821,90,0,0,0,,,0,
+COM14,return-80-whole,whole-frame prepass,80.0,20,3,19.9881,60,0,0,0,19776,47995,76800,0
+COM14,return-80-strip,strip CRC before DMA,80.0,20,3,19.9881,60,0,0,0,14533,33995,76800,0
+COM13,sustained-25-strip,strip CRC before DMA,80.0,25,120,24.9996,3000,0,0,0,,,76800,0
+COM14,sustained-25-strip,strip CRC before DMA,80.0,25,120,24.9996,3000,0,0,0,,,76800,0
+
